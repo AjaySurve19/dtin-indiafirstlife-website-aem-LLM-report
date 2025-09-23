@@ -399,3 +399,127 @@
     }
     
 }
+
+.calci-card-section-bg{
+    background: #F6F6F6;
+    >.cmp-container{
+        .calci-card-section{
+            .features-term-insu-container{
+                .features-term-insu-teaser{
+                    .cmp-teaser{
+                        .cmp-teaser__content{
+                            .cmp-teaser__pretitle{
+                                @include mobile{
+                                    font-size: 18px;
+                                    letter-spacing: 0px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            &__org-bullet{
+                >.cmp-container {
+                    padding-bottom: 48px;
+                    @include mobile{
+                        padding-bottom: 32px;
+                    }
+                    .calci-card{
+                        box-shadow: 0px 8px 16px 0px rgba(0, 96, 239, 0.05);
+                        border: none;
+                        .cmp-teaser{
+                            .cmp-teaser__image{
+                                width: 100%;
+                                height: 100%;
+                                @include mobile{
+                                    height: auto;
+                                }
+                                .cmp-image__image{
+                                    width: 170px;
+                                    height: 150px;
+                                    @include mobile{
+                                        width: 130px;
+                                        height: 115px;
+                                    }
+                                }
+                            }
+                            .cmp-teaser__content {
+                                .cmp-teaser__title {
+                                    font-size: 20px;
+                                    @include mobile{
+                                        font-size: 16px;
+                                    }
+                                }
+                                .cmp-teaser__description{
+                                    overflow-y: auto;
+                                    height: 150px;
+                                    scrollbar-width: none;
+
+                                    ul {
+                                        list-style: none; 
+                                        padding-left: 0;
+                                        margin-left: 0;
+                                        li{
+                                            list-style: none; 
+                                            position: relative;
+                                            padding-left: 20px;
+                                            margin-left: 0;
+                                        }
+                                        
+                                        li::before {
+                                            background: url('/content/dam/ifliwebsite/icons/orange-fright-with-bg.svg') 50% no-repeat;
+                                            background-position: 50%;
+                                            background-size: contain;
+                                            content: "";
+                                            height: 12px;
+                                            left: 0;
+                                            position: absolute;
+                                            width: 12px;
+                                            top: 4px;
+
+                                            // @include mobile{
+                                            //     height: 12px;
+                                            //     top: 4px;
+                                            // }
+                                        }
+                                    }
+                                }
+                            }
+                            
+                        }
+                    }
+                    .slick-dots{
+                        @include mobile{
+                            margin-bottom: 24px;
+                        }
+                        li.slick-active button:before {
+                            background: #F26522;
+                            height: 10px;
+                            width: 10px;
+                            content: "";
+                
+                        }
+                
+                        li {
+                            width: 10px;
+                            height: 10px;
+                
+                            button {
+                                height: 0px;
+                                width: 0px;
+                
+                                &:before {
+                                    background: #3b3939;
+                                    border-radius: 50%;
+                                    content: "";
+                                    width: 8px;
+                                    height: 8px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

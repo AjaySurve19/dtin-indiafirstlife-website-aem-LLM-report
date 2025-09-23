@@ -223,8 +223,20 @@
                     }
                 }
             }
-    
+            .cmp-contentfragment__element--productNewTag{
+                .cmp-contentfragment__element-value{
+                    img{
+                        padding-left: 8px;
+                        position: relative;
+                        top: 8px;
+                        display: inline-block;
+                        width: 52px;
+                        height: 24px;
+                    }
+                }
+            }
             .cmp-contentfragment__element--productName,
+            .cmp-contentfragment__element--productNewTag,
             .cmp-contentfragment__element--productNameWithRte {
                 grid-area: b;
                 margin-bottom: 16px;

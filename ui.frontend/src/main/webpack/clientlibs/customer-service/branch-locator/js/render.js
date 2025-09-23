@@ -166,10 +166,11 @@ function getCityAndStateFn() {
 
             // Loop through state list items
             stateDropdown.querySelectorAll('li').forEach(function (stateItem) {
-                const stateValue = stateItem.getAttribute('data-value').toLowerCase();
+                const stateValue = stateItem.getAttribute('data-value').toLowerCase().replace(/[-\s]/g, '');
+                let resultState = result.state.toLowerCase().replace(/[-\s]/g, '');
 
                 // Check if the state's value matches
-                if (stateValue === result.state) {
+                if (stateValue === resultState) {
                     // Simulate the click to select the state
                     stateItem.click();
 
@@ -184,7 +185,7 @@ function getCityAndStateFn() {
                                 cityItem.click();
 
                                 // Click the 'locateme' button once both state and city are selected
-                                locationButton.click();
+                                // locationButton.click();
                             }
                         });
                     }, 500);
@@ -203,15 +204,15 @@ function getCityAndStateFn() {
 
             // Loop through state list items
             stateDropdown.querySelectorAll('li').forEach(function (stateItem) {
-                const stateValue = stateItem.getAttribute('data-value').toLowerCase();
-
+                const stateValue = stateItem.getAttribute('data-value').toLowerCase().replace(/[-\s]/g, '');
+                let resultState = result.state.toLowerCase().replace(/[-\s]/g, '');
                 // Check if the state's value matches
-                if (stateValue === result.state) {
+                if (stateValue === resultState) {
                     // Simulate the click to select the state
                     stateItem.click();
 
                     // Click the 'locateme' button once the state is selected
-                    locationButton.click();
+                    // locationButton.click();
                 }
             });
         }
@@ -221,7 +222,7 @@ function getCityAndStateFn() {
 export function extractValuesFromUrl(url) {
     // Define a regex pattern to match the desired values in the URL with slashes and without .html
     // const pattern = /branch-locator\/(\w+)\/(\w+)/;
-    const pattern = /branch-locator\/(\w+)(?:\/(\w+))?/;
+    const pattern = /branch-locator\/([\w-]+)(?:\/([\w-]+))?/;
 
     // Use match() to find the values
     const match = url.match(pattern);

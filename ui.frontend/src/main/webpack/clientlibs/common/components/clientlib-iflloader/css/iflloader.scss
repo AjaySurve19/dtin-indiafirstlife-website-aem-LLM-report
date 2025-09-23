@@ -23,12 +23,15 @@
         height: 100vh;
         padding-left: 19px;
         padding-right: 19px;
-       
 
-
-
-        
-        
+        .logo-img{
+            .cmp-image__image{
+                height: 160px;
+                width: 160px;
+                margin-bottom: 15px;
+                transform: scaleX(1.8);
+            }
+        }
 
         .iflmainlogo {
             max-width: 300px;
@@ -87,7 +90,7 @@
                 border: 1px solid var(--Brand-orange-Orange-400, #F3792B);
                 background: var(--Brand-orange-Orange-50, #FFEFE4);
                 display: flex;
-                margin-top: 52px;
+                // margin-top: 52px;
                 flex-direction: row;
                 gap: 13px;
                 padding: 24px 40px 24px 31px;

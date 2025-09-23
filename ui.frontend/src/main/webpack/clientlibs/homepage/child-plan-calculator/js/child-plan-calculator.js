@@ -1,5 +1,5 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
-import { callTokenization, callGetLeadCreationApi } from "./api";
+import { callTokenization, callGetLeadCreationApi, callTokenLead, callGoalsHome } from "./api";
 import { planContinueAnalytics, bannerCardAnalytics, planPrevAnalytics, planCreatedAnalytics } from "../js/analytics";
 
 // Function to handle input-close buttons
@@ -22,15 +22,12 @@ function handleInputCloseButtons() {
     }
 }
 
-
 const chidPlanSections = document.querySelectorAll(".chid-plan-section");
 let cookieObj = {};
 let previousLabelName;
 let currentPopupIndex = 0;
 chidPlanSections.forEach((section) => {
     const childPlanSteps = section.querySelectorAll(".child-plan-step");
-
-
 
     const popups = Array.from(childPlanSteps);
 
@@ -49,6 +46,7 @@ chidPlanSections.forEach((section) => {
     }
 
     function nextPopup(e) {
+        planContinueAnalytics(e);
         $('#previousBtn').removeClass('dsp-none');
         if (currentPopupIndex < popups.length - 1) {
             var input = popups[currentPopupIndex].querySelectorAll('input');
@@ -69,8 +67,8 @@ chidPlanSections.forEach((section) => {
                                 location.hostname.split('.').reverse()[0] + "; path=/"
 
                             callTokenization().then(function (access_token) {
-
                                 callGetLeadCreationApi(access_token).then(function (res) {
+                                    // var res = JSON.parse(aes.decrypt(secretKey,res.response));
                                     console.log(res);
 
                                     var elememt = "";
@@ -80,17 +78,83 @@ chidPlanSections.forEach((section) => {
                                         elememt = e.target;
                                     }
 
-                                    if (elememt.hasAttribute("data-sucess-redirect")) {
+                                    if (elememt.hasAttribute("data-sucess-redirect") && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
+                                        console.log(res);
                                         planCreatedAnalytics(e, res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
                                         closeallpopup();
-                                        location.href = elememt.getAttribute("data-sucess-redirect");
+                                        let redirectionLink = elememt.getAttribute("data-sucess-redirect");
+                                        if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
+                                            callTokenLead().then(function (access_token) {
+                                                closeallpopup();
+                                                let popupParentEle = elememt.parentElement.parentElement;
+                                                callGoalsHome(access_token, res, popupParentEle).then(function (res) {
+                                                    console.log(res);
+
+                                                    let detailsObj = aes.decrypt(secretKey, res.response);
+                                                    detailsObj = JSON.parse(detailsObj);
+
+                                                    let basicDetailsObj = {};
+
+                                                    let productKey = popupParentEle.parentElement.parentElement.dataset.productkey;
+                                                    let productId = popupParentEle.querySelector('input[name=productId]').value;
+                                                    let productName = popupParentEle.querySelector('input[name=productName]').value;
+                                                    let planCode = popupParentEle.querySelector('input[name=planCode]').value;
+
+                                                    basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
+
+                                                    console.log(basicDetailsObj);
+
+                                                    let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
+
+                                                    location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
+                                                }).catch(function (error) {
+                                                    console.error(error);
+                                                })
+                                            }).catch(function (error) {
+                                                console.error(error);
+                                            })
+                                        }
+
                                     } else {
                                         elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
                                             let redirectionLink = inputEle.getAttribute("data-redirect");
-                                            if (redirectionLink != "" && redirectionLink !== undefined) {
-                                                planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                            if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
+                                                callTokenLead().then(function (access_token) {
+                                                    planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                                    closeallpopup();
+                                                    var popupParentEle = elememt.parentElement.parentElement;
+                                                    callGoalsHome(access_token, res, popupParentEle).then(function (res) {
+                                                        console.log(res);
 
-                                                location.href = redirectionLink;
+                                                        let detailsObj = aes.decrypt(secretKey, res.response);
+                                                        detailsObj = JSON.parse(detailsObj);
+
+                                                        let basicDetailsObj = {};
+
+                                                        let productKey = popupParentEle.parentElement.parentElement.dataset.productkey;
+                                                        let productId = popupParentEle.querySelector('input[name=productId]').value;
+                                                        let productName = popupParentEle.querySelector('input[name=productName]').value;
+                                                        let planCode = popupParentEle.querySelector('input[name=planCode]').value;
+
+                                                        basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
+
+                                                        console.log(basicDetailsObj);
+
+                                                        let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
+
+                                                        location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
+                                                    }).catch(function (error) {
+                                                        console.error(error);
+                                                    })
+                                                }).catch(function (error) {
+                                                    console.error(error);
+                                                })
+                                                // if (inputEle.getAttribute('data-productkeyyes') == "radiance" || inputEle.getAttribute('data-productkeyno') == "radiance") {
+                                                // } else {
+                                                //     planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                                //     closeallpopup();
+                                                //     location.href = redirectionLink;
+                                                // }
                                             }
                                         })
                                     }
@@ -201,6 +265,7 @@ chidPlanSections.forEach((section) => {
                     callTokenization().then(function (access_token) {
 
                         callGetLeadCreationApi(access_token).then(function (res) {
+                            // var res = JSON.parse(aes.decrypt(secretKey,res.response));
                             console.log(res);
 
                             var elememt = "";
@@ -210,13 +275,81 @@ chidPlanSections.forEach((section) => {
                                 elememt = e.target;
                             }
 
-                            if (elememt.hasAttribute("data-sucess-redirect")) {
-                                location.href = elememt.getAttribute("data-sucess-redirect");
+                            if (elememt.hasAttribute("data-sucess-redirect") && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
+                                console.log(res);
+                                planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                let redirectionLink = elememt.getAttribute("data-sucess-redirect");
+                                if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
+                                    callTokenLead().then(function (access_token) {
+                                        closeallpopup();
+                                        let popupParentEle = elememt.parentElement.parentElement;
+                                        callGoalsHome(access_token, res, popupParentEle).then(function (res) {
+                                            console.log(res);
+
+                                            let detailsObj = aes.decrypt(secretKey, res.response);
+                                            detailsObj = JSON.parse(detailsObj);
+
+                                            let basicDetailsObj = {};
+
+                                            let productKey = popupParentEle.parentElement.parentElement.dataset.productkey;
+                                            let productId = popupParentEle.querySelector('input[name=productId]').value;
+                                            let productName = popupParentEle.querySelector('input[name=productName]').value;
+                                            let planCode = popupParentEle.querySelector('input[name=planCode]').value;
+
+                                            basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
+
+                                            console.log(basicDetailsObj);
+
+                                            let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
+
+                                            location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
+                                        }).catch(function (error) {
+                                            console.error(error);
+                                        })
+                                    }).catch(function (error) {
+                                        console.error(error);
+                                    })
+                                }
                             } else {
                                 elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
                                     let redirectionLink = inputEle.getAttribute("data-redirect");
-                                    if (redirectionLink != "" && redirectionLink !== undefined) {
-                                        location.href = redirectionLink;
+                                    if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
+                                        callTokenLead().then(function (access_token) {
+                                            planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                            closeallpopup();
+                                            let popupParentEle = elememt.parentElement.parentElement;
+                                            callGoalsHome(access_token, res, popupParentEle).then(function (res) {
+                                                console.log(res);
+
+                                                let detailsObj = aes.decrypt(secretKey, res.response);
+                                                detailsObj = JSON.parse(detailsObj);
+
+                                                let basicDetailsObj = {};
+
+                                                let productKey = popupParentEle.parentElement.parentElement.dataset.productkey;
+                                                let productId = popupParentEle.querySelector('input[name=productId]').value;
+                                                let productName = popupParentEle.querySelector('input[name=productName]').value;
+                                                let planCode = popupParentEle.querySelector('input[name=planCode]').value;
+
+                                                basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
+
+                                                console.log(basicDetailsObj);
+
+                                                let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
+
+                                                location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
+                                            }).catch(function (error) {
+                                                console.error(error);
+                                            })
+                                        }).catch(function (error) {
+                                            console.error(error);
+                                        })
+                                        // if (inputEle.getAttribute('data-productkeyyes') == "radiance" || inputEle.getAttribute('data-productkeyno') == "radiance") {
+                                        // } else {
+                                        //     planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                        //     closeallpopup();
+                                        //     location.href = redirectionLink;
+                                        // }
                                     }
                                 })
                             }
@@ -288,6 +421,7 @@ chidPlanSections.forEach((section) => {
 
                 }
                 if (popups[currentPopupIndex].parentElement.querySelector(".popup7").style.display == "block") {
+
                     let objString = JSON.stringify(cookieObj);
                     if (localStorage.hasOwnProperty('cookieObj')) {
                         localStorage.removeItem('cookieObj')
@@ -299,26 +433,93 @@ chidPlanSections.forEach((section) => {
                         location.hostname.split('.').reverse()[0] + "; path=/"
 
                     callTokenization().then(function (access_token) {
-
                         callGetLeadCreationApi(access_token).then(function (res) {
+                            // var res = JSON.parse(aes.decrypt(secretKey,res.response));
                             console.log(res);
-                            if (localStorage.hasOwnProperty('cookieObj')) {
-                                localStorage.removeItem('cookieObj')
-                            }
+                            // if (localStorage.hasOwnProperty('cookieObj')) {
+                            //     localStorage.removeItem('cookieObj')
+                            // }
                             var elememt = "";
                             if (e.currentTarget != null) {
                                 elememt = e.currentTarget;
                             } else {
                                 elememt = e.target;
                             }
-                            closeallpopup();
-                            if (elememt.hasAttribute("data-sucess-redirect")) {
-                                location.href = elememt.getAttribute("data-sucess-redirect");
+                            // closeallpopup();
+                            if (elememt.hasAttribute("data-sucess-redirect") && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
+                                let redirectionLink = elememt.getAttribute("data-sucess-redirect");
+                                planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
+                                    callTokenLead().then(function (access_token) {
+                                        closeallpopup();
+                                        let popupParentEle = elememt.parentElement.parentElement;
+                                        callGoalsHome(access_token, res, popupParentEle).then(function (res) {
+                                            console.log(res);
+
+                                            let detailsObj = aes.decrypt(secretKey, res.response);
+                                            detailsObj = JSON.parse(detailsObj);
+
+                                            let basicDetailsObj = {};
+
+                                            let productKey = popupParentEle.parentElement.parentElement.dataset.productkey;
+                                            let productId = popupParentEle.querySelector('input[name=productId]').value;
+                                            let productName = popupParentEle.querySelector('input[name=productName]').value;
+                                            let planCode = popupParentEle.querySelector('input[name=planCode]').value;
+
+                                            basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
+
+                                            console.log(basicDetailsObj);
+
+                                            let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
+
+                                            location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
+                                        }).catch(function (error) {
+                                            console.error(error);
+                                        })
+                                    }).catch(function (error) {
+                                        console.error(error);
+                                    })
+                                }
                             } else {
                                 elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
                                     let redirectionLink = inputEle.getAttribute("data-redirect");
-                                    if (redirectionLink != "" && redirectionLink !== undefined) {
-                                        location.href = redirectionLink;
+                                    if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
+                                        callTokenLead().then(function (access_token) {
+                                            planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                            closeallpopup();
+                                            let popupParentEle = elememt.parentElement.parentElement;
+                                            callGoalsHome(access_token, res, popupParentEle).then(function (res) {
+                                                console.log(res);
+
+                                                let detailsObj = aes.decrypt(secretKey, res.response);
+                                                detailsObj = JSON.parse(detailsObj);
+
+                                                let basicDetailsObj = {};
+
+                                                let productKey = popupParentEle.parentElement.parentElement.dataset.productkey;
+                                                let productId = popupParentEle.querySelector('input[name=productId]').value;
+                                                let productName = popupParentEle.querySelector('input[name=productName]').value;
+                                                let planCode = popupParentEle.querySelector('input[name=planCode]').value;
+
+                                                basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
+
+                                                console.log(basicDetailsObj);
+
+                                                let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
+
+                                                location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
+                                            }).catch(function (error) {
+                                                console.error(error);
+                                            })
+                                        }).catch(function (error) {
+                                            console.error(error);
+                                        })
+                                        // if (inputEle.getAttribute('data-productkeyyes') == "radiance" || inputEle.getAttribute('data-productkeyno') == "radiance") {
+                                        // } else {
+                                        //     planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                        //     closeallpopup();
+                                        //     location.href = redirectionLink;
+                                        // }
                                     }
                                 })
                             }
@@ -334,7 +535,7 @@ chidPlanSections.forEach((section) => {
                 currentPopupIndex++;
                 showPopup(currentPopupIndex);
             }
-            planContinueAnalytics(e);
+            // planContinueAnalytics(e);
         }
         else {
 
@@ -365,7 +566,7 @@ chidPlanSections.forEach((section) => {
             }
 
             if ($('.tab-content .gender-tab:visible').hasClass('active')) {
-                var inputName = 'thereGender';
+                var inputName = 'gender';
                 var inputValue = $('.tab-content .gender-tab.active:visible').text().trim();
 
                 // Check if the input has a value
@@ -388,11 +589,12 @@ chidPlanSections.forEach((section) => {
             callTokenization().then(function (access_token) {
 
                 callGetLeadCreationApi(access_token).then(function (res) {
+                    // var res = JSON.parse(aes.decrypt(secretKey,res.response));
                     console.log(res);
-                    cookieObj = {};
-                    if (localStorage.hasOwnProperty('cookieObj')) {
-                        localStorage.removeItem('cookieObj')
-                    }
+                    // cookieObj = {};
+                    // if (localStorage.hasOwnProperty('cookieObj')) {
+                    //     localStorage.removeItem('cookieObj')
+                    // }
                     var elememt = "";
                     if (e.currentTarget != null) {
                         elememt = e.currentTarget;
@@ -400,17 +602,81 @@ chidPlanSections.forEach((section) => {
                         elememt = e.target;
                     }
 
-                    if (elememt.hasAttribute("data-sucess-redirect")) {
+                    if (elememt.hasAttribute("data-sucess-redirect") && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
+                        console.log(res);
                         planCreatedAnalytics(e, res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
                         closeallpopup();
-                        location.href = elememt.getAttribute("data-sucess-redirect");
+                        let redirectionLink = elememt.getAttribute("data-sucess-redirect");
+                        if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
+                            callTokenLead().then(function (access_token) {
+                                planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                closeallpopup();
+                                let popupParentEle = elememt.parentElement.parentElement;
+                                callGoalsHome(access_token, res, popupParentEle).then(function (res) {
+                                    console.log(res);
+
+                                    let detailsObj = aes.decrypt(secretKey, res.response);
+                                    detailsObj = JSON.parse(detailsObj);
+
+                                    let basicDetailsObj = {};
+
+                                    let productKey = popupParentEle.parentElement.parentElement.dataset.productkey;
+                                    let productId = popupParentEle.querySelector('input[name=productId]').value;
+                                    let productName = popupParentEle.querySelector('input[name=productName]').value;
+                                    let planCode = popupParentEle.querySelector('input[name=planCode]').value;
+
+                                    basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
+
+                                    console.log(basicDetailsObj);
+
+                                    let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
+
+                                    location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
+                                }).catch(function (error) {
+                                    console.error(error);
+                                })
+                            }).catch(function (error) {
+                                console.error(error);
+                            })
+                        }
                     } else {
                         elememt.parentElement.previousElementSibling.querySelectorAll(".tab-content .chosenBtn.active").forEach(function (inputEle) {
                             let redirectionLink = inputEle.getAttribute("data-redirect");
-                            if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null) {
-                                planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
-                                closeallpopup();
-                                location.href = redirectionLink;
+                            let PolicyHolderAge = calculateAge(inputEle.closest(".chid-plan-section").querySelector('input[name="yourBDay"]').value);
+                            if ($("[data-productkey]:visible").data("productkey") == "second-income" && PolicyHolderAge <= 45) {
+                                redirectionLink = inputEle.nextElementSibling.getAttribute("data-redirect");
+                            }
+                            if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
+                                callTokenLead().then(function (access_token) {
+                                    planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
+                                    closeallpopup();
+                                    let popupParentEle = elememt.parentElement.parentElement;
+                                    callGoalsHome(access_token, res, popupParentEle).then(function (res) {
+                                        console.log(res);
+
+                                        let detailsObj = aes.decrypt(secretKey, res.response);
+                                        detailsObj = JSON.parse(detailsObj);
+
+                                        let basicDetailsObj = {};
+
+                                        let productKey = popupParentEle.parentElement.parentElement.dataset.productkey;
+                                        let productId = popupParentEle.querySelector('input[name=productId]').value;
+                                        let productName = popupParentEle.querySelector('input[name=productName]').value;
+                                        let planCode = popupParentEle.querySelector('input[name=planCode]').value;
+
+                                        basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
+
+                                        console.log(basicDetailsObj);
+
+                                        let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
+
+                                        location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
+                                    }).catch(function (error) {
+                                        console.error(error);
+                                    })
+                                }).catch(function (error) {
+                                    console.error(error);
+                                })
                             }
                         })
                     }
@@ -586,6 +852,68 @@ chidPlanSections.forEach((section) => {
         }
     }
 
+    function generateBasicPayload(detailsObj, productKey, productId, productName, planCode) {
+
+        let basicDetailsObj = {};
+
+        if (productKey == "RSIP") {
+            basicDetailsObj.basicDetails.policyHolder.disclamer2 = true
+        }
+        if (productKey == "GPP") {
+            basicDetailsObj.basicDetails.policyHolder.disclamer2 = true
+            basicDetailsObj.basicDetails.policyHolder.isWithOutDetail = false
+        }
+
+        return basicDetailsObj = {
+            "analyticsId": "analyticsId",
+            "channelName": "channelName",
+            "channelId": "channelId",
+            "leadId": detailsObj.basicDetails.policyHolder.leadId,
+            "mobileNumber": detailsObj.basicDetails.policyHolder.mobileNumber,
+            "emailId": detailsObj.basicDetails.policyHolder.emailId,
+            "productId": productId,
+            "productName": productName,
+            "planCode": planCode,
+            "dateOfBirth": detailsObj.basicDetails.policyHolder.dateOfBirth ? convertDateFormat(detailsObj.basicDetails.policyHolder.dateOfBirth) : detailsObj.basicDetails.policyHolder.dateOfBirth,
+            "userStage": "basic_info",
+            "nvestId": "nvestId",
+            "applicationNumber": detailsObj.applicationNo,
+            "branchCode": "",
+            "basicDetails": {
+                "policyHolder": {
+                    "fullName": detailsObj.basicDetails.policyHolder.fullName,
+                    "countryCode": detailsObj.basicDetails.policyHolder.countryCode,
+                    "mobileNumber": detailsObj.basicDetails.policyHolder.mobileNumber,
+                    "dateOfBirth": detailsObj.basicDetails.policyHolder.dateOfBirth ? convertDateFormat(detailsObj.basicDetails.policyHolder.dateOfBirth) : detailsObj.basicDetails.policyHolder.dateOfBirth,
+                    "emailId": detailsObj.basicDetails.policyHolder.emailId,
+                    "gender": detailsObj.basicDetails.policyHolder.gender,
+                    "buyFor": detailsObj.basicDetails.policyHolder.buyFor,
+                    "disclamer1": true,
+                    "isSmoker": detailsObj.basicDetails.policyHolder.isSmoker,
+                    "proposalType": "Individual",
+                    "leadId": detailsObj.basicDetails.policyHolder.leadId,
+                    "firstname": detailsObj.basicDetails.policyHolder.firstname,
+                    "lastname": detailsObj.basicDetails.policyHolder.lastname,
+                    "middlename": detailsObj.basicDetails.policyHolder.middlename,
+                    "lead_source": "Website Buy Online",
+                    "utm_content": "",
+                    "utm_source": "",
+                    "utm_campaign": "",
+                    "dateofPolicyStart": new Date().toISOString(),
+                    "whatsappDisclaimer": false,
+                    "pincode": detailsObj?.basicDetails?.policyHolder?.pincode,
+                    "City": detailsObj?.basicDetails?.policyHolder?.City,
+                    "occupation": detailsObj?.basicDetails?.policyHolder?.occupation,
+                    "educationType": detailsObj?.basicDetails?.policyHolder?.educationType,
+                    "annualIncome": detailsObj?.basicDetails?.policyHolder?.annualIncome,
+                    "smoking": detailsObj?.basicDetails?.policyHolder?.smoking ? detailsObj?.basicDetails?.policyHolder?.smoking.includes('Yes') ? "Y" : "N" : "",
+                    "residentialstatus": detailsObj?.basicDetails?.policyHolder?.residentialstatus
+                },
+                "insuredPerson": {}
+            }
+        }
+    }
+
     const continueBtn = section.querySelector("#continueBtn");
     const previousBtn = section.querySelector("#previousBtn");
 
@@ -593,14 +921,27 @@ chidPlanSections.forEach((section) => {
         continueBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             e.preventDefault();
+            if (document.querySelector(".iflloader-section") != "" && document.querySelector(".iflloader-section") != null) {
+                document.querySelector(".iflloader-section").style.display =
+                    "block";
+            }
             var form = $('.child-plan-form:visible');
-            var formvaldation = isFormValid(form);
+            var formValidation = isFormValid(form);
 
             if (form.find('input').hasClass('error-active')) {
-                formvaldation = false
+                formValidation = false
             }
 
-            if (formvaldation) {
+            dropdownValidation();
+
+            $('.dropdown_container.goals:visible').each(function () {
+                console.log(this.classList.contains('error-active'))
+                if (this.classList.contains('error-active')) {
+                    formValidation = false;
+                }
+            });
+
+            if (formValidation) {
 
                 if ($('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.contains("dsp-none")) {
                     $('.child-plan-form:visible').closest(".chid-plan-section")[0].querySelector('#previousBtn').classList.remove("dsp-none")
@@ -622,7 +963,7 @@ chidPlanSections.forEach((section) => {
                     }
                 })
                 if (form[0].querySelector(".tab-content .gender-tab.active") != null) {
-                    var inputName = 'invest';
+                    var inputName = 'gender';
                     var inputValue = form[0].querySelector(".tab-content .gender-tab.active").textContent.replaceAll("\n", "").trim();
 
                     // Check if the input has a value
@@ -671,6 +1012,12 @@ chidPlanSections.forEach((section) => {
                             cookieObj['comments_' + tab.getAttribute("data-label").toLowerCase().replaceAll(" ", "_")] = tab.getAttribute("data-label") + " " + tab.nextElementSibling.querySelector(".active").innerText;
                         }
                     })
+                }
+                if (form[0].querySelectorAll('.child-plan-form-wrapper .dropdown_container').length > 0) {
+                    let dropdownEle = form[0].querySelectorAll('.child-plan-form-wrapper .dropdown_container ul')
+                    dropdownEle.forEach((function (dropEle, index) {
+                        cookieObj[form[0].querySelectorAll('.child-plan-form-wrapper .drop-wrap')[index].previousElementSibling.textContent.toLowerCase()] = dropEle.querySelector('li.active').getAttribute('data-value')
+                    }))
                 }
                 // planContinueAnalytics(e);
                 nextPopup(e);
@@ -774,6 +1121,16 @@ document.addEventListener("DOMContentLoaded", () => {
         })
     });
 
+    document.querySelectorAll('.child-plan-input[data-validation="annualIncomeValidation"]').forEach((amountin) => {
+
+        amountin.addEventListener('input', function (event) {
+            if (event.currentTarget != null) {
+                formatAndValidateAmountInput(event.currentTarget);
+            }
+
+        })
+    });
+
     $('.child-plan-form-wrrp').each(function () {
         $(this).find('.child-plan-form-wrapper input[type="radio"]').eq(0).prop('checked', true);
     })
@@ -783,6 +1140,51 @@ document.addEventListener("DOMContentLoaded", () => {
             $(this).addClass('active');
         }
     })
+
+    const teasers = document.querySelectorAll(
+        ".banner-cards .cmp-container .teaser.banner-cards__item"
+    );
+    const popups = document.querySelectorAll(".child-plan-calculator");
+
+    teasers.forEach((teaser, index) => {
+        teaser.addEventListener("click", function (ele) {
+            ele.preventDefault();
+            bannerCardAnalytics(ele);
+            document.body.style.overflow = "hidden";
+            // Hide all popups
+            popups.forEach((popup) => {
+                popup.style.display = "none";
+            });
+            // Display the corresponding popup based on index
+            if (popups[index]) {
+                popups[index].querySelectorAll('.child-plan-step')[0].style.display = 'block';
+                popups[index].querySelector('form').reset();
+
+                popups[index].style.display = "block";
+                popups[index].querySelector('#previousBtn').classList.add('dsp-none');
+
+                document.querySelector('body').style.overflow = 'hidden';
+            }
+        });
+    });
+
+    Array.from($('.dropdown_container.goals li')).forEach(function (eleLi) {
+        $(eleLi).on('click', function (event) {
+            $('body').css('overflow', 'hidden')
+            let curTarget = event.target.closest('li');
+            if ($(curTarget).attr('data-value').toLowerCase() == 'select') {
+                $(curTarget).parents('.dropdown_container.goals').next().addClass('dsp-block');
+                $(curTarget).parents('.dropdown_container.goals').next().text('This field is required');
+                $(curTarget).parents('.dropdown_container.goals').addClass('error-active');
+            } else {
+                $(curTarget).parents('.dropdown_container.goals').next().addClass('dsp-none');
+                $(curTarget).parents('.dropdown_container.goals').next().text('');
+                $(curTarget).parents('.dropdown_container.goals').removeClass('error-active');
+            }
+        })
+    })
+
+    resetclose();
 
 });
 
@@ -885,37 +1287,6 @@ function dobCalenderInitialization() {
 }
 /* DOB calender Initialization */
 
-// by the clicking of the teaser populate the card according to the id
-document.addEventListener("DOMContentLoaded", function () {
-    const teasers = document.querySelectorAll(
-        ".banner-cards .cmp-container .teaser.banner-cards__item"
-    );
-    const popups = document.querySelectorAll(".child-plan-calculator");
-
-    teasers.forEach((teaser, index) => {
-        teaser.addEventListener("click", function (ele) {
-            bannerCardAnalytics(ele);
-            document.body.style.overflow = "hidden";
-            // Hide all popups
-            popups.forEach((popup) => {
-                popup.style.display = "none";
-            });
-            // Display the corresponding popup based on index
-            if (popups[index]) {
-                popups[index].querySelectorAll('.child-plan-step')[0].style.display = 'block';
-                popups[index].querySelector('form').reset();
-
-                popups[index].style.display = "block";
-                popups[index].querySelector('#previousBtn').classList.add('dsp-none');
-
-                document.querySelector('body').style.overflow = 'hidden';
-            }
-        });
-    });
-
-    resetclose();
-
-});
 function resetclose() {
     const closeButtons = document.querySelectorAll("#closePopupBtn");
     if (closeButtons.length > 0) {
@@ -925,6 +1296,9 @@ function resetclose() {
                 document.body.style.overflow = "";
                 if (localStorage.hasOwnProperty('cookieObj')) {
                     localStorage.removeItem('cookieObj')
+                }
+                if (document.querySelector(".iflloader-section") != "" && document.querySelector(".iflloader-section") != null) {
+                    document.querySelector(".iflloader-section").style.display ="none";
                 }
                 // Hide the corresponding popup when close button is clicked
                 const popup = button.closest(".child-plan-calculator");
@@ -997,6 +1371,7 @@ function resetclose() {
         });
     }
 }
+
 function formatAndValidateAmountInput(input) {
     // Remove all non-numeric characters
     let value = input.value.replace(/[^\d]/g, '');
@@ -1223,4 +1598,41 @@ function closeallpopup() {
         })
         document.querySelector('body').style.overflow = 'unset';
     })
+}
+
+function calculateAge(birthdateStr) {
+    const [day, month, year] = birthdateStr.split('/').map(Number);
+
+    const birthDate = new Date(year, month - 1, day);
+
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+
+    if (today < new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate())) {
+        age--;
+    }
+
+    return age;
+}
+
+function dropdownValidation() {
+    Array.from($('.dropdown_container.goals:visible')).forEach(function (ele) {
+        if ($(ele).find('.selectedText').text().toLowerCase() == 'select') {
+            $(ele).next().addClass('dsp-block');
+            $(ele).next().text('This field is required');
+            $(ele).addClass('error-active');
+        } else {
+            $(ele).next().addClass('dsp-none');
+            $(ele).next().text('');
+            $(ele).removeClass('error-active');
+        }
+    })
+}
+
+function convertDateFormat(dateString) {
+    // Split the date by '-'
+    let parts = dateString.split('-');
+
+    // Return the new formatted date as 'yyyy-mm-dd'
+    return `${parts[0]}-${parts[2]}-${parts[1]}`;
 }

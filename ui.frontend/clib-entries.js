@@ -120,6 +120,7 @@ const commonComponents = {
   incometaxcampaign: SOURCE_ROOT + '/clientlibs/incometax-campaign/main.ts',
   sipcalcicomp: SOURCE_ROOT + '/clientlibs/sip-calci/main.ts',
   iflnewsletterform: SOURCE_ROOT + '/clientlibs/ifl-newsletter-form/main.ts',
+  equityPopup: SOURCE_ROOT + '/clientlibs/customer-service/equity-popup/main.ts',
 }
 
 const learnOverviewComponents = {
@@ -202,6 +203,16 @@ const languages = {
 const sitemapComponent = {
   sitemap: SOURCE_ROOT + '/clientlibs/sitemap/main.ts',
 }
+const quizpopup = {
+  quizpopupmain: SOURCE_ROOT + '/clientlibs/quiz-popup/quiz-main-popup/main.ts',
+}
+
+const categoryPages = {
+  customerReviews: SOURCE_ROOT + '/clientlibs/categoryPages/customerReviews/main.ts',
+  documentTable: SOURCE_ROOT + '/clientlibs/categoryPages/documentTable/main.ts',
+  newInsurance:  SOURCE_ROOT + '/clientlibs/categoryPages/new-term-plan/main.ts',
+  termInsuranceForm: SOURCE_ROOT + '/clientlibs/categoryPages/term-insurance-form/main.ts',
+}
 
 const giftcity = {
   policyContainer : SOURCE_ROOT + '/clientlibs/giftcity/policy-container/main.ts',
@@ -236,8 +247,10 @@ const templateEntries = {
   ...campaign,
   ...languages,
   ...esgPageComponents,
+  ...categoryPages,
   ...giftcity,
-  ...nomineeComponents
+  ...nomineeComponents,
+  ...quizpopup,
 }
 
 module.exports = { templateEntries };
