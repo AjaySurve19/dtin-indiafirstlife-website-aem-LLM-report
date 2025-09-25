@@ -1,4 +1,69 @@
 import { uploadomnidocstoken } from "./api";
+import { callHyperTokenization } from "./api";
+import { callHyperDataApi } from "./api";
+import { isFormValid } from "../../../navigationifl/header/js/validation";
+
+
+$(document).ready(function () {
+    Array.from($('.dropdown_container.hyper-personalization li')).forEach(function (eleLi) {
+        $(eleLi).on('click', function (event) {
+            let curTarget = event.target.closest('li');
+            if ($(curTarget).attr('data-value').toLowerCase() == 'select') {
+                $(curTarget).parents('.dropdown_container.hyper-personalization').next().addClass('dsp-block');
+                $(curTarget).parents('.dropdown_container.hyper-personalization').next().text('This field is required');
+                $(curTarget).parents('.dropdown_container.hyper-personalization').addClass('error-active');
+            } else {
+                $(curTarget).parents('.dropdown_container.hyper-personalization').next().addClass('dsp-none');
+                $(curTarget).parents('.dropdown_container.hyper-personalization').next().text('');
+                $(curTarget).parents('.dropdown_container.hyper-personalization').removeClass('error-active');
+            }
+        })
+    });
+
+    $('.lang-form-toggle').on('click', function () {
+        const $target = $('.hyper-personalization-cont');
+
+        if ($target.is(':visible')) {
+            $target.css('display', 'none');
+        } else {
+            $target.css('display', 'flex');
+
+            const scrollOffset = 400;
+            $('html, body').animate({
+                scrollTop: $target.offset().top - scrollOffset
+            }, 600);
+        }
+    });
+
+    $('.hyper-personalization-cont .submit-btn').on('click', function () {
+        var form = $('.hyper-personalization-cont:visible');
+        var formvalidation = isFormValid(form);
+
+        dropdownValidation();
+
+        $('.dropdown_container.hyper-personalization:visible').each(function () {
+            console.log(this.classList.contains('error-active'))
+            if (this.classList.contains('error-active')) {
+                formvalidation = false;
+            }
+        });
+
+        if (formvalidation) {
+            callHyperTokenization().then(function (access_token) {
+                callHyperDataApi(access_token).then(function (res) {
+                    console.log(res);
+                    $('.hyper-personalization-popup .popup-thankyou').css('display', 'block');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+        }  
+    });
+
+    $('.hyper-personalization-popup .popup-thankyou').on('click', function(){
+        $('.hyper-personalization-popup .popup-thankyou').css('display', 'none');
+        document.body.style.overflow = 'auto';
+    });
+});
 
 export function fileupload() {
     var fileInputs = document.querySelectorAll(".jsFileInput");
@@ -49,4 +114,40 @@ export function docsubmit() {
     $(".track-claim-card .uploadsubmit").click(function (element) {
         uploadomnidocstoken(element);
     })
+}
+
+function dropdownValidation() {
+    Array.from($('.dropdown_container.hyper-personalization:visible')).forEach(function (ele) {
+        if ($(ele).find('.selectedText').text().toLowerCase() == 'select') {
+            $(ele).next().addClass('dsp-block');
+            $(ele).next().text('This field is required');
+            $(ele).addClass('error-active');
+        } else {
+            $(ele).next().addClass('dsp-none');
+            $(ele).next().text('');
+            $(ele).removeClass('error-active');
+        }
+    })
+}
+
+export function getHyperPersonalizationData() {
+
+    var preferredLanguage = $('.pre-lang .dropdown-content li.active').data('value');
+    var preferredMode = $('.pre-mode .dropdown-content li.active').data('value');
+    var preferredTime = $('.pre-time .dropdown-content li.active').data('value');
+
+    let hyperPersonalizationData = {
+        
+        "clientid": "", 
+        "policy": "654321",  
+        "source_applications_name": "Web",  
+        "pref_lang_spoken": preferredLanguage ? preferredLanguage : "",     
+        "pref_lang_written": preferredLanguage ? preferredLanguage : "",    
+        "pref_mode": preferredMode ? preferredMode : "", 
+        "pref_time_slot": preferredTime ? preferredTime : "",   
+        "updated_date":"",  
+        "hyper_created_date":"",
+    }
+
+    return hyperPersonalizationData;
 }

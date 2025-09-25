@@ -1,5 +1,6 @@
 import { replaceDomain } from '../../../common/common-style/js/replace-domain.js';
-import { renderClaimDetails } from './render.js'
+import { renderClaimDetails } from './render.js';
+import {getHyperPersonalizationData} from './track-claim.js';
 
 // document.addEventListener('DOMContentLoaded', function () {
 //     if (sessionStorage.hasOwnProperty("trackclaim")) {
@@ -187,4 +188,68 @@ function submitFn(responseObj, inputfieldsubmitted, element, fileName) {
             element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.appendChild(successDiv);
         }
     }
+}
+
+
+export function callHyperTokenization() {
+    return new Promise(function (resolve, reject) {
+        let apiUrl = apiConfig.hyperdataToken;
+
+        const data = "grant_type=client_credentials";
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", apiUrl);
+
+        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        xhr.setRequestHeader("Authorization", "Basic YjBmMDcwZjkzNzRlNGM5MTg4YjJmMTkzZDRjMDQxM2Q6T1RWallUUTJNakl0TVRCaU1TMDBZakk1TFRnNE5UZ3RNVEU1TURreVlXUTVaRFE0");
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4) {
+                try {
+                    const response = JSON.parse(xhr.responseText);
+
+                    if (xhr.status === 200 && response.access_token) {
+                        resolve(response.access_token);
+                    } else {
+                        reject(response);
+                    }
+                } catch (err) {
+                    reject({ error: "Invalid JSON response" });
+                }
+            }
+        };
+
+        xhr.send(data);
+    }).catch(function (error) {
+        console.error("Error in callHyperTokenization:", error);
+        reject(error);
+    });
+}
+
+
+export function callHyperDataApi(access_token) {
+    return new Promise(function (resolve, reject) {
+        var requestData = getHyperPersonalizationData();
+        var requestJson = {
+            "requestJson": {
+                "data": dataAes.encrypt(JSON.stringify(requestData))
+            },
+            "headerJson": {
+                "Authorization": "Bearer " + access_token,
+            }
+        }
+
+        let apiUrl = apiConfig.hyperdata;
+
+        callPostAPI(apiUrl, requestJson).then(function (resp) {
+            if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
+                var response = JSON.parse(dataAes.decrypt(resp.responseJson.data));
+                resolve(response);
+            } else {
+                reject(resp.responseJson.errorMessage);
+            }
+        }).catch(function (err) {
+            console.error(err);
+        });
+    })
 }
