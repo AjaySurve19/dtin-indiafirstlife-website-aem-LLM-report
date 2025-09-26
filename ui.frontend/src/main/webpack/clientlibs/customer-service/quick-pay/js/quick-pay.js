@@ -176,11 +176,16 @@ function submitButtonClickEvent() {
 
             var form = $(this).parent().find('.input_wrapper');
             var formvaldation = isFormValid(form);
-
             if (formvaldation) {
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "block";
+                }
                 callTokenizationGetCustomerDetails()
                     .then(function (resp) {
                         callGetCustomerDetailsApi(resp).then(function (res) {
+                            if (document.querySelector('.iflloader-section') != "") {
+                                document.querySelector('.iflloader-section').style.display = "none";
+                            }
                             if (res.hasOwnProperty("clientDetailsResponse")) {
                                 if (res.clientDetailsResponse.length > 0) {
                                     console.log(res);
