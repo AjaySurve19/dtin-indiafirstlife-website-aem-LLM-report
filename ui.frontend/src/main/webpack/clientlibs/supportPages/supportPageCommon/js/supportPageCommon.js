@@ -29,7 +29,15 @@ $(document).ready(function () {
     });
   }
 
-  if($(".supportSlider-section .supportSlider-container .cmp-container").find(".teaser").length > 4){
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    $(".supportSlider-section .supportSlider-container .cmp-container").slick({
+      slidesToShow: 1.2,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false,
+      arrows: true
+    });
+  } else if($(".supportSlider-section .supportSlider-container .cmp-container").find(".teaser").length > 4){
     $(".supportSlider-section .supportSlider-container .cmp-container").slick({
       slidesToShow: 3.5,
       slidesToScroll: 1,
@@ -56,8 +64,15 @@ $(document).ready(function () {
     });
   }
 
-
-  if( $(".types-of-insurance .types-of-insurance-card-wrapper .cmp-container").find(".teaser").length > 4){
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    $(".types-of-insurance .types-of-insurance-card-wrapper .cmp-container").slick({
+      slidesToShow: 1.2,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: true,
+      arrows: false
+    });
+  } else if ($(".types-of-insurance .types-of-insurance-card-wrapper .cmp-container").find(".teaser").length > 4){
     $(".types-of-insurance .types-of-insurance-card-wrapper .cmp-container").slick({
       slidesToShow: 4,
       slidesToScroll: 1,

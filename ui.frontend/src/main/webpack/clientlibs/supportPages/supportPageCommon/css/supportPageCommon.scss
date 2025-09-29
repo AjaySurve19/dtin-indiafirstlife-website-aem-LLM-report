@@ -612,6 +612,10 @@
 
                 .slick-dots {
                     bottom: -16px;
+
+                    @include mobile{
+                        bottom: 4px;
+                    }
             
                     li.slick-active button:before {
                         background: #F26522;
