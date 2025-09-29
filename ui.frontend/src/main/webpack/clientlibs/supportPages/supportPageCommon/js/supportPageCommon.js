@@ -28,58 +28,62 @@ $(document).ready(function () {
       ]
     });
   }
+
+  if($(".supportSlider-section .supportSlider-container .cmp-container").find(".teaser").length > 4){
     $(".supportSlider-section .supportSlider-container .cmp-container").slick({
-        slidesToShow: 3.5,
-        slidesToScroll: 1,
-        infinite: false,
-        dots: false,
-        arrows: true,
-        responsive: [
-          {
-            breakpoint: 1024,
-            settings: {
-              slidesToShow: 3.5,
-              slidesToScroll: 1,
-  
-            }
-          },
-          {
-            breakpoint: 768,
-            settings: {
-              slidesToShow: 1.2,
-              arrows: true,
-              dots: false,
-              slidesToScroll: 1
-            }
-          }]
+      slidesToShow: 3.5,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false,
+      arrows: true,
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 3.5,
+            slidesToScroll: 1,
+          }
+        },
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 1.2,
+            arrows: true,
+            dots: false,
+            slidesToScroll: 1
+          }
+        }]
     });
+  }
 
 
+  if( $(".types-of-insurance .types-of-insurance-card-wrapper .cmp-container").find(".teaser").length > 4){
     $(".types-of-insurance .types-of-insurance-card-wrapper .cmp-container").slick({
-        slidesToShow: 4,
-        slidesToScroll: 1,
-        infinite: false,
-        dots: false,
-        arrows: true,
-        responsive: [
-          {
-            breakpoint: 1024,
-            settings: {
-              slidesToShow: 4,
-              slidesToScroll: 1,
-  
-            }
-          },
-          {
-            breakpoint: 768,
-            settings: {
-              slidesToShow: 1.2,
-              arrows: false,
-              dots: true,
-              slidesToScroll: 1
-            }
-          }]
+      slidesToShow: 4,
+      slidesToScroll: 1,
+      infinite: false,
+      dots: false,
+      arrows: true,
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 4,
+            slidesToScroll: 1,
+
+          }
+        },
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 1.2,
+            arrows: false,
+            dots: true,
+            slidesToScroll: 1
+          }
+        }]
     });
+  }
 
     const faqSection = document.querySelector(".faq-component .faq-view-all-btn .contentfragmentlist .cmp-contentfragmentlist");
     if(faqSection){
