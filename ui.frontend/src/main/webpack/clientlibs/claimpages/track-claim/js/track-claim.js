@@ -135,19 +135,28 @@ export function getHyperPersonalizationData() {
     var preferredLanguage = $('.pre-lang .dropdown-content li.active').data('value');
     var preferredMode = $('.pre-mode .dropdown-content li.active').data('value');
     var preferredTime = $('.pre-time .dropdown-content li.active').data('value');
+    let currentDate = getCurrentDateDDMMYYYY();
 
     let hyperPersonalizationData = {
         
-        "clientid": "", 
+        "clientid": "50466829", 
         "policy": "654321",  
         "source_applications_name": "Web",  
         "pref_lang_spoken": preferredLanguage ? preferredLanguage : "",     
         "pref_lang_written": preferredLanguage ? preferredLanguage : "",    
         "pref_mode": preferredMode ? preferredMode : "", 
         "pref_time_slot": preferredTime ? preferredTime : "",   
-        "updated_date":"",  
-        "hyper_created_date":"",
+        "updated_date": currentDate,  
+        "hyper_created_date": currentDate,
     }
 
     return hyperPersonalizationData;
+}
+
+function getCurrentDateDDMMYYYY() {
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, '0');
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const yyyy = today.getFullYear();
+    return `${dd}-${mm}-${yyyy}`;
 }

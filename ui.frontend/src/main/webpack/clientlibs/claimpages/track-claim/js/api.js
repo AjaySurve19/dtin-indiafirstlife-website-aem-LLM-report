@@ -193,35 +193,27 @@ function submitFn(responseObj, inputfieldsubmitted, element, fileName) {
 
 export function callHyperTokenization() {
     return new Promise(function (resolve, reject) {
-        let apiUrl = apiConfig.hyperdataToken;
+        let apiUrl = apiConfig.tokenbasedapi;
+        var data = new FormData();
+        data.append("siteidentifier", "gift_city_token");
+        /* var data = "grant_type=client_credentials&client_id=d2741c8f485740e1bba78cb8b4314eef&client_secret=MDBlYjJkZjItZjkyNi00YzllLWFlYWYtYTYwYTU2MDZmMmMy"; */
 
-        const data = "grant_type=client_credentials";
+        var xhr = new XMLHttpRequest();
 
-        const xhr = new XMLHttpRequest();
-        xhr.open("POST", apiUrl);
-
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.setRequestHeader("Authorization", "Basic YjBmMDcwZjkzNzRlNGM5MTg4YjJmMTkzZDRjMDQxM2Q6T1RWallUUTJNakl0TVRCaU1TMDBZakk1TFRnNE5UZ3RNVEU1TURreVlXUTVaRFE0");
-
-        xhr.onreadystatechange = function () {
-            if (xhr.readyState === 4) {
-                try {
-                    const response = JSON.parse(xhr.responseText);
-
-                    if (xhr.status === 200 && response.access_token) {
-                        resolve(response.access_token);
-                    } else {
-                        reject(response);
-                    }
-                } catch (err) {
-                    reject({ error: "Invalid JSON response" });
-                }
+        xhr.addEventListener("readystatechange", function () {
+            if (this.readyState === 4) {
+                var access_token = JSON.parse(this.responseText).access_token;
+                resolve(access_token);
             }
-        };
+        });
+
+        xhr.open("POST", apiUrl);
+        /* xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded"); */
+        /* xhr.setRequestHeader("Authorization", "Basic ZDI3NDFjOGY0ODU3NDBlMWJiYTc4Y2I4YjQzMTRlZWY6TURCbFlqSmtaakl0WmpreU5pMDBZemxsTFdGbFlXWXRZVFl3WVRVMk1EWm1NbU15"); */
 
         xhr.send(data);
     }).catch(function (error) {
-        console.error("Error in callHyperTokenization:", error);
+        console.error('Error in callTokenizationGetCustomerDetails:', error);
         reject(error);
     });
 }
@@ -230,26 +222,29 @@ export function callHyperTokenization() {
 export function callHyperDataApi(access_token) {
     return new Promise(function (resolve, reject) {
         var requestData = getHyperPersonalizationData();
+
         var requestJson = {
-            "requestJson": {
-                "data": dataAes.encrypt(JSON.stringify(requestData))
-            },
+            "requestJson":  {"data": aes.encrypt(secretKey,JSON.stringify(requestData))},
             "headerJson": {
-                "Authorization": "Bearer " + access_token,
+                "TYK_Authorization": "Bearer " + access_token,
+                "Content-Type": "application/json"
             }
         }
 
         let apiUrl = apiConfig.hyperdata;
 
-        callPostAPI(apiUrl, requestJson).then(function (resp) {
-            if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
-                var response = JSON.parse(dataAes.decrypt(resp.responseJson.data));
-                resolve(response);
-            } else {
-                reject(resp.responseJson.errorMessage);
-            }
-        }).catch(function (err) {
-            console.error(err);
-        });
-    })
+        callPostAPI(apiUrl, requestJson)
+            .then(function (resp) {
+                if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
+                    var response = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response));
+                    resolve(response);
+                } else {
+                    reject(resp.responseJson.errorMessage);
+                }
+            })
+            .catch(function (err) {
+                console.error(err);
+                reject(err);
+            });
+    });
 }

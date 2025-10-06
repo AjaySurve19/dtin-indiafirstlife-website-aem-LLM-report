@@ -68,7 +68,7 @@
             "saveFeedbackForm": ocdObj['tyk_ndp_apiDomain'] + "/website_data/saveFeedbackForm",
             "sendQuizAttemptedQuestion": ocdObj['tyk_ndp_apiDomain'] + "/website_data/findQuizScore",
             "hyperdataToken": ocdObj['tyk_ndp_apiDomain'] + "/hyperdata/oauth/token/",
-            "hyperdata": ocdObj['tyk_ndp_apiDomain'] + "/hyperdata/",
+            "hyperdata": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/hyperData",
 
         }
         return {
