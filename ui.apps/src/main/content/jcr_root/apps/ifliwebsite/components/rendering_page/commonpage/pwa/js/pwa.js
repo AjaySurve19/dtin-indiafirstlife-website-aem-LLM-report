@@ -86,11 +86,11 @@ window.addEventListener('beforeinstallprompt', (e) => {
     deferredPrompt = e;
 
     // Show the install button
-    document.querySelector('.registerPwaBtn').style.display = 'inline-block';
+    document.querySelector('.registerPwaBtn .cmp-teaser__action-link').style.display = 'inline-block';
 });
 
-// Button click event to show the install prompt
-document.querySelector('.registerPwaBtn').addEventListener('click', async () => {
+document.querySelector('.registerPwaBtn .cmp-teaser__action-link').addEventListener('click', async (e) => {
+    e.preventDefault();
     if (deferredPrompt) {
         // Show the install prompt
         deferredPrompt.prompt();
