@@ -184,6 +184,9 @@ if (failureFeedbackCloseIcon) {
 
 if (quizMainPopupCloseIcon) {
   quizMainPopupCloseIcon.addEventListener("click", (e) => {
+    if(e.currentTarget.classList.contains("quiz-main__close")){
+      sessionStorage.setItem('ifl:mainPopupDismissed',true);
+    }
     removeMainQuizPromptPopup();
   });
 }
@@ -191,6 +194,7 @@ if (quizMainPopupCloseIcon) {
 if (thankYouCloseIcon) {
   thankYouCloseIcon.addEventListener("click", (e) => {
     containerManagement(resultContainer);
+    $(".quiz-start .slider-container").slick('setPosition');
   });
 }
 
@@ -254,9 +258,9 @@ function resumeTheQuizGame() {
 
 // Check if the button exists to prevent errors
 if (knowMore) {
-  knowMore.addEventListener("click", function (event) {
+  /* knowMore.addEventListener("click", function (event) {
     containerManagement(fillingFormContainer);
-  });
+  }); */
 }
 if (letsGo) {
   letsGo.addEventListener("click", function (event) {
@@ -1228,7 +1232,7 @@ function quizQuestionDataApiSubmission() {
           resultOneWordDesc.innerText = res.header;
           resultDesc.innerText = res.subHeader;
           animateCalculator(scoreCount, highestScore);
-          containerManagement(resultContainer);
+          containerManagement(fillingFormContainer);
           updateQuizCountdownUI(0);
           quizReseter();
           scoreReseter();
@@ -1455,6 +1459,17 @@ function animateCalculator(userScore, highestScore) {
   scoreText.innerText = userScore;
 }
 
-// document.addEventListener("DOMContentLoaded", function () {
-//   containerManagement(resultContainer);
-// });
+document.addEventListener("DOMContentLoaded", function () {
+  try {
+    let urlParams = new URLSearchParams(window.location.search);
+    if(sessionStorage.getItem("ifl:mainPopupDismissed") == null || sessionStorage.getItem("ifl:mainPopupDismissed") == false){
+      document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob").style.display = "block";
+    }
+    if(urlParams.get('iiam') == 'open')
+      {
+        letsGoRenderer();
+    }
+  } catch (error) {
+    console.error("session not found : ",error);
+  }
+});
