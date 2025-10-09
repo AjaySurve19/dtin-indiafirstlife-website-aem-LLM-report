@@ -71,7 +71,7 @@ function newsletterApiCall(access_token,useremail) {
                 if (document.querySelector('.iflloader-section') !== null) {
                     document.querySelector('.iflloader-section').style.display = "none";
                 }
-                console.log('Got some Error');
+                //console.log('Got some Error');
                 $('#nwsltrEmail').siblings('.error-txt').text("Something went wrong, Please try again.");
                 $('#newsletter-thankyou-popup .popup-thankyou').css('display', 'none');
                 reject(resp);
@@ -81,7 +81,7 @@ function newsletterApiCall(access_token,useremail) {
             if (document.querySelector('.iflloader-section') !== null) {
                 document.querySelector('.iflloader-section').style.display = "none";
             }
-            $('#nwsltrEmail').siblings('.error-txt').text("Got some Error");
+            $('#nwsltrEmail').siblings('.error-txt').text("Something went wrong, Please try again.");
             console.error(err);
             reject(err);
         });
