@@ -120,7 +120,6 @@ document.querySelector('.pwa-popup-cont .pwa-left .cmp-teaser .cmp-teaser__actio
 
         // Clear the saved prompt
         deferredPrompt = null;
-        debugger;
         pwaiconClick("Install", "PWA CTA", "");
     } else {
         alert('Install prompt not available (maybe already installed or not installable yet).');
