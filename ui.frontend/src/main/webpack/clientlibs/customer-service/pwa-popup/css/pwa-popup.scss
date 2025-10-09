@@ -1,0 +1,196 @@
+@import "./../../../common/common-style/css/responsive";
+@import "./../../../common/common-style/css/fonts";
+@import "./../../../common/common-style/css/color";
+
+
+.pwa-popup-cont{
+    display: none;
+    background-color: rgba(0, 0, 0, 0.5);
+    height: 100%;
+    justify-content: center;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 16;
+    align-items: center;
+    >.cmp-container {
+        width: 100%;
+        background: #ffffff;
+        padding: 28px 18px;
+        max-width: 600px;
+        margin: 0 auto;
+        border-radius: 16px;
+
+        @include mobile {
+        padding: 24px 20px;
+        margin: 0 auto;
+        max-width: 320px;
+        }
+
+        .cross-close-ticontainer {
+            text-align: end;
+            margin-bottom: 13px;
+            padding-right: 18px;
+
+            @include mobile {
+                margin-bottom: 13px;
+                padding-right: unset;
+            }
+
+            .cmp-image {
+                img {
+                width: 18px;
+                height: 18px;
+                cursor: pointer;
+                }
+            }
+        }
+        .pwa-popup-lev-one{
+            >.cmp-container{
+                display: flex;
+                justify-content: space-between;
+                @include mobile{
+                    flex-direction: column-reverse;
+                }
+                .pwa-left{
+                    >.cmp-container{
+                        @include mobile{
+                            padding-top: 16px;
+                        }
+                        .bold-italic-text{
+                            .cmp-text{
+                                p{
+                                    padding-bottom: 7px;
+                                }
+                                i{
+                                    color: #18477C;
+                                    font-family: $gotham-pro;
+                                    font-size: 20px;
+                                    font-style: italic;
+                                    font-weight: 500;
+                                    line-height: normal;
+                                    @include mobile{
+                                        font-size: 16px;
+                                    }
+                                }
+                                b{
+                                    font-family: $gotham-pro;
+                                    font-size: 40px;
+                                    font-style: normal;
+                                    font-weight: 700;
+                                    line-height: normal;
+                                    background: linear-gradient(90deg, #E32C2B 0%, #E97326 100%);
+                                    background-clip: text;
+                                    -webkit-background-clip: text;
+                                    -webkit-text-fill-color: transparent;
+                                    @include mobile{
+                                        font-size: 26px;
+                                    }
+                                }
+                            }
+                        }
+                        .bold-text-blue{
+                            color: #18477C;
+                            font-family: $gotham-pro;
+                            font-size: 18px;
+                            font-style: normal;
+                            font-weight: 700;
+                            line-height: normal;
+                            padding-top: 10px;
+                            padding-bottom: 16px;
+                        }
+                        .teaser{
+                            .cmp-teaser__content{
+                                display: flex;
+                                flex-direction: column; 
+                                align-items: flex-start;    
+                                justify-content: center;
+                                // text-align: center;   
+                                .cmp-teaser__description{
+                                    p{
+                                        font-family: $gotham-pro;
+                                        color: #003975;
+                                        font-size: 14px;
+                                        font-weight: 500;
+                                        line-height: 100%;
+                                        letter-spacing: 0%;
+                                        margin-top: 5px;
+                                        margin-right: 11px;
+                                        .orge-text{
+                                            font-family: $gotham-pro;
+                                            color: #F26522;
+                                            font-size: 14px;
+                                            font-weight: 500;
+                                            line-height: 100%;
+                                            letter-spacing: 0%;
+                                            margin-top: 5px;
+                                            margin-right: 11px;
+                                        }
+                                    }
+                                }
+                                .cmp-teaser__action-container{
+                                    padding: 5px 32px 7px 12px;
+                                    background: #003975;
+                                    background: linear-gradient(90deg, #113255 -0.01%, #005D99 100.01%);
+                                    border-radius: 100px;
+                                    margin-top: 15px;
+                                    text-align: center;
+                                    position: relative;
+                                    // width: 82.8%;
+
+                                    @include mobile {
+                                    width: 100%;
+                                    }
+
+                                    a {
+                                        font-family: $gotham-pro;
+                                        font-size: 12px;
+                                        color: #ffffff;
+                                        font-weight: 500;
+                                        line-height: 100%;
+                                        letter-spacing: 0%;
+
+                                        &::after {
+                                            content: '';
+                                            position: absolute;
+                                            top: 52%;
+                                            right: 8px;  
+                                            width: 12px;  
+                                            height: 12px;
+                                            background-image: url('/content/dam/ifliwebsite/pwa-popup/right-arrow.png');
+                                            background-size: contain;
+                                            background-repeat: no-repeat;
+                                            background-position: center;
+                                            transform: translateY(-50%);
+                                        }
+                                    }
+                                }
+                            }
+                            .cmp-teaser__image{
+                                display: none;
+                            }
+                        }
+                        .hash-img{
+                            width: 140px;
+                            height: 38px;
+                        }
+                    }
+                }
+                .pwa-right{
+                    .image{
+                        img{
+                            width: 266.33px;
+                            height: 269.536px;
+
+                            @include mobile{
+                                width: 100%;
+                            }
+                        }
+                    }
+
+                }
+            }
+        } 
+    }  
+}
