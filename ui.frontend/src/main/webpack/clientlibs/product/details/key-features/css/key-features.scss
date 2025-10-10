@@ -69,6 +69,7 @@
                 gap: 24px;
                 // margin-bottom: 32px;
                 flex-wrap: wrap;
+                justify-content: space-around;
 
                 @include tab {
                     gap: 16px;

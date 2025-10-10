@@ -199,7 +199,26 @@
                 }
 
                 .premium-btn {
-                    display: none;
+                  // display: none;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  width: fit-content;
+                  height: 40px;
+                  padding: 0 40px;
+                  border-radius: 100px;
+                  text-align: center;
+                  text-decoration: none;
+                  transition: background-color 0.3s;
+                  font-size: 14px;
+                  font-weight: map-get($font-weights, medium);
+                  color: $white-1;
+                  background: $primary-orange;
+                  cursor: pointer;
+
+                  &:hover {
+                    background-color: #d9541a;
+                  }
                 }
             }
           }
