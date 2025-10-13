@@ -33,7 +33,7 @@ export function callTokenizationGetEmailMobileApi() {
     });
 }
 
-export function callTokenizationApplicationApi() {
+/*export function callTokenizationApplicationApi() {
     return new Promise(function (resolve, reject) {
         // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
         let apiUrl = "https://apig.indiafirstlife.com/getpolicydetail/oauth/token/";
@@ -62,6 +62,29 @@ export function callTokenizationApplicationApi() {
         console.error('Error in callTokenizationGetCustomerDetails:', error);
         reject(error);
     });
+}*/
+
+export function callTokenizationApplicationApi() {
+    return new Promise(function (resolve, reject) {
+        let apiUrl = apiConfig.tokenbasedapi;
+        // var data = "grant_type=client_credentials";
+        var data = new FormData();
+        data.append("siteidentifier", "tokenizationGetPolicyDetails");
+        var xhr = new XMLHttpRequest();
+
+        xhr.addEventListener("readystatechange", function () {
+            if (this.readyState === 4) {
+                var access_token = JSON.parse(this.responseText).access_token;
+                resolve(access_token);
+            }
+        });
+
+        xhr.open("POST", apiUrl);
+        xhr.send(data);
+    }).catch(function (error) {
+            console.error('Error in callTokenizationGetCustomerDetails:', error);
+            reject(error);
+    });
 }
 
 export function callGetApplicationApi(access_token) {
@@ -82,7 +105,8 @@ export function callGetApplicationApi(access_token) {
             }
         }
 
-        let apiUrl = 'https://apig.indiafirstlife.com/getpolicydetail/';
+        //let apiUrl = 'https://apig.indiafirstlife.com/getpolicydetail/';
+        let apiUrl = apiConfig.getPolicyDetailsNDP;
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
