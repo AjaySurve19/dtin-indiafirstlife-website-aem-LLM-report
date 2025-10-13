@@ -463,6 +463,7 @@ function requestGenerate(data, identifer) {
                     "TotalRiderPremium": "",
                     "TotalPremium": "",
                     "JointLifeSumAssured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured,
+                    "relationshipwithmemberinsured": data.getGroupCoiResponse.data[0]?.relationshipwithmemberInsured,
                     "Schedule": data.getGroupCoiResponse.data[0]?.coverSchedule,
                     "LoanDetails": [
                         {
