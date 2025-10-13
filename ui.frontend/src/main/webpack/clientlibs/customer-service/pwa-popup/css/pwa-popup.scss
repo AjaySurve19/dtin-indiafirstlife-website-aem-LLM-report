@@ -49,7 +49,7 @@
         .pwa-popup-lev-one{
             >.cmp-container{
                 display: flex;
-                justify-content: space-between;
+                justify-content: space-around;
                 @include mobile{
                     flex-direction: column-reverse;
                 }
@@ -66,17 +66,17 @@
                                 i{
                                     color: #18477C;
                                     font-family: $gotham-pro;
-                                    font-size: 20px;
+                                    font-size: 16px;
                                     font-style: italic;
                                     font-weight: 500;
                                     line-height: normal;
                                     @include mobile{
-                                        font-size: 16px;
+                                        font-size: 12px;
                                     }
                                 }
                                 b{
                                     font-family: $gotham-pro;
-                                    font-size: 40px;
+                                    font-size: 30px;
                                     font-style: normal;
                                     font-weight: 700;
                                     line-height: normal;
@@ -93,12 +93,15 @@
                         .bold-text-blue{
                             color: #18477C;
                             font-family: $gotham-pro;
-                            font-size: 18px;
+                            font-size: 16px;
                             font-style: normal;
                             font-weight: 700;
                             line-height: normal;
                             padding-top: 10px;
                             padding-bottom: 16px;
+                            @include mobile{
+                                font-size: 12px;
+                            }
                         }
                         .teaser{
                             .cmp-teaser__content{
@@ -130,7 +133,7 @@
                                     }
                                 }
                                 .cmp-teaser__action-container{
-                                    padding: 5px 32px 7px 12px;
+                                    padding: 10px 40px 11px 16px;
                                     background: #003975;
                                     background: linear-gradient(90deg, #113255 -0.01%, #005D99 100.01%);
                                     border-radius: 100px;
@@ -145,7 +148,7 @@
 
                                     a {
                                         font-family: $gotham-pro;
-                                        font-size: 12px;
+                                        font-size: 16px;
                                         color: #ffffff;
                                         font-weight: 500;
                                         line-height: 100%;
