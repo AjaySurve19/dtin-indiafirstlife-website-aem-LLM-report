@@ -120,7 +120,10 @@ document.querySelector('.pwa-popup-cont .pwa-left .cmp-teaser .cmp-teaser__actio
 
         // Clear the saved prompt
         deferredPrompt = null;
-        pwaiconClick("Install", "PWA CTA", "");
+        /* pwaiconClick("Install", "PWA CTA", ""); */ /* Cta Analytics Changes 13-10-2025 */
+        let ctaText = e.target?.innerText.trim();
+        let ctaTitle = e.target?.closest('.pwa-left')?.querySelector(".text.bold-italic-text .cmp-text")?.innerText.trim().replaceAll('\n',' ');
+        ctaInteraction(ctaText,ctaTitle,'pwa popup','','');
     } else {
         alert('Install prompt not available (maybe already installed or not installable yet).');
     }
@@ -139,3 +142,17 @@ function pwaiconClick(ctaText,componentName,productId){
     })
 }
 
+function ctaInteraction(ctaText,ctaTitle,componentName,applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"ctaInteraction",
+        "data":{
+            "ctaText":ctaText,
+            "ctaTitle":ctaTitle,
+            "applicationId":applicationId,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
