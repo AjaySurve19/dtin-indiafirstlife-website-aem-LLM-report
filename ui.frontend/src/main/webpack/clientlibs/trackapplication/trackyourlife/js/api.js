@@ -10,8 +10,11 @@ export function callTokenizationGetEmailMobileApi() {
 
         }
 
-        let apiUrl = "https://apig.indiafirstlife.com/getcustomerdetails/oauth/token/";
-        var data = "grant_type=client_credentials";
+        // let apiUrl = "https://apig.indiafirstlife.com/getcustomerdetails/oauth/token/";
+        let apiUrl = apiConfig.tokenbasedapi;
+        var data = new FormData();
+        data.append("siteidentifier", "tokenizationGetCustomerDetails");
+        // var data = "grant_type=client_credentials";
 
         var xhr = new XMLHttpRequest();
 
@@ -23,8 +26,8 @@ export function callTokenizationGetEmailMobileApi() {
         });
 
         xhr.open("POST", apiUrl);
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.setRequestHeader("Authorization", "Basic YzcwMWJmODExYWEyNDY5YjgzMTdlM2I0MDJkOWQ4MGQ6TldRMU5qUTNaamd0TTJJMU9TMDBOems0TFRnek9ETXRaamt3WWpGallXRmxabVE0");
+        // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        // xhr.setRequestHeader("Authorization", "Basic YzcwMWJmODExYWEyNDY5YjgzMTdlM2I0MDJkOWQ4MGQ6TldRMU5qUTNaamd0TTJJMU9TMDBOems0TFRnek9ETXRaamt3WWpGallXRmxabVE0");
 
         xhr.send(data);
     }).catch(function (error) {
@@ -141,7 +144,8 @@ export function callGetEmailMobileApi(access_token, identifier) {
             }
         }
 
-        let apiUrl = 'https://apig.indiafirstlife.com/getcustomerdetails/';
+        // let apiUrl = 'https://apig.indiafirstlife.com/getcustomerdetails/';
+        let apiUrl = apiConfig.getCustomerDetails;
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
@@ -226,7 +230,8 @@ export function simplifyToken() {
 
         }
 
-        let apiUrl = "https://apig.indiafirstlife.com/getsimplifycfr/oauth/token/";
+        // let apiUrl = "https://apig.indiafirstlife.com/getsimplifycfr/oauth/token/";
+        let apiUrl = apiConfig.getsimplifycfrToken;
         var data = "grant_type=client_credentials";
 
         var xhr = new XMLHttpRequest();
@@ -279,7 +284,8 @@ export function simplifyCFR(access_token, applicationNumber) {
             }
         }
 
-        let apiUrl = 'https://apig.indiafirstlife.com/getsimplifycfr/';
+        // let apiUrl = 'https://apig.indiafirstlife.com/getsimplifycfr/';
+        let apiUrl = apiConfig.getsimplifycfr;
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
