@@ -1,3 +1,4 @@
+import { ctaInteraction } from "../../../analytics/js/data-layer";
 
 document.addEventListener('DOMContentLoaded', function () {
     let openticonatiner = document.querySelector(".conCard");
@@ -12,9 +13,10 @@ document.addEventListener('DOMContentLoaded', function () {
         
     });
 
-    crosscloseticontainer.addEventListener('click', function () {
+    crosscloseticontainer.addEventListener('click', function (elem) {
         pwaPopupcontainer.style.display = "none";
         document.querySelector("body").style.overflow = "auto";
+        ctaInteraction('close icon',elem.currentTarget?.closest(".pwa-popup-cont").querySelector(".pwa-popup-lev-one .pwa-left .text.bold-italic-text .cmp-text")?.innerText.trim().replaceAll('\n',' '),'pwa popup','','');
     });
 
     setTimeout(function () {
