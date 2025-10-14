@@ -22,5 +22,5 @@ document.addEventListener('DOMContentLoaded', function () {
             pwaPopupcontainer.style.display = "flex";
             document.querySelector("body").style.overflow = "hidden";
         }
-    }, 5000);
+    }, 10000);
 })
