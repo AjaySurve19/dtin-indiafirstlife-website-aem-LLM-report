@@ -23,28 +23,45 @@ function newsletterApiCall(access_token,useremail) {
         if (document.querySelector('.iflloader-section') !== null) {
             document.querySelector('.iflloader-section').style.display = "block";
         }
+        $('#nwsltrEmail').siblings('.error-txt').text("");
         const requestData = {
-            "emailId": useremail
-        };
-        var requestJson = {
+    "data": [
+        [
+            "newsletter_prod_data",
+            `${useremail}`,
+            {
+                "EventName": "newsletter_prod_data",
+                "uniqId": `${useremail}`,
+                "customer_id": `${useremail}`,
+                "mobile": "",
+                "name": "",
+                "policy_number": "",
+                "insert_date": "",
+                "idh_created_date": ""
+            }
+        ]
+    ]
+};
+            var requestJson = {
             "requestJson": {
-                data: aes.encrypt(secretKey,JSON.stringify(requestData))
+                "encrypted_data": aes.encrypt(secretKey,JSON.stringify(requestData))
             },
             "headerJson": {
-                "Authorization": `Bearer ${access_token}`
+                "Authorization": `Bearer ${access_token}`,
+                "Content-Type": "application/json",
             }
         };
-        let apiUrl = apiConfig.newsletterFormData;
+        let apiUrl = apiConfig.newsletterFormDataV2;
         callPostAPI(apiUrl, requestJson).then(function (resp) {
-            if (resp.statusCode === 200 && !resp.responseJson.errorMessage) {
+            if (resp.responseJson.statusCode == 200 && resp.responseJson.status != 'error') {
                 // Hide the loader if necessary
                 if (document.querySelector('.iflloader-section') !== null) {
                     document.querySelector('.iflloader-section').style.display = "none";
                 }
                 // Decrypt and parse the response data
-                var responseData = resp.responseJson.response;
-                responseData = JSON.parse(aes.decrypt(secretKey,responseData));
-                console.log(responseData);
+                /* var responseData = resp.responseJson.response;
+                responseData = JSON.parse(aes.decrypt(secretKey,responseData)); */
+                console.log(resp);
                 $('.newsletter-form-wrapper .input_wrapper .right-icon-place').hide();
                 $('#newsletter-thankyou-popup .popup-thankyou').css('display', 'block');
                 $(".newsletter-main-container .newsletter-form #nwsltrEmail").val("");
@@ -54,7 +71,8 @@ function newsletterApiCall(access_token,useremail) {
                 if (document.querySelector('.iflloader-section') !== null) {
                     document.querySelector('.iflloader-section').style.display = "none";
                 }
-                console.log('Got some Error');
+                //console.log('Got some Error');
+                $('#nwsltrEmail').siblings('.error-txt').text("Something went wrong, Please try again.");
                 $('#newsletter-thankyou-popup .popup-thankyou').css('display', 'none');
                 reject(resp);
             }
@@ -63,6 +81,7 @@ function newsletterApiCall(access_token,useremail) {
             if (document.querySelector('.iflloader-section') !== null) {
                 document.querySelector('.iflloader-section').style.display = "none";
             }
+            $('#nwsltrEmail').siblings('.error-txt').text("Something went wrong, Please try again.");
             console.error(err);
             reject(err);
         });
