@@ -86,12 +86,17 @@ window.addEventListener('beforeinstallprompt', (e) => {
     deferredPrompt = e;
 
     // Show the install button
-    document.querySelector('.registerPwaBtn .cmp-teaser__action-link').style.display = 'inline-block';
-    document.querySelector('.pwa-popup-cont .pwa-left .cmp-teaser .cmp-teaser__action-container').style.display = 'inline-block';
+    if(document.querySelector('.registerPwaBtn .cmp-teaser__action-link')){
+        document.querySelector('.registerPwaBtn .cmp-teaser__action-link').style.display = 'inline-block' 
+    };
+    if(document.querySelector('.pwa-popup-cont .pwa-left .cmp-teaser .cmp-teaser__action-container')){
+        document.querySelector('.pwa-popup-cont .pwa-left .cmp-teaser .cmp-teaser__action-container').style.display = 'inline-block';
+    };
 
 });
 
-document.querySelector('.registerPwaBtn .cmp-teaser__action-link').addEventListener('click', async (e) => {
+if(document.querySelector('.registerPwaBtn .cmp-teaser__action-link')){
+    document.querySelector('.registerPwaBtn .cmp-teaser__action-link').addEventListener('click', async (e) => {
     e.preventDefault();
     if (deferredPrompt) {
         // Show the install prompt
@@ -106,9 +111,11 @@ document.querySelector('.registerPwaBtn .cmp-teaser__action-link').addEventListe
     } else {
         alert('Install prompt not available (maybe already installed or not installable yet).');
     }
-});
+    });
+}
 
-document.querySelector('.pwa-popup-cont .pwa-left .cmp-teaser .cmp-teaser__action-container').addEventListener('click', async (e) => {
+if(document.querySelector('.pwa-popup-cont .pwa-left .cmp-teaser .cmp-teaser__action-container')){
+    document.querySelector('.pwa-popup-cont .pwa-left .cmp-teaser .cmp-teaser__action-container').addEventListener('click', async (e) => {
     e.preventDefault();
     if (deferredPrompt) {
         // Show the install prompt
@@ -127,7 +134,8 @@ document.querySelector('.pwa-popup-cont .pwa-left .cmp-teaser .cmp-teaser__actio
     } else {
         alert('Install prompt not available (maybe already installed or not installable yet).');
     }
-});
+    });
+}
 
 function pwaiconClick(ctaText,componentName,productId){
     window.adobeDataLayer.push({
