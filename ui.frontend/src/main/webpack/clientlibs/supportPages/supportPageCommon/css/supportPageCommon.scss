@@ -460,7 +460,8 @@
             .cmp-container{
                 display: flex;
                 flex-wrap: wrap;
-                justify-content: space-around;
+                // justify-content: space-around;
+                gap: 45px ;
                 padding-top: 32px;
                 padding-bottom: 68px;
     
@@ -773,7 +774,8 @@
             .cmp-container{
                 display: flex;
                 flex-wrap: wrap;
-                justify-content: space-around;
+                // justify-content: space-around;
+                gap: 40px;
                 padding-top: 72px;
                 padding-bottom: 56px;
                 @include mobile {
@@ -1003,7 +1005,8 @@
         .cmp-container{
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-around;
+            // justify-content: space-around;
+            gap: 48px;
             padding-top: 32px;
             @include mobile {
                 margin: 0px auto;
