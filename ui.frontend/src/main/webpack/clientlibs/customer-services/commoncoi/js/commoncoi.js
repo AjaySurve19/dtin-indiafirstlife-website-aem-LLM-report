@@ -397,8 +397,8 @@ function requestGenerate(data, identifer) {
                     "MemberAge": data.getGroupCoiResponse.data[0]?.memberAge,
                     "JointMemberName": data.getGroupCoiResponse.data[0]?.jointMember,
                     "jointMemberDOB": data.getGroupCoiResponse.data[0]?.jointMemberDOB,
-                    "DateOfBirth": data.getGroupCoiResponse.data[0]?.memberDateOfBirth,
-                    "Gender": data.getGroupCoiResponse.data[0]?.memberGender,
+                    "DateOfBirth": data.getGroupCoiResponse.data[0]?.borrowerDOB,
+                    "Gender": data.getGroupCoiResponse.data[0]?.borrowerGender,
                     "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
                     "PercentageShare": data.getGroupCoiResponse.data[0]?.percentageShare,
                     "AgeOfNominee": data.getGroupCoiResponse.data[0]?.nomineeAge,
@@ -463,6 +463,7 @@ function requestGenerate(data, identifer) {
                     "TotalRiderPremium": "",
                     "TotalPremium": "",
                     "JointLifeSumAssured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured,
+                    "relationshipwithmemberinsured": data.getGroupCoiResponse.data[0]?.relationshipwithmemberInsured,
                     "Schedule": data.getGroupCoiResponse.data[0]?.coverSchedule,
                     "LoanDetails": [
                         {
