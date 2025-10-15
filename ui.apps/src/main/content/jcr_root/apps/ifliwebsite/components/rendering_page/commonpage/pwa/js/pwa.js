@@ -76,3 +76,83 @@
     // Use the window load event to keep the page load performant
     window.addEventListener("load", onLoad);
 }(document));
+
+let deferredPrompt;
+
+// Listen for the beforeinstallprompt event and store it
+window.addEventListener('beforeinstallprompt', (e) => {
+    // Prevent the automatic prompt
+    e.preventDefault();
+    deferredPrompt = e;
+
+    // Show the install button
+    document.querySelector('.registerPwaBtn .cmp-teaser__action-link').style.display = 'inline-block';
+    document.querySelector('.pwa-popup-cont .pwa-left .cmp-teaser .cmp-teaser__action-container').style.display = 'inline-block';
+
+});
+
+document.querySelector('.registerPwaBtn .cmp-teaser__action-link').addEventListener('click', async (e) => {
+    e.preventDefault();
+    if (deferredPrompt) {
+        // Show the install prompt
+        deferredPrompt.prompt();
+
+        // Wait for the user to respond to the prompt
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`User response to the install prompt: ${outcome}`);
+
+        // Clear the saved prompt
+        deferredPrompt = null;
+    } else {
+        alert('Install prompt not available (maybe already installed or not installable yet).');
+    }
+});
+
+document.querySelector('.pwa-popup-cont .pwa-left .cmp-teaser .cmp-teaser__action-container').addEventListener('click', async (e) => {
+    e.preventDefault();
+    if (deferredPrompt) {
+        // Show the install prompt
+        deferredPrompt.prompt();
+
+        // Wait for the user to respond to the prompt
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`User response to the install prompt: ${outcome}`);
+
+        // Clear the saved prompt
+        deferredPrompt = null;
+        /* pwaiconClick("Install", "PWA CTA", ""); */ /* Cta Analytics Changes 13-10-2025 */
+        let ctaText = e.target?.innerText.trim();
+        let ctaTitle = e.target?.closest('.pwa-left')?.querySelector(".text.bold-italic-text .cmp-text")?.innerText.trim().replaceAll('\n',' ');
+        ctaInteraction(ctaText,ctaTitle,'pwa popup','','');
+    } else {
+        alert('Install prompt not available (maybe already installed or not installable yet).');
+    }
+});
+
+function pwaiconClick(ctaText,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"pwaiconClick",
+        "data":{
+            "ctaText":ctaText,
+            "componentName":componentName
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+function ctaInteraction(ctaText,ctaTitle,componentName,applicationId,productId){
+    window.adobeDataLayer.push({
+        "event":"ctaInteraction",
+        "data":{
+            "ctaText":ctaText,
+            "ctaTitle":ctaTitle,
+            "applicationId":applicationId,
+            "componentName":componentName   
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
