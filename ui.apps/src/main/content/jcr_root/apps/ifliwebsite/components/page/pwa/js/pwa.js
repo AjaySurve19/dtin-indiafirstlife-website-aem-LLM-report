@@ -77,15 +77,3 @@
     window.addEventListener("load", onLoad);
 }(document));
 
-let deferredPrompt;
-
-// Listen for the beforeinstallprompt event and store it
-window.addEventListener('beforeinstallprompt', (e) => {
-    // Prevent the automatic prompt
-    e.preventDefault();
-    deferredPrompt = e;
-
-    // Show the install button
-    //document.querySelector('.registerPwaBtn').style.display = 'inline-block';
-    //document.querySelector('.registerPwaBtn .cmp-teaser__action-link').style.display = 'inline-block';
-});
