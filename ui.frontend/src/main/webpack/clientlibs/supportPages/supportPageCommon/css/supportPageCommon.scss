@@ -286,7 +286,7 @@
                 }
 
                 .cmp-teaser__content {
-                    padding: 90px 0px;
+                    padding: 30px 0px;
                     width: 50%;
 
                     .cmp-teaser__pretitle {
@@ -397,7 +397,7 @@
 
                     @include mobile {
                         width: unset;
-                        padding: 24px 16px;
+                        padding: 16px;
                     }
                 }
             }
@@ -406,12 +406,16 @@
                 .cmp-teaser {
                     .cmp-teaser__image{
                         padding: 90px 0px;
-                        @include mobile {
-                            padding: 24px 16px;
-                        }
                     }
                 }
 
+            }
+            &.content-padding{
+                .cmp-teaser {
+                    .cmp-teaser__content {
+                        padding: 90px 0px;
+                    }
+                }
             }
         }
     }
