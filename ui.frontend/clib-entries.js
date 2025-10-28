@@ -121,6 +121,7 @@ const commonComponents = {
   sipcalcicomp: SOURCE_ROOT + '/clientlibs/sip-calci/main.ts',
   iflnewsletterform: SOURCE_ROOT + '/clientlibs/ifl-newsletter-form/main.ts',
   equityPopup: SOURCE_ROOT + '/clientlibs/customer-service/equity-popup/main.ts',
+  pwapopup:  SOURCE_ROOT +  '/clientlibs/customer-service/pwa-popup/main.ts',
 }
 
 const learnOverviewComponents = {
