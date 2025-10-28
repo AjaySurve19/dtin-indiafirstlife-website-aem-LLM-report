@@ -125,7 +125,7 @@ function generateApplicationHTML(data, policyStatus, ptsData, cfrDetailsData) {
         html += `</div>`
         if($('.basba-redirect')){
             const redirectEl = $('.basba-redirect');
-            const link = redirectEl.data('link');
+            const link = redirectEl.data('link') + '?application_no=' + data.applicationNumber;
             const text = redirectEl.data('text');
             html += ` <div class="track-btn-wrapper">
                         <a href="${link}" class="basba-redirect-btn" style="background-color: unset; opacity: 0.5;">
@@ -426,7 +426,7 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, cfrDetailsDa
         }
         if($('.basba-redirect')){
             const redirectEl = $('.basba-redirect');
-            const link = redirectEl.data('link');
+            const link = redirectEl.data('link') + '?application_no=' + data.applicationNumber;
             const text = redirectEl.data('text');
 
             html += ` <a href="${link}" class="basba-redirect-btn" style="background-color: unset; opacity: 0.5;">
