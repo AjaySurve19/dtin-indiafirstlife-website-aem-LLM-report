@@ -193,6 +193,16 @@
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="add data key"
                                             name="./datakey"/>
+                                        <basbaRedirect
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Basba Redirect URL"
+                                            name="./basbaRedirect"/>
+                                        <basbaBtnText
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Basba Button Text"
+                                            name="./basbaBtnText"/>
                                     </items>
                                 </column>
                             </items>
