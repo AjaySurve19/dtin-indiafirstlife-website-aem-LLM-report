@@ -286,7 +286,7 @@
                 }
 
                 .cmp-teaser__content {
-                    padding: 90px 0px;
+                    padding: 30px 0px;
                     width: 50%;
 
                     .cmp-teaser__pretitle {
@@ -397,7 +397,7 @@
 
                     @include mobile {
                         width: unset;
-                        padding: 24px 16px;
+                        padding: 16px;
                     }
                 }
             }
@@ -406,12 +406,16 @@
                 .cmp-teaser {
                     .cmp-teaser__image{
                         padding: 90px 0px;
-                        @include mobile {
-                            padding: 24px 16px;
-                        }
                     }
                 }
 
+            }
+            &.content-padding{
+                .cmp-teaser {
+                    .cmp-teaser__content {
+                        padding: 90px 0px;
+                    }
+                }
             }
         }
     }
@@ -460,7 +464,8 @@
             .cmp-container{
                 display: flex;
                 flex-wrap: wrap;
-                justify-content: space-between;
+                // justify-content: space-around;
+                gap: 45px ;
                 padding-top: 32px;
                 padding-bottom: 68px;
     
@@ -612,6 +617,10 @@
 
                 .slick-dots {
                     bottom: -16px;
+
+                    @include mobile{
+                        bottom: 4px;
+                    }
             
                     li.slick-active button:before {
                         background: #F26522;
@@ -769,7 +778,8 @@
             .cmp-container{
                 display: flex;
                 flex-wrap: wrap;
-                justify-content: space-between;
+                // justify-content: space-around;
+                gap: 40px;
                 padding-top: 72px;
                 padding-bottom: 56px;
                 @include mobile {
@@ -958,6 +968,7 @@
                     line-height: 160%;
                     letter-spacing: -0.3px;
                     vertical-align: middle;
+                    width: 85%;
 
                     @include mobile {
                         font-size: rem(14px);
@@ -965,6 +976,7 @@
                         letter-spacing: 0px;
                         vertical-align: middle;
                         padding-top: 16px;
+                        width: 100%;
                     }
                 }
             }
@@ -997,7 +1009,8 @@
         .cmp-container{
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
+            // justify-content: space-around;
+            gap: 48px;
             padding-top: 32px;
             @include mobile {
                 margin: 0px auto;

@@ -47,7 +47,7 @@
                                                                 <sly data-sly-test="${item.name=='selectDropdown'}">
                                                                     <sly data-sly-list.selectDropdown="${item.children}">
                                                                         <li data-value="${selectDropdown.selectValue}"><a
-                                                                                data-value="${selectDropdown.selectValue}">${selectDropdown.selectLabel}</a>
+                                                                                data-value="${selectDropdown.selectValue}" data-sucess-redirect="${selectDropdown.iflYesNoRedirectLink}">${selectDropdown.selectLabel}</a>
                                                                         </li>
                                                                     </sly>
                                                                 </sly>
@@ -103,7 +103,7 @@
                                                                 <sly data-sly-test="${item.name=='selectDropdownTwo'}">
                                                                     <sly data-sly-list.selectDropdown="${item.children}">
                                                                         <li data-value="${selectDropdown.selectValueTwo}"><a
-                                                                                data-value="${selectDropdown.selectValueTwo}">${selectDropdown.selectLabelTwo}</a>
+                                                                                data-value="${selectDropdown.selectValueTwo}" data-sucess-redirect="${selectDropdown.iflYesNoRedirectLinkTwo}">${selectDropdown.selectLabelTwo}</a>
                                                                         </li>
                                                                     </sly>
                                                                 </sly>
