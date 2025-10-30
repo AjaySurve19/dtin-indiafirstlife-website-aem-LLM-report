@@ -234,6 +234,11 @@ const nomineeComponents = {
   nomineewealth: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-wealth/main.ts',
 }
 
+const brandLaunch = {
+  brandLaunchCommon: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-common/main.ts',
+  brandLaunchForm: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-form/main.ts',
+}
+
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
   ...adobeAnalyticsTracking,
@@ -252,6 +257,7 @@ const templateEntries = {
   ...giftcity,
   ...nomineeComponents,
   ...quizpopup,
+  ...brandLaunch,
 }
 
 module.exports = { templateEntries };
