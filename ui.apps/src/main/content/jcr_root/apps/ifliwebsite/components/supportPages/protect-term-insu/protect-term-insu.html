@@ -8,10 +8,19 @@
             <p class="banner-text"> ${card.bannerText}
             </p>
           </div>
-          <div class="banner-right" data-video-link="${card.youtubelink}">
-            <img src="${card.bannerImgDesktop}" alt="Family Banner" class="banner-img-desktop">
-            <img src="${card.bannerImgMob}" alt="Family Banner" class="banner-img-mob">
-          </div>
+          <sly data-sly-test="${!card.enablePwa && card.enablePwa != ''}">
+            <div class="banner-right" data-video-link="${card.youtubelink}">
+              <img src="${card.bannerImgDesktop}" alt="Family Banner" class="banner-img-desktop">
+              <img src="${card.bannerImgMob}" alt="Family Banner" class="banner-img-mob">
+            </div>
+          </sly>
+          <sly data-sly-test="${card.enablePwa}">
+            <div class="banner-right">
+              <img src="${card.bannerImgDesktop}" alt="Family Banner" class="banner-img-desktop install-pwa-click">
+              <img src="${card.bannerImgMob}" alt="Family Banner" class="banner-img-mob install-pwa-click">
+            </div>
+          </sly>
+          
         </div>
       </sly>
     </sly>

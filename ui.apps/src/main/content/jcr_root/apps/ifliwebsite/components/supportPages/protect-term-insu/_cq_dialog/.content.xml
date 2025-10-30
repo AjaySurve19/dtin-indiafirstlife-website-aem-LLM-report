@@ -49,6 +49,14 @@
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="YouTube Link"
                                     name="./youtubelink"/>
+                                <enablePwa
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                    name="./enablePwa"
+                                    text="Select if link is Active?"
+                                    uncheckedValue="false"
+                                    value="true"/>
+
                             </items>
                         </column>
                     </items>
