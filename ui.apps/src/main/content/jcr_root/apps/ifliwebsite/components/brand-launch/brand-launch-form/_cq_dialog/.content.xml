@@ -6,11 +6,12 @@
     sling:resourceType="cq/gui/components/authoring/dialog">
     <content
         jcr:primaryType="nt:unstructured"
-        sling:resourceType="granite/ui/components/coral/foundation/container">
+        sling:resourceType="granite/ui/components/coral/foundation/tabs">
         <items jcr:primaryType="nt:unstructured">
-            <column
+            <mainTab
                 jcr:primaryType="nt:unstructured"
-                sling:resourceType="granite/ui/components/foundation/container">
+                jcr:title="Main Form"
+                sling:resourceType="granite/ui/components/coral/foundation/container">
                 <items jcr:primaryType="nt:unstructured">
                     <formTitle
                         jcr:primaryType="nt:unstructured"
@@ -184,8 +185,90 @@
                             </items>
                         </field>
                     </checkboxMultifield>
+                    <genderLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Enter Gender Label"
+                        name="./genderLabel"/>
+                    <maleLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Enter Male Label"
+                        name="./maleLabel"/>
+                    <femaleLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Enter Female Label"
+                        name="./femaleLabel"/>
+                    <otherLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Enter Other Label"
+                        name="./otherLabel"/>
                 </items>
-            </column>
+            </mainTab>
+            <askExpertTab
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Pick a Slot Form"
+                sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <askexpertpopup-title
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Pick a Slot Title"
+                        fieldLabel="Pick a Slot Title"
+                        name="./askexperpopupttitle"/>
+                    <askexpertpopup-calendar
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Pick a Slot calendar label"
+                        fieldLabel="Pick a Slot calendar label"
+                        name="./askexperpopupcalendarlabel"/>
+                    <askpopupslot
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Slot Multifield"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./askpopupslot">
+                            <items jcr:primaryType="nt:unstructured">
+                                <column
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <selectslot
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldDescription="Select Slot"
+                                            fieldLabel="Select Slot"
+                                            name="./selectslot"/>
+                                        <slotcheck
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                            fieldLabel="slot check if tab needs to be active"
+                                            text="slot check if tab needs to be active"
+                                            name="./slotcheck"/>
+                                    </items>
+                                </column>
+                            </items>
+                        </field>
+                    </askpopupslot>
+                    <backBtnText
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Back Button Text"
+                        fieldLabel="Back Button Text"
+                        name="./backBtnText"/>
+                    <booknowslot
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Book a Call"
+                        fieldLabel="Book a Call"
+                        name="./booknowslot"/>
+                </items>
+            </askExpertTab>
         </items>
     </content>
 </jcr:root>
