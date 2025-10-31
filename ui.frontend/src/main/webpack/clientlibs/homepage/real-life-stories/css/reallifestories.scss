@@ -334,14 +334,58 @@
             }
             .realstories-main-container{
                 .cutomer-details{
+                    @include mobile{
+                        text-align: left;
+                    }
+                    .reallife-title{
+                        @include mobile{
+                            text-align: left;
+                        }
+                    }
                     .realife-pretitle{
                         color: $pumpkin;
+                        @include mobile{
+                            text-align: left;
+                        }
                         h1,h2,h3,h4,h5,h6{
                             color: $pumpkin;
+                            @include mobile{
+                                text-align: left;
+                            }
+                        }
+                    }
+                    .reallife-description{
+                        @include mobile{
+                            text-align: left;
                         }
                     }
                     .customer-name{
                         color: $Aubergine;
+                        @include mobile{
+                            text-align: left;
+                        }
+                    }
+                    .customer-profession{
+                        @include mobile{
+                            text-align: left;
+                        }
+                    }
+                    .brand-wrapper{
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: flex-start;
+                        .reverse-colon-wrap {
+                            .reverse-colon-img {
+                                margin: 0px;
+                                width: 108px;
+                                height: 70px;
+                                @include mobile {
+                                    width: 108px;
+                                    height: 70px;
+                                    margin-top: 4px;
+                                }
+                            }
+                        }
                     }
                 }
                 .cutomer-img-wrapper {

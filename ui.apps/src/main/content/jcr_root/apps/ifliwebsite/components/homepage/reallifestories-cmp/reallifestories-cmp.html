@@ -17,13 +17,21 @@
                                 <div class="realife-pretitle">${dataMap[item]['testimonialTitleRatings']
                                     @context='html'}</div>
                                 <div class="reallife-description">${dataMap[item]['description'] @context='html'}</div>
-                                <p class="customer-name">${dataMap[item]['customerName']}</p>
-                                <div class="customer-profession">${dataMap[item]['customerProfession'] @context='html'}
+                                <div data-sly-unwrap="${!properties.brandLaunch}" class="brand-wrapper">
+                                    <div data-sly-unwrap="${!properties.brandLaunch}" class="brand-wrapper-inner">
+                                        <p class="customer-name">${dataMap[item]['customerName']}</p>
+                                        <div class="customer-profession">${dataMap[item]['customerProfession'] @context='html'}
+                                        </div>
+                                    </div>
+                                    <div data-sly-test="${properties.brandLaunch}" class="reverse-colon-wrap">
+                                        <img class="reverse-colon-img"
+                                            src="${properties.brandLaunch ? '/content/dam/ifliwebsite/icons/double_quotes_orange.png' : '/content/dam/ifliwebsite/icons/double_quotes.jpg'}" alt="">
+                                    </div>
                                 </div>
                                 <div data-sly-test="${dataMap[item]['redirectionLinkText']}" class="know-more-cta-wrapper">
                                     <a href="${dataMap[item]['redirectionUrl']}.html" target="${dataMap[item]['redirectionLinkTarget'] ? '_blank': ''}" class="know-more-cta">${dataMap[item]['redirectionLinkText']}</a>
                                 </div>
-                                <div class="reverse-colon-wrap">
+                                <div data-sly-test="${!properties.brandLaunch}" class="reverse-colon-wrap">
                                     <img class="reverse-colon-img"
                                         src="${properties.brandLaunch ? '/content/dam/ifliwebsite/icons/double_quotes_orange.png' : '/content/dam/ifliwebsite/icons/double_quotes.jpg'}" alt="">
                                 </div>
@@ -41,7 +49,7 @@
                             <div class="realstories-main-container">
                                 <div class="cutomer-img-wrapper" data-video-link="${dataMap['videoPath']}">
                                     <img class="orange-bg-abslte"
-                                        src="${properties.brandLaunch ? dataMap[item]['backgroundImage'] : '/content/dam/ifliwebsite/banner/home-page/orange-bg.png'}" alt="">
+                                        src="${properties.brandLaunch ? dataMap['backgroundImage'] : '/content/dam/ifliwebsite/banner/home-page/orange-bg.png'}" alt="">
                                     <img src="${dataMap['backgroundImage']}" class="cutomer-img" alt="">
                                     <img data-sly-test="${dataMap['videoPath']}" class="video-play-btn"
                                         src="/content/dam/ifliwebsite/icons/vedioplayback-img.png" alt="">
@@ -52,14 +60,22 @@
                                         @context='html'}</div>
                                     <div class="reallife-description">${dataMap['description'] @context='html'}
                                     </div>
-                                    <p class="customer-name">${dataMap['customerName']}</p>
-                                    <div class="customer-profession">${dataMap['customerProfession']
-                                        @context='html'}
+                                    <div data-sly-unwrap="${!properties.brandLaunch}" class="brand-wrapper">
+                                        <div data-sly-unwrap="${!properties.brandLaunch}" class="brand-wrapper-inner">
+                                            <p class="customer-name">${dataMap['customerName']}</p>
+                                            <div class="customer-profession">${dataMap['customerProfession']
+                                                @context='html'}
+                                            </div>
+                                        </div>
+                                        <div data-sly-test="${properties.brandLaunch}" class="reverse-colon-wrap">
+                                            <img class="reverse-colon-img"
+                                                src="${properties.brandLaunch ? '/content/dam/ifliwebsite/icons/double_quotes_orange.png' : '/content/dam/ifliwebsite/icons/double_quotes.jpg'}" alt="">
+                                        </div>
                                     </div>
                                     <div data-sly-test="${dataMap['redirectionLinkText']}" class="know-more-cta-wrapper">
                                         <a href="${dataMap['redirectionUrl']}" class="know-more-cta" target="${dataMap['redirectionLinkTarget'] ? '_blank': ''}">${dataMap['redirectionLinkText']}</a>
                                     </div>
-                                    <div class="reverse-colon-wrap">
+                                    <div data-sly-test="${!properties.brandLaunch}" class="reverse-colon-wrap">
                                         <img class="reverse-colon-img"
                                             src="${properties.brandLaunch ? '/content/dam/ifliwebsite/icons/double_quotes_orange.png' : '/content/dam/ifliwebsite/icons/double_quotes.jpg'}" alt="">
                                     </div>
