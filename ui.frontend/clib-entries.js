@@ -238,6 +238,7 @@ const brandLaunch = {
   brandLaunchCommon: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-common/main.ts',
   brandLaunchForm: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-form/main.ts',
   brandLaunchSliderCard: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-slider-card/main.ts',
+  brandLaunchBanner: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-banner/main.ts',
 }
 
 const templateEntries = {
