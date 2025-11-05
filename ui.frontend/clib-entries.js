@@ -239,6 +239,8 @@ const brandLaunch = {
   brandLaunchForm: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-form/main.ts',
   brandLaunchSliderCard: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-slider-card/main.ts',
   brandLaunchAnimation : SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-animation/main.ts',
+  brandLaunchInfoCard: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-info-card/main.ts',
+  brandLaunchBanner: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-banner/main.ts',
 }
 
 const templateEntries = {
