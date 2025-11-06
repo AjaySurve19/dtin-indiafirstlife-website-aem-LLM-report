@@ -240,6 +240,7 @@ const brandLaunch = {
   brandLaunchSliderCard: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-slider-card/main.ts',
   brandLaunchInfoCard: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-info-card/main.ts',
   brandLaunchBanner: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-banner/main.ts',
+  brandLaunchEntryPopup: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-entry-popup/main.ts',
 }
 
 const templateEntries = {
