@@ -73,7 +73,7 @@
 
             &::before {
                 content: '';
-                background: url("/content/dam/ifliwebsite/icons/white-prev-arrow.png");
+                background: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
                 display: block;
                 height: 40px;
                 width: 40px;
@@ -91,7 +91,6 @@
         }
 
         .slick-list {
-            margin: 0 -12px;
 
             @include mobile {
                 // margin: 0 -4px;
@@ -113,6 +112,12 @@
                     margin: 0 12px;
                     display: flex;
 
+                    &:first-child{
+                        margin-left: 0px;
+                    }
+                    &:last-child{
+                        margin-right: 0px;
+                    }
 
                     @include mobile {
                         margin: 0 6px;
@@ -183,6 +188,9 @@
 
         &-desc {
             margin-bottom: 32px;
+            @include mobile{
+                margin-bottom: 28px;
+            }
             h1,
             h2,
             h3,

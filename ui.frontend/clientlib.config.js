@@ -253,6 +253,7 @@ const cliArray = [
   { name: 'brandLaunchAnimation' , module: 'brandLaunch'},
   { name: 'brandLaunchInfoCard' , module: 'brandLaunch'},
   { name: 'brandLaunchBanner' , module: 'brandLaunch'},
+  { name: 'brandLaunchEntryPopup' , module: 'brandLaunch'},
 
 ]
 

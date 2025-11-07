@@ -13,7 +13,7 @@
                         <div class="bl-sc-cards-content">
                             <h5 class="bl-sc-cards-title">${cardElem.cardTitle}</h5>
                             <div class="bl-sc-cards-desc">${cardElem.cardDesc @ context='html'}</div>
-                            <div class="bl-sc-cards-cta-wrap">
+                            <div class="bl-sc-cards-cta-wrap" data-sly-test="${cardElem.cardLinkText}">
                                 <a href="${cardElem.cardLink}" target="${cardElem.cardtarget ? '_blank':''}" class="bl-sc-cards-cta">${cardElem.cardLinkText}</a>
                             </div>
                         </div>

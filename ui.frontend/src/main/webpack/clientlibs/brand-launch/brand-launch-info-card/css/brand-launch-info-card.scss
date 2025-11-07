@@ -66,7 +66,7 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 24px;
-        width: calc(50% - 24px);
+        width: calc(50% - 12px);
         max-width: 410px;
         border-radius: 16px;
         background: #EDF4FD;
@@ -81,6 +81,7 @@
             flex-wrap: wrap;
             gap: 24px;
             flex-grow: 1;
+            justify-content: space-evenly;
             @include mobile{
                 width: 100%;
                 gap: 16px;
