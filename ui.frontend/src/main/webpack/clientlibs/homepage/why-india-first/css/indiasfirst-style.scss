@@ -124,6 +124,20 @@
             .cmp-container{
                 .why-ifl-teaser{
                     background: #F4F3F4;
+                    .cmp-teaser{
+                        .cmp-teaser__image{
+                            .cmp-image{
+                                img{
+                                    width: 40px;
+                                    height: 40px;
+                                    @include mobile{
+                                        width: 32px;
+                                        height: 32px;
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
