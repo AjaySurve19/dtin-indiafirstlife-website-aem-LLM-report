@@ -73,7 +73,7 @@
 
             &::before {
                 content: '';
-                background: url("/content/dam/ifliwebsite/icons/white-prev-arrow.png");
+                background: url("/content/dam/ifliwebsite/icons/left-arrow-btn.png");
                 display: block;
                 height: 40px;
                 width: 40px;
@@ -188,6 +188,9 @@
 
         &-desc {
             margin-bottom: 32px;
+            @include mobile{
+                margin-bottom: 28px;
+            }
             h1,
             h2,
             h3,
