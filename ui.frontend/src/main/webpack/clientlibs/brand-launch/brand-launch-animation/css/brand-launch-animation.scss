@@ -39,15 +39,17 @@ html, body {
   background-color: #EAF3FF;
   -webkit-overflow-scrolling: touch;
   transition: min-height 0.3s ease-out;
+  overflow: visible;
 }
 
 .section.locked {
-  min-height: 100vh;
+  min-height: 200vh;
+  /* Increased height to allow internal scrolling while preventing scroll past */
 }
 
-.section.unlocked {
-  min-height: 100vh;
-}
+// .section.unlocked {
+//   min-height: 100vh;
+// }
 
 .section-inner {
   position: sticky;
@@ -97,7 +99,7 @@ html, body {
   font-size: 40px;
   font-weight: 400;
   line-height: 1.2;
-  color: #1c1c1c;
+  color: #19417A;
   max-width: 480px;
   margin: 0;
 }
@@ -292,9 +294,12 @@ transition: opacity 3s cubic-bezier(0.4, 0, 0.2, 1) !important;
     opacity: 1;
     transform: translateX(calc(-50% - 10px)) rotate(30deg);
   }
+  95% {
+    opacity: 1;
+  }
   100% {
     top: calc(100% + 100px);
-    opacity: 1;
+    opacity: 0; // CHANGED: Set to 0 at the end
     transform: translateX(-50%) rotate(-30deg);
   }
 }
@@ -334,5 +339,160 @@ transition: opacity 3s cubic-bezier(0.4, 0, 0.2, 1) !important;
     font-size: 14px;
     line-height: 108%;
   }
+  
+  // Mobile-specific feather animation override
+  .feather-element.falling {
+    animation: featherDropMobile 4s ease-in-out forwards;
+  }
+  
+  @keyframes featherDropMobile {
+    0% {
+      top: -200px;
+      opacity: 0;
+      transform: translateX(-80%) rotate(0deg);
+    }
+    10% {
+      opacity: 1;
+      transform: translateX(-80%) rotate(0deg);
+    }
+    25%, 30% {
+      transform: translateX(calc(-50% - 20px)) rotate(-30deg);
+    }
+    50% {
+      transform: translateX(calc(-50% + 20px)) rotate(30deg);
+    }
+    75% {
+      transform: translateX(calc(-50% - 10px)) rotate(-30deg);
+    }
+    85% {
+      opacity: 1;
+      transform: translateX(calc(-50% - 10px)) rotate(30deg);
+    }
+    95% {
+      opacity: 0.5; // Start fading out
+    }
+    100% {
+      top: calc(100% + 50px);
+      opacity: 0; // Completely fade out
+      transform: translateX(-50%) rotate(-30deg);
+      visibility: hidden; // Ensure it's hidden
+    }
+  }
    
+}
+
+/* New Animation Section - Does not affect existing section-1 */
+.animation-section {
+    position: relative;
+    padding: 40px;
+    background-color: #EAF3FF;
+    text-align: center;
+    font-size: 2em;
+    min-height: 100vh;
+    overflow: hidden; // CHANGED: Keep feather inside section
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Feather Animation for new section */
+.feather-new {
+    position: absolute;
+    top: 0; // Start from top of section
+    left: 50%;
+    transform: translateX(-50%); // Centered horizontally
+    opacity: 0;
+    z-index: 1;
+    animation: none;
+    height: auto;
+}
+
+.animation-section.is-visible .feather-new {
+    animation: fallNew 3s ease-in forwards;
+}
+
+@keyframes fallNew {
+    0% { 
+        top: 0; // Start from top of section
+        opacity: 0; // CHANGED: Start invisible
+        transform: translateX(-50%) rotate(0deg);
+    }
+    5% {
+        opacity: 1; // Fade in quickly
+        transform: translateX(-50%) rotate(-5deg);
+    }
+    25% {
+        top: 25%;
+        transform: translateX(-50%) rotate(-15deg);
+    }
+    50% { 
+        top: 50%;
+        opacity: 1; 
+        transform: translateX(-50%) rotate(15deg); 
+    }
+    75% {
+        top: 75%;
+        transform: translateX(-50%) rotate(-10deg);
+    }
+    95% {
+        top: 95%; // CHANGED: Stay within section
+        opacity: 1;
+        transform: translateX(-50%) rotate(0deg);
+    }
+    100% { 
+        top: 100%; // CHANGED: End at bottom of section
+        opacity: 0; // CHANGED: Fade out at the end
+        transform: translateX(-50%) rotate(0deg); 
+    }
+}
+
+/* Text Animation */
+.animated-text {
+    transform: translateY(50px); 
+    opacity: 0;
+    transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+    position: relative;
+    z-index: 2;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #19417A;
+    width: 50%;
+}
+
+.animation-section.is-visible .animated-text {
+    transition-delay: 0.5s; 
+    transform: translateY(0);
+    opacity: 1; 
+}
+
+/* ADDED: Reset animation when not visible */
+.animation-section:not(.is-visible) .feather-new {
+    animation: none;
+    opacity: 0;
+    top: 0; // Reset to start position (top of section)
+    transform: translateX(-50%);
+}
+
+.animation-section:not(.is-visible) .animated-text {
+    transform: translateY(50px);
+    opacity: 0;
+    transition-delay: 0s;
+}
+
+/* Mobile Responsive for new animation section */
+@media (max-width: 768px) {
+  .feather-new {
+    width: 80%;
+  }
+    .animation-section {
+        font-size: 1.5em;
+        padding: 20px;
+        min-height: 80vh;
+    }
+    
+    .animated-text {
+        font-size: 28px;
+        width: 90%;
+    }
 }

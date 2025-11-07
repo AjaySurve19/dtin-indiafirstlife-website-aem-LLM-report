@@ -7,6 +7,8 @@ $(document).ready(function () {
     let allAnimationsComplete = false;
     let sectionInView = false;
     let sectionEntered = false;
+    let isScrollingLocked = false;
+    let scrollLockPosition = 0;
     const transitionDuration = 200;
     const featherAnimationDuration = 4000; // 4 seconds for feather drop
     const pillsFadeOutDuration = 3000; // 3 seconds for all pills to fade
@@ -133,10 +135,13 @@ $(document).ready(function () {
             featherTriggered = false;
             featherAnimationComplete = false;
             allAnimationsComplete = false;
+            isScrollingLocked = false;
 
             // Lock section again when user scrolls back up
             $section.addClass('locked').removeClass('unlocked');
 
+            console.log('Animation reset - section locked again');
+            
             // Wait for animations to complete again before unlocking
             // This allows the section to remain sticky during reverse scroll
         }
@@ -152,18 +157,50 @@ $(document).ready(function () {
             startFeatherAnimation();
 
             // After all animations complete, unlock the section
-            const totalAnimationTime = featherAnimationDuration + pillsFadeOutDuration + 500; // Add 500ms buffer
+            const totalAnimationTime = featherAnimationDuration + pillsFadeOutDuration + 100;
             setTimeout(() => {
                 featherAnimationComplete = true;
                 allAnimationsComplete = true;
+                isScrollingLocked = false;
 
-                // Unlock the section - allow scrolling to next section
-                $section.removeClass('locked').addClass('unlocked');
+                // CHANGED: Smoothly unlock the section
+                const $section = $('.section[data-section-name="section-1"]');
+                const currentScrollTop = $(window).scrollTop();
+                
+                // Remove locked class
+                $section.removeClass('locked');
+                
+                // Maintain scroll position to prevent jump
+                requestAnimationFrame(() => {
+                    window.scrollTo(0, currentScrollTop);
+                    
+                    // Force a smooth transition
+                    setTimeout(() => {
+                        $section.css('transition', 'min-height 0.3s ease-out');
+                    }, 50);
+                });
 
-                console.log('All animations complete - section unlocked');
-            }, totalAnimationTime);
+                console.log('All animations complete - section unlocked, scroll enabled');
+            }, totalAnimationTime); // CHANGED: Removed - 1000
         }
     }
+
+    // NEW FUNCTION: Add this after updateTextAnimation() function
+    // function unlockSectionSmoothly($section) {
+    //     // Save current scroll position
+    //     const currentScrollTop = $(window).scrollTop();
+        
+    //     // Remove locked class and add unlocked class
+    //     $section.removeClass('locked').addClass('unlocked');
+        
+    //     // Force browser to maintain scroll position after height change
+    //     requestAnimationFrame(() => {
+    //         window.scrollTo(0, currentScrollTop);
+    //     });
+        
+    //     console.log('Section unlocked at scroll position:', currentScrollTop);
+    // }
+
 
     function startFeatherAnimation() {
         const feather = $('.feather-element');
@@ -171,7 +208,7 @@ $(document).ready(function () {
         const pillCount = pills.length;
 
         feather.addClass('falling');
-        const initialDelay = 500;
+        const initialDelay = 200;
 
         // Calculate timing: 4s total animation / 12 pills = 333.33ms per pill
         const delayPerPill = 200;
@@ -210,6 +247,26 @@ $(document).ready(function () {
         });
     }
 
+    // Function to lock scroll at section boundary
+    function lockScrollAtSection() {
+        const $section = $('.section[data-section-name="section-1"]');
+        if ($section.length && !allAnimationsComplete) {
+            const sectionTop = $section.offset().top;
+            const sectionBottom = sectionTop + $section.outerHeight();
+            const windowHeight = $(window).height();
+            const currentScroll = $(window).scrollTop();
+            
+            // Lock position at the bottom of the section
+            scrollLockPosition = sectionBottom - windowHeight;
+            
+            // If user tries to scroll past the section, prevent it
+            if (currentScroll > scrollLockPosition && !allAnimationsComplete) {
+                window.scrollTo(0, scrollLockPosition);
+                isScrollingLocked = true;
+            }
+        }
+    }
+
     // Don't show text-1 initially - wait for intersection observer
     // $('.text-1').addClass('active');
     // text1Shown = true;
@@ -217,11 +274,33 @@ $(document).ready(function () {
     let ticking = false;
     let touchStartY = 0;
 
-    function onScroll() {
+    function onScroll(e) {
+        // CHANGED: Complete early return if animations are done
+        if (allAnimationsComplete) {
+            return;
+        }
+
+        // Prevent scrolling past section until animations complete
+        if (sectionEntered && !allAnimationsComplete) {
+            const $section = $('.section[data-section-name="section-1"]');
+            if ($section.length) {
+                const sectionBottom = $section.offset().top + $section.outerHeight();
+                const windowHeight = $(window).height();
+                const currentScroll = $(window).scrollTop();
+                const maxScroll = sectionBottom - windowHeight;
+                
+                // Lock scroll if user tries to scroll past the section
+                if (currentScroll > maxScroll) {
+                    window.scrollTo(0, maxScroll);
+                    return;
+                }
+            }
+        }
+
         if (!ticking) {
             window.requestAnimationFrame(function () {
-                // Only update if section has been entered
-                if (sectionEntered) {
+                // CHANGED: Only update if animations not complete
+                if (sectionEntered && !allAnimationsComplete) {
                     updateTextAnimation();
                 }
                 ticking = false;
@@ -236,27 +315,75 @@ $(document).ready(function () {
     }
 
     function handleTouchMove(e) {
-        onScroll();
+        // Prevent scrolling past section on mobile
+        if (sectionEntered && !allAnimationsComplete) {
+            const $section = $('.section[data-section-name="section-1"]');
+            if ($section.length) {
+                const sectionBottom = $section.offset().top + $section.outerHeight();
+                const windowHeight = $(window).height();
+                const currentScroll = $(window).scrollTop();
+                const maxScroll = sectionBottom - windowHeight;
+                
+                if (currentScroll >= maxScroll - 10) {
+                    // At the boundary, prevent further scroll down
+                    const touchY = e.touches[0].clientY;
+                    if (touchY < touchStartY) { // Scrolling down
+                        e.preventDefault();
+                        return false;
+                    }
+                }
+            }
+        }
+        if (!allAnimationsComplete) {
+            onScroll();
+        }
+        // onScroll();
     }
 
     function handleTouchEnd(e) {
-        setTimeout(onScroll, 50);
+        if (!allAnimationsComplete) {
+            setTimeout(onScroll, 50);
+        }
+    }
+
+    // Wheel event handler with scroll prevention
+    function handleWheel(e) {
+        if (sectionEntered && !allAnimationsComplete) {
+            const $section = $('.section[data-section-name="section-1"]');
+            if ($section.length) {
+                const sectionBottom = $section.offset().top + $section.outerHeight();
+                const windowHeight = $(window).height();
+                const currentScroll = $(window).scrollTop();
+                const maxScroll = sectionBottom - windowHeight;
+                
+                // If trying to scroll down past the section, prevent it
+                if (currentScroll >= maxScroll - 10 && e.deltaY > 0) {
+                    e.preventDefault();
+                    window.scrollTo(0, maxScroll);
+                    return false;
+                }
+            }
+        }
+        if (!allAnimationsComplete) {
+            onScroll(e);
+        }
+        // onScroll(e);
     }
 
     // Desktop scroll events
     $(window).on('scroll', onScroll);
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('wheel', onScroll, { passive: true });
+    window.addEventListener('wheel', handleWheel, { passive: false });
 
     // Mobile touch events
     document.addEventListener('touchstart', handleTouchStart, { passive: true });
-    document.addEventListener('touchmove', handleTouchMove, { passive: true });
+    document.addEventListener('touchmove', handleTouchMove, { passive: false });
     document.addEventListener('touchend', handleTouchEnd, { passive: true });
 
     // iOS specific fixes
-    document.body.addEventListener('touchmove', function (e) {
-        // Allow scrolling
-    }, { passive: true });
+    // document.body.addEventListener('touchmove', function (e) {
+    //     // Allow scrolling
+    // }, { passive: true });
 
     setTimeout(() => {
         updateTextAnimation();
@@ -265,4 +392,44 @@ $(document).ready(function () {
     $(window).on('resize', function () {
         setTimeout(updateTextAnimation, 100);
     });
+
+    newFeatherAnimation();
+    
+    function newFeatherAnimation() {
+        const elementsToObserve = document.querySelectorAll('.animate-on-scroll');
+        let hasTriggered = false; // Track if animation has been triggered
+
+        const options = {
+            root: null,
+            rootMargin: '0px',
+            threshold: [0, 0.1, 0.3, 0.4, 0.5, 0.6, 1.0] // CHANGED: Added 0.5 and more thresholds
+        };
+
+        const observerCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                const ratio = entry.intersectionRatio;
+                
+                // Trigger animation when scrolling down and reaching 50% visibility
+                if (entry.isIntersecting && ratio >= 0.5 && !hasTriggered) {
+                    entry.target.classList.add('is-visible');
+                    hasTriggered = true;
+                    console.log('Animation triggered - ratio:', ratio);
+                }
+
+                // Reset animation when scrolling up and element goes below 30% visibility
+                if (ratio < 0.3 && hasTriggered) {
+                    // Remove the class to reset animation
+                    entry.target.classList.remove('is-visible');
+                    hasTriggered = false;
+                    console.log('Animation reset - ratio:', ratio);
+                }
+            });
+        };
+
+        const newSectionObserver = new IntersectionObserver(observerCallback, options);
+
+        elementsToObserve.forEach(element => {
+            newSectionObserver.observe(element);
+        });
+    }
 });

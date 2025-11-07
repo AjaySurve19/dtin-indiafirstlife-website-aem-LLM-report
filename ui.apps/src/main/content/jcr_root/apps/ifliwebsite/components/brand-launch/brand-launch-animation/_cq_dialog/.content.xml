@@ -13,11 +13,275 @@
                 jcr:title="Main Form"
                 sling:resourceType="granite/ui/components/coral/foundation/container">
                 <items jcr:primaryType="nt:unstructured">
-                    <formTitle
+                    <firstTitle
                         jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Enter Form Title"
-                        name="./brandFormTitle"/>
+                        sling:resourceType="cq/gui/components/authoring/dialog/richtext"
+                        fieldDescription="\0"
+                        fieldLabel="Enter First Title"
+                        name="./firstTitle"
+                        useFixedInlineToolbar="{Boolean}true">
+                        <rtePlugins jcr:primaryType="nt:unstructured">
+                                        <format
+                                            jcr:primaryType="nt:unstructured"
+                                            features="bold,italic"/>
+                                        <justify
+                                            jcr:primaryType="nt:unstructured"
+                                            features="-"/>
+                                        <links
+                                            jcr:primaryType="nt:unstructured"
+                                            features="modifylink,unlink"/>
+                                        <lists
+                                            jcr:primaryType="nt:unstructured"
+                                            features="*"/>
+                                        <misctools jcr:primaryType="nt:unstructured">
+                                            <specialCharsConfig jcr:primaryType="nt:unstructured">
+                                                <chars jcr:primaryType="nt:unstructured">
+                                                    <default_copyright
+                                                        jcr:primaryType="nt:unstructured"
+                                                        entity="&amp;copy;"
+                                                        name="copyright"/>
+                                                    <default_euro
+                                                        jcr:primaryType="nt:unstructured"
+                                                        entity="&amp;euro;"
+                                                        name="euro"/>
+                                                    <default_registered
+                                                        jcr:primaryType="nt:unstructured"
+                                                        entity="&amp;reg;"
+                                                        name="registered"/>
+                                                    <default_trademark
+                                                        jcr:primaryType="nt:unstructured"
+                                                        entity="&amp;trade;"
+                                                        name="trademark"/>
+                                                </chars>
+                                            </specialCharsConfig>
+                                        </misctools>
+                                        <paraformat
+                                            jcr:primaryType="nt:unstructured"
+                                            features="*">
+                                            <formats jcr:primaryType="nt:unstructured">
+                                                <default_p
+                                                    jcr:primaryType="nt:unstructured"
+                                                    description="Paragraph"
+                                                    tag="p"/>
+                                                <default_h1
+                                                    jcr:primaryType="nt:unstructured"
+                                                    description="Heading 1"
+                                                    tag="h1"/>
+                                                <default_h2
+                                                    jcr:primaryType="nt:unstructured"
+                                                    description="Heading 2"
+                                                    tag="h2"/>
+                                                <default_h3
+                                                    jcr:primaryType="nt:unstructured"
+                                                    description="Heading 3"
+                                                    tag="h3"/>
+                                                <default_h4
+                                                    jcr:primaryType="nt:unstructured"
+                                                    description="Heading 4"
+                                                    tag="h4"/>
+                                                <default_h5
+                                                    jcr:primaryType="nt:unstructured"
+                                                    description="Heading 5"
+                                                    tag="h5"/>
+                                                <default_h6
+                                                    jcr:primaryType="nt:unstructured"
+                                                    description="Heading 6"
+                                                    tag="h6"/>
+                                                <default_blockquote
+                                                    jcr:primaryType="nt:unstructured"
+                                                    description="Quote"
+                                                    tag="blockquote"/>
+                                                <default_pre
+                                                    jcr:primaryType="nt:unstructured"
+                                                    description="Preformatted"
+                                                    tag="pre"/>
+                                            </formats>
+                                        </paraformat>
+                                        <table
+                                            jcr:primaryType="nt:unstructured"
+                                            features="-">
+                                            <hiddenHeaderConfig
+                                                jcr:primaryType="nt:unstructured"
+                                                hiddenHeaderClassName="cq-wcm-foundation-aria-visuallyhidden"
+                                                hiddenHeaderEditingCSS="cq-RichText-hiddenHeader--editing"/>
+                                        </table>
+                                        <tracklinks
+                                            jcr:primaryType="nt:unstructured"
+                                            features="*"/>
+                                    </rtePlugins>
+                                    <uiSettings jcr:primaryType="nt:unstructured">
+                                        <cui jcr:primaryType="nt:unstructured">
+                                            <inline
+                                                jcr:primaryType="nt:unstructured"
+                                                toolbar="[format#bold,format#italic,format#underline,#justify,#lists,links#modifylink,links#unlink,#paraformat]">
+                                                <popovers jcr:primaryType="nt:unstructured">
+                                                    <justify
+                                                        jcr:primaryType="nt:unstructured"
+                                                        items="[justify#justifyleft,justify#justifycenter,justify#justifyright]"
+                                                        ref="justify"/>
+                                                    <lists
+                                                        jcr:primaryType="nt:unstructured"
+                                                        items="[lists#unordered,lists#ordered,lists#outdent,lists#indent]"
+                                                        ref="lists"/>
+                                                    <paraformat
+                                                        jcr:primaryType="nt:unstructured"
+                                                        items="paraformat:getFormats:paraformat-pulldown"
+                                                        ref="paraformat"/>
+                                                </popovers>
+                                            </inline>
+                                            <dialogFullScreen
+                                                jcr:primaryType="nt:unstructured"
+                                                toolbar="[format#bold,format#italic,format#underline,justify#justifyleft,justify#justifycenter,justify#justifyright,lists#unordered,lists#ordered,lists#outdent,lists#indent,links#modifylink,links#unlink,table#createoredit,#paraformat,image#imageProps]">
+                                                <popovers jcr:primaryType="nt:unstructured">
+                                                    <paraformat
+                                                        jcr:primaryType="nt:unstructured"
+                                                        items="paraformat:getFormats:paraformat-pulldown"
+                                                        ref="paraformat"/>
+                                                </popovers>
+                                            </dialogFullScreen>
+                                            <tableEditOptions
+                                                jcr:primaryType="nt:unstructured"
+                                                toolbar="[table#insertcolumn-before,table#insertcolumn-after,table#removecolumn,-,table#insertrow-before,table#insertrow-after,table#removerow,-,table#mergecells-right,table#mergecells-down,table#mergecells,table#splitcell-horizontal,table#splitcell-vertical,-,table#selectrow,table#selectcolumn,-,table#ensureparagraph,-,table#modifytableandcell,table#removetable,-,undo#undo,undo#redo,-,table#exitTableEditing,-]"/>
+                                        </cui>
+                                    </uiSettings>
+                    </firstTitle>
+                    <firstFeatherImg
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldLabel="Enter First Feather Image"
+                        name="./firstFeatherImg"/>
+                    <secondTitle
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="cq/gui/components/authoring/dialog/richtext"
+                        fieldDescription="\0"
+                        fieldLabel="Enter Second Title"
+                        name="./secondTitle"
+                        useFixedInlineToolbar="{Boolean}true">
+                        <rtePlugins jcr:primaryType="nt:unstructured">
+                            <format
+                                jcr:primaryType="nt:unstructured"
+                                features="bold,italic"/>
+                            <justify
+                                jcr:primaryType="nt:unstructured"
+                                features="-"/>
+                            <links
+                                jcr:primaryType="nt:unstructured"
+                                features="modifylink,unlink"/>
+                            <lists
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                            <misctools jcr:primaryType="nt:unstructured">
+                                <specialCharsConfig jcr:primaryType="nt:unstructured">
+                                    <chars jcr:primaryType="nt:unstructured">
+                                        <default_copyright
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;copy;"
+                                            name="copyright"/>
+                                        <default_euro
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;euro;"
+                                            name="euro"/>
+                                        <default_registered
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;reg;"
+                                            name="registered"/>
+                                        <default_trademark
+                                            jcr:primaryType="nt:unstructured"
+                                            entity="&amp;trade;"
+                                            name="trademark"/>
+                                    </chars>
+                                </specialCharsConfig>
+                            </misctools>
+                            <paraformat
+                                jcr:primaryType="nt:unstructured"
+                                features="*">
+                                <formats jcr:primaryType="nt:unstructured">
+                                    <default_p
+                                        jcr:primaryType="nt:unstructured"
+                                        description="Paragraph"
+                                        tag="p"/>
+                                    <default_h1
+                                        jcr:primaryType="nt:unstructured"
+                                        description="Heading 1"
+                                        tag="h1"/>
+                                    <default_h2
+                                        jcr:primaryType="nt:unstructured"
+                                        description="Heading 2"
+                                        tag="h2"/>
+                                    <default_h3
+                                        jcr:primaryType="nt:unstructured"
+                                        description="Heading 3"
+                                        tag="h3"/>
+                                    <default_h4
+                                        jcr:primaryType="nt:unstructured"
+                                        description="Heading 4"
+                                        tag="h4"/>
+                                    <default_h5
+                                        jcr:primaryType="nt:unstructured"
+                                        description="Heading 5"
+                                        tag="h5"/>
+                                    <default_h6
+                                        jcr:primaryType="nt:unstructured"
+                                        description="Heading 6"
+                                        tag="h6"/>
+                                    <default_blockquote
+                                        jcr:primaryType="nt:unstructured"
+                                        description="Quote"
+                                        tag="blockquote"/>
+                                    <default_pre
+                                        jcr:primaryType="nt:unstructured"
+                                        description="Preformatted"
+                                        tag="pre"/>
+                                </formats>
+                            </paraformat>
+                            <table
+                                jcr:primaryType="nt:unstructured"
+                                features="-">
+                                <hiddenHeaderConfig
+                                    jcr:primaryType="nt:unstructured"
+                                    hiddenHeaderClassName="cq-wcm-foundation-aria-visuallyhidden"
+                                    hiddenHeaderEditingCSS="cq-RichText-hiddenHeader--editing"/>
+                            </table>
+                            <tracklinks
+                                jcr:primaryType="nt:unstructured"
+                                features="*"/>
+                        </rtePlugins>
+                        <uiSettings jcr:primaryType="nt:unstructured">
+                            <cui jcr:primaryType="nt:unstructured">
+                                <inline
+                                    jcr:primaryType="nt:unstructured"
+                                    toolbar="[format#bold,format#italic,format#underline,#justify,#lists,links#modifylink,links#unlink,#paraformat]">
+                                    <popovers jcr:primaryType="nt:unstructured">
+                                        <justify
+                                            jcr:primaryType="nt:unstructured"
+                                            items="[justify#justifyleft,justify#justifycenter,justify#justifyright]"
+                                            ref="justify"/>
+                                        <lists
+                                            jcr:primaryType="nt:unstructured"
+                                            items="[lists#unordered,lists#ordered,lists#outdent,lists#indent]"
+                                            ref="lists"/>
+                                        <paraformat
+                                            jcr:primaryType="nt:unstructured"
+                                            items="paraformat:getFormats:paraformat-pulldown"
+                                            ref="paraformat"/>
+                                    </popovers>
+                                </inline>
+                                <dialogFullScreen
+                                    jcr:primaryType="nt:unstructured"
+                                    toolbar="[format#bold,format#italic,format#underline,justify#justifyleft,justify#justifycenter,justify#justifyright,lists#unordered,lists#ordered,lists#outdent,lists#indent,links#modifylink,links#unlink,table#createoredit,#paraformat,image#imageProps]">
+                                    <popovers jcr:primaryType="nt:unstructured">
+                                        <paraformat
+                                            jcr:primaryType="nt:unstructured"
+                                            items="paraformat:getFormats:paraformat-pulldown"
+                                            ref="paraformat"/>
+                                    </popovers>
+                                </dialogFullScreen>
+                                <tableEditOptions
+                                    jcr:primaryType="nt:unstructured"
+                                    toolbar="[table#insertcolumn-before,table#insertcolumn-after,table#removecolumn,-,table#insertrow-before,table#insertrow-after,table#removerow,-,table#mergecells-right,table#mergecells-down,table#mergecells,table#splitcell-horizontal,table#splitcell-vertical,-,table#selectrow,table#selectcolumn,-,table#ensureparagraph,-,table#modifytableandcell,table#removetable,-,undo#undo,undo#redo,-,table#exitTableEditing,-]"/>
+                            </cui>
+                        </uiSettings>
+                    </secondTitle>
                     <inputMultifield
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -26,190 +290,35 @@
                         <field
                             jcr:primaryType="nt:unstructured"
                             sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                            name="./brandInputMultifield">
+                            name="./pillItems">
                             <items jcr:primaryType="nt:unstructured">
                                 <columns
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/container">
                                     <items jcr:primaryType="nt:unstructured">
-                                        <inputMultifieldInner
+                                        <pillLabel
                                             jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
-                                            composite="{Boolean}true"
-                                            fieldLabel="Input Multifield">
-                                            <field
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                                                name="./brandInputMultifieldInner">
-                                                <items jcr:primaryType="nt:unstructured">
-                                                    <columns
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                        <items jcr:primaryType="nt:unstructured">
-                                                            <inputLabel
-                                                                jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                fieldLabel="Enter Input Label Name"
-                                                                name="./brandInputLabel"/>
-                                                            <inputId
-                                                                jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                fieldLabel="Enter Input ID"
-                                                                name="./brandInputId"/>
-                                                            <inputPlaceholder
-                                                                jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                fieldLabel="Enter Input Placeholder"
-                                                                name="./brandInputPlaceholder"/>
-                                                            <inputValidation
-                                                                jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                fieldLabel="Enter Input Validation"
-                                                                name="./brandInputValidation"/>
-                                                            <inputMaxLength
-                                                                jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                fieldLabel="Enter Input MaxLength"
-                                                                name="./brandInputMaxLength"/>
-                                                        </items>
-                                                    </columns>
-                                                </items>
-                                            </field>
-                                        </inputMultifieldInner>
-                                        <selectMultifield
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
-                                            composite="{Boolean}true"
-                                            fieldLabel="Select Multifield">
-                                            <field
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                                                name="./brandSelectMultifield">
-                                                <items jcr:primaryType="nt:unstructured">
-                                                    <columns
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                        <items jcr:primaryType="nt:unstructured">
-                                                            <hideSelectCheck
-                                                                jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
-                                                                name="./brandHideSelectCheck"
-                                                                text="Select if want Select?"
-                                                                uncheckedValue="false"
-                                                                value="true"/>
-                                                            <selectLabel
-                                                                jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                fieldLabel="Enter Select Label"
-                                                                name="./selectLabel"/>
-                                                            <selectID
-                                                                jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                fieldLabel="Enter Select ID"
-                                                                name="./selectID"/>
-                                                            <selectDropdown
-                                                                jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
-                                                                composite="{Boolean}true"
-                                                                fieldLabel="Select Multifield">
-                                                                <field
-                                                                    jcr:primaryType="nt:unstructured"
-                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                                                                    name="./selectDropdown">
-                                                                    <items jcr:primaryType="nt:unstructured">
-                                                                        <columns
-                                                                            jcr:primaryType="nt:unstructured"
-                                                                            sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                            <items jcr:primaryType="nt:unstructured">
-                                                                                <selectLabel
-                                                                                    jcr:primaryType="nt:unstructured"
-                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                                    fieldLabel="Enter Select Label"
-                                                                                    name="./selectLabel"/>
-                                                                                <selectId
-                                                                                    jcr:primaryType="nt:unstructured"
-                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                                    fieldLabel="Enter SelectID"
-                                                                                    name="./selectId"/>
-                                                                                <selectValue
-                                                                                    jcr:primaryType="nt:unstructured"
-                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                                    fieldLabel="Enter Select Value"
-                                                                                    name="./selectValue"/>
-                                                                            </items>
-                                                                        </columns>
-                                                                    </items>
-                                                                </field>
-                                                            </selectDropdown>
-                                                        </items>
-                                                    </columns>
-                                                </items>
-                                            </field>
-                                        </selectMultifield>
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Enter Pill Label"
+                                            name="./pillLabel"/>
                                     </items>
                                 </columns>
                             </items>
                         </field>
-                    </inputMultifield>
-                    <checkboxMultifield
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
-                        composite="{Boolean}true"
-                        fieldLabel="Checkbox Multifield">
-                        <field
+                        <granite:data
                             jcr:primaryType="nt:unstructured"
-                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                            name="./checkboxMultifield">
-                            <items jcr:primaryType="nt:unstructured">
-                                <columns
-                                    jcr:primaryType="nt:unstructured"
-                                    sling:resourceType="granite/ui/components/coral/foundation/container">
-                                    <items jcr:primaryType="nt:unstructured">
-                                        <checkboxLabel
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                            fieldLabel="Enter Checkbox Label Name"
-                                            name="./checkboxLabel"/>
-                                        <checkboxValue
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                            fieldLabel="Enter Checkbox Value"
-                                            name="./checkboxValue"/>
-                                        <checkboxID
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                            fieldLabel="Enter Checkbox ID"
-                                            name="./checkboxID"/>
-                                    </items>
-                                </columns>
-                            </items>
-                        </field>
-                    </checkboxMultifield>
-                    <genderLabel
+                            max="12"/>
+                    </inputMultifield>
+                    <secondFeatherImg
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldLabel="Enter Second Feather Image"
+                        name="./secondFeatherImg"/>
+                    <secondSectionText
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Enter Gender Label"
-                        name="./genderLabel"/>
-                    <maleLabel
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Enter Male Label"
-                        name="./maleLabel"/>
-                    <femaleLabel
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Enter Female Label"
-                        name="./femaleLabel"/>
-                    <otherLabel
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Enter Other Label"
-                        name="./otherLabel"/>
-                    <pickASlot
-                        jcr:primaryType="nt:unstructured"
-                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                        fieldLabel="Pick A Slot"
-                        name="./pickASlot"/>
+                        fieldLabel="Enter Second Section Text"
+                        name="./secondSectionText"/>
                 </items>
             </mainTab>
         </items>
