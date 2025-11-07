@@ -24,7 +24,7 @@ function awardsslick() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    awardsslick() 
+    // awardsslick() 
 })
 var awardsresponse=null
 function awardscard(year) {

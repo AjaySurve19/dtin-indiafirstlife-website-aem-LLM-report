@@ -438,3 +438,156 @@
     }
   }
 }
+
+.awards-rewamp{
+  .awards_card_container{
+    >.cmp-container {
+          flex-wrap: wrap;
+          row-gap: 32px;
+          column-gap: 24px;
+          justify-content: center;
+          margin-top:40px;
+          margin-bottom: 32px;
+          
+          @include mobile{
+            margin-top: 24px;
+            column-gap: 8px;
+            row-gap: 20px;
+          }
+          .teaser-with-picture-tag.teaser{
+                padding: 40px 62px 50px 62px;
+                background: #FFFAEC;
+                height: auto !important;
+                margin: unset;
+                border-radius: 16px;
+                position: relative;
+                width: 410px;
+                &::after{
+                  content: "";
+                  position: absolute;
+                  bottom: 0;
+                  left: 0;
+                  height: 12px;
+                  width: 100%;
+                  background-color: #00517F;
+                  border-radius: 0 0 16px 16px;
+                  
+                }
+
+                @include mobile{
+                  max-width: 167px;
+                  padding: 16px 8.5px 24px 8.5px;
+
+                  &::after{
+                    height: 8px;
+                  }
+                }
+                .cmp-teaser{
+                  gap: 12px;
+                  background: transparent;
+                  .cmp-teaser__content{
+                    gap: 12px;
+                    padding: unset;
+                    align-items: center;
+                    .cmp-teaser__title{
+                      font-weight: map-get($font-weights, medium);
+                      text-align: center;
+                      letter-spacing: -0.2px;
+                      line-height: 115.99999999999999%;
+                      font-size: 16px;
+
+                      @include mobile{
+                        font-size: 12px;
+                      }
+                    }
+                    .cmp-teaser__description{
+                      p{
+                        letter-spacing: -0.1px;
+                        line-height: 16px;
+                        font-size: 12px;
+                        text-align: center;
+                        font-weight: map-get($font-weights, regular);
+
+                      }
+                    }
+                  }
+                  .cmp-teaser__picture{
+                    height: unset;
+                    text-align: center;
+                    img{
+                        max-width: 148px;
+                        height: unset;
+                        @include mobile{
+                          max-width: 84px;
+                        }
+                    }
+                  }
+                }
+          }
+    }
+  }
+  .dropdown-component-wrapper{
+    >.cmp-container{
+      margin-bottom: unset;
+
+      .dropdownComponent{
+        .years_dropdown_section{
+          .year-dropdown{
+            max-width: 411px;
+             .dropdown_container{
+                max-width: 411px;
+                @include mobile{
+                  margin-bottom: 24px;
+                }
+             }
+          }
+        } 
+      } 
+    }
+  }
+  .button.load-more-btn{
+    display: flex;
+    justify-content: center;
+    .cmp-button{
+      background-color: transparent;
+      border: unset;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+        &::after{
+          background: url("/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg");
+          background-position: 50%;
+          background-repeat: no-repeat;
+          background-size: contain;
+          content: "";
+          display: inline-block;
+          height: 2pc;
+          width: 2pc;
+        }
+
+        @include mobile{
+          &::after{
+            height: 21px;
+            width: 21px;
+          }
+        }
+
+      .cmp-button__text{
+        text-align: center;
+        font-weight: map-get($font-weights, medium);
+        font-size: 20px;
+        font-family: $gotham-pro;
+        line-height: 115.99999999999999%;
+        display: flex;
+        gap: 10px;
+        color: #221F20;
+
+        @include mobile{
+          font-size: 16px;
+          
+        }
+      }
+    }
+  }
+}
+
