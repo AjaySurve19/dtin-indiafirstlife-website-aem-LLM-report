@@ -64,7 +64,7 @@
                 font-weight: map-get($font-weights, medium );
                 line-height: 55.68px;
                 @include mobile{
-                    line-height: 24.56px;
+                    line-height: 36.56px;
                     font-size: rem(32px);
                 }
             }

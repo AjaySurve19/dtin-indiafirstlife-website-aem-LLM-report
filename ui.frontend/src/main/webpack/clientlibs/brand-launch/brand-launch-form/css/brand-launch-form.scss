@@ -391,6 +391,13 @@
                             letter-spacing: -0.2px;
                             width: 100%;
                             padding-right: 35px;
+
+                            &,
+                            &:hover, 
+                            &:focus, 
+                            &:active{
+                                -webkit-box-shadow: 0 0 0 30px white inset !important;
+                            }
             
                             &::placeholder {
                                 color: #9e9a9b;
