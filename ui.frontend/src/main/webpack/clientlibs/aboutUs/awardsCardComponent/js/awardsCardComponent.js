@@ -115,6 +115,12 @@ function renderAwards(year) {
                         htmlstructure += ' <source media="(min-width: 768px) and (max-width: 1023px)">'
                         htmlstructure += '<source media="(max-width: 767px)" srcset="' +awardImage+'">'
                         htmlstructure += '<img src="' +awardImage+ '" alt="Guaranteed Pension Plan">'
+                        
+                        // Only add active year span if awards-rewamp exists
+                        if ($('.awards-rewamp').length) {
+                            htmlstructure += '<span class="active-year"></span>'
+                            htmlstructure += '<img src="' +awardImage+ '" alt="Guaranteed Pension Plan">'
+                        }
                         htmlstructure += '</picture> '
                         htmlstructure += '</div>'
                         htmlstructure += '</div>'
@@ -125,10 +131,16 @@ function renderAwards(year) {
         $(".awards-desc-cards .awards_card_container.award_card-slider .cmp-container")[0].innerHTML = htmlstructure;
         awardsslick();
         
-        // Call loadMoreLess after HTML is rendered
-        setTimeout(() => {
-            loadMoreLess();
-        }, 100);
+        // Only call these functions if awards-rewamp exists
+        if ($('.awards-rewamp').length) {
+            // Add active year to each card
+            addActiveYearToCards();
+            
+            // Call loadMoreLess after HTML is rendered
+            setTimeout(() => {
+                loadMoreLess();
+            }, 100);
+        }
     } else {
         awardscard(year);
     }
@@ -149,10 +161,34 @@ const listItems = document.querySelectorAll(".awards-desc-cards  .year-dropdown 
 });
 
 
+//add active year to every cards
+function addActiveYearToCards() {
+    const yearText = document.querySelector(".awards-rewamp .awards-title.awards_card-title")?.textContent || 
+                     document.querySelector(".awards-desc-cards .cmp-title__text")?.textContent;
+    
+    if (yearText) {
+        const activeYearElements = document.querySelectorAll(".awards-rewamp .cmp-teaser__picture .active-year");
+        activeYearElements.forEach(element => {
+            element.innerText = yearText.trim();
+        });
+    }
+}
+
+// Call on page load
+document.addEventListener("DOMContentLoaded", function () {
+    if ($('.awards-rewamp').length) {
+        addActiveYearToCards();
+    }
+});
+
+
 //Initially code for the load more/less button
 const loadMoreLessBtn = document.querySelector(".awards-rewamp .load-more-btn");
 
 function loadMoreLess(){
+    // Only run if awards-rewamp exists
+    if (!$('.awards-rewamp').length) return;
+    
     // Query elements dynamically each time the function is called
     const awardsCardList = document.querySelectorAll(".awards-rewamp .teaser");
     
@@ -166,7 +202,10 @@ function loadMoreLess(){
     }
 }
 
-loadMoreLess();
+// Only call on load if awards-rewamp exists
+if ($('.awards-rewamp').length) {
+    loadMoreLess();
+}
 
 //on click of the load more and load less btn fucntionality
 document.querySelector(".awards-rewamp .button.load-more-btn")?.addEventListener("click",(e)=>{
