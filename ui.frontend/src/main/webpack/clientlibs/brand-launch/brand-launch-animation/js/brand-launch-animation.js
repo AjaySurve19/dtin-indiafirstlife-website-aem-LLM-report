@@ -50,10 +50,32 @@ $(document).ready(function () {
                     }, 350);
                 } else if (allAnimationsComplete && entry.isIntersecting) {
                     // If user scrolls back up after completing animations
-                    // Re-lock the section for reverse scrolling (with delay to smooth transition)
+                    // Reset all states and re-trigger animations
+                    allAnimationsComplete = false;
+                    featherAnimationComplete = false;
+                    featherTriggered = false;
+                    text1Shown = false;
+                    text2Shown = false;
+                    text1FadingOut = false;
+                    isScrollingLocked = false;
+                    
+                    // Re-lock the section for reverse scrolling
+                    $section.addClass('locked').removeClass('unlocked');
+                    
+                    // Reset all elements
+                    $('.text-1, .text-2').removeClass('active');
+                    $('.pill').removeClass('fade-out start-animation');
+                    $('.feather-element').removeClass('falling');
+                    
+                    // Restart animations
                     setTimeout(() => {
-                        $section.addClass('locked').removeClass('unlocked');
-                    }, 100);
+                        $('.pill').addClass('start-animation');
+                    }, 150);
+                    
+                    setTimeout(() => {
+                        $('.text-1').addClass('active');
+                        text1Shown = true;
+                    }, 350);
                 }
 
                 // Start tracking animations when section comes into view
@@ -139,6 +161,17 @@ $(document).ready(function () {
 
             // Lock section again when user scrolls back up
             $section.addClass('locked').removeClass('unlocked');
+
+            // Reset text states when scrolling back
+            if (clampedProgress < transitionPoint) {
+                $('.text-2').removeClass('active');
+                text2Shown = false;
+                text1FadingOut = false;
+                setTimeout(() => {
+                    $('.text-1').addClass('active');
+                    text1Shown = true;
+                }, 100);
+            }
 
             console.log('Animation reset - section locked again');
             
@@ -241,10 +274,19 @@ $(document).ready(function () {
 
             // Re-trigger the fall animation by removing and re-adding the class
             pill.removeClass('start-animation');
-            setTimeout(() => {
-                pill.addClass('start-animation');
-            }, 10 + (index * 20));
+            // Force reflow to restart animation
+            void pill[0].offsetWidth;
         });
+
+        // Restart pill animations after a brief delay
+        setTimeout(() => {
+            pills.each(function (index) {
+                const pill = $(this);
+                setTimeout(() => {
+                    pill.addClass('start-animation');
+                }, index * 20);
+            });
+        }, 100);
     }
 
     // Function to lock scroll at section boundary
@@ -275,8 +317,8 @@ $(document).ready(function () {
     let touchStartY = 0;
 
     function onScroll(e) {
-        // CHANGED: Complete early return if animations are done
-        if (allAnimationsComplete) {
+        // Allow scrolling and animations when scrolling back up
+        if (allAnimationsComplete && !sectionInView) {
             return;
         }
 
@@ -299,8 +341,8 @@ $(document).ready(function () {
 
         if (!ticking) {
             window.requestAnimationFrame(function () {
-                // CHANGED: Only update if animations not complete
-                if (sectionEntered && !allAnimationsComplete) {
+                // Update animations whether scrolling up or down
+                if (sectionEntered) {
                     updateTextAnimation();
                 }
                 ticking = false;
@@ -334,16 +376,13 @@ $(document).ready(function () {
                 }
             }
         }
-        if (!allAnimationsComplete) {
-            onScroll();
-        }
-        // onScroll();
+        // Always trigger scroll update for smooth animations
+        onScroll();
     }
 
     function handleTouchEnd(e) {
-        if (!allAnimationsComplete) {
-            setTimeout(onScroll, 50);
-        }
+        // Always trigger scroll update
+        setTimeout(onScroll, 50);
     }
 
     // Wheel event handler with scroll prevention
@@ -364,10 +403,8 @@ $(document).ready(function () {
                 }
             }
         }
-        if (!allAnimationsComplete) {
-            onScroll(e);
-        }
-        // onScroll(e);
+        // Always trigger scroll update for smooth animations
+        onScroll(e);
     }
 
     // Desktop scroll events
