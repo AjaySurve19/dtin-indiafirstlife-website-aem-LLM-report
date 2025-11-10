@@ -12,6 +12,7 @@ $(document).ready(function () {
     const transitionDuration = 200;
     const featherAnimationDuration = 4000; // 4 seconds for feather drop
     const pillsFadeOutDuration = 3000; // 3 seconds for all pills to fade
+    const unlockDelay = 4000; // Unlock after 3 seconds instead of waiting for full animation
 
     // Intersection Observer to detect when section is in view
     const observerOptions = {
@@ -189,14 +190,13 @@ $(document).ready(function () {
             featherTriggered = true;
             startFeatherAnimation();
 
-            // After all animations complete, unlock the section
-            const totalAnimationTime = featherAnimationDuration + pillsFadeOutDuration + 100;
+            // Unlock section after feather animation completes (4 seconds)
             setTimeout(() => {
                 featherAnimationComplete = true;
                 allAnimationsComplete = true;
                 isScrollingLocked = false;
 
-                // CHANGED: Smoothly unlock the section
+                // Smoothly unlock the section
                 const $section = $('.section[data-section-name="section-1"]');
                 const currentScrollTop = $(window).scrollTop();
                 
@@ -210,11 +210,31 @@ $(document).ready(function () {
                     // Force a smooth transition
                     setTimeout(() => {
                         $section.css('transition', 'min-height 0.3s ease-out');
+                        
+                        // MOBILE ONLY: Scroll to center the second animation section
+                        if (window.innerWidth <= 768) {
+                            setTimeout(() => {
+                                const $animationSection = $('.animation-section');
+                                if ($animationSection.length) {
+                                    const sectionTop = $animationSection.offset().top;
+                                    const sectionHeight = $animationSection.outerHeight();
+                                    const windowHeight = $(window).height();
+                                    
+                                    // Calculate position to center the section
+                                    const scrollToPosition = sectionTop - (windowHeight / 2) + (sectionHeight / 2);
+                                    
+                                    // Smooth scroll to center
+                                    $('html, body').animate({
+                                        scrollTop: scrollToPosition
+                                    }, 800, 'swing');
+                                }
+                            }, 800); // Increased delay to prevent glitch (was 300ms)
+                        }
                     }, 50);
                 });
 
                 console.log('All animations complete - section unlocked, scroll enabled');
-            }, totalAnimationTime); // CHANGED: Removed - 1000
+            }, unlockDelay); // Unlock after 3 seconds for better UX
         }
     }
 
