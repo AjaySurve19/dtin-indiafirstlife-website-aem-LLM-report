@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
     timesslotbtnevent();
     backBtnClickEvent();
     bookNowButtonClickEvent();
+    crossIconFunctionalityEvents();
 });
 
 document.querySelectorAll('.radio-input').forEach(radio => {
@@ -219,6 +220,7 @@ function airDatePickerFn(element) {
                 monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
                 dateFormat: 'dd/MM/yyyy',
             },
+            minDate: currentDate,
             onSelect: function () {
                 $(element).removeClass('error-active');
                 $(element).next().next().removeClass('d-block');
@@ -241,33 +243,39 @@ function bookSlotButtonClickEvent() {
             var form = $(event.target).closest('.brand-launch-form');
             var formValidation = isFormValid(form);
             if (formValidation) {
-                if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
-                    document.querySelector('.iflloader-section').style.display = "block";
+                if(document.querySelector('#authoriseId').checked){
+                    $(document.querySelector('#authoriseId').closest('.checkbox-wrapper').querySelector('.error-checkbox')).css('display','none');
+                    if (document.querySelector('.iflloader-section') != '' && document.querySelector('.iflloader-section') != null) {
+                        document.querySelector('.iflloader-section').style.display = "block";
 
+                    }
+
+                    var namevalue = document.querySelector(".brand-launch-form #nameinput").value;
+                    var nameParts = namevalue.split(' ');
+                    var firstName = nameParts[0];
+                    var lastName = nameParts.slice(1).join(' '); // Join the remaining parts as last name
+                    var mobilevalue = document.querySelector(".brand-launch-form #mobileinput").value;
+                    var gendervalue = document.querySelector('.gender-box-main-container .radio.active .r-value').textContent.trim();
+                    bookCallButtonHeader(e.currentTarget.innerText.trim(), mobilevalue, gendervalue);
+                    console.log(namevalue, mobilevalue, gendervalue);
+
+                    let clientData = {
+
+                        'firstname': firstName,
+                        'lastname': lastName,
+                        'mobileno': mobilevalue,
+                        'gender': gendervalue,
+                        'comment': 'Urgent Urgent Urgent'
+
+                    }
+
+                    let identifer = 'bookCall';
+
+                    callTokenizationCreateCaseApi(clientData, identifer);
                 }
-
-                var namevalue = document.querySelector(".brand-launch-form #nameinput").value;
-                var nameParts = namevalue.split(' ');
-                var firstName = nameParts[0];
-                var lastName = nameParts.slice(1).join(' '); // Join the remaining parts as last name
-                var mobilevalue = document.querySelector(".brand-launch-form #mobileinput").value;
-                var gendervalue = document.querySelector('.gender-box-main-container .radio.active .r-value').textContent.trim();
-                bookCallButtonHeader(e.currentTarget.innerText.trim(), mobilevalue, gendervalue);
-                console.log(namevalue, mobilevalue, gendervalue);
-
-                let clientData = {
-
-                    'firstname': firstName,
-                    'lastname': lastName,
-                    'mobileno': mobilevalue,
-                    'gender': gendervalue,
-                    'comment': 'Urgent Urgent Urgent'
-
+                else{
+                    $(document.querySelector('#authoriseId').closest('.checkbox-wrapper').querySelector('.error-checkbox')).css('display','block');
                 }
-
-                let identifer = 'bookCall';
-
-                callTokenizationCreateCaseApi(clientData, identifer);
             }
 
         });
@@ -287,8 +295,14 @@ function timesslotbtnevent() {
             var form = $(event.target).closest('.brand-launch-form');
             var formValidation = isFormValid(form);
             if (formValidation) {
-                $('.main-form-screen-one').css('display', 'none');
-                $('.pick-slot-screen-two').css('display', 'block');
+                if(document.querySelector('#authoriseId').checked){
+                    $(document.querySelector('#authoriseId').closest('.checkbox-wrapper').querySelector('.error-checkbox')).css('display','none');
+                    $('.main-form-screen-one').css('display', 'none');
+                    $('.pick-slot-screen-two').css('display', 'block');
+                }
+                else{
+                    $(document.querySelector('#authoriseId').closest('.checkbox-wrapper').querySelector('.error-checkbox')).css('display','block');
+                }
             }
 
         });
@@ -341,4 +355,34 @@ function bookNowButtonClickEvent() {
 
     }
 
+}
+
+function crossIconFunctionalityEvents() {
+    var crossIcons = $('.main-form-screen-one .brand-launch-form .input-div .right-icon-place');
+    var inputFields = $('.main-form-screen-one .brand-launch-form .input-div .brand-launch-form-input');
+
+
+
+    crossIcons.on('click', function (event) {
+        var inputWrapper = $(event.target).closest('.input-div');
+        inputWrapper.find('input').val('');
+        inputWrapper.find('input').removeClass('error-active');
+        inputWrapper.find('.error-txt').text('');
+        $(this).hide();
+
+
+
+
+    });
+
+    inputFields.on('input', function (event) {
+        var crossIcon = $(event.target).closest('.input-div').find('.right-icon-place');
+        if (crossIcon.length) {
+            if ($(event.target).val().trim() !== '') {
+                crossIcon.show();
+            } else {
+                crossIcon.hide();
+            }
+        }
+    });
 }

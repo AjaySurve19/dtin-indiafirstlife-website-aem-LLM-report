@@ -361,6 +361,15 @@
                         width: 100%;
                         position: relative;
 
+                        &::after{
+                            content: url("/content/dam/ifliwebsite/icons/calender-24img.svg");
+                            position: absolute;
+                            right: 2%;
+                            width: 24px;
+                            height: 24px;
+                            bottom: 12px;
+                        }
+
                         label {
                             color: $Aubergine;
                             font-family: $gotham-pro;
@@ -398,7 +407,16 @@
                             &:active{
                                 -webkit-box-shadow: 0 0 0 30px white inset !important;
                             }
-            
+                            &:-internal-autofill-selected{
+                                background-color: $white-1;
+                            }
+                            &:-webkit-autofill,
+                            &:-webkit-autofill:hover,
+                            &:-webkit-autofill:focus {
+                                -webkit-box-shadow: 0 0 0 1000px white inset !important;
+                                -webkit-text-fill-color: #000 !important;
+                                transition: background-color 5000s ease-in-out 0s;
+                            }
                             &::placeholder {
                                 color: #9e9a9b;
                                 font-family: $gotham-pro;
