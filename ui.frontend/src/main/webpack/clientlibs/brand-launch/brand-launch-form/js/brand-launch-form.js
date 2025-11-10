@@ -11,6 +11,30 @@ document.addEventListener('DOMContentLoaded', function () {
     backBtnClickEvent();
     bookNowButtonClickEvent();
     crossIconFunctionalityEvents();
+
+    const el = document.querySelector('.brandLaunch-form-wrapper .pick-slot-screen-two .input-div');
+
+    if (!el) return; // safety check
+    el.addEventListener('click', (e) => {
+        const after = getComputedStyle(el, '::after');
+        const rect = el.getBoundingClientRect();
+
+        const w = parseFloat(after.width);
+        const h = parseFloat(after.height);
+        const top = rect.top + parseFloat(after.top);
+        const left = rect.left + parseFloat(after.left);
+
+        if (
+            e.clientX >= left &&
+            e.clientX <= left + w &&
+            e.clientY >= top &&
+            e.clientY <= top + h
+        ) {
+            console.log('clicked');
+            event.currentTarget.querySelector('#caldate-timeSlot').datePicker.show();
+        }
+    });
+
 });
 
 document.querySelectorAll('.radio-input').forEach(radio => {
@@ -180,6 +204,8 @@ function airDatePickerFn(element) {
     } else {
         var airDatepicker = new AirDatepicker(element, {
             container: '#scroll-container',
+            showOnClick: true,
+            showOnFocus: true,
             position({ $datepicker, $target, $pointer, done }) {
                 let popper = Popper.createPopper($target, $datepicker, {
                     placement: 'bottom',

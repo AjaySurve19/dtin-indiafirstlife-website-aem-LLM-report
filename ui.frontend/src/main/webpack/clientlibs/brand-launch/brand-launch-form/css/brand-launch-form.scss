@@ -228,7 +228,7 @@
                 }
 
                 .book-call{
-                    padding: 15px 69px;
+                    padding: 15px 24px;
                     font-family: $gotham-pro;
                     font-weight: 500;
                     font-size: 16px;
@@ -239,7 +239,7 @@
                     border: 1px solid #19417A;
                     background: unset;
                     margin-top: 28px;
-                    width: 100%;
+                    width: calc((100% - 8px) / 2);
 
                     @include mobile{
                         margin: 28px auto 0;
@@ -249,7 +249,7 @@
                     }
                 }
                 .pick-slot{
-                    padding: 15px 69px;
+                    padding: 15px 24px;
                     font-family: $gotham-pro;
                     font-weight: 500;
                     font-size: 16px;
@@ -260,7 +260,7 @@
                     border-radius: 100px;
                     border: unset;
                     margin-top: 28px;
-                    width: 100%;
+                    width: calc((100% - 8px) / 2);
 
                     @include mobile{
                         margin: 28px auto 0;
@@ -493,7 +493,7 @@
                     }
 
                     .back-form-btn{
-                        padding: 15px 69px;
+                        padding: 15px 24px;
                         font-family: $gotham-pro;
                         font-weight: 500;
                         font-size: 16px;
@@ -504,7 +504,7 @@
                         border: 1px solid #19417A;
                         background: unset;
                         margin-top: 28px;
-                        width: 100%;
+                        width: calc((100% - 8px) / 2);
 
                         @include mobile{
                             margin: 28px auto 0;
@@ -514,7 +514,7 @@
                         }
                     }
                     .book-call-btn{
-                        padding: 15px 69px;
+                        padding: 15px 24px;
                         font-family: $gotham-pro;
                         font-weight: 500;
                         font-size: 16px;
@@ -525,7 +525,7 @@
                         border-radius: 100px;
                         border: unset;
                         margin-top: 28px;
-                        width: 100%;
+                        width: calc((100% - 8px) / 2);
 
                         @include mobile{
                             margin: 28px auto 0;
