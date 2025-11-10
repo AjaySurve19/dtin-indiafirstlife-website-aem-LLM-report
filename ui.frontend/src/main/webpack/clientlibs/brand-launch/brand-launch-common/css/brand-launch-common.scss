@@ -15,23 +15,39 @@
             width: 50%;
             display: flex;
             align-items: flex-end;
+            >.cmp-container{
+                @include mobile{
+                    width: 100%;
+                }
+            }
             @include mobile{
                 width: 100%;
                 align-items: center;
                 justify-content: center;
             }
             .image{
-                width: 587.11px;
+                /* width: 587.11px; */
+                width: 100%;
+                max-width: 587.11px;
                 height: 565.55px; 
                 
                 @include mobile{
-                    width: 375px;
+                    /* width: 375px; */
+                    width: 100%;
+                    max-width: 375px;
                     height: 309px;
+                }
+                .cmp-image{
+                    @include mobile{
+                        width: 100%;
+                    }
                 }
                 
                 img{
                     @include mobile{
-                        width: 375px;
+                        /* width: 375px; */
+                        width: 100%;
+                        max-width: 375px;
                         height: 309px;
                     }
                 }

@@ -5,7 +5,8 @@
     </div>
     <div class="bl-banner-content">
         <div class="bl-banner-content-left">
-            ${properties.bannerText @ context='html'}
+            <div class="bl-banner-content-left-subtitle" data-sly-test="${properties.bannerText}">${properties.bannerText @ context='html'}</div>
+            <div class="bl-banner-content-left-title" data-sly-test="${properties.bannerTextBold}">${properties.bannerTextBold @ context='html'}</div>
         </div>
         <div class="bl-banner-content-right" data-sly-test="${properties.BrandBannerImage}">
             <img src="${properties.BrandBannerImage}" alt="${properties.BrandBannerImageAlt}" class='bl-banner-image'>
@@ -15,7 +16,7 @@
         <div class="bl-banner-video-card-image-wrap">
             <img src="${properties.videoImage}" alt="${properties.videoImageAlt}" class="bl-banner-video-card-image">
         </div>
-        <div class="bl-banner-video-card-title">
+        <div class="bl-banner-video-card-title">    
             <p class="bl-banner-video-card-title-text">${properties.videoTitle}</p>
         </div>
     </div>

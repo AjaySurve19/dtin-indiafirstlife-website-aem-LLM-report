@@ -10,6 +10,15 @@
   gap: 8px;
   background: #fff;
 
+  &.brand-launch-header{
+    @include mobile{
+      flex-direction: row;
+    }
+    .header-logo{
+      
+    }
+  }
+
   @include mobile {
     width: 100%;
     display: flex;
