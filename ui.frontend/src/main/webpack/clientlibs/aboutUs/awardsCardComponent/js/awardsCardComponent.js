@@ -1,5 +1,5 @@
 function awardsslick() {
-    if ($(".awards_card_container.award_card-slider .cmp-container .cmp-teaser").length > 3) {
+    if ($(".awards_card_container.award_card-slider .cmp-container .cmp-teaser").length > 3 && !$('.awards-rewamp').length) {
         $(".awards_card_container.award_card-slider .cmp-container").slick({
             slidesToShow: 3,
             slidesToScroll: 1,
@@ -24,7 +24,7 @@ function awardsslick() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    // awardsslick() 
+    awardsslick() 
 })
 var awardsresponse=null
 function awardscard(year) {
@@ -83,8 +83,14 @@ function renderAwards(year) {
                 }
             }
         };
-        $(".awards-desc-cards .awards_card_container.award_card-slider .cmp-container")[0].innerHTML = '';
-        $(".awards_card_container.award_card-slider .cmp-container").slick('unslick')
+        const $slider = $(".awards-desc-cards .awards_card_container.award_card-slider .cmp-container");
+        // Check if slick is initialized on this specific element, not globally
+        if ($slider.hasClass("slick-initialized")) {
+            $slider.slick("unslick");
+        }
+        // Now safely clear HTML after unslicking
+        $slider.html('');
+
         let htmlstructure = "";
         for (const year in finalObject.data.awards_RecognitionIndiafirstLifeInsuranceList.itemsByYear) {
             if(year===selectedyear){
@@ -93,7 +99,7 @@ function renderAwards(year) {
                     itemsForYear.forEach(item => {
                         let awardImage="";
                         if(item.hasOwnProperty("awardImage")){
-                            awardImage=item.awardImage._path
+                            awardImage=item?.awardImage?._path
                         }
                         htmlstructure += '<div class="teaser">'
                         htmlstructure += '<div id="teaser-with-picture-tag-68c992cc68" class="cmp-teaser">'
@@ -118,6 +124,11 @@ function renderAwards(year) {
         }
         $(".awards-desc-cards .awards_card_container.award_card-slider .cmp-container")[0].innerHTML = htmlstructure;
         awardsslick();
+        
+        // Call loadMoreLess after HTML is rendered
+        setTimeout(() => {
+            loadMoreLess();
+        }, 100);
     } else {
         awardscard(year);
     }
@@ -131,7 +142,49 @@ const listItems = document.querySelectorAll(".awards-desc-cards  .year-dropdown 
         let year = e.currentTarget.getAttribute("data-value");
         document.querySelector(".awards-desc-cards .cmp-title__text").innerHTML = year;
 
-        renderAwards(year)
+        renderAwards(year);
+        // loadMoreLess is now called inside renderAwards after data is loaded
     });
 
+});
+
+
+//Initially code for the load more/less button
+const loadMoreLessBtn = document.querySelector(".awards-rewamp .load-more-btn");
+
+function loadMoreLess(){
+    // Query elements dynamically each time the function is called
+    const awardsCardList = document.querySelectorAll(".awards-rewamp .teaser");
+    
+    loadMoreLessBtn?.classList.add("hideLoadMoreBtn");
+
+    if(awardsCardList.length > 6){
+        loadMoreLessBtn?.classList.remove("hideLoadMoreBtn");
+        for(let i = 6;i<awardsCardList.length;i++){
+            awardsCardList[i].style.display = "none";
+        }
+    }
+}
+
+loadMoreLess();
+
+//on click of the load more and load less btn fucntionality
+document.querySelector(".awards-rewamp .button.load-more-btn")?.addEventListener("click",(e)=>{
+    // Query elements dynamically when button is clicked
+    const awardsCardList = document.querySelectorAll(".awards-rewamp .teaser");
+    const buttonText = e.target.textContent;
+    
+    if(buttonText === "Load More"){
+        for(let i = 6;i<awardsCardList.length;i++){
+            awardsCardList[i].style.display = "block";
+        }
+        if(buttonText) e.target.innerText = "Load Less";
+        e.currentTarget.classList.add("rotate");
+    } else {
+        for(let i = 6;i<awardsCardList.length;i++){
+            awardsCardList[i].style.display = "none";
+        }
+        if(buttonText) e.target.innerText = "Load More";
+        e.currentTarget.classList.remove("rotate");
+    }
 });
