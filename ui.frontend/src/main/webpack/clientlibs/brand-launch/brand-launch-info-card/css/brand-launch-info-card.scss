@@ -21,7 +21,7 @@
             gap: 0px;
         }
         &-text{
-            color: #19417A;
+            color: $Aubergine;
             font-family: $gotham-pro;
             font-size: rem(40px);
             font-weight: map-get($font-weights, medium );

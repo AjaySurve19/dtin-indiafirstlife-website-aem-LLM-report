@@ -198,6 +198,7 @@ const cliArray = [
   { name: 'taregetinvestigationpopup', module: 'customerService' },
   { name: 'equityPopup', module: 'customerService'},
   { name: 'pwapopup', module: 'customerService'},
+  { name: 'popupbanner', module: 'customerService'},
 
   { name: 'hindicommon', module: 'hindi' },
   { name: 'gujraticommon', module: 'gujrati' },

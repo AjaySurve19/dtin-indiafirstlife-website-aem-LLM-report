@@ -1,11 +1,11 @@
 <div class="campaign-header-wrapper">
-    <div class="header-inner-container box-container">
+    <div class="header-inner-container box-container${properties.brandLaunch ? ' brand-launch-header' : '' }">
         <div class="header-logo" data-sly-test="${properties.logoDesktopCampaign}">
             <a href="${properties.logolinkCampaign}" class="logo-href">
                 <img src="${properties.logoDesktopCampaign}" class="logo-image" width="366" height="47" alt="IFL Logo">
             </a>
         </div>
-        <div class="menu_sec">
+        <div data-sly-test="${!properties.brandLaunch}" class="menu_sec">
             <div class="buttons white-btn ${properties.buttonBorder ? 'without-border' : ''}">
                 <a href="${properties.prodcutButtonLink}" class="logo-href" data-sly-test="${properties.prodcutButtonLink}">
                     <img src="${properties.productLogo}" alt="" class="button-img" data-sly-test="${properties.productLogo}">
@@ -45,6 +45,19 @@
                     <img src="${properties.helpLogo}" alt="" class="button-img" data-sly-test="${properties.helpLogo}">
                     <span data-sly-test="${properties.HelpButtonText}" class="${properties.showIconInMobile ? 'mobile-dsp-none' : ''}">${properties.HelpButtonText}</span>
                 </a>
+            </div>
+        </div>
+        <div class="brand-dropdown-wrap" data-sly-test="${properties.brandLaunch}">
+            <div class="brand-dropdown">
+                <p class="brand-text">${properties.brandLaunch}</p>
+                <img data-sly-test="${properties.brandMobImage}" src="${properties.brandMobImage}" alt="${properties.brandMobImageAlt}" class="brandMobImage">
+                <sly data-sly-list.brandLaunch="${resource.children}">
+                    <sly data-sly-test="${brandLaunch.name=='brandDrop'}">
+                        <div data-sly-list.brand="${brandLaunch.children}" class="brand-dropdown-content dsp-none">
+                            <a href="${brand.BrandDropLink}" target="${brand.brandDropTarget ? '_blank' : ''}">${brand.brandDropName}</a>
+                        </div>
+                    </sly>
+                </sly>
             </div>
         </div>
     </div>

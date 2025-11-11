@@ -66,43 +66,7 @@
             </div>
             <span class="error2-txt apierror"></span>
         </div>
-
-
     </div>
-    <!-- Gft city otp start 11-06-2025 -->
-    <div class="veryfyotp" id="${properties.giftcity == 'true' ? 'giftverifyotp' : ''}" style="display: none;"> 
-        <div class="loginformcomponent__headingsection">
-            <h1 class="loginformcomponent__loginformheading">${properties.otpTitle} </h1>
-            <h2 class="loginformcomponent__loginformsubheading" data-otptextauthmob="mobile number" data-otptextauthemail=" email id" data-otptextauthandtext="and">${properties.otpDesc} <span class="email-mobile-txt">email id</span> <span class="ifl-cp-user-mob">XXXXXXXXXXXXX@gmail.com</span></span></h2>
-        </div>
-
-        <div class="loginformcomponent__enterotp">
-            <span class="loginformcomponent__enterotpsubheading">${properties.otpInputLabel}</span>
-              
-            <form action="" class="loginformcomponent__inputcomponent" id="login-otp-inputs">
-                <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
-                <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
-                <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
-                <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
-                <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
-                <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
-            </form>
-            <span class="error-txt"></span>
-        </div> 
-
-        <div class="loginformcomponent__otpexpired">
-            <p class="loginformcomponent__otpexpiredheading"><span>${properties.otpTimerText} </span><span class="expired">60</span></p>
-        </div>
-        <div class="error-pop-mobn dsp-none">Did not receive OTP? 
-            <a class="resend-otp" href="#">Resend</a>
-        </div>
-
-        <div class="loginformcomponent__getotpbutton">
-            <button class="loginformcomponent__getotpbun login-otp-verify-btn_analytics" id="validate-otp">${properties.otpBtn}</button>
-        </div>  
-    </div>
-    <!-- Gft city otp end 11-06-2025 -->
-
 </div>
 
 <div class="surrender-otp-popup" id="popup">
@@ -129,7 +93,7 @@
                 </div>
                 <span class="error-txt error-pop api-error"></span>
                 <p class="otp-timer"><span>OTP will expire in </span><span class="expired">60</span> seconds</p>
-                <div class="error-pop-mobn dsp-none">Did not receive OTP? <a class="resend-otp" href="#">Resend</a>
+                <div class="error-pop-mobn resendotp-wrap dsp-none">Did not receive OTP? <a class="resend-otp" href="#">Resend</a>
                 </div>
             </div>
             <div class="otp-btn">
@@ -143,3 +107,37 @@
         </div>
     </div>
 </div>
+
+<!-- Gft city otp start 11-06-2025 -->
+<div class="veryfyotp" id="${properties.giftcity == 'true' ? 'giftverifyotp' : ''}" style="display: none;"> 
+    <div class="loginformcomponent__headingsection">
+        <h1 class="loginformcomponent__loginformheading">${properties.otpTitle} </h1>
+        <h2 class="loginformcomponent__loginformsubheading" data-otptextauthmob="mobile number" data-otptextauthemail=" email id" data-otptextauthandtext="and">${properties.otpDesc} <span class="email-mobile-txt">email id</span> <span class="ifl-cp-user-mob">XXXXXXXXXXXXX@gmail.com</span></span></h2>
+    </div>
+
+    <div class="loginformcomponent__enterotp">
+        <span class="loginformcomponent__enterotpsubheading">${properties.otpInputLabel}</span>
+            
+        <form action="" class="loginformcomponent__inputcomponent" id="login-otp-inputs">
+            <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
+            <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
+            <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
+            <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
+            <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
+            <input class="otp onlynumberinput" type="text" maxlength="1" data-validation="notEmpty">
+        </form>
+        <span class="error-txt"></span>
+    </div> 
+
+    <div class="loginformcomponent__otpexpired">
+        <p class="loginformcomponent__otpexpiredheading"><span>${properties.otpTimerText} </span><span class="expired">60</span></p>
+    </div>
+    <div class="error-pop-mobn dsp-none">Did not receive OTP? 
+        <a class="resend-otp" href="#">Resend</a>
+    </div>
+
+    <div class="loginformcomponent__getotpbutton">
+        <button class="loginformcomponent__getotpbun login-otp-verify-btn_analytics" id="validate-otp">${properties.otpBtn}</button>
+    </div>  
+</div>
+<!-- Gft city otp end 11-06-2025 -->
