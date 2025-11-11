@@ -8,7 +8,7 @@ try {
     if (viewAllCta) {
         viewAllCta.addEventListener('click', function (event) {
             var ctaText = event.target.textContent.trim();
-            if(!ctaText == "" || event.target.previousElementSibling){
+            if(ctaText == "" && event.target.previousElementSibling){
                 ctaText = event.target.previousElementSibling.textContent.trim();
             }
             else { 

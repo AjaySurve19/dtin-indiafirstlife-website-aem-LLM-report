@@ -1,6 +1,6 @@
 import { callTokenizationCreateCaseApi } from "./api";
 import { isFormValid } from "../../../navigationifl/header/js/validation";
-import { bookCallButtonHeader, getCallBackButtonsHeader } from "../js/analytics";
+import { bookCallButtonHeader, getCallBackButtonsHeader, otherCtaAnalytics } from "../js/analytics";
 import { resetDatepicker, formatDate } from "../../../customer-service/ask-expert/js//ask-expert"
 
 
@@ -325,6 +325,7 @@ function timesslotbtnevent() {
                     $(document.querySelector('#authoriseId').closest('.checkbox-wrapper').querySelector('.error-checkbox')).css('display','none');
                     $('.main-form-screen-one').css('display', 'none');
                     $('.pick-slot-screen-two').css('display', 'block');
+                    otherCtaAnalytics(e);
                 }
                 else{
                     $(document.querySelector('#authoriseId').closest('.checkbox-wrapper').querySelector('.error-checkbox')).css('display','block');
@@ -344,6 +345,7 @@ function backBtnClickEvent(){
             e.preventDefault()
             $('.main-form-screen-one').css('display', 'block');
             $('.pick-slot-screen-two').css('display', 'none');
+            otherCtaAnalytics(e);
         });
     }
 }
