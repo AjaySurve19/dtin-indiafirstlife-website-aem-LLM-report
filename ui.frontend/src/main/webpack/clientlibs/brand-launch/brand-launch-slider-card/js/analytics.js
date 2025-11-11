@@ -9,8 +9,9 @@ try{
                 var ctaText = e.currentTarget?.innerText.trim();
                 var ctaTitle = e.currentTarget.closest('.bl-sc-cards').querySelector('.bl-sc-cards-title')?.innerText.trim();
                 var componentName = e.currentTarget.closest('.bl-sc').querySelector('.bl-sc-title')?.innerText.trim() ? e.currentTarget.closest('.bl-sc').querySelector('.bl-sc-title')?.innerText.trim() : 'brand-launch';
+                var applicationId='';
                 var productId='';
-                ctaInteraction(ctaText,ctaTitle,componentName,productId);
+                ctaInteraction(ctaText,ctaTitle,componentName,applicationId,productId);
             });
         });
     }
