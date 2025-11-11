@@ -122,6 +122,7 @@ const commonComponents = {
   iflnewsletterform: SOURCE_ROOT + '/clientlibs/ifl-newsletter-form/main.ts',
   equityPopup: SOURCE_ROOT + '/clientlibs/customer-service/equity-popup/main.ts',
   pwapopup:  SOURCE_ROOT +  '/clientlibs/customer-service/pwa-popup/main.ts',
+  popupbanner:  SOURCE_ROOT +  '/clientlibs/customer-service/popup-banner/main.ts',
 }
 
 const learnOverviewComponents = {
