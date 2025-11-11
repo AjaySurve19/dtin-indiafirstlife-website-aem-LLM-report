@@ -208,22 +208,37 @@ if ($('.awards-rewamp').length) {
 }
 
 //on click of the load more and load less btn fucntionality
-document.querySelector(".awards-rewamp .button.load-more-btn")?.addEventListener("click",(e)=>{
-    // Query elements dynamically when button is clicked
-    const awardsCardList = document.querySelectorAll(".awards-rewamp .teaser");
-    const buttonText = e.target.textContent;
+document.querySelector(".awards-rewamp .button.load-more-btn")?.addEventListener("click", (e) => {
+    // The container div that wraps the button
+    const container = e.currentTarget;
     
-    if(buttonText === "Load More"){
-        for(let i = 6;i<awardsCardList.length;i++){
+    // Always find the span text element *inside this container only*
+    const textElement = container.querySelector(".cmp-button__text");
+    if (!textElement) return; // safety check
+
+    // Get all teaser cards dynamically
+    const awardsCardList = document.querySelectorAll(".awards-rewamp .teaser");
+    const currentText = textElement.textContent.trim();
+
+    if (currentText === "Load More") {
+        // Show hidden cards
+        for (let i = 6; i < awardsCardList.length; i++) {
             awardsCardList[i].style.display = "block";
         }
-        if(buttonText) e.target.innerText = "Load Less";
-        e.currentTarget.classList.add("rotate");
+        // Change text only inside the span
+        textElement.textContent = "Load Less";
+
+        // Add rotate animation class
+        container.classList.add("rotate");
     } else {
-        for(let i = 6;i<awardsCardList.length;i++){
+        // Hide extra cards
+        for (let i = 6; i < awardsCardList.length; i++) {
             awardsCardList[i].style.display = "none";
         }
-        if(buttonText) e.target.innerText = "Load More";
-        e.currentTarget.classList.remove("rotate");
+        // Change text back only inside the span
+        textElement.textContent = "Load More";
+
+        // Remove rotate class
+        container.classList.remove("rotate");
     }
 });
