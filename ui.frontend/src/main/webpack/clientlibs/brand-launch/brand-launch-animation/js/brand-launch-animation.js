@@ -1,492 +1,302 @@
 $(document).ready(function () {
-    let text1Shown = false;
-    let text2Shown = false;
-    let text1FadingOut = false;
-    let featherTriggered = false;
-    let featherAnimationComplete = false;
-    let allAnimationsComplete = false;
-    let sectionInView = false;
-    let sectionEntered = false;
-    let isScrollingLocked = false;
-    let scrollLockPosition = 0;
-    const transitionDuration = 200;
-    const featherAnimationDuration = 4000; // 4 seconds for feather drop
-    const pillsFadeOutDuration = 3000; // 3 seconds for all pills to fade
-    const unlockDelay = 4000; // Unlock after 3 seconds instead of waiting for full animation
-
-    // Intersection Observer to detect when section is in view
-    const observerOptions = {
-        root: null,
-        rootMargin: '-20% 0px -20% 0px',
-        threshold: [0, 0.2, 0.5, 0.8, 1.0]
-    };
-
-    const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            const $section = $('.section[data-section-name="section-1"]');
-
-            if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
-                sectionInView = true;
-
-                // Only trigger once when first entering
-                if (!sectionEntered) {
-                    sectionEntered = true;
-
-                    // Lock the section when user enters (with slight delay to prevent flicker)
-                    setTimeout(() => {
-                        $section.addClass('locked').removeClass('unlocked');
-                    }, 50);
-
-                    // Start pill animations when user enters the section
-                    setTimeout(() => {
-                        $('.pill').addClass('start-animation');
-                    }, 150);
-
-                    // Show first text after a small delay
-                    setTimeout(() => {
-                        if (!text1Shown) {
-                            $('.text-1').addClass('active');
-                            text1Shown = true;
-                        }
-                    }, 350);
-                } else if (allAnimationsComplete && entry.isIntersecting) {
-                    // If user scrolls back up after completing animations
-                    // Reset all states and re-trigger animations
-                    allAnimationsComplete = false;
-                    featherAnimationComplete = false;
-                    featherTriggered = false;
-                    text1Shown = false;
-                    text2Shown = false;
-                    text1FadingOut = false;
-                    isScrollingLocked = false;
-                    
-                    // Re-lock the section for reverse scrolling
-                    $section.addClass('locked').removeClass('unlocked');
-                    
-                    // Reset all elements
-                    $('.text-1, .text-2').removeClass('active');
-                    $('.pill').removeClass('fade-out start-animation');
-                    $('.feather-element').removeClass('falling');
-                    
-                    // Restart animations
-                    setTimeout(() => {
-                        $('.pill').addClass('start-animation');
-                    }, 150);
-                    
-                    setTimeout(() => {
-                        $('.text-1').addClass('active');
-                        text1Shown = true;
-                    }, 350);
-                }
-
-                // Start tracking animations when section comes into view
-                setTimeout(() => {
-                    updateTextAnimation();
-                }, 50);
-            } else {
-                sectionInView = false;
-            }
-        });
-    }, observerOptions);
-
-    // Observe the section
-    const section = document.querySelector('.section[data-section-name="section-1"]');
-    if (section) {
-        sectionObserver.observe(section);
+   gsap.registerPlugin(ScrollTrigger);
+  // Prevent multiple initializations
+  let animationInitialized = false;
+  function initAnimation() {
+    if (animationInitialized) {
+      console.log('Animation already initialized, skipping...');
+      return;
     }
-
-    function updateTextAnimation() {
-        const $section = $('.section[data-section-name="section-1"]');
-
-        // Only run animations if section has been entered
-        if (!sectionEntered || !$section.length) {
-            return;
-        }
-
-        const scrollTop = $(window).scrollTop();
-        const sectionTop = $section.offset().top;
-        const sectionHeight = $section.outerHeight();
-        const windowHeight = $(window).height();
-
-        const scrollableHeight = sectionHeight - windowHeight;
-        let scrollProgress = 0;
-
-        if (scrollableHeight > 0) {
-            const scrolledPast = scrollTop - sectionTop;
-            scrollProgress = scrolledPast / scrollableHeight;
-        }
-
-        const clampedProgress = Math.max(0, Math.min(1, scrollProgress));
-
-        const transitionPoint = 0.35;
-        const featherTriggerPoint = 0.55;
-        const featherResetPoint = 0.50;
-
-        if (clampedProgress < transitionPoint) {
-            if (text2Shown) {
-                $('.text-2').removeClass('active');
-                text2Shown = false;
-                text1FadingOut = false;
-            }
-            if (!text1Shown && !text1FadingOut) {
-                $('.text-1').addClass('active');
-                text1Shown = true;
-            }
-        }
-        else if (clampedProgress >= transitionPoint) {
-            if (text1Shown && !text1FadingOut) {
-                $('.text-1').removeClass('active');
-                text1Shown = false;
-                text1FadingOut = true;
-
-                setTimeout(() => {
-                    if (!text2Shown) {
-                        $('.text-2').addClass('active');
-                        text2Shown = true;
-                    }
-                    text1FadingOut = false;
-                }, transitionDuration);
-            } else if (!text1FadingOut && !text2Shown) {
-                $('.text-2').addClass('active');
-                text2Shown = true;
-            }
-        }
-
-        // Reset pills and feather when scrolling back up
-        if (clampedProgress < featherResetPoint && featherTriggered) {
-            resetFeatherAnimation();
-            featherTriggered = false;
-            featherAnimationComplete = false;
-            allAnimationsComplete = false;
-            isScrollingLocked = false;
-
-            // Lock section again when user scrolls back up
-            $section.addClass('locked').removeClass('unlocked');
-
-            // Reset text states when scrolling back
-            if (clampedProgress < transitionPoint) {
-                $('.text-2').removeClass('active');
-                text2Shown = false;
-                text1FadingOut = false;
-                setTimeout(() => {
-                    $('.text-1').addClass('active');
-                    text1Shown = true;
-                }, 100);
-            }
-
-            console.log('Animation reset - section locked again');
-            
-            // Wait for animations to complete again before unlocking
-            // This allows the section to remain sticky during reverse scroll
-        }
-
-        // If scrolling back to the beginning, keep section locked
-        if (clampedProgress < 0.1 && !allAnimationsComplete) {
-            $section.addClass('locked').removeClass('unlocked');
-        }
-
-        // Trigger feather animation after 2nd scroll (at 55% progress)
-        if (clampedProgress >= featherTriggerPoint && !featherTriggered) {
-            featherTriggered = true;
-            startFeatherAnimation();
-
-            // Unlock section after feather animation completes (4 seconds)
-            setTimeout(() => {
-                featherAnimationComplete = true;
-                allAnimationsComplete = true;
-                isScrollingLocked = false;
-
-                // Smoothly unlock the section
-                const $section = $('.section[data-section-name="section-1"]');
-                const currentScrollTop = $(window).scrollTop();
-                
-                // Remove locked class
-                $section.removeClass('locked');
-                
-                // Maintain scroll position to prevent jump
-                requestAnimationFrame(() => {
-                    window.scrollTo(0, currentScrollTop);
-                    
-                    // Force a smooth transition
-                    setTimeout(() => {
-                        $section.css('transition', 'min-height 0.3s ease-out');
-                        
-                        // MOBILE ONLY: Scroll to center the second animation section
-                        if (window.innerWidth <= 768) {
-                            setTimeout(() => {
-                                const $animationSection = $('.animation-section');
-                                if ($animationSection.length) {
-                                    const sectionTop = $animationSection.offset().top;
-                                    const sectionHeight = $animationSection.outerHeight();
-                                    const windowHeight = $(window).height();
-                                    
-                                    // Calculate position to center the section
-                                    const scrollToPosition = sectionTop - (windowHeight / 2) + (sectionHeight / 2);
-                                    
-                                    // Smooth scroll to center
-                                    $('html, body').animate({
-                                        scrollTop: scrollToPosition
-                                    }, 800, 'swing');
-                                }
-                            }, 800); // Increased delay to prevent glitch (was 300ms)
-                        }
-                    }, 50);
-                });
-
-                console.log('All animations complete - section unlocked, scroll enabled');
-            }, unlockDelay); // Unlock after 3 seconds for better UX
-        }
-    }
-
-    // NEW FUNCTION: Add this after updateTextAnimation() function
-    // function unlockSectionSmoothly($section) {
-    //     // Save current scroll position
-    //     const currentScrollTop = $(window).scrollTop();
-        
-    //     // Remove locked class and add unlocked class
-    //     $section.removeClass('locked').addClass('unlocked');
-        
-    //     // Force browser to maintain scroll position after height change
-    //     requestAnimationFrame(() => {
-    //         window.scrollTo(0, currentScrollTop);
-    //     });
-        
-    //     console.log('Section unlocked at scroll position:', currentScrollTop);
-    // }
-
-
-    function startFeatherAnimation() {
-        const feather = $('.feather-element');
-        const pills = $('.pill');
-        const pillCount = pills.length;
-
-        feather.addClass('falling');
-        const initialDelay = 200;
-
-        // Calculate timing: 4s total animation / 12 pills = 333.33ms per pill
-        const delayPerPill = 200;
-
-        pills.each(function (index) {
-            const pill = $(this);
-            setTimeout(() => {
-                pill.addClass('fade-out');
-            }, initialDelay + (index * delayPerPill));
-        });
-    }
-
-    function resetFeatherAnimation() {
-        const feather = $('.feather-element');
-        const pills = $('.pill');
-
-        // Remove feather animation
-        feather.removeClass('falling');
-
-        // Reset feather position by forcing reflow
-        feather.css('animation', 'none');
-        setTimeout(() => {
-            feather.css('animation', '');
-        }, 10);
-
-        // Show pills again with animation
-        pills.each(function (index) {
-            const pill = $(this);
-            pill.removeClass('fade-out');
-
-            // Re-trigger the fall animation by removing and re-adding the class
-            pill.removeClass('start-animation');
-            // Force reflow to restart animation
-            void pill[0].offsetWidth;
-        });
-
-        // Restart pill animations after a brief delay
-        setTimeout(() => {
-            pills.each(function (index) {
-                const pill = $(this);
-                setTimeout(() => {
-                    pill.addClass('start-animation');
-                }, index * 20);
-            });
-        }, 100);
-    }
-
-    // Function to lock scroll at section boundary
-    function lockScrollAtSection() {
-        const $section = $('.section[data-section-name="section-1"]');
-        if ($section.length && !allAnimationsComplete) {
-            const sectionTop = $section.offset().top;
-            const sectionBottom = sectionTop + $section.outerHeight();
-            const windowHeight = $(window).height();
-            const currentScroll = $(window).scrollTop();
-            
-            // Lock position at the bottom of the section
-            scrollLockPosition = sectionBottom - windowHeight;
-            
-            // If user tries to scroll past the section, prevent it
-            if (currentScroll > scrollLockPosition && !allAnimationsComplete) {
-                window.scrollTo(0, scrollLockPosition);
-                isScrollingLocked = true;
-            }
-        }
-    }
-
-    // Don't show text-1 initially - wait for intersection observer
-    // $('.text-1').addClass('active');
-    // text1Shown = true;
-
-    let ticking = false;
-    let touchStartY = 0;
-
-    function onScroll(e) {
-        // Allow scrolling and animations when scrolling back up
-        if (allAnimationsComplete && !sectionInView) {
-            return;
-        }
-
-        // Prevent scrolling past section until animations complete
-        if (sectionEntered && !allAnimationsComplete) {
-            const $section = $('.section[data-section-name="section-1"]');
-            if ($section.length) {
-                const sectionBottom = $section.offset().top + $section.outerHeight();
-                const windowHeight = $(window).height();
-                const currentScroll = $(window).scrollTop();
-                const maxScroll = sectionBottom - windowHeight;
-                
-                // Lock scroll if user tries to scroll past the section
-                if (currentScroll > maxScroll) {
-                    window.scrollTo(0, maxScroll);
-                    return;
-                }
-            }
-        }
-
-        if (!ticking) {
-            window.requestAnimationFrame(function () {
-                // Update animations whether scrolling up or down
-                if (sectionEntered) {
-                    updateTextAnimation();
-                }
-                ticking = false;
-            });
-            ticking = true;
-        }
-    }
-
-    // Enhanced mobile touch handling
-    function handleTouchStart(e) {
-        touchStartY = e.touches[0].clientY;
-    }
-
-    function handleTouchMove(e) {
-        // Prevent scrolling past section on mobile
-        if (sectionEntered && !allAnimationsComplete) {
-            const $section = $('.section[data-section-name="section-1"]');
-            if ($section.length) {
-                const sectionBottom = $section.offset().top + $section.outerHeight();
-                const windowHeight = $(window).height();
-                const currentScroll = $(window).scrollTop();
-                const maxScroll = sectionBottom - windowHeight;
-                
-                if (currentScroll >= maxScroll - 10) {
-                    // At the boundary, prevent further scroll down
-                    const touchY = e.touches[0].clientY;
-                    if (touchY < touchStartY) { // Scrolling down
-                        e.preventDefault();
-                        return false;
-                    }
-                }
-            }
-        }
-        // Always trigger scroll update for smooth animations
-        onScroll();
-    }
-
-    function handleTouchEnd(e) {
-        // Always trigger scroll update
-        setTimeout(onScroll, 50);
-    }
-
-    // Wheel event handler with scroll prevention
-    function handleWheel(e) {
-        if (sectionEntered && !allAnimationsComplete) {
-            const $section = $('.section[data-section-name="section-1"]');
-            if ($section.length) {
-                const sectionBottom = $section.offset().top + $section.outerHeight();
-                const windowHeight = $(window).height();
-                const currentScroll = $(window).scrollTop();
-                const maxScroll = sectionBottom - windowHeight;
-                
-                // If trying to scroll down past the section, prevent it
-                if (currentScroll >= maxScroll - 10 && e.deltaY > 0) {
-                    e.preventDefault();
-                    window.scrollTo(0, maxScroll);
-                    return false;
-                }
-            }
-        }
-        // Always trigger scroll update for smooth animations
-        onScroll(e);
-    }
-
-    // Desktop scroll events
-    $(window).on('scroll', onScroll);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('wheel', handleWheel, { passive: false });
-
-    // Mobile touch events
-    document.addEventListener('touchstart', handleTouchStart, { passive: true });
-    document.addEventListener('touchmove', handleTouchMove, { passive: false });
-    document.addEventListener('touchend', handleTouchEnd, { passive: true });
-
-    // iOS specific fixes
-    // document.body.addEventListener('touchmove', function (e) {
-    //     // Allow scrolling
-    // }, { passive: true });
-
-    setTimeout(() => {
-        updateTextAnimation();
-    }, 100);
-
-    $(window).on('resize', function () {
-        setTimeout(updateTextAnimation, 100);
-    });
-
-    newFeatherAnimation();
     
-    function newFeatherAnimation() {
-        const elementsToObserve = document.querySelectorAll('.animate-on-scroll');
-        let hasTriggered = false; // Track if animation has been triggered
-
-        const options = {
-            root: null,
-            rootMargin: '0px',
-            threshold: [0, 0.1, 0.3, 0.4, 0.5, 0.6, 1.0] // CHANGED: Added 0.5 and more thresholds
-        };
-
-        const observerCallback = (entries, observer) => {
-            entries.forEach(entry => {
-                const ratio = entry.intersectionRatio;
-                
-                // Trigger animation when scrolling down and reaching 50% visibility
-                if (entry.isIntersecting && ratio >= 0.5 && !hasTriggered) {
-                    entry.target.classList.add('is-visible');
-                    hasTriggered = true;
-                    console.log('Animation triggered - ratio:', ratio);
-                }
-
-                // Reset animation when scrolling up and element goes below 30% visibility
-                if (ratio < 0.3 && hasTriggered) {
-                    // Remove the class to reset animation
-                    entry.target.classList.remove('is-visible');
-                    hasTriggered = false;
-                    console.log('Animation reset - ratio:', ratio);
-                }
-            });
-        };
-
-        const newSectionObserver = new IntersectionObserver(observerCallback, options);
-
-        elementsToObserve.forEach(element => {
-            newSectionObserver.observe(element);
-        });
+    // Kill any existing ScrollTriggers to prevent duplicates
+    ScrollTrigger.getAll().forEach(trigger => {
+      console.log('Killing existing trigger:', trigger);
+      trigger.kill();
+    });
+    
+    animationInitialized = true;
+    const section = document.querySelector('.section[data-section-name="section-1"]');
+    const text1 = document.querySelector('.text-container.text-1');
+    const text2 = document.querySelector('.text-container.text-2');
+    const pills = gsap.utils.toArray('.pill');
+    const pillContainer = document.querySelector('.pill-container');
+    const feather = document.querySelector('.feather-element');
+    if (!section || !text1 || !text2 || !pillContainer || !feather || pills.length === 0) {
+      console.error('Required elements not found');
+      return;
     }
+    console.log('Initializing animation with:', {
+      pills: pills.length,
+      text1: !!text1,
+      text2: !!text2,
+      pillContainer: !!pillContainer,
+      feather: !!feather
+    });
+    // Set initial states - first text starts from bottom (invisible)
+    gsap.set(text1, { 
+      opacity: 0, 
+      visibility: "hidden", 
+      y: 150, // Start from below
+      immediateRender: true
+    });
+    gsap.set(text2, { 
+      opacity: 0, 
+      visibility: "hidden", 
+      y: 350,
+      immediateRender: true
+    });
+    gsap.set(pills, { 
+      y: -400, // Start from higher position (section start)
+      opacity: 0,
+      immediateRender: true
+    });
+    gsap.set(pillContainer, { 
+      y: 0,
+      immediateRender: true
+    });
+    // Feather starts above the container, centered
+    gsap.set(feather, { 
+      opacity: 0, 
+      y: -191, 
+      xPercent: -50, 
+      rotation: 0, 
+      transformOrigin: "center center",
+      immediateRender: true
+    });
+    // Create master timeline with scrub
+    // Reduce scroll distance to avoid excessive scrolling
+    const scrollDistance = window.innerHeight * 2.5; // 2.5x viewport height
+    
+    const masterTL = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: "top top",
+        end: `+=${scrollDistance}`,
+        pin: true,
+        scrub: 1,
+        anticipatePin: 1,
+        markers: false, // Disable markers for cleaner view
+        invalidateOnRefresh: true,
+        fastScrollEnd: true,
+        preventOverlaps: true,
+      }
+    });
+    
+    console.log('ScrollTrigger created with end distance:', scrollDistance);
+    // Phase 1: First text animates in from bottom - 0.8 second
+    masterTL.to(text1, {
+      opacity: 1,
+      y: 0,
+      autoAlpha: 1, // autoAlpha handles both opacity and visibility smoothly
+      duration: 0.8,
+      ease: "power2.inOut" // Symmetrical easing for smooth reverse
+    });
+    // Hold first text for a moment - 0.5 second
+    masterTL.to({}, { duration: 0.5 });
+    // Phase 2: Text transition - ONLY text1 fades out and goes up
+    masterTL.to(text1, {
+      opacity: 0,
+      y: -150,
+      autoAlpha: 0, // autoAlpha handles both opacity and visibility smoothly
+      duration: 0.6,
+      ease: "power2.inOut" // Symmetrical easing for smooth reverse
+    });
+    // Fade in second text (happens after text1 fades)
+    masterTL.to(text2, {
+      opacity: 1,
+      y: 0,
+      autoAlpha: 1, // autoAlpha handles both opacity and visibility smoothly
+      duration: 0.6,
+      ease: "power2.inOut", // Symmetrical easing for smooth reverse
+    }, "-=0.2"); // Slight overlap
+    // Phase 3: Pills fall one by one from LAST to FIRST - 2.5 seconds
+    const reversedPills = [...pills].reverse(); // Reverse to start from last pill
+    reversedPills.forEach((pill, index) => {
+      masterTL.to(pill, {
+        y: 0,
+        opacity: 1,
+        duration: 0.3,
+        ease: "back.out(1.7)"
+      }, index === 0 ? "+=0.2" : "<0.15"); // First pill has delay, rest overlap
+    });
+    // Phase 4: Pill container falls - 1.5 seconds
+    // masterTL.to(pillContainer, {
+    //   y: 200,
+    //   duration: 1.5,
+    //   ease: "power2.inOut"
+    // }, "+=0.3");
+    // Phase 5: Feather animation with sequential pill fade out
+    // Calculate feather end position
+    const calculateFeatherEnd = () => {
+      let totalHeight = 0;
+      pills.forEach(pill => {
+        totalHeight += pill.offsetHeight + parseInt(getComputedStyle(pill).marginBottom || 0);
+      });
+      return totalHeight;
+    };
+    
+    // Feather appears
+    masterTL.to(feather, {
+      opacity: 1,
+      duration: 0.3,
+      ease: "power1.out"
+    }, "+=0.3");
+    // Calculate individual pill positions for precise fade timing
+    // Feather starts at y: -191, so we need to account for that
+    const featherStartY = -191;
+    let cumulativeHeight = 0;
+    const pillPositions = [];
+    
+    pills.forEach((pill, index) => {
+      const pillHeight = pill.offsetHeight + parseInt(getComputedStyle(pill).marginBottom || 0);
+      pillPositions.push(cumulativeHeight);
+      cumulativeHeight += pillHeight;
+    });
+    // Feather falls down - this is the main animation
+    const featherFallDuration = 3; // Total time for feather to fall
+    const featherEndY = calculateFeatherEnd();
+    const totalFeatherDistance = featherEndY - featherStartY; // Total distance feather travels
+    const featherFallLabel = "featherFall";
+    
+    // Start feather fall immediately and add label at the start
+    masterTL.addLabel(featherFallLabel);
+    
+    masterTL.to(feather, {
+      y: featherEndY,
+      rotation: 0,
+      xPercent: -50,
+      x: 0,
+      duration: featherFallDuration,
+      ease: "none" // Linear for consistent crossing speed
+    }, featherFallLabel);
+    // Pills fade out ONE BY ONE as feather crosses them IN PARALLEL with feather fall
+    // Each pill fades when feather reaches its position
+    pills.forEach((pill, index) => {
+      // Calculate when feather reaches this pill
+      // Pills are at position 0 to calculateFeatherEnd()
+      // Feather travels from -191 to calculateFeatherEnd()
+      // So pill at position X is reached when feather has traveled (X - featherStartY) distance
+      const pillAbsolutePosition = pillPositions[index]; // Position from top of pill container
+      const distanceToReachPill = pillAbsolutePosition - featherStartY;
+      const timeToReachPill = (distanceToReachPill / totalFeatherDistance) * featherFallDuration;
+      
+      // Make sure time is not negative
+      const fadeStartTime = Math.max(0, timeToReachPill);
+      
+      masterTL.to(pill, {
+        opacity: 0,
+        duration: 0.25,
+        ease: "power2.in"
+      }, featherFallLabel + "+=" + fadeStartTime);
+    });
+    // Add subtle rotation to feather during fall (runs in parallel)
+    masterTL.to(feather, {
+      rotation: -20,
+      x: 15,
+      duration: 1,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: 1
+    }, featherFallLabel);
+    // Feather fades out at the end
+    masterTL.to(feather, {
+      opacity: 0,
+      duration: 0.5,
+      ease: "power2.in"
+    }, "-=0.5");
+    console.log('Section 1 Timeline duration:', masterTL.duration());
+  }
+  function initSection2Animation() {
+    const section2 = document.querySelector('.section-2');
+    const featherNew = document.querySelector('.feather-new');
+    const animatedText = document.querySelector('.animated-text');
+    if (!section2 || !featherNew || !animatedText) {
+      console.error('Section 2 elements not found');
+      return;
+    }
+    console.log('Initializing Section 2 animation');
+    // Set initial states
+    gsap.set(animatedText, { 
+      opacity: 0, 
+      y: 100,
+      immediateRender: true
+    });
+    gsap.set(featherNew, { 
+      y: -250, // Match CSS starting position
+      xPercent: -50,
+      immediateRender: true
+    });
+    // Calculate section height for feather to fall to bottom
+    const sectionHeight = section2.offsetHeight;
+    const featherHeight = featherNew.offsetHeight || 200; // Get actual feather height
+    const featherStartY = -250; // Starting position from top
+    const featherEndY = sectionHeight + 300; // Go beyond section bottom for complete fall
+    
+    console.log('Section 2 - Section height:', sectionHeight, 'Feather will fall to:', featherEndY);
+    // Create timeline for section 2 with scrub
+    const section2TL = gsap.timeline({
+      scrollTrigger: {
+        trigger: section2,
+        start: "top top",
+        end: `+=${window.innerHeight * 2.5}`, // 2.5x viewport height
+        pin: true,
+        scrub: 1,
+        anticipatePin: 1,
+        markers: false,
+        invalidateOnRefresh: true,
+      }
+    });
+    // Phase 1: Text appears from bottom with fade-in
+    section2TL.to(animatedText, {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+      ease: "power2.out"
+    });
+    // Hold text for a moment
+    section2TL.to({}, { duration: 0.5 });
+    // Phase 2: Feather falls from top to bottom of section
+    section2TL.to(featherNew, {
+      y: featherEndY,
+      rotation: 360, // Complete rotation during fall
+      duration: 2.5,
+      ease: "none" // Linear for consistent speed
+    }, "-=0.3");
+    // Add subtle swing animation to feather during fall
+    section2TL.to(featherNew, {
+      x: 30,
+      duration: 0.6,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: 3
+    }, "<");
+    console.log('Section 2 Timeline duration:', section2TL.duration());
+  }
+  // Refresh ScrollTrigger on resize
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 250);
+  });
+  // Clear any residual ScrollTriggers on page load
+  window.addEventListener('load', () => {
+    ScrollTrigger.refresh();
+  });
+  // Initialize animations when DOM is ready - use a single method
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('DOMContentLoaded - initializing animations');
+      initAnimation();
+      initSection2Animation();
+    });
+  } else {
+    // DOM is already loaded
+    console.log('DOM already loaded - initializing animations');
+    setTimeout(() => {
+      initAnimation();
+      initSection2Animation();
+    }, 100); // Small delay to ensure everything is ready
+  }
 });

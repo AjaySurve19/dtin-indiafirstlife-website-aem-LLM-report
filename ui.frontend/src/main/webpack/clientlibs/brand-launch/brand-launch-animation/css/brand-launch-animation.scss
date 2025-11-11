@@ -3,14 +3,13 @@
 @import './../../../common/common-style/css/color';
 
 
-html, body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-//   overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-}
+// html, body {
+//   margin: 0;
+//   padding: 0;
+//   height: 100%;
+//   -webkit-overflow-scrolling: touch;
+//   touch-action: pan-y;
+// }
 .main-cont {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -32,28 +31,13 @@ html, body {
   height: 100%;
   /* background-color: #EAF3FF; */
 }
-
 .section {
   position: relative;
   min-height: 100vh;
   background-color: #EAF3FF;
   -webkit-overflow-scrolling: touch;
-  transition: min-height 0.3s ease-out;
-  overflow: visible;
 }
-
-.section.locked {
-  min-height: 200vh;
-  /* Increased height to allow internal scrolling while preventing scroll past */
-}
-
-// .section.unlocked {
-//   min-height: 100vh;
-// }
-
 .section-inner {
-  position: sticky;
-  top: 0;
   height: 100vh;
   display: flex;
   align-items: center;
@@ -71,43 +55,26 @@ html, body {
   position: absolute;
   top: 0;
   left: 0;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.8s ease;
 }
-.text-container.text-1 {
-  transform: translateY(-150px);
-  opacity: 0;
-  visibility: hidden;
-}
-.text-container.text-1.active {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-.text-container.text-2 {
-  transform: translateY(350px);
-  opacity: 0;
-  visibility: hidden;
-}
-.text-container.text-2.active {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
+/* GSAP will control text-container visibility */
 .text-container h2 {
   font-size: 40px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.2;
   color: #19417A;
   max-width: 480px;
   margin: 0;
+  font-family: "Gotham Pro", sans-serif;
 }
 .text-container span {
   color: #f58220;
   font-weight: 500;
 }
 .text-container .org-title {
+  color: #f58220;
+  font-weight: 500;
+}
+.org-title {
   color: #f58220;
   font-weight: 500;
 }
@@ -119,8 +86,7 @@ html, body {
   -webkit-box-direction: normal;
       -ms-flex-direction: column;
           flex-direction: column;
-  position: sticky;
-  top: 50%;
+  position: relative;
   margin-right: 80px;
   -webkit-box-align: center;
       -ms-flex-align: center;
@@ -128,6 +94,7 @@ html, body {
   height: fit-content;
   z-index: 10;
   justify-content: flex-end;
+  margin-top: 80px;
 }
 .pill {
   background: white;
@@ -137,52 +104,11 @@ html, body {
   font-size: 18px;
   font-family: "Gotham Pro", sans-serif;
   font-weight: 400;
-  -webkit-transform: translateY(-200px);
-          transform: translateY(-200px);
-  opacity: 0;
+  /* GSAP will control opacity and transform */
   width: -webkit-max-content;
   width: -moz-max-content;
   width: max-content;
-  transition: opacity 1s ease;
 }
-
-.pill.start-animation {
-  -webkit-animation: fall 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards 0.30ms;
-          animation: fall 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards 0.30ms;
-}
-
-.pill.fade-out {
-  opacity: 0 !important;
-  pointer-events: none;
-  /* transition: opacity 1.5s ease !important; */
-transition: opacity 3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-
-@-webkit-keyframes fall {
-  0% {
-    -webkit-transform: translateY(-200px);
-            transform: translateY(-200px);
-    opacity: 0;
-  }
-  100% {
-    -webkit-transform: translateY(0);
-            transform: translateY(0);
-    opacity: 1;
-  }
-}
-@keyframes fall {
-  0% {
-    -webkit-transform: translateY(-200px);
-            transform: translateY(-200px);
-    opacity: 0;
-  }
-  100% {
-    -webkit-transform: translateY(0);
-            transform: translateY(0);
-    opacity: 1;
-  }
-}
-
 .pill:nth-child(12) {
   -webkit-animation-delay: 0s;
           animation-delay: 0s;
@@ -253,71 +179,61 @@ transition: opacity 3s cubic-bezier(0.4, 0, 0.2, 1) !important;
   rotate: -5.07deg;
   margin-bottom: 5px;
 }
-
 /* Feather animation styles */
 .feather-element {
   position: absolute;
-  /* width: 134.1px; */
-  /* height: 233px; */
   top: -191px;
   left: 50%;
-  transform: translateX(-50%);
-  opacity: 0;
+  /* GSAP will control opacity and transform */
   z-index: 15;
   pointer-events: none;
-  /* rotate: 76.06deg; */
+  will-change: transform, opacity;
 }
-
-.feather-element.falling {
-  animation: featherDrop 4s ease-in-out forwards;
+/* Section 2 styles */
+.section-2 {
+  position: relative;
+  min-height: 100vh;
+  background-color: #EAF3FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
-
-@keyframes featherDrop {
-  0% {
-    top: -200px;
-    opacity: 0;
-    transform: translateX(-80%) rotate(0deg);
-  }
-  10% {
-    /* opacity: 1; */
-    /* top: -150px; */
-    opacity: 1;
-    transform: translateX(-80%) rotate(0deg);
-
-  }
-  25%, 30% {
-    transform: translateX(calc(-50% - 20px)) rotate(-30deg);
-  }
-  50% {
-    transform: translateX(calc(-50% + 20px)) rotate(30deg);
-  }
-  75% {
-    transform: translateX(calc(-50% - 10px)) rotate(-30deg);
-  }
-  90% {
-    opacity: 1;
-    transform: translateX(calc(-50% - 10px)) rotate(30deg);
-  }
-  95% {
-    opacity: 1;
-  }
-  100% {
-    top: 80%;
-    opacity: 0; // CHANGED: Set to 0 at the end
-    transform: translateX(-50%) rotate(-30deg);
-  }
+.feather-new {
+  position: absolute;
+  top: -300px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: auto;
+  /* max-width: 150px; */
+  z-index: -10; /* Make it visible above background but below text */
+  pointer-events: none;
+  will-change: transform;
+}
+.animated-text {
+  font-size: 48px;
+  font-weight: 500;
+  color: #19417A;
+  text-align: center;
+  max-width: 800px;
+  padding: 0 40px;
+  opacity: 0;
+  transform: translateY(100px);
+  font-family: "Gotham Pro", sans-serif;
+  width: 50%;
 }
 @media (max-width: 768px) {
+  .feather-new {
+    width: 80%;
+  }
+  .animated-text {
+    font-size: 28px;
+    width: 90%;
+  }
   .section{
     min-height: 100vh;
     touch-action: pan-y;
-    transition: min-height 0.3s ease-out;
-  }
-  .section.locked {
-    min-height: 250vh;
-  }
-  .section.unlocked {
-    min-height: 100vh;
   }
   .main-cont {
     flex-direction: column;
@@ -331,7 +247,8 @@ transition: opacity 3s cubic-bezier(0.4, 0, 0.2, 1) !important;
   }
   .pill-container{
     margin-right: unset ;
-    top: 23%;
+    margin-top: 10px;
+    top: 15%;
   }
   .text-container h2{
     font-size: 28px;
@@ -352,165 +269,5 @@ transition: opacity 3s cubic-bezier(0.4, 0, 0.2, 1) !important;
     font-size: 14px;
     line-height: 108%;
   }
-  
-  // Mobile-specific feather animation override
-  .feather-element.falling {
-    animation: featherDropMobile 4s ease-in-out forwards;
-  }
-  
-  @keyframes featherDropMobile {
-    0% {
-      top: -200px;
-      opacity: 0;
-      transform: translateX(-80%) rotate(0deg);
-    }
-    10% {
-      opacity: 1;
-      transform: translateX(-80%) rotate(0deg);
-    }
-    25%, 30% {
-      transform: translateX(calc(-50% - 20px)) rotate(-30deg);
-    }
-    50% {
-      transform: translateX(calc(-50% + 20px)) rotate(30deg);
-    }
-    75% {
-      transform: translateX(calc(-50% - 10px)) rotate(-30deg);
-    }
-    85% {
-      opacity: 1;
-      transform: translateX(calc(-50% - 10px)) rotate(30deg);
-    }
-    95% {
-      opacity: 0.5; // Start fading out
-    }
-    100% {
-      top: calc(100% + 50px);
-      opacity: 0; // Completely fade out
-      transform: translateX(-50%) rotate(-30deg);
-      visibility: hidden; // Ensure it's hidden
-    }
-  }
    
 }
-
-/* New Animation Section - Does not affect existing section-1 */
-.animation-section {
-    position: relative;
-    padding: 40px;
-    background-color: #EAF3FF;
-    text-align: center;
-    font-size: 2em;
-    min-height: 100vh;
-    overflow: hidden; // CHANGED: Keep feather inside section
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Feather Animation for new section */
-.feather-new {
-    position: absolute;
-    top: 0; // Start from top of section
-    left: 50%;
-    transform: translateX(-50%); // Centered horizontally
-    opacity: 0;
-    z-index: 1;
-    animation: none;
-    height: auto;
-}
-
-.animation-section.is-visible .feather-new {
-    animation: fallNew 3s ease-in forwards;
-}
-
-@keyframes fallNew {
-    0% { 
-        top: 0; // Start from top of section
-        opacity: 0; // CHANGED: Start invisible
-        transform: translateX(-50%) rotate(0deg);
-    }
-    5% {
-        opacity: 1; // Fade in quickly
-        transform: translateX(-50%) rotate(-5deg);
-    }
-    25% {
-        top: 25%;
-        transform: translateX(-50%) rotate(-15deg);
-    }
-    50% { 
-        top: 50%;
-        opacity: 1; 
-        transform: translateX(-50%) rotate(15deg); 
-    }
-    75% {
-        top: 75%;
-        transform: translateX(-50%) rotate(-10deg);
-    }
-    95% {
-        top: 95%; // CHANGED: Stay within section
-        opacity: 1;
-        transform: translateX(-50%) rotate(0deg);
-    }
-    100% { 
-        top: 100%; // CHANGED: End at bottom of section
-        opacity: 0; // CHANGED: Fade out at the end
-        transform: translateX(-50%) rotate(0deg); 
-    }
-}
-
-/* Text Animation */
-.animated-text {
-    transform: translateY(50px); 
-    opacity: 0;
-    transition: transform 0.8s ease-out, opacity 0.8s ease-out;
-    position: relative;
-    z-index: 2;
-    font-size: 40px;
-    font-weight: 500;
-    line-height: 1.2;
-    color: #19417A;
-    width: 50%;
-}
-
-.animation-section.is-visible .animated-text {
-    transition-delay: 0.5s; 
-    transform: translateY(0);
-    opacity: 1; 
-}
-
-/* ADDED: Reset animation when not visible */
-.animation-section:not(.is-visible) .feather-new {
-    animation: none;
-    opacity: 0;
-    top: 0; // Reset to start position (top of section)
-    transform: translateX(-50%);
-}
-
-.animation-section:not(.is-visible) .animated-text {
-    transform: translateY(50px);
-    opacity: 0;
-    transition-delay: 0s;
-}
-
-/* Mobile Responsive for new animation section */
-@media (max-width: 768px) {
-  .feather-new {
-    width: 80%;
-  }
-    .animation-section {
-        font-size: 1.5em;
-        padding: 20px;
-        min-height: 80vh;
-    }
-    
-    .animated-text {
-        font-size: 28px;
-        width: 90%;
-    }
-}
-
-
-
-
-
