@@ -216,6 +216,12 @@ const categoryPages = {
   termInsuranceForm: SOURCE_ROOT + '/clientlibs/categoryPages/term-insurance-form/main.ts',
 }
 
+const supportPages = {
+  supportPageCommon: SOURCE_ROOT + '/clientlibs/supportPages/supportPageCommon/main.ts',
+  tabsWithImg : SOURCE_ROOT + '/clientlibs/supportPages/tabsWithImg/main.ts',
+  protectTermInsu : SOURCE_ROOT + '/clientlibs/supportPages/protectTermInsu/main.ts',
+}
+
 const giftcity = {
   policyContainer : SOURCE_ROOT + '/clientlibs/giftcity/policy-container/main.ts',
 }
@@ -260,6 +266,7 @@ const templateEntries = {
   ...languages,
   ...esgPageComponents,
   ...categoryPages,
+  ...supportPages,
   ...giftcity,
   ...nomineeComponents,
   ...quizpopup,

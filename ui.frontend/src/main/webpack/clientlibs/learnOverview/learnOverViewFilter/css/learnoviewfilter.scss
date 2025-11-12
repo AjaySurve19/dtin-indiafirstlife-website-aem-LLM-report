@@ -207,13 +207,35 @@
   pointer-events: none;
 }
 
+.learn-overview-container{
+  background: #edf4fd;
+}
+
+.left-right-arrow{
+  .nav-left-arrow, .nav-right-arrow{
+    width: 24px;
+    height: 24px;
+    @include mobile{
+      display: none;
+    }
+  }
+  .nav-left-arrow{
+    padding-left: unset;
+    margin-left: 15px;
+    margin-top: 13px;
+  }
+  .nav-right-arrow{
+    padding-right: unset;
+    margin-right: 15px;
+    margin-top: 13px;
+  }
+}
 
 .category-page-filter{
   .learno-filter-main-container {
     margin-right: 20px;
     @include mobile{
       border-radius: 50px;
-      margin: 0 20px 0 20px;
     }
   }
 }

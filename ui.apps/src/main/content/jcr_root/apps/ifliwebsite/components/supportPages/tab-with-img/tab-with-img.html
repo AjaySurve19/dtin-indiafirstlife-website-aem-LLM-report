@@ -1,0 +1,39 @@
+<div class="term-tab-container">
+  <div class="term-tab-left">
+    <ul class="term-tab-list">
+      <sly data-sly-list="${resource.children}">
+        <sly data-sly-test="${item.name=='termDataMultifield'}">
+            <sly data-sly-list.inputItems="${item.children}">
+                <sly data-sly-test="${inputItems.tabTitle}">
+                    <li data-tab="tab-${inputItemsList.index}" class="${inputItemsList.index == 0 ? 'active' : ''}">
+                        <sly data-sly-test="${inputItems.tabImage}">
+                            <img src="${inputItems.tabImage}" alt="${inputItems.tabTitle}" class="tab-icon" />
+                        </sly>
+                        ${inputItems.tabTitle}
+                    </li>
+                </sly>
+            </sly>
+            
+        </sly>
+      </sly>
+    </ul>
+  </div>
+
+  <div class="term-tab-right">
+    <sly data-sly-list="${resource.children}">
+        <sly data-sly-test="${item.name=='termDataMultifield'}">
+            <sly data-sly-list.inputItems="${item.children}">
+                <sly data-sly-test="${inputItems.cardDesc}">
+                    <div class="term-tab-content ${inputItemsList.index == 0 ? 'active' : ''}" id="tab-${inputItemsList.index}">
+                        <h3 data-sly-test="${inputItems.cardTitle}" class="content-title">${inputItems.cardTitle}</h3>
+                        <div data-sly-test="${inputItems.cardDesc}" class="content-desc">${inputItems.cardDesc @ context='html'}</div>
+                        <sly data-sly-test="${inputItems.cardBtnText}">
+                            <a class="premium-btn" href="${inputItems.cardclicklink}">${inputItems.cardBtnText}</a>
+                        </sly>
+                    </div>
+                </sly>
+            </sly>
+        </sly>
+    </sly>
+  </div>
+</div>
