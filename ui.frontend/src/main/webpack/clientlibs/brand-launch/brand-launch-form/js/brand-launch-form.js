@@ -297,7 +297,7 @@ function bookSlotButtonClickEvent() {
 
                     let identifer = 'bookCall';
 
-                    callTokenizationCreateCaseApi(clientData, identifer);
+                    callTokenizationCreateCaseApi(clientData, identifer, form);
                 }
                 else{
                     $(document.querySelector('#authoriseId').closest('.checkbox-wrapper').querySelector('.error-checkbox')).css('display','block');
