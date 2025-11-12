@@ -1,0 +1,25 @@
+<div class="bl-sc">
+    <div class="bl-sc-title">
+        <h3 class="bl-sc-title">${properties.mainTitle}</h3>
+    </div>
+    <sly data-sly-list="${resource.children}">
+        <sly data-sly-test="${item.name=='cardMultifield'}">
+            <div data-sly-list.cardElem="${item.children}" class="bl-sc-slider">
+                <div class="bl-sc-cards-wrap">
+                    <div class="bl-sc-cards">
+                        <div class="bl-sc-cards-img-wrap">
+                            <img src="${cardElem.cardImage}" alt="${cardElem.cardImageAlt}" class="bl-sc-cards-img">
+                        </div>
+                        <div class="bl-sc-cards-content">
+                            <h5 class="bl-sc-cards-title">${cardElem.cardTitle}</h5>
+                            <div class="bl-sc-cards-desc">${cardElem.cardDesc @ context='html'}</div>
+                            <div class="bl-sc-cards-cta-wrap" data-sly-test="${cardElem.cardLinkText}">
+                                <a href="${cardElem.cardLink}" target="${cardElem.cardtarget ? '_blank':''}" class="bl-sc-cards-cta">${cardElem.cardLinkText}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </sly>
+    </sly>
+</div>

@@ -128,3 +128,78 @@
         }
     }
 }
+
+.brand-lauch-main{
+    >.cmp-container{
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        @include mobile{
+            flex-direction: column;
+            gap: 32px;
+        }
+    }
+    .brand-launch-contact-title{
+        width: 20%;
+        @include mobile{
+            width: 100%;
+        }
+        .cmp-title__text{
+            color: #19417A;
+            font-family: $gotham-pro;
+            font-size: rem(32px);
+            font-weight: 500;
+            line-height: 34.56px;
+        }
+    }
+    .layoutCont{
+        width: 80%;
+        @include mobile{
+            width: 100%;
+        }
+        >.cmp-container{
+            flex-wrap: unset;
+            @include mobile{
+                flex-wrap: wrap;
+                gap: 32px;
+            }
+        }
+        @include mobile{
+            width: 100%;
+        }
+        .conCard{
+            border: none;
+            border-radius: unset;
+            border-right: 1px solid #5571AF;
+            padding: 0px 16px;
+            margin: 20px 0px;
+            min-height: unset;
+            @include mobile{
+                border: none;
+                margin: 0px;
+                padding: 0px;
+            }
+            &:last-child{
+                border: none;
+            }
+            .cmp-teaser__content{
+                .cmp-teaser__title{
+                    .cmp-teaser__title-link{
+                        color: #3B3939 !important;
+                        font-size: 20px;
+                        line-height: 23.2px;
+                    }
+                }
+            }
+            &.underline-link-text{
+                .cmp-teaser__content{
+                    .cmp-teaser__title{
+                        .cmp-teaser__title-link{
+                            text-decoration: underline;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

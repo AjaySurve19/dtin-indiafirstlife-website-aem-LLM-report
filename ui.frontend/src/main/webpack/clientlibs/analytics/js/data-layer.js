@@ -1838,3 +1838,18 @@ export function quizformSubmit(optedOption,coverageAmount,planName,expectedRetur
         }
     })
 }
+
+//when user click on video to initiate it
+export function playvideoInitiate(videoName,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"playvideoInitiate",
+        "data":{
+            "videoName":videoName,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
