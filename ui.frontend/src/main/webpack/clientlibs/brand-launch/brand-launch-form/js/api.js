@@ -1,6 +1,6 @@
 import { generateLeadCreation,genertaeOnlinelead} from "./biz";
 
-export function callTokenizationCreateCaseApi(clientData, identifer) {
+export function callTokenizationCreateCaseApi(clientData, identifer, form) {
     let apiUrl = apiConfig.tokenbasedapi;
     var data = new FormData();
     data.append("siteidentifier", "api_sf_tokenization");
@@ -18,13 +18,14 @@ export function callTokenizationCreateCaseApi(clientData, identifer) {
                     if ($(this).hasClass('select')) {
                         $(this).removeClass('select');
                     }
-                })
+                });
+                resetInputs(form);
                 var resp=resp.responseJson;
-                document.querySelectorAll('.gender div').forEach(function(element,index){
+                document.querySelectorAll('.gender-box-main-container .radio-options .radio').forEach(function(element,index){
                     if (index == 0) {
-                      element.classList.add('selected');
+                      element.classList.add('active');
                     } else { 
-                      element.classList.remove('selected');
+                      element.classList.remove('active');
                     }
                   });
                 if(resp.hasOwnProperty("error")){
@@ -90,4 +91,18 @@ function crmLeadCreation(access_token, clientData, identifer) {
                 reject(err); // Reject the promise in case of an error
             });
     });
+}
+
+function resetInputs(form) {
+    let formElem = form;
+    if(formElem == undefined){
+        formElem = $('form.brand-launch-form')
+    }
+    formElem[0].reset();
+    formElem.find('.right-icon-place').css('display','none');
+    formElem.find('.error-txt').val('');
+    $('.pick-slot-screen-two').css('display','none');
+    $('.main-form-screen-one').css('display','block');
+    /* $('.brandLaunch-main-container .pick-slot-call .bookTime').addClass('expired-time');
+    $('.brandLaunch-main-container .pick-slot-call .bookTime').removeClass('select'); */
 }
