@@ -31,3 +31,14 @@ if(bannerCount > 1){
             }]
     });
 }
+
+const rewampBannerCard = document.querySelector(".protect-term-insurance-rewamp .banner-card-redirect");
+if(rewampBannerCard){
+    rewampBannerCard.addEventListener("click", function(event){
+        event.stopImmediatePropagation();
+    })
+
+    document.querySelectorAll('[data-video-link]')?.forEach(function (element) {
+            element?.removeAttribute('data-video-link');
+    });
+}
