@@ -550,3 +550,36 @@ function onmiDocSubmit() {
         }
     });
 }
+
+/*  Function for masking mobile number */
+
+function maskMobileNumberLastFour(mobileNumber) {
+    if (!mobileNumber || typeof mobileNumber !== 'string' || mobileNumber.length < 4) {
+        return mobileNumber; /* Return as is or handle invalid input */
+    }
+    const visibleDigits = mobileNumber.slice(-4);
+    const maskedPart = 'X'.repeat(mobileNumber.length - 4);
+    return maskedPart + visibleDigits;
+}
+
+export function toUpdateOtpPopup(MobileNo) {
+    var MobileNo = MobileNo;
+    var otpPopup = document.querySelector('.surrender-otp-popup .otp-mobile-number');
+    otpPopup.setAttribute('data-mobileno', MobileNo);
+
+    otpPopup.textContent = '+91 ' + maskMobileNumberLastFour(MobileNo);
+}
+
+export function showOtpErrorMessage(error) {
+    let apiError = document.querySelector('.otp-validation .api-error');
+    let otpInputs = document.querySelectorAll('.otp-validation input');
+    apiError.textContent = error;
+    apiError.style.display = 'block';
+    console.error('Error:', error);
+
+    if (otpInputs.length > 0) {
+        otpInputs.forEach(function (eachInput) {
+            eachInput.classList.add('error-active');
+        });
+    }
+}
