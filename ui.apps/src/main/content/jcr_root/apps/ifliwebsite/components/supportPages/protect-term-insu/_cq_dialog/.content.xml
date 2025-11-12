@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Protect Term Insurance"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <bannerMultifield
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Banner Multifield"
+                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                composite="{Boolean}true">
+                <field
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                    name="./banMul">
+                    <items jcr:primaryType="nt:unstructured">
+                        <column
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/container">
+                            <items jcr:primaryType="nt:unstructured">
+                                <redirectionLink
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Redirection on Banner"
+                                    name="./redirectionLink"/>
+                                <openInNewTab
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                    name="./openInNewTab"
+                                    text="Open link in new tab?"
+                                    uncheckedValue="false"
+                                    value="true"/>
+                                <bannerText
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Banner Text"
+                                    name="./bannerText"/>
+                                <hornIcon
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                    fieldLabel="Horn Image (File Reference)"
+                                    name="./hornIcon"
+                                    rootPath="/content/dam"/>
+                                <bannerImgDesktop
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                    fieldLabel="Banner Image Desktop (File Reference)"
+                                    name="./bannerImgDesktop"
+                                    rootPath="/content/dam"/>
+                                <bannerImgMob
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                    fieldLabel="Banner Image Mobile (File Reference)"
+                                    name="./bannerImgMob"
+                                    rootPath="/content/dam"/>
+                                <floatingManImg
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                    fieldLabel="Floating Man Image (File Reference)"
+                                    name="./floatingManImg"
+                                    rootPath="/content/dam"/>
+                                <youtubelink
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="YouTube Link"
+                                    name="./youtubelink"/>
+                                <enablePwa
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                    name="./enablePwa"
+                                    text="Select if link is Active?"
+                                    uncheckedValue="false"
+                                    value="true"/>
+
+                            </items>
+                        </column>
+                    </items>
+                </field>
+            </bannerMultifield>
+        </items>
+    </content>
+</jcr:root>

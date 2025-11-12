@@ -265,5 +265,218 @@
         }
     }
 
+    &.why-five-crore-term-wrapper{
+        @include mobile {
+            padding-top: 56px;
+            padding-bottom: 56px;
+        }
+        .cards-main-title {
+            @include mobile {
+                font-size: rem(18px);
+                line-height: 24px;
+                // min-width: 342px;
+                padding-top: 32px;
+            }
+        }
+        .text{
+            .cmp-text{
+                p{
+                    @include mobile{
+                        font-size: rem(14px);
+                        line-height: 148%;
+                        letter-spacing: 0px;
+                    }
+                   
+                }
+            }
+        }
+        .why-five-crore-term{
+            .cmp-container{
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                padding-top: 32px;
+    
+                @include mobile {
+                    margin: 0px auto;
+                    padding-top: 24px;
+                }
+                .card-data {
+                    width: 284px;
+    
+                    @include tab {
+                        width: 48%;
+                    }
+    
+                    @include mobile {
+                    width: 253px;
+                    margin-right: 8px;
+                    }
+    
+                    .cmp-teaser {
+                        padding: 32px;
+                        display: flex;
+                        flex-direction: column-reverse;
+                        justify-content: flex-end;
+                        border-radius: 24px;
+                        border: 1px solid #DEDCDD;
+                        min-height: 288px;
+                        height: 100%;
+                        gap: 24px;
+                        background: #F4F3F4;
+    
+                        @include tab {
+                            min-height: 206px;
+                        }
+    
+                        @include mobile {
+                            padding: 24px 16px;
+                            margin-right: 8px;
+                        }
+    
+                        .cmp-teaser__content {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+                            gap: 12px;
+    
+                            .cmp-teaser__title {
+                                color: $Aubergine;
+                                font-family: $Aubergine;
+                                font-size: rem(24px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 25.92px;
+                                
+    
+                                @include mobile {
+                                    font-size: rem(20px);
+                                    line-height: 21.6px;
+                                }
+                            }
+    
+                            .cmp-teaser__description {
+                                color: #4D4B4C;
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 140%;
+                                letter-spacing: -0.2px;
+
+                                @include mobile{
+                                    font-size: rem(12px);
+                                    letter-spacing: 0px;
+                                    line-height: 115.99999999999999%;
+                                }
+                            }
+                        }
+    
+                        .cmp-teaser__image {
+                            display: flex;
+                            align-items: flex-start;
+    
+                            .cmp-image__image {
+                                width: 40px;
+                                height: 40px;
+    
+                                @include mobile {
+                                    width: 40px;
+                                    height: 40px;
+                                }
+                            }
+                        }
+                    }
+                }
+    
+                .slick-next {
+                    position: absolute;
+                    top: 125%;
+                    left: unset;
+                    right: 20px;
+                    z-index: 1;
+    
+                    @include mobile{
+                        top: 85%;
+                        left: 18%;
+                        margin-top: 32px;
+                    }
+        
+        
+                    &::before {
+                        content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
+                        display: block;
+                        height: 40px;
+                        width: 40px;
+                        opacity: 1;
+                    }
+        
+                    &.slick-disabled::before {
+                        cursor: auto;
+                        opacity: 0.25;
+                    }
+                }
+        
+                .slick-prev {
+                    position: absolute;
+                    top: 125%;
+                    left: unset;
+                    right: 84px;
+                    z-index: 1;
+    
+                    @include mobile{
+                        top: 85%;
+                        left: 2%;
+                        margin-top: 32px;
+                    }
+        
+                    &::before {
+                        content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
+                        display: block;
+                        height: 40px;
+                        width: 40px;
+                        opacity: 1;
+                    }
+        
+                    &.slick-disabled {
+                        cursor: auto;
+        
+                        &::before {
+                            opacity: 0.25;
+                        }
+                    }
+                }
+        
+                .slick-list {
+                    margin: 0 -12px;
+        
+                    @include mobile {
+                        margin-right: -16px;
+                    }
+        
+                    .slick-track {
+                        display: flex;
+        
+                        @include mobile {
+                            padding-bottom: 55px;
+                            padding-top: 0;
+                        }
+        
+                        .slick-slide {
+                            height: auto;
+                            min-height: inherit;
+                            margin: 0 12px;
+        
+        
+                            @include mobile {
+                                margin: 0 12px;
+                                width: 100%;
+                        
+                            }
+                        }
+                    }
+                }     
+    
+            }
+        }
+    } 
 }
 

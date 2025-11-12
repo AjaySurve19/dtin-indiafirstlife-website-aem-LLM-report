@@ -1,0 +1,1218 @@
+@import '../../../common/common-style/css/color';
+@import '../../../common/common-style/css/fonts';
+@import '../../../common/common-style/css/responsive';
+
+.benefit-term-insurance{
+    font-family: "Gotham Pro", sans-serif;
+
+    >.cmp-container {
+        @include mobile{
+            padding-bottom: 41px;
+        }
+        .cards-main-title {
+            .cmp-text {
+                color: #221F20;
+                font-size: 2rem;
+                font-weight: 500;
+                line-height: 108%;
+                letter-spacing: 0px;
+                padding-bottom: 40px;
+
+                @include mobile {
+                    font-size: 18px;
+                }
+            }
+        }
+        .teaser {
+            .cmp-teaser {
+                display: flex;
+                justify-content: space-between;
+                gap: 80px;
+
+                @include mobile {
+                    flex-direction: column-reverse;
+                    gap: 32px;
+                }
+
+                .cmp-teaser__content {
+                    width: 50%;
+
+                    @include mobile {
+                        width: 100%;
+                    }
+
+                    .cmp-teaser__description {
+                        .numbered-list {
+                            // counter-reset: custom-counter;
+                            padding-left: 0;
+
+                            li {
+                                // counter-increment: custom-counter;
+                                position: relative;
+                                margin-bottom: 37px;
+                                padding-left: 58px;
+                                font-size: 14px;
+                                line-height: 140%;
+                                letter-spacing: -0.2px;
+                                font-weight: 400;
+
+                                @include mobile {
+                                    padding: 3px 0 5px 35px;
+                                    font-size: 12px;
+                                    margin-bottom: 23px;
+                                }
+
+                                &::before {
+                                    content: '';
+                                    position: absolute;
+                                    left: 10px;
+                                    top: 5px;
+                                    background-color: #F26E10;
+                                    color: white;
+                                    width: 10px;
+                                    height: 10px;
+                                    line-height: 30px;
+                                    text-align: center;
+                                    border-radius: 50%;
+                                    font-weight: bold;
+                                    z-index: 1;
+                                }
+
+                                &::after {
+                                    content: '';
+                                    position: absolute;
+                                    left: 14.5px;
+                                    top: -40px;
+                                    height: 80px;
+                                    width: 1px;
+                                    background-color: #A1CBF1;
+                                    z-index: 0;
+
+                                    @include mobile {
+                                        height: 120px;
+                                    }
+                                }
+
+                                &:first-child::after {
+                                    top: 13px;
+                                    /* hide top line for first item */
+                                    height: 50px;
+
+                                    @include mobile {
+                                        height: 100px;
+                                    }
+                                }
+
+                                &:last-child::after {
+                                    height: 55px;
+                                    /* optional: limit bottom line */
+                                }
+
+
+                            }
+                        }
+                    }
+
+                }
+
+                .cmp-teaser__image {
+
+                    @include mobile {
+                        width: 95.1%;
+                        margin: 0 auto;
+                    }
+
+                    .cmp-image__image {
+                        max-height: 346px;
+
+                        @include mobile {
+                            max-height: 254.3px;
+                        }
+                    }
+                }
+            }
+        }
+    } 
+}
+
+.calculate-premium-with-bg{
+    font-family: $gotham-pro;
+
+    >.cmp-container {
+        background: #EDF4FD;
+        border-radius: 16px;
+
+        .teaser {
+            .cmp-teaser {
+                display: flex;
+                justify-content: space-between;
+                flex-direction: row-reverse;
+                align-items: center;
+
+                @include mobile {
+                    flex-direction: column-reverse;
+                    gap: 20px;
+                }
+
+                .cmp-teaser__content {
+                    padding: 40px 0px;
+                    width: 60%;
+
+                    .cmp-teaser__pretitle {
+                        color: #221F20;
+                        font-weight: 400;
+                        font-size: 14px;
+                        line-height: 160%;
+                        letter-spacing: 0px;
+                        padding-bottom: 16px;
+                    }
+
+                    .cmp-teaser__description p {
+                        color: #221F20;
+                        font-size: 1rem;
+                        font-weight: 400;
+                        line-height: 160%;
+                        letter-spacing: 0px;
+                        padding-bottom: 16px;
+                        // padding-left: 16px;
+                        padding-right: 16px;
+                    }
+
+                    .cmp-teaser__title {
+                        color: #221F20;
+                        font-size: 2rem;
+                        font-weight: 500;
+                        line-height: 108%;
+                        padding-bottom: 16px;
+
+                        @include mobile {
+                            font-size: 18px;
+                            font-weight: 600;
+                            // padding-left: 16px;
+                            padding-right: 16px;
+                        }
+                    }
+
+                    @include mobile {
+                        padding: 16px;
+                        width: unset;
+                    }
+
+
+                    .cmp-teaser__action-container {
+                        display: flex;
+                        gap: 16px;
+                        padding-top: 40px;
+
+                        @include mobile {
+                            padding-top: 16px;
+                            padding-bottom: 16px;
+                            flex-direction: column;
+                            align-items: center;
+                        }
+
+                        a:first-child {
+                            display: flex;
+                            // width: 100%;
+                            width: 165px;
+                            height: 64px;
+                            padding: 0px 24px;
+                            justify-content: center;
+                            align-items: center;
+                            border-radius: 100px;
+                            background: var(--brand-dark-blue-true-dark-blue, #19417A);
+                            color: var(--grays-white, #FFF);
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18px;
+
+                            @include mobile {
+                                font-size: rem(14px);
+                                line-height: 16px;
+                                width: 311px;
+                                height: 40px;
+                            }
+
+                        }
+                    }
+                }
+
+                .cmp-teaser__image {
+                    padding: 50px 80px;
+                    @include mobile {
+                        width: unset;
+                        padding: 24px 16px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.right-term-plan{
+    font-family: $gotham-pro;
+
+    >.cmp-container {
+        // background: #EDF4FD;
+        // border-radius: 16px;
+
+        .cards-main-title {
+            .cmp-text {
+                color: #221F20;
+                font-size: 2rem;
+                font-weight: 400;
+                line-height: 108%;
+                letter-spacing: 0px;
+                padding-bottom: 24px;
+
+                @include mobile {
+                    font-size: 18px;
+                }
+            }
+        }
+
+        .teaser {
+            .cmp-teaser {
+                display: flex;
+                justify-content: space-between;
+                flex-direction: row-reverse;
+                align-items: flex-start;
+
+                @include mobile {
+                    flex-direction: column-reverse;
+                    gap: 20px;
+                }
+
+                .cmp-teaser__content {
+                    padding: 30px 0px;
+                    width: 50%;
+
+                    .cmp-teaser__pretitle {
+                        color: #221F20;
+                        font-weight: 400;
+                        font-size: 14px;
+                        line-height: 160%;
+                        letter-spacing: 0px;
+                        padding-bottom: 16px;
+                    }
+
+                    .cmp-teaser__description p {
+                        color: #221F20;
+                        font-size: 1rem;
+                        font-weight: 400;
+                        line-height: 160%;
+                        letter-spacing: 0px;
+                        padding-bottom: 16px;
+                    }
+
+                    .cmp-teaser__title {
+                        color: #221F20;
+                        font-size: 2rem;
+                        font-weight: 500;
+                        line-height: 108%;
+                        padding-bottom: 16px;
+
+                        @include mobile {
+                            font-size: 18px;
+                            font-weight: 600;
+                        }
+                    }
+
+                    @include mobile {
+                        padding: 16px;
+                        width: unset;
+                    }
+
+
+                    .cmp-teaser__action-container {
+                        display: flex;
+                        gap: 16px;
+                        padding-top: 40px;
+
+                        @include mobile {
+                            padding-top: 16px;
+                            padding-bottom: 16px;
+                            flex-direction: column;
+                            align-items: center;
+                        }
+
+                        a:first-child {
+                            display: flex;
+                            // width: 100%;
+                            width: 286px;
+                            height: 64px;
+                            padding: 0px 24px;
+                            justify-content: center;
+                            align-items: center;
+                            border-radius: 100px;
+                            background: var(--brand-dark-blue-true-dark-blue, #19417A);
+                            color: var(--grays-white, #FFF);
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18px;
+
+                            @include mobile {
+                                font-size: rem(14px);
+                                line-height: 16px;
+                                width: 350px;
+                                height: 40px;
+                            }
+
+                        }
+
+                        a:last-child {
+                            display: flex;
+                            // width: 100%;
+                            width: 286px;
+                            height: 64px;
+                            padding: 0px 24px;
+                            justify-content: center;
+                            align-items: center;
+                            border-radius: 100px;
+                            border: 0.4px solid var(--grays-gray-600, #757172);
+                            color: var(--brand-dark-blue-dark-blue-1000, #1C2945);
+                            font-family: Gotham Pro;
+                            font-size: rem(16px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18.56px;
+
+                            @include mobile {
+                                font-size: rem(14px);
+                                line-height: 16px;
+                                width: 350px;
+                                height: 40px;
+                            }
+                        }
+                    }
+                }
+
+                .cmp-teaser__image {
+                    // width: 50%;
+                    // padding: 40px 80px;
+
+                    @include mobile {
+                        width: unset;
+                        padding: 16px;
+                    }
+                }
+            }
+
+            &.img-padding{
+                .cmp-teaser {
+                    .cmp-teaser__image{
+                        padding: 90px 0px;
+                    }
+                }
+
+            }
+            &.content-padding{
+                .cmp-teaser {
+                    .cmp-teaser__content {
+                        padding: 90px 0px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.types-of-insurance{
+    .cmp-container {
+        background-color: #F6F6F6;
+        font-family: $gotham-pro;
+
+        .text{
+            .cmp-text{
+                p{
+                    color: #221F20;
+                    font-size: 14px;
+                    font-weight: 400;
+                    line-height: 140%;
+                    letter-spacing: -0.2px;
+                    width: 85%;
+                    @include mobile{
+                        font-size: rem(14px);
+                        line-height: 148%;
+                        letter-spacing: 0px;
+                        width: unset;
+                    }
+                   
+                }
+            }
+            &.cards-main-title {
+                .cmp-text {
+                    color: #221F20;
+                    font-size: 2rem;
+                    font-weight: 400;
+                    line-height: 108%;
+                    letter-spacing: 0px;
+                    padding-bottom: 16px;
+    
+                    @include mobile {
+                        font-size: 18px;
+                    }
+                }
+            }
+        }
+
+        .types-of-insurance-card-wrapper{
+            .cmp-container{
+                display: flex;
+                flex-wrap: wrap;
+                // justify-content: space-around;
+                gap: 45px ;
+                padding-top: 32px;
+                padding-bottom: 68px;
+    
+                @include mobile {
+                    margin: 0px auto;
+                    padding-top: 24px;
+                    padding-bottom: 10px;
+                }  
+                .card-data {
+                    width: 286px;
+                    margin-bottom: 52px;
+    
+                    @include tab {
+                        width: 48%;
+                    }
+    
+                    @include mobile {
+                    width: 286px;
+                    margin-right: 8px;
+                    }
+    
+                    .cmp-teaser {
+                        padding: 24px 20px;
+                        display: flex;
+                        flex-direction: column-reverse;
+                        justify-content: flex-end;
+                        border-radius: 24px;
+                        border: 1px solid #F26E10;
+                        min-height: 288px;
+                        height: 100%;
+                        gap: 24px;
+                        background: #FFEFE4;
+    
+                        @include tab {
+                            min-height: 206px;
+                        }
+    
+                        @include mobile {
+                            padding: 24px 16px;
+                            margin-right: 8px;
+                        }
+    
+                        .cmp-teaser__content {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+                            gap: 12px;
+    
+                            .cmp-teaser__title {
+                                color: #000000;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, bold);
+                                line-height: 115.99999999999999%;
+                                letter-spacing: -0.2px;
+                                
+    
+                                @include mobile {
+                                    font-size: rem(14px);
+                                    line-height: 140%;
+                                }
+                            }
+    
+                            .cmp-teaser__description {
+                                color: #4D4B4C;
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 140%;
+                                letter-spacing: -0.2px;
+                                padding-top: 24px;
+    
+                                @include mobile{
+                                    font-size: rem(12px);
+                                    letter-spacing: 0px;
+                                    line-height: 115.99999999999999%;
+                                    padding-top: 8px;
+                                }
+                            }
+                            .cmp-teaser__action-container {
+                                a{
+                                    display: flex;
+                                    width: 246px;
+                                    height: 48px;
+                                    padding: 0px 24px;
+                                    justify-content: center;
+                                    align-items: center;
+                                    border-radius: 100px;
+                                    background: #F26522;
+                                    color: #FFFFFF;
+                                    font-size: rem(14px);
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: 115.99999999999999%;
+                                    letter-spacing: 0px;
+
+                                    @include mobile {
+                                        font-size: rem(14px);
+                                        line-height: 16px;
+                                        width: 246px;
+                                        height: 48px;
+                                    }
+                                }
+                            }
+                        }
+    
+                        .cmp-teaser__image {
+                            display: flex;
+                            align-items: flex-start;
+    
+                            .cmp-image__image {
+                                width: 40px;
+                                height: 40px;
+    
+                                @include mobile {
+                                    width: 40px;
+                                    height: 40px;
+                                }
+                            }
+                        }
+                    }    
+                }
+                .slick-list {
+                    margin: 0 -12px;
+        
+                    @include mobile {
+                        margin-right: -16px;
+                    }
+        
+                    .slick-track {
+                        display: flex;
+        
+                        @include mobile {
+                            padding-bottom: 20px;
+                        }
+        
+                        .slick-slide {
+                            height: auto;
+                            min-height: inherit;
+                            margin: 0 12px;
+        
+        
+                            @include mobile {
+                                margin: 0 12px;
+                                width: 100%;
+                        
+                            }
+                        }
+                    }
+                }  
+
+                .slick-dots {
+                    bottom: -16px;
+
+                    @include mobile{
+                        bottom: 4px;
+                    }
+            
+                    li.slick-active button:before {
+                        background: #F26522;
+                        height: 10px;
+                        width: 10px;
+                        content: "";
+            
+                    }
+            
+                    li {
+                        width: 10px;
+                        height: 10px;
+            
+                        button {
+                            height: 0px;
+                            width: 0px;
+            
+                            &:before {
+                                background: #D0D0D0;
+                                border-radius: 50%;
+                                content: "";
+                                width: 8px;
+                                height: 8px;
+                            }
+                        }
+            
+            
+                    }
+                }
+
+                .slick-next {
+                    position: absolute;
+                    top: 95%;
+                    left: unset;
+                    right: 25px;
+                    z-index: 1;
+
+                    @include mobile{
+                        top: 45px;
+                        left: 60px;
+                        right: 25px;
+                    }
+    
+                    &::before {
+                        content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
+                        display: block;
+                        height: 40px;
+                        width: 40px;
+                        opacity: 1;
+                    }
+    
+                    &.slick-disabled::before {
+                        cursor: auto;
+                        opacity: 0.25;
+                    }
+                }
+    
+                .slick-prev {
+                    position: absolute;
+                    top: 95%;
+                    left: unset;
+                    right: 84px;
+                    z-index: 1;
+
+                    @include mobile{
+                        top: 45px;
+                        left: 0px;
+                        right: 84px;
+                    }
+    
+                    &::before {
+                        content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
+                        display: block;
+                        height: 40px;
+                        width: 40px;
+                        opacity: 1;
+                    }
+    
+                    &.slick-disabled {
+                        cursor: auto;
+    
+                        &::before {
+                            opacity: 0.25;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+.supportSlider-section {
+    .cmp-container{
+        background-color: #F6F6F6;
+        font-family: $gotham-pro;
+
+        .supportSlider-title {
+            .cmp-text {
+                max-width: 745px;
+                padding-top: 56px;
+                padding-bottom: 16px;
+    
+                @include mobile {
+                    max-width: 100%;
+                    padding-top: 24px;
+                }
+    
+                h2 {
+                    font-family: $gotham-pro;
+                    font-weight: map-get($font-weights, medium);
+                    font-size: rem(32px);
+                    line-height: 108%;
+                    letter-spacing: 0px;
+                    color: #221F20;
+    
+                    @include mobile {
+                        font-size: rem(18px);
+                        line-height: 24px;
+                        letter-spacing: 0px;
+                        vertical-align: middle;
+                    }
+                }
+            }
+        }
+    
+        .supportSlider-description {
+            .cmp-text {
+                max-width: 745px;
+    
+                @include mobile {
+                    max-width: 100%;
+                    padding-top: 16px;
+                }
+    
+                p {
+                    font-family: $gotham-pro;
+                    font-weight: map-get($font-weights, regular);
+                    font-size: rem(16px);
+                    line-height: 160%;
+                    letter-spacing: -0.3px;
+                    vertical-align: middle;
+    
+                    @include mobile {
+                        font-size: rem(14px);
+                        line-height: 148%;
+                        letter-spacing: 0px;
+                        vertical-align: middle;
+                    }
+                }
+            }
+        }
+
+        .supportSlider-container {
+            .cmp-container{
+                display: flex;
+                flex-wrap: wrap;
+                // justify-content: space-around;
+                gap: 40px;
+                padding-top: 72px;
+                padding-bottom: 56px;
+                @include mobile {
+                    margin: 0px auto;
+                    padding-top: 112px;
+                }  
+                .card-data{
+                    width: 288px;
+                    margin-bottom: 52px;
+    
+                    @include tab {
+                        width: 48%;
+                    }
+    
+                    @include mobile {
+                    width: 260px;
+                    margin-right: 8px;
+                    }
+                    .cmp-teaser{
+                        display: flex;
+                        flex-direction: column-reverse;
+                        justify-content: flex-end;
+                        border-top: 3px solid #F26E10;
+                        height: 100%;
+                        gap: 24px;
+    
+                        @include mobile {
+                            margin-right: 8px;
+                        }
+                        .cmp-teaser__content{
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+                            gap: 24px;
+                            @include mobile{
+                                gap: 16px;
+                            }
+                            .cmp-teaser__title {
+                                color: #000000;
+                                font-size: rem(20px);
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 115.99999999999999%;
+                                letter-spacing: -0.2px;
+                                padding-top: 34px;
+                                
+    
+                                @include mobile {
+                                    font-size: rem(14px);
+                                    padding-top: 16px;
+                                }
+                            }
+    
+                            .cmp-teaser__description {
+                                color: #4D4B4C;
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 160%;
+                                letter-spacing: -0.3px;
+    
+                                @include mobile{
+                                    font-size: rem(14px);
+                                    letter-spacing: 0px;
+                                    line-height: 148%;
+                                }
+                            }
+                        }
+                        .cmp-teaser__image{
+                            display: none;
+                        }
+                    }
+                }
+
+                .slick-next {
+                    position: absolute;
+                    top: -26px;
+                    left: unset;
+                    right: 25px;
+                    z-index: 1;
+
+                    @include mobile{
+                        top: 45px;
+                        left: 60px;
+                        right: 25px;
+                    }
+    
+                    &::before {
+                        content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
+                        display: block;
+                        height: 40px;
+                        width: 40px;
+                        opacity: 1;
+                    }
+    
+                    &.slick-disabled::before {
+                        cursor: auto;
+                        opacity: 0.25;
+                    }
+                }
+    
+                .slick-prev {
+                    position: absolute;
+                    top: -26px;
+                    left: unset;
+                    right: 84px;
+                    z-index: 1;
+
+                    @include mobile{
+                        top: 45px;
+                        left: 0px;
+                        right: 84px;
+                    }
+    
+                    &::before {
+                        content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
+                        display: block;
+                        height: 40px;
+                        width: 40px;
+                        opacity: 1;
+                    }
+    
+                    &.slick-disabled {
+                        cursor: auto;
+    
+                        &::before {
+                            opacity: 0.25;
+                        }
+                    }
+                }
+
+                .slick-list {
+                    margin: 0 -12px;
+        
+                    @include mobile {
+                        margin-right: -16px;
+                    }
+        
+                    .slick-track {
+                        display: flex;
+                        // gap: 76px;
+        
+                        @include mobile {
+                            padding-bottom: 20px;
+                        }
+        
+                        .slick-slide {
+                            height: auto;
+                            min-height: inherit;
+                            margin: 0 36px;
+        
+        
+                            @include mobile {
+                                margin: 0 12px;
+                                width: 100%;
+                        
+                            }
+                            &:first-child{
+                                margin-left: 8px !important;
+                            }
+                            &:last-child{
+                                margin-left: 8px !important;
+                            }
+                        }
+                    }
+                }  
+            }
+
+        }
+    
+    }
+
+}
+
+.why-choose-term-insurance{
+    .cmp-container{
+        font-family: $gotham-pro;
+        @include mobile{
+            padding-bottom: 40px;
+        }
+        .text{
+            .cmp-text {
+                p {
+                    font-family: $gotham-pro;
+                    font-weight: map-get($font-weights, regular);
+                    font-size: rem(16px);
+                    line-height: 160%;
+                    letter-spacing: -0.3px;
+                    vertical-align: middle;
+                    width: 85%;
+
+                    @include mobile {
+                        font-size: rem(14px);
+                        line-height: 148%;
+                        letter-spacing: 0px;
+                        vertical-align: middle;
+                        padding-top: 16px;
+                        width: 100%;
+                    }
+                }
+            }
+            &.cards-main-title{
+                @include mobile{
+                    padding-top: 48px;
+                }
+                .cmp-text {
+                    h2 {
+                        font-family: $gotham-pro;
+                        font-weight: map-get($font-weights, medium);
+                        font-size: rem(32px);
+                        line-height: 108%;
+                        letter-spacing: 0px;
+                        color: #221F20;
+
+                        @include mobile {
+                            font-size: rem(18px);
+                            line-height: 24px;
+                            letter-spacing: 0px;
+                            vertical-align: middle;
+                        }
+                    }
+                }
+            }
+        }
+        
+    }
+    .why-choose-term-insurance-container{
+        .cmp-container{
+            display: flex;
+            flex-wrap: wrap;
+            // justify-content: space-around;
+            gap: 48px;
+            padding-top: 32px;
+            @include mobile {
+                margin: 0px auto;
+                padding-top: 24px;
+            }
+            .card-data{
+                width: 284px;
+                background: #F4F3F4;
+                padding: 40px 32px;
+                border-radius: 16px;
+
+                @include tab {
+                    width: 48%;
+                }
+
+                @include mobile {
+                    width: 260px;
+                    margin-right: 8px;
+                    padding: 24px 16px;
+                }
+                .cmp-teaser{
+                    display: flex;
+                    flex-direction: column-reverse;
+                    justify-content: flex-end;
+                    height: 100%;
+                    gap: 48px;
+
+                    @include mobile {
+                        margin-right: 8px;
+                        gap: 32px;
+                    }
+                    .cmp-teaser__content{
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 24px;
+                        @include mobile{
+                            gap: 16px;
+                        }
+                        .cmp-teaser__title {
+                            color: #000000;
+                            font-size: rem(20px);
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 115.99999999999999%;
+                            letter-spacing: -0.2px;
+                            padding-top: 34px;
+                            
+
+                            @include mobile {
+                                font-size: rem(14px);
+                                padding-top: 16px;
+                            }
+                        }
+
+                        .cmp-teaser__description {
+                            color: #4D4B4C;
+                            font-family: $gotham-pro;
+                            font-size: rem(14px);
+                            font-weight: map-get($font-weights, regular);
+                            line-height: 140%;
+                            letter-spacing: -0.2px;
+
+                            @include mobile{
+                                font-size: rem(14px);
+                                letter-spacing: 0px;
+                                line-height: 148%;
+                            }
+                        }
+                    }
+                    .cmp-teaser__image {
+                        display: flex;
+                        align-items: flex-start;
+
+                        .cmp-image__image {
+                            width: 55px;
+                            height: 55px;
+
+                            @include mobile {
+                                width: 55px;
+                                height: 55px;
+                            }
+                        }
+                    }
+                }
+            }
+            .slick-list {
+                margin: 0 -12px;
+    
+                @include mobile {
+                    margin-right: -16px;
+                }
+    
+                .slick-track {
+                    display: flex;
+    
+                    @include mobile {
+                        padding-bottom: 20px;
+                    }
+    
+                    .slick-slide {
+                        height: auto;
+                        min-height: inherit;
+                        margin: 0 12px;
+    
+    
+                        @include mobile {
+                            margin: 0 12px;
+                            width: 100%;
+                    
+                        }
+                    }
+                }
+            }  
+
+            .slick-dots {
+                bottom: -16px;
+        
+                li.slick-active button:before {
+                    background: #F26522;
+                    height: 10px;
+                    width: 10px;
+                    content: "";
+        
+                }
+        
+                li {
+                    width: 10px;
+                    height: 10px;
+        
+                    button {
+                        height: 0px;
+                        width: 0px;
+        
+                        &:before {
+                            background: #D0D0D0;
+                            border-radius: 50%;
+                            content: "";
+                            width: 8px;
+                            height: 8px;
+                        }
+                    }
+        
+        
+                }
+            }
+
+            .slick-next {
+                position: absolute;
+                top: -4%;
+                left: unset;
+                right: 25px;
+                z-index: 1;
+
+                @include mobile{
+                    top: 95%;
+                    left: 18%;
+                    right: 25px;
+                }
+
+                &::before {
+                    content: url('/content/dam/ifliwebsite/icons/right-arrow-btn.png');
+                    display: block;
+                    height: 40px;
+                    width: 40px;
+                    opacity: 1;
+                }
+
+                &.slick-disabled::before {
+                    cursor: auto;
+                    opacity: 0.25;
+                }
+            }
+
+            .slick-prev {
+                position: absolute;
+                top: -4%;
+                left: unset;
+                right: 84px;
+                z-index: 1;
+
+                @include mobile{
+                    top: 95%;
+                    left: 2%;
+                    right: 84px;
+                }
+
+                &::before {
+                    content: url('/content/dam/ifliwebsite/icons/left-arrow-btn.png');
+                    display: block;
+                    height: 40px;
+                    width: 40px;
+                    opacity: 1;
+                }
+
+                &.slick-disabled {
+                    cursor: auto;
+
+                    &::before {
+                        opacity: 0.25;
+                    }
+                }
+            }
+        }  
+    }
+}

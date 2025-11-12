@@ -88,6 +88,18 @@
             }
         }
     }
+    .teaser-with-picture-tag{
+        .cmp-teaser__image{
+            img{
+                display: block;
+                margin: 0 auto;
+                max-width: 589px;
+                @include mobile{
+                    max-width: 342px;
+                }
+            }
+        }
+    }
     &.mask-image{
         .image {
             .cq-dd-image{
@@ -127,5 +139,18 @@
                 }
             }
         } 
+    }
+}
+
+.five-crore-term-plan{
+    .image {
+        .cq-dd-image{
+            display: block;
+            margin: 0 auto;
+            max-width: 546px;
+            @include mobile{
+                max-width: 343px;
+            }
+        }
     }
 }

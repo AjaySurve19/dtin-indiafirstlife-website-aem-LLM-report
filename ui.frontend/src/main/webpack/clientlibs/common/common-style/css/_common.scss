@@ -87,6 +87,14 @@ b {
     }
 }
 
+.d-none__desktop {
+    display: none;
+
+    @include mobile{
+        display: block;
+    }
+}
+
 .title-with-buttons {
     &.teaser {
         margin-bottom: 24px;
@@ -281,6 +289,15 @@ b {
     padding-bottom: 108px;
     @include mobile{
         padding-bottom: 65px;
+    }
+}
+
+.pdtb-80-mb{
+    padding-top: 80px;
+    padding-bottom: 80px;
+    @include mobile{
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
     }
 }
 
