@@ -88,6 +88,26 @@
             }
         }
     }
+    &.mask-image{
+        .image {
+            .cq-dd-image{
+                object-fit: cover;
+                object-position: top;
+                -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-profiledesk-mask.png');
+                mask-image: url("/content/dam/ifliwebsite/mask-img/esg-profiledesk-mask.png");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+                mask-size: 100% 100%;
+                @include mobile{
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/esg-profilemob-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/esg-profilemob-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                }
+            }
+        }
+    }
     .features-term-insu-container{
         &.banner{
             .cmp-container{
