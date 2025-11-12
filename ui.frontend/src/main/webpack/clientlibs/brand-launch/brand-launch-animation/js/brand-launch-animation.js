@@ -1,7 +1,9 @@
 $(document).ready(function () {
-   gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger);
+
   // Prevent multiple initializations
   let animationInitialized = false;
+
   function initAnimation() {
     if (animationInitialized) {
       console.log('Animation already initialized, skipping...');
@@ -15,16 +17,19 @@ $(document).ready(function () {
     });
     
     animationInitialized = true;
+
     const section = document.querySelector('.section[data-section-name="section-1"]');
     const text1 = document.querySelector('.text-container.text-1');
     const text2 = document.querySelector('.text-container.text-2');
     const pills = gsap.utils.toArray('.pill');
     const pillContainer = document.querySelector('.pill-container');
     const feather = document.querySelector('.feather-element');
+
     if (!section || !text1 || !text2 || !pillContainer || !feather || pills.length === 0) {
       console.error('Required elements not found');
       return;
     }
+
     console.log('Initializing animation with:', {
       pills: pills.length,
       text1: !!text1,
@@ -32,7 +37,8 @@ $(document).ready(function () {
       pillContainer: !!pillContainer,
       feather: !!feather
     });
-    // Set initial states - first text starts from bottom (invisible)
+
+    // Set initial states - all elements start hidden
     gsap.set(text1, { 
       opacity: 0, 
       visibility: "hidden", 
@@ -63,6 +69,7 @@ $(document).ready(function () {
       transformOrigin: "center center",
       immediateRender: true
     });
+
     // Create master timeline with scrub
     // Reduce scroll distance to avoid excessive scrolling
     const scrollDistance = window.innerHeight * 2.5; // 2.5x viewport height
@@ -83,33 +90,20 @@ $(document).ready(function () {
     });
     
     console.log('ScrollTrigger created with end distance:', scrollDistance);
-    // Phase 1: First text animates in from bottom - 0.8 second
+
+    // Phase 1: First text animates in from bottom (left side) - 0.8 second
     masterTL.to(text1, {
       opacity: 1,
       y: 0,
-      autoAlpha: 1, // autoAlpha handles both opacity and visibility smoothly
+      autoAlpha: 1,
       duration: 0.8,
-      ease: "power2.inOut" // Symmetrical easing for smooth reverse
+      ease: "power2.inOut"
     });
-    // Hold first text for a moment - 0.5 second
-    masterTL.to({}, { duration: 0.5 });
-    // Phase 2: Text transition - ONLY text1 fades out and goes up
-    masterTL.to(text1, {
-      opacity: 0,
-      y: -150,
-      autoAlpha: 0, // autoAlpha handles both opacity and visibility smoothly
-      duration: 0.6,
-      ease: "power2.inOut" // Symmetrical easing for smooth reverse
-    });
-    // Fade in second text (happens after text1 fades)
-    masterTL.to(text2, {
-      opacity: 1,
-      y: 0,
-      autoAlpha: 1, // autoAlpha handles both opacity and visibility smoothly
-      duration: 0.6,
-      ease: "power2.inOut", // Symmetrical easing for smooth reverse
-    }, "-=0.2"); // Slight overlap
-    // Phase 3: Pills fall one by one from LAST to FIRST - 2.5 seconds
+
+    // Hold first text for a moment - 0.3 second
+    masterTL.to({}, { duration: 0.3 });
+
+    // Phase 2: Pills fall one by one from LAST to FIRST (right side) - 2.5 seconds
     const reversedPills = [...pills].reverse(); // Reverse to start from last pill
     reversedPills.forEach((pill, index) => {
       masterTL.to(pill, {
@@ -119,12 +113,38 @@ $(document).ready(function () {
         ease: "back.out(1.7)"
       }, index === 0 ? "+=0.2" : "<0.15"); // First pill has delay, rest overlap
     });
+
+    // Hold pills for a moment - 0.5 second
+    masterTL.to({}, { duration: 0.5 });
+
+    // Phase 3: Text transition (left side) - text1 fades out and goes up
+    masterTL.to(text1, {
+      opacity: 0,
+      y: -150,
+      autoAlpha: 0,
+      duration: 0.6,
+      ease: "power2.inOut"
+    });
+
+    // Fade in second text (happens after text1 fades)
+    masterTL.to(text2, {
+      opacity: 1,
+      y: 0,
+      autoAlpha: 1,
+      duration: 0.6,
+      ease: "power2.inOut",
+    }, "-=0.2"); // Slight overlap
+
+    // Hold second text for a moment - 0.3 second
+    masterTL.to({}, { duration: 0.3 });
+
     // Phase 4: Pill container falls - 1.5 seconds
     // masterTL.to(pillContainer, {
     //   y: 200,
     //   duration: 1.5,
     //   ease: "power2.inOut"
     // }, "+=0.3");
+
     // Phase 5: Feather animation with sequential pill fade out
     // Calculate feather end position
     const calculateFeatherEnd = () => {
@@ -141,6 +161,7 @@ $(document).ready(function () {
       duration: 0.3,
       ease: "power1.out"
     }, "+=0.3");
+
     // Calculate individual pill positions for precise fade timing
     // Feather starts at y: -191, so we need to account for that
     const featherStartY = -191;
@@ -152,6 +173,7 @@ $(document).ready(function () {
       pillPositions.push(cumulativeHeight);
       cumulativeHeight += pillHeight;
     });
+
     // Feather falls down - this is the main animation
     const featherFallDuration = 3; // Total time for feather to fall
     const featherEndY = calculateFeatherEnd();
@@ -169,6 +191,7 @@ $(document).ready(function () {
       duration: featherFallDuration,
       ease: "none" // Linear for consistent crossing speed
     }, featherFallLabel);
+
     // Pills fade out ONE BY ONE as feather crosses them IN PARALLEL with feather fall
     // Each pill fades when feather reaches its position
     pills.forEach((pill, index) => {
@@ -189,6 +212,7 @@ $(document).ready(function () {
         ease: "power2.in"
       }, featherFallLabel + "+=" + fadeStartTime);
     });
+
     // Add subtle rotation to feather during fall (runs in parallel)
     masterTL.to(feather, {
       rotation: -20,
@@ -198,23 +222,29 @@ $(document).ready(function () {
       yoyo: true,
       repeat: 1
     }, featherFallLabel);
+
     // Feather fades out at the end
     masterTL.to(feather, {
       opacity: 0,
       duration: 0.5,
       ease: "power2.in"
     }, "-=0.5");
+
     console.log('Section 1 Timeline duration:', masterTL.duration());
   }
+
   function initSection2Animation() {
     const section2 = document.querySelector('.section-2');
     const featherNew = document.querySelector('.feather-new');
     const animatedText = document.querySelector('.animated-text');
+
     if (!section2 || !featherNew || !animatedText) {
       console.error('Section 2 elements not found');
       return;
     }
+
     console.log('Initializing Section 2 animation');
+
     // Set initial states
     gsap.set(animatedText, { 
       opacity: 0, 
@@ -226,6 +256,7 @@ $(document).ready(function () {
       xPercent: -50,
       immediateRender: true
     });
+
     // Calculate section height for feather to fall to bottom
     const sectionHeight = section2.offsetHeight;
     const featherHeight = featherNew.offsetHeight || 200; // Get actual feather height
@@ -233,6 +264,7 @@ $(document).ready(function () {
     const featherEndY = sectionHeight + 300; // Go beyond section bottom for complete fall
     
     console.log('Section 2 - Section height:', sectionHeight, 'Feather will fall to:', featherEndY);
+
     // Create timeline for section 2 with scrub
     const section2TL = gsap.timeline({
       scrollTrigger: {
@@ -246,6 +278,7 @@ $(document).ready(function () {
         invalidateOnRefresh: true,
       }
     });
+
     // Phase 1: Text appears from bottom with fade-in
     section2TL.to(animatedText, {
       opacity: 1,
@@ -253,25 +286,29 @@ $(document).ready(function () {
       duration: 1,
       ease: "power2.out"
     });
+
     // Hold text for a moment
     section2TL.to({}, { duration: 0.5 });
+
     // Phase 2: Feather falls from top to bottom of section
     section2TL.to(featherNew, {
       y: featherEndY,
-      rotation: 360, // Complete rotation during fall
       duration: 2.5,
       ease: "none" // Linear for consistent speed
     }, "-=0.3");
+
     // Add subtle swing animation to feather during fall
     section2TL.to(featherNew, {
-      x: 30,
+      x: 50,
       duration: 0.6,
       ease: "sine.inOut",
       yoyo: true,
       repeat: 3
     }, "<");
+
     console.log('Section 2 Timeline duration:', section2TL.duration());
   }
+
   // Refresh ScrollTrigger on resize
   let resizeTimer;
   window.addEventListener('resize', () => {
@@ -280,10 +317,12 @@ $(document).ready(function () {
       ScrollTrigger.refresh();
     }, 250);
   });
+
   // Clear any residual ScrollTriggers on page load
   window.addEventListener('load', () => {
     ScrollTrigger.refresh();
   });
+
   // Initialize animations when DOM is ready - use a single method
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
