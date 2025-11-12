@@ -14,7 +14,7 @@ export function getCallBackButtonsHeader(date,timeSlot){
 
 export function bookCallButtonHeader(ctaText,mobileNo,gender){
     var applicationId = '';
-    var componentName = "ask an expert";
+    var componentName = window.location.pathname.split('/')?.pop();
     var productId='';
     askanexpertctaClick(ctaText,mobileNo,gender,applicationId,productId,componentName);
 }
