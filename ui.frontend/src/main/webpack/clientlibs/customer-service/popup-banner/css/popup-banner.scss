@@ -34,6 +34,9 @@
         .cross-close-ticontainer{
             padding: 12px 12px 0 0;
             margin-bottom: unset;
+            .cmp-image{
+                text-align: end;
+            }
             img{
                 cursor: pointer;
                 height: 26px;
