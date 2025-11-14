@@ -143,5 +143,16 @@ $(document).ready(function () {
         }
     
     }
- 
+  
+  if ($('.ask-Expert-Popup-Trigger .cmp-teaser__action-container').length > 0) {
+    const actionLinks = document.querySelectorAll('.ask-Expert-Popup-Trigger .cmp-teaser__action-container .cmp-teaser__action-link');
+    actionLinks.forEach(link => {
+      link.addEventListener('click', function (e) {
+        if (this.getAttribute('href') === '#ask-expertheader') {
+        e.preventDefault();
+        $('.ask-expert-section').trigger('click');
+        }
+      });
+    });
+  }
 });
