@@ -121,6 +121,8 @@ const commonComponents = {
   sipcalcicomp: SOURCE_ROOT + '/clientlibs/sip-calci/main.ts',
   iflnewsletterform: SOURCE_ROOT + '/clientlibs/ifl-newsletter-form/main.ts',
   equityPopup: SOURCE_ROOT + '/clientlibs/customer-service/equity-popup/main.ts',
+  pwapopup:  SOURCE_ROOT +  '/clientlibs/customer-service/pwa-popup/main.ts',
+  popupbanner:  SOURCE_ROOT +  '/clientlibs/customer-service/popup-banner/main.ts',
 }
 
 const learnOverviewComponents = {
@@ -214,6 +216,12 @@ const categoryPages = {
   termInsuranceForm: SOURCE_ROOT + '/clientlibs/categoryPages/term-insurance-form/main.ts',
 }
 
+const supportPages = {
+  supportPageCommon: SOURCE_ROOT + '/clientlibs/supportPages/supportPageCommon/main.ts',
+  tabsWithImg : SOURCE_ROOT + '/clientlibs/supportPages/tabsWithImg/main.ts',
+  protectTermInsu : SOURCE_ROOT + '/clientlibs/supportPages/protectTermInsu/main.ts',
+}
+
 const giftcity = {
   policyContainer : SOURCE_ROOT + '/clientlibs/giftcity/policy-container/main.ts',
 }
@@ -233,6 +241,16 @@ const nomineeComponents = {
   nomineewealth: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-wealth/main.ts',
 }
 
+const brandLaunch = {
+  brandLaunchCommon: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-common/main.ts',
+  brandLaunchForm: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-form/main.ts',
+  brandLaunchSliderCard: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-slider-card/main.ts',
+  brandLaunchAnimation : SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-animation/main.ts',
+  brandLaunchInfoCard: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-info-card/main.ts',
+  brandLaunchBanner: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-banner/main.ts',
+  brandLaunchEntryPopup: SOURCE_ROOT + '/clientlibs/brand-launch/brand-launch-entry-popup/main.ts',
+}
+
 const templateEntries = {
   site: SOURCE_ROOT + '/site/main.ts',
   ...adobeAnalyticsTracking,
@@ -248,9 +266,11 @@ const templateEntries = {
   ...languages,
   ...esgPageComponents,
   ...categoryPages,
+  ...supportPages,
   ...giftcity,
   ...nomineeComponents,
   ...quizpopup,
+  ...brandLaunch,
 }
 
 module.exports = { templateEntries };

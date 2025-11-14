@@ -53,7 +53,7 @@
                                                     <div class="kldc-card-body">
                                                         <div class="kldc-tagging">
                                                             <sly data-sly-list.tags="${dataListitem.blogtags}">
-                                                                <p class="chip-text">${tags}</p>
+                                                                <p class="chip-text ${properties.brandLaunch ? 'orange-pill' : ''} ">${tags}</p>
                                                             </sly>
                                                         </div>
                                                         <p class="kldc-card-title" itemprop="itemListElement"> ${dataListitem.podcasttitle ||
@@ -62,8 +62,8 @@
                                                             dataListitem.authorName}
                                                             • ${dataListitem.podcastdate || dataListitem.blog_date} 
                                                             <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
-                                                      <!--/*  <p class="kldc-card-desc" data-sly-test="${card.identifier!='videos'}">${dataListitem.blog_desc}</p>
-                                                         <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read more</a> */-->
+                                                        <p class="kldc-card-desc" data-sly-test="${properties.brandLaunch}">${dataListitem.blog_desc ? dataListitem.blog_desc : ''}</p>
+                                                        <!--/*<a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read more</a> */-->
                                                     </div>
                                                 </a>
                                             </div>
@@ -98,7 +98,7 @@
                                                                     <div class="kldc-tagging">
                                                                         <sly
                                                                             data-sly-list.tags="${dataListitem.blogtags}">
-                                                                            <p class="chip-text">${tags}</p>
+                                                                            <p class="chip-text ${properties.brandLaunch ? 'orange-pill' : ''} ">${tags}</p>
                                                                         </sly>
                                                                     </div>
                                                                     <p class="kldc-card-title" itemprop="itemListElement">
@@ -110,8 +110,7 @@
                                                                         • ${dataListitem.podcastdate ||
                                                                         dataListitem.blog_date} 
                                                                         <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
-                                                                    <!--/*<p class="kldc-card-desc" data-sly-test="${card.identifier!='videos'}">${dataListitem.blog_desc}
-                                                                    </p>*/-->
+                                                                    <p class="kldc-card-desc" data-sly-test="${properties.brandLaunch}">${dataListitem.blog_desc ? dataListitem.blog_desc : ''}</p>
                                                                     <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read
                                                                 more</a> -->
                                                                 </div>
@@ -148,7 +147,7 @@
                                         <div class="kldc-card-body">
                                             <div class="kldc-tagging">
                                                 <sly data-sly-list.tags="${dataListitem.blogtags}">
-                                                    <p class="chip-text">${tags}</p>
+                                                    <p class="chip-text ${properties.brandLaunch ? 'orange-pill' : ''} ">${tags}</p>
                                                 </sly>
                                             </div>
                                             <p class="kldc-card-title" itemprop="itemListElement"> ${dataListitem.podcasttitle
@@ -159,7 +158,7 @@
                                                 • ${dataListitem.podcastdate ||
                                                 dataListitem.blog_date} 
                                                 <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
-                                            <!--/*<p class="kldc-card-desc">${dataListitem.blog_desc}</p>*/-->
+                                            <p class="kldc-card-desc" data-sly-test="${properties.brandLaunch}">${dataListitem.blog_desc ? dataListitem.blog_desc : ''}</p>
                                             <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read
                                         more</a> -->
                                         </div>

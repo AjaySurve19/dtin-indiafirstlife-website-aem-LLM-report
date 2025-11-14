@@ -197,6 +197,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     if (elememt.hasAttribute("data-sucess-redirect")  && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
                         let redirectionLink = elememt.getAttribute("data-sucess-redirect");
+                        const iflemployeeDrop = document.querySelector('.iflemployee');
+                        if (iflemployeeDrop) {
+                            const selectedLink = iflemployeeDrop.querySelector('li.active a');
+                            if (selectedLink) {
+                                redirectionLink = selectedLink.getAttribute('data-sucess-redirect');
+                            }
+                        }
                         callTokenLead().then(function (access_token) {
                             callGoalsHome(access_token, res).then(function (res) {
                                 console.log(res);
@@ -217,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                                 let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
-                                location.href = redirectionLink + "?details=" + encryptBasicDetailsObj;
+                                location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
                             }).catch(function (error) {
                                 console.error(error);
                             })

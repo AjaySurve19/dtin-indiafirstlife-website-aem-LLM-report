@@ -1,0 +1,152 @@
+<div class="brandLaunch-form-wrapper">
+    <div class="api-error"></div>
+    <div class="brandLaunch-main-container">
+        <div class="main-form-screen-one">
+            <span class="brandLaunch-form-title">${properties.brandFormTitle}</span>
+            <form class="brand-launch-form">
+                <div class="">
+                    <sly data-sly-list="${resource.children}">
+                        <sly data-sly-test="${item.name=='brandInputMultifield'}">
+                            <sly data-sly-list.inputItem="${item.children}">
+                                <div class="input-wrapper">                            
+                                    <sly data-sly-list="${inputItem.children}">
+                                        <sly data-sly-test="${item.name=='brandInputMultifieldInner'}">
+                                            <sly data-sly-list.inputItemInner="${item.children}">
+                                                <div class="input-div ${inputItemInner.brandInputId}"
+                                                    data-sly-test="${inputItemInner.brandInputLabel}">
+                                                    <label for="${inputItemInner.brandInputId}">${inputItemInner.brandInputLabel}</label>
+                                                    <input type="text" class="brand-launch-form-input ${inputItemInner.brandInputId}"
+                                                        data-validation="${inputItemInner.brandInputValidation}"
+                                                        id="${inputItemInner.brandInputId}"
+                                                        name="${inputItemInner.brandInputId}"
+                                                        placeholder="${inputItemInner.brandInputPlaceholder}"
+                                                        maxlength="${inputItemInner.brandInputMaxLength}">
+                                                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg"
+                                                        alt="right-icon-placeholder" class="right-icon-place">
+                                                    <span class="error-txt"></span>
+                                                </div>
+                                            </sly>
+                                        </sly>
+                                    </sly>
+                                    <sly data-sly-list="${inputItem.children}">
+                                        <sly data-sly-test="${item.name=='brandSelectMultifield'}">
+                                            <sly data-sly-list.selectItem="${item.children}">
+                                                <div class="input-div ${selectItem.brandHideSelectCheck ? '' : 'dsp-none'}">
+                                                    <label for="">${selectItem.selectLabel}</label>
+                                                    <div class="dropdown_container brand-launch-dropdown ${selectItem.selectID}">
+                                                        <div class="dropdown_wrap">
+                                                            <p class="selectedText">Select</p>
+                                                            <ul class="dropdown-content life-assured-dropdown dsp-none"
+                                                                id="${selectDropdown.selectId}">
+                                                                <sly data-sly-list="${selectItem.children}">
+                                                                    <sly data-sly-test="${item.name=='selectDropdown'}">
+                                                                        <sly data-sly-list.selectDropdown="${item.children}">
+                                                                            <li data-value="${selectDropdown.selectValue}"><a
+                                                                                    data-value="${selectDropdown.selectValue}">${selectDropdown.selectLabel}</a>
+                                                                            </li>
+                                                                        </sly>
+                                                                    </sly>
+                                                                </sly>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                    <span class="error-txt"></span>
+                                                </div>
+                                            </sly>
+                                        </sly>
+                                    </sly>
+                                </div>
+                            </sly>
+                        </sly>
+                    </sly> 
+                </div>
+                <div class="gender-box input-wrapper" data-sly-test="${properties.genderLabel}">
+                    <div class="input-div">
+                        <label for="radio-buttons">${properties.genderLabel}</label>
+                        <div class="gender-box-main-container">
+                            <div class="radio-container">
+                                <label class="radio-label"></label>
+                                <div class="radio-options ">
+                                    <div class="radio-box">
+                                        <div class="radio active">
+                                            <input class="radio-input" type="radio" name="gender" value="male" checked="">
+                                            <span class="r-value"> ${properties.maleLabel}</span>
+                                        </div>
+                                    </div>
+                                    <div class="radio-box">
+                                        <div class="radio">
+                                            <input class="radio-input" type="radio" name="gender" value="female">
+                                            <span class="r-value"> ${properties.femaleLabel}</span>
+                                        </div>
+                                    </div>
+                                    <div class="radio-box">
+                                        <div class="radio">
+                                            <input class="radio-input" type="radio" name="gender" value="other">
+                                            <span class="r-value"> ${properties.otherLabel}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <sly data-sly-list="${resource.children}">
+                    <sly data-sly-test="${item.name=='checkboxMultifield'}">
+                        <sly data-sly-list.listItem="${item.children}">
+                            <div class="checkbox-wrapper" data-sly-test="${listItem.checkboxLabel}">
+                                <div class="checkbox-div">
+                                    <label for="">
+                                        <input type="checkbox" id="${listItem.checkboxID}" value="${listItem.checkboxValue}"
+                                            checked>
+                                        <span class="checkbox"></span>
+                                        <span class="checkbox-label">${listItem.checkboxLabel}</span>
+                                    </label>
+                                </div>
+                                <span class="error-checkbox">Please agree to checkbox</span>
+                            </div>
+                        </sly>
+                    </sly>
+                </sly>
+                <div class="form-buttons">
+                    <button class="book-call" id="book-call"> ${properties.booknowslot}</button>
+                    <button class="pick-slot" id="pick-slot"> ${properties.pickASlot}</button>
+                </div>
+            </form>
+        </div>
+        <div class="pick-slot-screen-two">
+            <span class="pick-slot-title">${properties.askexperpopupttitle}</span>
+            <form class="pick-slot-call">
+                <div class="pick-date input-wrapper">
+                    <div class="input-div">
+                    <label class="pickdate-title" for="date">${properties.askexperpopupcalendarlabel}</label>
+                    <input placeholder="DD/MM/YYYY" type="text" id="caldate-timeSlot" data-validation="notEmpty" class="datecal brand-launch-form-input" maxlength="10">
+                    <span class="error-txt"></span>
+                        <!-- <div class="datecal-wrapper">
+                            <input placeholder="DD/MM/YYYY" type="text" id="caldate-timeSlot" data-validation="notEmpty" class="datecal" maxlength="10">
+                            <span class="error-txt"></span>
+                        </div> -->
+                    </div>
+                </div>
+
+                <div class="book-slot">
+                    <sly data-sly-list="${resource.children}">
+                        <sly data-sly-test="${item.name=='askpopupslot'}">
+                            <sly data-sly-list.inputItem="${item.children}">
+                                <input type="text" class="${inputItem.slotcheck?'select':''} bookTime"
+                                    data-class="cs-mobTab" placeholder="${inputItem.selectslot}"
+                                    readonly>
+                            </sly>
+                        </sly>
+                    </sly>  
+                </div>
+                <span class="error-txt bookslot-error"></span>
+
+                <div class="form-buttons">
+                    <button class="back-form-btn"  id="back-form-btn">${properties.backBtnText}</button>
+                    <button class="book-call-btn"  id="book-call-btn">${properties.booknowslot}</button>
+                </div>
+            </form>
+        </div>
+    </div>     
+</div>
+
