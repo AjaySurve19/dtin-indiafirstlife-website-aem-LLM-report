@@ -104,7 +104,36 @@ document.addEventListener('DOMContentLoaded', function () {
             event.preventDefault(); // Prevent typing more than 4 digits for year
         }
     });
+
+
+    var personalRadio = document.getElementById("personal");
+    var corporateRadio = document.getElementById("corporate");
+
+    toggleDateFields();
+
+    if(personalRadio){
+        personalRadio.addEventListener("change", toggleDateFields);
+    }
+    if(corporateRadio){
+        corporateRadio.addEventListener("change", toggleDateFields);
+    }
+
+    function toggleDateFields() {
+
+        const dobLabel = document.querySelector(".date-of-birth");
+        const doiLabel = document.querySelector(".date-of-inception");
+
+        if (personalRadio.checked) {
+            dobLabel.style.display = "block";
+            doiLabel.style.display = "none";
+        } else if (corporateRadio.checked) {
+            dobLabel.style.display = "none";
+            doiLabel.style.display = "block";
+        }
+    }
+    
 });
+
 
 function airDatePickerFn(element) {
     var airDatepicker = new AirDatepicker(element, {

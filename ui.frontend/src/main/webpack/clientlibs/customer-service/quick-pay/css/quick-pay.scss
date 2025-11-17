@@ -128,6 +128,10 @@
                                                 color: red;
                                             }
                                         }
+
+                                        &.date-of-inception{
+                                            display: none;
+                                        }
                                     }
 
                                     .input_wrap {
