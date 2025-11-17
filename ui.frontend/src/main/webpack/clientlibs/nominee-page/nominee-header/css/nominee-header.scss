@@ -93,6 +93,29 @@
 	height: $nav-height;
 	width: $nav-height;
 }
+
+//search icon
+.nominee-header{
+	.nav-container{
+		nav{
+			position: relative;
+			.search-icon{
+				position: absolute;
+				top: 22px;
+				z-index: 1;
+				left: -18px;
+				height: 24px;
+				width: 24px;
+				cursor: pointer;
+
+				@include mobile{
+					display: none;
+				}
+			}
+		}
+	}
+}
+
 @media only screen and (max-width: $breakpoint1280) {
 	.navigation {
 		height: 70px;

@@ -8,6 +8,9 @@
             <div class="nav-mobile">
                 <a id="nav-toggle" href="#!"><span></span></a>
             </div>
+            <span class="search-icon">
+                <img src="${properties.searchIconSrc}" alt="search icon"/>
+            </span>
             <sly data-sly-list.header="${resource.children}">
                 <sly data-sly-test="${header.name == 'headerlinks'}">
                     <ul data-sly-list.headerElem="${header.children}" class="nav-list">
