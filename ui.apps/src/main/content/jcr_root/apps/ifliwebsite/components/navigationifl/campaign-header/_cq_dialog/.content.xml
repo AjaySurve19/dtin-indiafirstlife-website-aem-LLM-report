@@ -249,6 +249,78 @@
                                                             </columns>
                                                         </items>
                                                     </ButtonsTab>
+                                                    <brand-launch
+                                                        jcr:primaryType="nt:unstructured"
+                                                        jcr:title="Brand Launch Dropdown"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                                                        margin="{Boolean}true">
+                                                        <items jcr:primaryType="nt:unstructured">
+                                                            <columns
+                                                                jcr:primaryType="nt:unstructured"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                                                margin="{Boolean}true">
+                                                                <items jcr:primaryType="nt:unstructured">
+                                                                    <column
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                        <items jcr:primaryType="nt:unstructured">
+                                                                            <brand-launch-text
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                fieldLabel="Dropdown text"
+                                                                                name="./brandLaunch"/>
+                                                                            <brand-launch-image
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                fieldLabel="Mobile Image"
+                                                                                name="./brandMobImage"/>
+                                                                            <brand-launch-alt
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                fieldLabel="Mobile Image Alt"
+                                                                                name="./brandMobImageAlt"/>
+                                                                            <multifield_tab
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                                composite="{Boolean}true"
+                                                                                fieldLabel="Dropdown Items">
+                                                                                <field
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                                    name="./brandDrop">
+                                                                                    <items jcr:primaryType="nt:unstructured">
+                                                                                        <columns
+                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                            sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                                            <items jcr:primaryType="nt:unstructured">
+                                                                                                <brandDropName
+                                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                    fieldLabel="Dropdown Text"
+                                                                                                    name="./brandDropName"/>
+                                                                                                <tabs_link
+                                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                                    fieldLabel="Dropdown Redirection Link"
+                                                                                                    name="./BrandDropLink"/>
+                                                                                                <lang-target
+                                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                    name="./brandDropTarget"
+                                                                                                    text="Select if link is external?"
+                                                                                                    uncheckedValue="false"
+                                                                                                    value="true"/>
+                                                                                            </items>
+                                                                                        </columns>
+                                                                                    </items>
+                                                                                </field>
+                                                                            </multifield_tab>
+                                                                        </items>
+                                                                    </column>
+                                                                </items>
+                                                            </columns>
+                                                        </items>
+                                                    </brand-launch>
                                                 </items>
                                             </lvlzero-sections>
                                         </items>

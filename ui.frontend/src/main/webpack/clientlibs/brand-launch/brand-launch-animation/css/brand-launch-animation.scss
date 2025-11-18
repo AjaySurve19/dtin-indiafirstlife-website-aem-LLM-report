@@ -1,0 +1,273 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+
+// html, body {
+//   margin: 0;
+//   padding: 0;
+//   height: 100%;
+//   -webkit-overflow-scrolling: touch;
+//   touch-action: pan-y;
+// }
+.main-cont {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  gap: 80px;
+  padding-bottom: unset;
+  border-bottom: 1px solid #DEDCDD;
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 100%;
+  /* background-color: #EAF3FF; */
+}
+.section {
+  position: relative;
+  min-height: 100vh;
+  background-color: #EAF3FF;
+  -webkit-overflow-scrolling: touch;
+}
+.section-inner {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+}
+.text-wrapper {
+  position: relative;
+  width: 480px;
+  min-height: 100px;
+  z-index: 5;
+}
+.text-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+/* GSAP will control text-container visibility */
+.text-container h2 {
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #19417A;
+  max-width: 480px;
+  margin: 0;
+  font-family: "Gotham Pro", sans-serif;
+}
+.text-container span {
+  color: #f58220;
+  font-weight: 500;
+}
+.text-container .org-title {
+  color: #f58220;
+  font-weight: 500;
+}
+.org-title {
+  color: #f58220;
+  font-weight: 500;
+}
+.pill-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  position: relative;
+  margin-right: 80px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  height: fit-content;
+  z-index: 10;
+  justify-content: flex-end;
+  margin-top: 80px;
+}
+.pill {
+  background: white;
+  border-radius: 41px;
+  padding: 14px 28px;
+  text-align: center;
+  font-size: 18px;
+  font-family: "Gotham Pro", sans-serif;
+  font-weight: 400;
+  /* GSAP will control opacity and transform */
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+}
+.pill:nth-child(12) {
+  -webkit-animation-delay: 0s;
+          animation-delay: 0s;
+}
+.pill:nth-child(11) {
+  -webkit-animation-delay: 0.2s;
+          animation-delay: 0.2s;
+  rotate: -2.63deg;
+  rotate: 356deg;
+  margin-bottom: 3px;
+}
+.pill:nth-child(10) {
+  -webkit-animation-delay: 0.4s;
+          animation-delay: 0.4s;
+  rotate: 2.83deg;
+  margin-bottom: 4px;
+}
+.pill:nth-child(9) {
+  -webkit-animation-delay: 0.6s;
+          animation-delay: 0.6s;
+  rotate: -2.45deg;
+  margin-bottom: 4px;
+}
+.pill:nth-child(8) {
+  -webkit-animation-delay: 0.8s;
+          animation-delay: 0.8s;
+  rotate: -0.16deg;
+  margin-bottom: 3px;
+}
+.pill:nth-child(7) {
+  -webkit-animation-delay: 1s;
+          animation-delay: 1s;
+  rotate: 3.68deg;
+  margin-bottom: 4px;
+}
+.pill:nth-child(6) {
+  -webkit-animation-delay: 1.2s;
+          animation-delay: 1.2s;
+  rotate: -1.28deg;
+  margin-bottom: 3px;
+}
+.pill:nth-child(5) {
+  -webkit-animation-delay: 1.4s;
+          animation-delay: 1.4s;
+  rotate: 2.96deg;
+  margin-bottom: 4px;
+}
+.pill:nth-child(4) {
+  -webkit-animation-delay: 1.6s;
+          animation-delay: 1.6s;
+  rotate: -2.37deg;
+  margin-bottom: 5px;
+}
+.pill:nth-child(3) {
+  -webkit-animation-delay: 1.8s;
+          animation-delay: 1.8s;
+  margin-bottom: 2px;
+}
+.pill:nth-child(2) {
+  -webkit-animation-delay: 2s;
+          animation-delay: 2s;
+  rotate: 3.09deg;
+  margin-bottom: 2px;
+}
+.pill:nth-child(1) {
+  -webkit-animation-delay: 2.2s;
+          animation-delay: 2.2s;
+  rotate: -5.07deg;
+  margin-bottom: 5px;
+}
+/* Feather animation styles */
+.feather-element {
+  position: absolute;
+  top: -191px;
+  left: 50%;
+  /* GSAP will control opacity and transform */
+  z-index: 15;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+/* Section 2 styles */
+.section-2 {
+  position: relative;
+  min-height: 100vh;
+  background-color: #EAF3FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.feather-new {
+  position: absolute;
+  top: -300px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: auto;
+  /* max-width: 150px; */
+  z-index: -10; /* Make it visible above background but below text */
+  pointer-events: none;
+  will-change: transform;
+}
+.animated-text {
+  font-size: 40px;
+  font-weight: 500;
+  color: #19417A;
+  text-align: center;
+  max-width: 800px;
+  padding: 0 40px;
+  opacity: 0;
+  transform: translateY(100px);
+  font-family: "Gotham Pro", sans-serif;
+  width: 50%;
+}
+@media (max-width: 768px) {
+  .feather-new {
+    width: 80%;
+  }
+  .animated-text {
+    font-size: 28px;
+    width: 90%;
+  }
+  .section{
+    min-height: 100vh;
+    touch-action: pan-y;
+  }
+  .main-cont {
+    flex-direction: column;
+    /* justify-content: center; */
+    gap: unset;
+    justify-content: unset;
+    overflow: visible;
+  }
+  .text-wrapper{
+    width: 100% ;
+  }
+  .pill-container{
+    margin-right: unset ;
+    margin-top: 10px;
+    top: 15%;
+  }
+  .text-container h2{
+    font-size: 28px;
+    padding-top: 50px ;
+    line-height: 108%;
+  }
+  .text-container .org-title{
+    padding-top: 10px;
+  }
+  .text-container .pad-60{
+    padding-top: 60px;
+  }
+  .text-container .pad-10{
+    padding-top: 10px;
+  }
+  .pill{
+    padding: 10px 20px;
+    font-size: 14px;
+    line-height: 108%;
+  }
+   
+}

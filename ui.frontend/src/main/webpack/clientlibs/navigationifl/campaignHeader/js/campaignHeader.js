@@ -28,4 +28,9 @@ document.addEventListener('DOMContentLoaded', function () {
         let componentName = "header";
         selectLanguage(selectedLanguage,componentName,'');
     });
+
+    $('.brand-dropdown-wrap').click(function(){
+        $(this).find('.brand-dropdown-content').toggleClass('dsp-none');
+        $(this).toggleClass('rotate_img');
+    });
 })
