@@ -300,6 +300,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 tabPanes.forEach(pane => pane.classList.remove("activetab"));
                 const target = this.getAttribute("data-target");
                 document.querySelector("." + target).classList.add("activetab");
+                document.querySelectorAll('.left_side_inputs_wrap input').forEach(inp => {
+                    inp.value = "";
+                    inp.classList.remove("error-active");
+                });
+                document.querySelectorAll('.error-txt').forEach(err => {
+                    err.textContent = "";
+                    err.classList.remove("d-block");
+                });
+                document.querySelectorAll('.input_wrap .right-icon-place').forEach(icon => {
+                    icon.style.display = "none"; 
+                });
+                document.getElementById("personal").checked = true;
+                document.getElementById("corporate").checked = false;
             });
         });
     }
