@@ -5,11 +5,17 @@ export function generateGetCustomerDetailsRequest() {
 
     let dobValue = formatDate($('.quick_pay_wapper #cal-inp').val());
     let policyNumber = $('.policyNumber').val().trim();
+    let mobibleNo = $('.mobileip').val().trim();
+    let emailId = $('.emailip').val().trim();
+    let clientType = $('input[name="accountType"]:checked').val();
 
     customerDetailsRequest = {
         "dob": dobValue,
-        "policyNumber": policyNumber,
-        "policySummary": "yes"
+        "mobileNumber": mobibleNo ? mobibleNo : "",
+        "emailId": emailId ? emailId : "",
+        "policyNumber": policyNumber ? policyNumber : "",
+        "clientType": clientType,
+        "policySummary": "yes",
     }
 
     return customerDetailsRequest;

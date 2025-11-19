@@ -9,6 +9,37 @@
         <div class="left_side_wrapper">
             <div class="left_side_inputs">
                 <div class="left_side_inputs_wrap">
+                <div class="tab-buttons">
+                    <button class="tab-button activetab" data-target="policy-tab">Policy No.</button>
+                    <button class="tab-button" data-target="mobile-tab">Mobile</button>
+                    <button class="tab-button" data-target="email-tab">Email</button>
+                </div>
+                </div>
+                <div class="left_side_inputs_wrap tab-pane mobile-tab">
+                    <div class="input_wrapper">
+                        <label for="searchInput" class="input_label">${properties.mobilelabel @context='html'}</label>
+                        <div class="input_wrap">
+                        
+                            <input type="text" placeholder="${properties.mobileplaceholder}" maxlength="${properties.mobilemaxlength}" data-validation="${properties.mobilevalidation}" class="mobileip">
+                            <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
+                            
+                            <span class="error-txt"></span>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="left_side_inputs_wrap tab-pane email-tab">
+                    <div class="input_wrapper">
+                        <label for="searchInput" class="input_label">${properties.emaillabel @context='html'}</label>
+                        <div class="input_wrap">
+                            <input type="text" placeholder="${properties.textplaceholder}" maxlength="${properties.textmaxlength}" data-validation="${properties.emailvalidation}" class="emailip">
+                            <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
+                            <span class="error-txt"></span>
+
+                        </div>
+                    </div>
+                </div>
+                 <div class="left_side_inputs_wrap tab-pane policy-tab activetab">
                     <div class="input_wrapper">
                         <label for="searchInput" class="input_label">${properties.policylabel @
                             context='html'}</label>
@@ -18,8 +49,21 @@
                             <span class="error-txt"></span>
                         </div>
                     </div>
+                </div>
+                <div class="left_side_inputs_wrap">
                     <div class="input_wrapper">
-                        <label for="searchInput" class="input_label">${properties.datelabel @ context='html'}</label>
+                        <label for="searchInput" class="input_label">${properties.clientTypeLabel}</label>
+                        <div class="account-type-toggle">
+                            <input type="radio" id="personal" name="accountType" value="Personal Client" checked>
+                            <label for="personal">${properties.personalClientLabel}</label>
+
+                            <input type="radio" id="corporate" name="accountType" value="Corporate Client">
+                            <label for="corporate">${properties.corpClientLabel}</label>
+                        </div>
+                    </div>
+                    <div class="input_wrapper">
+                        <label for="searchInput" class="input_label date-of-birth">${properties.datelabel @ context='html'}</label>
+                        <label for="searchInput" class="input_label date-of-inception">${properties.inspectionLabel @ context='html'}</label>
                         <div class="input_wrap calender-wrap">
                             <input type="text" class="datecal" placeholder="${properties.dateplaceholder}" data-validation="${properties.datevalidation}"  id="cal-inp">
                            
@@ -31,37 +75,22 @@
                         </div>
                     </div>
                 </div>
-                <div class="left_side_inputs_wrap">
-                    <div class="input_wrapper">
-                        <label for="searchInput" class="input_label">${properties.mobilelabel}</label>
-                        <div class="input_wrap">
-                           
-                            <input type="text" placeholder="${properties.mobileplaceholder}" maxlength="${properties.mobilemaxlength}" data-validation="${properties.mobilevalidation}" class="mobileip">
-                            <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
-                            
-                            <span class="error-txt"></span>
-
-                        </div>
-                    </div>
-                    <div class="input_wrapper">
-                        <label for="searchInput" class="input_label">${properties.textlabel}</label>
-                        <div class="input_wrap">
-                            <input type="text" placeholder="${properties.textplaceholder}" maxlength="${properties.textmaxlength}" data-validation="${properties.emailvalidation}" class="emailip">
-                            <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder" class="right-icon-place">
-                            <span class="error-txt"></span>
-
-                        </div>
-                    </div>
-                </div>
               
                 <button class="submit_button" data-sly-test="${properties.formbtn}"><span>${properties.formbtn}</span></button>
                 <span class="error2-txt apierror"></span>
             </div>
 
-            <div class="click_section">
+            <!-- <div class="click_section">
                 <p>${properties.issuemesg} <a href="${properties.issuemesgredirect}">${properties.clickherebtn}</a></p>
                 
+            </div> -->
+        </div>
+        <div class="multiple-policy-container">
+            <h2 data-sly-test="${properties.multiplePolicyTitle}" class="policy-title">${properties.multiplePolicyTitle}</h2>
+            <div class="policy-container">
+
             </div>
+            <button class="proceed-button" data-sly-test="${properties.proceedbtn}"><span>${properties.proceedbtn}</span></button>
         </div>
 
     </div>
