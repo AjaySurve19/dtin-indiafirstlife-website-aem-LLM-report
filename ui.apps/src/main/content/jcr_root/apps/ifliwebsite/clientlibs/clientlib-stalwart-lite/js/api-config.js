@@ -70,6 +70,7 @@
             "sendQuizAttemptedQuestion": ocdObj['tyk_ndp_apiDomain'] + "/website_data/findQuizScore",
             "tokenizationGetCustomerDetailsWrapper":ocdObj['tyk_ndp_apiDomain']+"/iflcpoauth/oauth/token/",
             "getCustomerDetailsWrapper":ocdObj['tyk_ndp_apiDomain']+"/iflcpoauth/getcustomerdetails",
+            "adauthenticationWebsite": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/adauthenticationWebsite",
 
         }
         return {
