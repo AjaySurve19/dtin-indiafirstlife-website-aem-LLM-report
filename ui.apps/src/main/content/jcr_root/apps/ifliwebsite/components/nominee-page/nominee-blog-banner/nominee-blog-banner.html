@@ -1,11 +1,14 @@
 <!-- banner content section-->
+<sly data-sly-use.blogdetails="${'com.ifli.website.core.models.BlogDetailsPageModel' @ identifirepath=currentPage.path}">
+<sly data-sly-list.details="${blogdetails.getBlogDetails['blogdetails']}">
 <section class="banner">
     <div class="main-banner">
         <img src="${properties.blogBannerMainImage}" alt="${properties.blogBannerMainImageAlt}" title="${properties.blogBannerMainImageTitle}">
         <div class="banner-text">
             <img src="${properties.blogBannerLogo}" alt="${properties.blogBannerLogo}">
-            <h1>${properties.blogBannerTitle}</h1>
-            <p>${properties.blogBannerSubtitle}</p>
+            <h1>${properties.blogBannerTitle ? properties.blogBannerTitle : details['blogtitle']}</h1>
+            <p class="view-wrapper"><img class="view-icon" src="/content/dam/ifliwebsite/nominee-page/view-eye-icon.png" alt="view-icon"><span class="views-counter" id="NomineeBlogViewsCounter">${details['viewcount']}</span> <span class="view-line"></span> <span class="upload-date">${details['blog_date']}</span></p>
+            <p data-sly-test="${properties.blogBannerSubtitle}">${properties.blogBannerSubtitle}</p>
             <div data-sly-test="${properties.hideShareBtn}" class="cta book-of-imp-cta">
                 <img src="/content/dam/ifliwebsite/nominee-page/banner_cta2.png">
                 <a href="${properties.blogBannerBtnLink}" target="${properties.blogBannerBtnTarget ? '_blank' : ''}"><div class="cta-text"><h4>${properties.blogBannerBtnText}</h4></div></a>
@@ -42,7 +45,8 @@
             <img src="${properties.blogBannerLogo}" alt="${properties.blogBannerLogo}">
         </div>
         <div class="${properties.blogBannerTitleSpacing ? 'banner-text':'banner-text-1'}">
-            <h4>${properties.blogBannerTitle}</h4>
+            <h4>${properties.blogBannerTitle ? properties.blogBannerTitle : details['blogtitle']}</h4>
+            <p class="view-wrapper"><img class="view-icon" src="/content/dam/ifliwebsite/nominee-page/view-eye-icon.png" alt="view-icon"><span class="views-counter" id="NomineeBlogViewsCounter">${details['viewcount']}</span> <span class="view-line"></span> <span class="upload-date">${details['blog_date']}</span></p>
             <p>${properties.blogBannerSubtitle}</p>
         </div>
         <div data-sly-test="${properties.hideShareBtn}" class="cta_blog">
@@ -70,4 +74,7 @@
         </div>
     </div>
 </section>
+</sly>
+</sly>
 <!-- mob banner section -->
+<input type="hidden" id="viewpagecountApi" value="${currentPage.path}">
