@@ -68,6 +68,7 @@
             "etermleadCreateApi":ocdObj['tyk_ndp_apiDomain']+"/buyonlineoauth/service/createLead",
             "saveFeedbackForm": ocdObj['tyk_ndp_apiDomain'] + "/website_data/saveFeedbackForm",
             "sendQuizAttemptedQuestion": ocdObj['tyk_ndp_apiDomain'] + "/website_data/findQuizScore",
+            "adauthenticationWebsite": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/adauthenticationWebsite",
 
         }
         return {
