@@ -93,6 +93,243 @@
 	height: $nav-height;
 	width: $nav-height;
 }
+
+//search icon
+.nominee-header{
+	.nav-container{
+		nav{
+			position: relative;
+			.search-icon{
+				position: absolute;
+				top: 22px;
+				z-index: 1;
+				left: -18px;
+				height: 24px;
+				width: 24px;
+				cursor: pointer;
+
+				@include mobile{
+					display: none;
+				}
+			}
+		}
+	}
+}
+
+//search open state
+.nominee-header{
+	.search-container-nominee{
+		height: 100%;
+		width: 100%;
+		display: block;
+		background: #FFFFFF;
+		z-index: 2;
+		border-bottom: 1px solid #D0D0D0;
+		position: absolute;
+		top: 0;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 2;
+		.search-wrapper-nominee{
+			background: #FFFFFF;
+    		height: 100%;
+			.search_wrapper-search_input_div{
+				z-index: 2;
+				margin: 0 auto;
+				max-width: 1280px;
+				display: flex;
+				align-items: center;
+				height: 100%;
+				width: 100%;
+
+				@include mobile{
+					padding: 0 20px;
+				}
+	
+				.search_input_div-icon{
+					margin-right: 16px;
+
+					@include mobile{
+						margin-right: 12px;
+					}
+	
+				}
+				input{
+					font-size: 16px;
+					flex: 1;
+					font-weight: 400;
+					letter-spacing: -.3px;
+					color: #9E9A9B;
+					border: unset;
+    				outline: none;
+					border-left: 1px solid #615D5F;
+    				padding: 4px;
+
+					@include mobile{
+						max-width: 77%;
+					}
+				}
+				.search_input_div-speak{
+					margin-right: 8px;
+					cursor: pointer;
+
+					@include mobile{
+						display: none;
+					}
+				}
+				.search_input_div-close{
+					cursor: pointer;
+					@include mobile{
+						display: none;
+					}
+				}
+			}
+			.search_wrapper-search_result_div{
+				background: #FFFFFF;
+				.search_result_div-default{
+					max-width: 1280px;
+					margin: 0 auto;
+					padding: 32px 0px;
+					display: flex;
+					justify-content: space-between;
+					display: none;
+
+					@include mobile{
+						flex-direction: column;
+						padding: 40px 20px 0 20px;
+						gap: 48px;
+					}
+					.search_result_div-popular_searches_div{
+						max-width: 343px;
+
+						.searchopenstate{
+							h3{
+								font-weight: 500;
+								font-size: 16px;
+								color: #221F20;
+								margin-bottom: 24px;
+								@include mobile{
+									margin-bottom: 16px;
+								}
+							}
+							.popular_searches-search_items{
+								    display: flex;
+    								flex-direction: column;
+
+									.popular_searches-search_item{
+										    font-size: 16px;
+											font-weight: 400;
+											letter-spacing: -.2px;
+											margin-bottom: 16px;
+											display: inline-block;
+
+											&:last-child{
+												margin-bottom: unset;
+											}
+
+											@include mobile{
+												font-size: 14px;
+											}
+									}
+							}
+						}
+					}
+					.search_result_images{
+						.search_result_div-popular_image_div{
+							display: flex;
+							gap: 16px;
+
+							@include mobile{
+								flex-direction: column;
+    							gap: 16px;
+							}
+						}
+						.popular_image_div-popular_image{
+							display: block;
+							position: relative;
+							img{
+								max-width: 248px;
+								border-radius: 24px;
+
+								@include mobile{
+									max-width: 335px;
+									height: 174px;
+									width: 100%;
+									object-fit: cover;
+								}
+							}
+							span{
+								position: absolute;
+								bottom: 27px;
+								left: 32px;
+								font-size: 20px;
+								color: #FFFFFF;
+								font-weight: 500;
+
+								@include mobile{
+									bottom: 28px;
+									left: 28px;
+								}
+							}
+						}
+					}
+				}
+			}
+			.search_result_div-no_results{
+				height: 512px;
+				background-image: url("/content/dam/ifliwebsite/nominee-page/search/search-page-bg.png");
+				background-repeat: no-repeat;
+
+				@include mobile{
+					background-position: top;
+					height: 412px;
+				}
+
+				.no-result-info{
+					max-width: 1280px;
+					margin: 0 auto;
+					display: flex;
+					justify-content: center;
+					align-items: flex-start;
+					height: 100%;
+					flex-direction: column;
+					gap: 24px;
+
+					@include mobile{
+							padding: 0 20px;
+					}
+					.no_results-heading{
+						font-size: 40px;
+						font-weight: 500;
+						color: #221F20;
+						max-width: 553px;
+
+						@include mobile{
+							font-size: 24px;
+						}
+					}
+					.no_results-description{
+						    font-size: 24px;
+							line-height: 30px;
+							font-weight: 400;
+							color: #221F20;
+							max-width: 553px;
+							@include mobile{
+								font-size: 16px;
+							}
+					}
+				}
+			}
+		}
+	}
+}
+
+
+
+.dsp-none{
+	// display: none;
+}
+
 @media only screen and (max-width: $breakpoint1280) {
 	.navigation {
 		height: 70px;

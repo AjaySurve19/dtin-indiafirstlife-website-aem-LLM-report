@@ -8,6 +8,9 @@
             <div class="nav-mobile">
                 <a id="nav-toggle" href="#!"><span></span></a>
             </div>
+            <span class="search-icon">
+                <img src="${properties.searchIconSrc}" alt="search icon"/>
+            </span>
             <sly data-sly-list.header="${resource.children}">
                 <sly data-sly-test="${header.name == 'headerlinks'}">
                     <ul data-sly-list.headerElem="${header.children}" class="nav-list">
@@ -17,5 +20,61 @@
             </sly>
         </nav>
     </div>
+
+<div class="search-container-nominee">
+    <div class="search-wrapper-nominee">
+      <div class="search_wrapper-search_input_div">
+        <img class="search_input_div-icon" src="${properties.searchInputIconSrc}" alt="search">
+        <input type="text"
+          placeholder="${properties.searchPlaceholder ? properties.searchPlaceholder : 'What are you looking for?'}"
+          name="header-search" id="header-search-evt" autocomplete="false">
+        <div class="search_input_div-speak">
+          <div></div> <!-- pulse animation div -->
+          <img class="search_input_div-speak_evt" src="${properties.searchMicIconSrc}" alt="mic">
+        </div>
+        <img class="search_input_div-close search_input_div-close_evt"
+          src="${properties.searchCloseIconSrc}" alt="close-search">
+      </div>
+      <div class="search_wrapper-search_result_div">
+        <div class="search_result_div-default">
+          <div class="search_result_div-popular_searches_div">
+            <div class="popular_searches_div-popular_searches">
+              <div class="popular searchopenstate">
+                <h3 data-sly-test="${properties.searchCtaHeading}">${properties.searchCtaHeading}</h3>
+                <sly data-sly-list.searchCTAElements="${resource.children}">
+                  <sly data-sly-test="${searchCTAElements.name=='searchCta'}">
+                    <div data-sly-list.searchCTA="${searchCTAElements.children}" class="popular_searches-search_items">
+                      <a href="${searchCTA.searchCTALink}" target="${searchCTA.searchCTATarget ? '_blank' : ''}"
+                        class="popular_searches-search_item">${searchCTA.searchCTAText}</a>
+                    </div>
+                  </sly>
+                </sly>
+              </div>
+            </div>
+          </div>
+          <div class="search_result_images">
+              <sly data-sly-list.searchCardElement="${resource.children}">
+                <sly data-sly-test="${searchCardElement.name=='searchCard'}">
+                  <div data-sly-list.searchCard="${searchCardElement.children}" class="search_result_div-popular_image_div">
+                    <a href="${searchCard.searchCardLink}" target="${searchCard.searchCardTarget ? '_blank' : ''}" 
+                      class="popular_image_div-popular_image">
+                      <img src="${searchCard.searchCardImage}" alt="image">
+                      <span data-sly-test="${searchCard.hideSearchCardTitle}" style="display: none;">${searchCard.searchCardTitle}</span>
+                      <span data-sly-test="${!searchCard.hideSearchCardTitle}">${searchCard.searchCardTitle}</span>
+                    </a>
+                  </div>
+                </sly>
+              </sly>
+          </div>
+        </div>
+        <div class="search_result_div-no_results dsp-none">
+            <div class="no-result-info">
+                <p class="no_results-heading">${properties.noResultTitle ? properties.noResultTitle : 'No results for' @context='html'}<span class="searchword"></span></p>
+                <p class="no_results-description">${properties.noResultDesc ? properties.noResultDesc : 'Check that your search query has been entered correctly or try another search.'}</p>
+            </div>
+        </div>
+      </div>
+    </div>
+</div>
 </section>
 <!-- Nav section-->
