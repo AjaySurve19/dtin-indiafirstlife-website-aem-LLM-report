@@ -313,6 +313,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
                 document.getElementById("personal").checked = true;
                 document.getElementById("corporate").checked = false;
+                const dobLabel = document.querySelector(".date-of-birth");
+                const doiLabel = document.querySelector(".date-of-inception");
+                dobLabel.style.display = "block";
+                doiLabel.style.display = "none";
             });
         });
     }
