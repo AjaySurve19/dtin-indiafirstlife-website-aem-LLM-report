@@ -1,5 +1,5 @@
 import { isFormValid } from "../../navigationifl/header/js/validation";
-import { loginapi } from "./api";
+import { loginapi,loginToken } from "./api";
 
 document.addEventListener('DOMContentLoaded', function () {
     crossIconFunctionalityEvents();
@@ -49,7 +49,9 @@ function employeeLoginFormValidation() {
 
             }
             console.log(`VALID FORM!!!`);
-            loginapi();
+            loginToken().then(function (access_token) {
+                loginapi(access_token);
+            });
         }
         else console.log(`INVALIDDDDDD!`)
     })
