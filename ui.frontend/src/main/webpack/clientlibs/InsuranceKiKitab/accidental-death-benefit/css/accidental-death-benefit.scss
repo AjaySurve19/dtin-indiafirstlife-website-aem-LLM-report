@@ -25,7 +25,7 @@
     }
 
     .details-page-container {
-      padding: 16px 0px;
+      // padding: 16px 0px;
       width: 100%;
       display: flex;
       justify-content: flex-start;
@@ -206,6 +206,7 @@
       .accidl-img {
         width: 100%;
         border-radius: 24px;
+        width: fit-content;
 
         @include mobile {
           max-width: initial;
@@ -491,6 +492,7 @@
       .accidl-img {
         max-width: 466px;
         height: 350px;
+        width: fit-content;
 
         @include mobile {
           max-width: 343px;
@@ -609,7 +611,7 @@
 
 // background-orangebackground-css-start
 .accidental-container-orangebg {
-  background: var(--Brand-orange-Orange-500, #de6000);
+  background: #C64A00;
   .details-page-container {
     .accidental-texts {
       a {
@@ -671,7 +673,7 @@
     }
 
     .accidental-details-container {
-      background: var(--Brand-orange-Orange-500, #de6000);
+      background: #C64A00;
       padding: 32px 0px;
       max-width: 674px;
 
@@ -694,7 +696,7 @@
             width: 84px;
 
             &::after {
-              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-down-img.svg");
+              content: url("/content/dam/ifliwebsite/ikk-revamp/blue-down-arrow.png");
             }
 
             @include mobile {
@@ -709,7 +711,7 @@
 
             .dropdown_wrap {
               p {
-                color: #c64a00;
+                color: #19417A;
                 // font-family: "Devanagari MT";
                 font-size: rem(18px);
                 font-weight: map-get($font-weights, bold);
@@ -756,7 +758,7 @@
         .share-link {
           .share-link__button {
             &::before {
-              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-share-img.svg");
+              content: url("/content/dam/ifliwebsite/ikk-revamp/blue-share.png");
             }
 
             @include mobile {
@@ -783,7 +785,34 @@
         .text {
           .cmp-text p {
             color: var(--Grays-White, #fff);
+            margin-bottom: 24px;
+            @include mobile{
+              margin-bottom: 16px;
+            }
+            &.clamped-text {
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 4;
+                overflow: hidden;
+            }
           }
+        }
+        .read-more-btn {
+          background: none;
+          border: none;
+          color: var(--Grays-White, #fff);
+          cursor: pointer;
+          margin-top: 8px;
+          font-size: 14px;
+          font-weight: 500;
+          padding: 0;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+        @include mobile{
+          margin-bottom: 24px;
         }
       }
 
@@ -803,6 +832,7 @@
       .accidl-img {
         max-width: 466px;
         height: 350px;
+        width: fit-content;
 
         @include mobile {
           max-width: 343px;
@@ -851,7 +881,7 @@
     }
 
     .cmp-breadcrumb__item-link span {
-      color: white;
+      color: #DEDCDD;
 
       &::after {
         content: url("/content/dam/ifliwebsite/icons/white-arrow-bd.svg");
@@ -919,3 +949,142 @@
 }
 
 // background-orangebackground-css-start
+
+.talk-to-advisory {
+    font-family: $gotham-pro;
+
+    >.cmp-container {
+        background: #FFEFE4;
+        border-radius: 16px;
+
+        .teaser {
+            .cmp-teaser {
+                display: flex;
+                justify-content: space-between;
+                flex-direction: row-reverse;
+                align-items: center;
+
+                @include mobile {
+                    flex-direction: column-reverse;
+                    gap: 20px;
+                }
+
+                .cmp-teaser__content {
+                    padding: 90px 13.1% 90px 0px;
+                    width: 60%;
+
+                    .cmp-teaser__pretitle {
+                        color: #221F20;
+                        font-weight: 400;
+                        font-size: 14px;
+                        line-height: 160%;
+                        letter-spacing: 0px;
+                        padding-bottom: 16px;
+                    }
+
+                    .cmp-teaser__description p {
+                        color: #221F20;
+                        font-size: 1rem;
+                        font-weight: 400;
+                        line-height: 160%;
+                        letter-spacing: 0px;
+                        padding-bottom: 16px;
+                    }
+
+                    .cmp-teaser__title {
+                        color: #221F20;
+                        font-size: 2rem;
+                        font-weight: 500;
+                        line-height: 108%;
+                        padding-bottom: 16px;
+
+                        @include mobile {
+                            font-size: 18px;
+                            font-weight: 600;
+                        }
+                    }
+
+                    @include mobile {
+                        padding: 16px;
+                        width: unset;
+                    }
+
+
+                    .cmp-teaser__action-container {
+                        display: flex;
+                        gap: 16px;
+                        padding-top: 40px;
+
+                        @include mobile {
+                            padding-top: 16px;
+                            padding-bottom: 16px;
+                            flex-direction: column;
+                            align-items: center;
+                        }
+
+                        a:first-child {
+                            display: flex;
+                            width: 100%;
+                            // width: 286px;
+                            height: 64px;
+                            padding: 0px 24px;
+                            justify-content: center;
+                            align-items: center;
+                            border-radius: 100px;
+                            background: var(--brand-dark-blue-true-dark-blue, #19417A);
+                            color: var(--grays-white, #FFF);
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18px;
+
+                            @include mobile {
+                                font-size: rem(14px);
+                                line-height: 16px;
+                                // width: 350px;
+                                height: 40px;
+                            }
+
+                        }
+
+                        a:last-child {
+                            display: flex;
+                            width: 100%;
+                            // width: 286px;
+                            height: 64px;
+                            padding: 0px 24px;
+                            justify-content: center;
+                            align-items: center;
+                            border-radius: 100px;
+                            border: 0.4px solid var(--grays-gray-600, #757172);
+                            color: var(--brand-dark-blue-dark-blue-1000, #1C2945);
+                            font-family: Gotham Pro;
+                            font-size: rem(16px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18.56px;
+
+                            @include mobile {
+                                font-size: rem(14px);
+                                line-height: 16px;
+                                // width: 350px;
+                                height: 40px;
+                            }
+                        }
+                    }
+                }
+
+                .cmp-teaser__image {
+                    // width: 50%;
+                    padding: 40px 80px;
+
+                    @include mobile {
+                        width: unset;
+                        padding: 24px 16px;
+                    }
+                }
+            }
+        }
+    }
+}

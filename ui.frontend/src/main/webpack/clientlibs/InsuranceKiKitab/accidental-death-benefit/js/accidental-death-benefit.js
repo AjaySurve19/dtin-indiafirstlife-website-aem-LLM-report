@@ -42,3 +42,42 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const para = document.querySelector(".accidental-texts .cmp-text p");
+    if (!para) return;
+
+    // ----- Step 1: Check line height -----
+    const style = window.getComputedStyle(para);
+    const lineHeight = parseFloat(style.lineHeight);
+    const maxHeight = lineHeight * 4;
+
+    // If content <= 4 lines → no read more
+    if (para.scrollHeight <= maxHeight) return;
+
+    // ----- Step 2: Add clamp class -----
+    para.classList.add("clamped-text");
+
+    // ----- Step 3: Create Read More button -----
+    const btn = document.createElement("a");
+    btn.className = "read-more-btn";
+    btn.textContent = "Read More";
+
+    // Insert after paragraph
+    para.insertAdjacentElement("afterend", btn);
+
+    // ----- Step 4: Toggle expand/collapse -----
+    btn.addEventListener("click", function () {
+        const isClamped = para.classList.contains("clamped-text");
+
+        if (isClamped) {
+            para.classList.remove("clamped-text");
+            btn.textContent = "Read Less";
+        } else {
+            para.classList.add("clamped-text");
+            btn.textContent = "Read More";
+        }
+    });
+});
+
