@@ -162,7 +162,7 @@
                     }
                     &.fullname, &.dateinput{
                         @include mobile{
-                            margin-bottom: 16px
+                            margin-bottom: unset;
                         }
                     }
                 }
