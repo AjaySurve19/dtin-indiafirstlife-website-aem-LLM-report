@@ -1,0 +1,36 @@
+<div class="nominee-card">
+  <div class="teaser">
+    <div class="cmp-teaser">
+      <div class="cmp-teaser__content">
+        <h2 class="cmp-teaser__title" data-sly-test="${properties.cardTitle}">
+          ${properties.cardTitle}
+        </h2>
+
+        <div class="cmp-teaser__description" data-sly-test="${properties.cardDescription}">
+          <p>
+            ${properties.cardDescription}
+          </p>
+        </div>
+
+        <div class="cmp-teaser__action-container" data-sly-test="${properties.actionLinkText}">
+          <a
+            class="cmp-teaser__action-link"
+            href="${properties.actionLinkHref ? properties.actionLinkHref : '#'}"
+            target="${properties.actionLinkTarget ? '_blank' : ''}"
+            >${properties.actionLinkText}</a
+          >
+        </div>
+      </div>
+
+      <div class="cmp-teaser__image" data-sly-test="${properties.cardImageSrc}">
+        <div class="cmp-image">
+          <img
+            class="cmp-image__image"
+            src="${properties.cardImageSrc}"
+            alt="${properties.cardImageAlt ? properties.cardImageAlt : 'Card Image'}"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
