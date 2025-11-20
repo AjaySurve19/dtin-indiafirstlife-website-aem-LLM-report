@@ -918,4 +918,247 @@
   }
 }
 
-// background-orangebackground-css-start
+
+.related-topics{
+  background: #FFFFFF;
+  >.cmp-container{
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 0;
+    display: flex;
+    flex-wrap: wrap;
+
+    @media (max-width:1400px) {
+      padding: 0 16px;
+    }
+
+    @include mobile{
+        padding: 32px 12px;
+    }
+    .text{
+      width: 100%;
+      p{
+        font-size: 32px;
+        font-weight: 500;
+        margin-bottom: 38px;
+        color: #221F20;
+
+        @include mobile{
+          font-size: 20px;
+          margin-bottom: 20px;
+        }
+      }
+    }
+    .swiper-container-related-topics{
+          width: 100%;
+      >.cmp-container{
+          display: flex;
+          gap: 24px;
+          row-gap: 38px;
+          flex-wrap: wrap;
+
+          @include mobile{
+            gap: 8px;
+            row-gap: 16px;
+          }
+
+          .teaser.related-topics-cards{
+            @include mobile{
+              max-width: 171px;
+            }
+            
+            // Initially hide cards beyond the initial count to prevent FOUC
+            &:nth-child(n+6) {
+              display: none ; // Hide 6th card and beyond on desktop initially
+            }
+            
+            @include mobile {
+              &:nth-child(n+5) {
+                display: none ; // Hide 5th card and beyond on mobile initially
+              }
+            }
+            
+            .cmp-teaser{
+                background: #FFEEEA;
+                border-radius: 20px;
+                padding: 20px 16px;
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: center;
+                gap: 12px;
+                max-width: 194px;
+
+                @include mobile{
+                    padding: 12px 16px;
+                    gap: 16px;
+                    max-width: 100%;
+                }
+
+                .cmp-teaser__content{
+                  max-width: 120px;
+                  .cmp-teaser__title{
+                      color: #C64A00;
+                      font-size: 14px;
+                      font-weight: 500;
+
+                      @include mobile{
+                        font-size: 12px;
+                      }
+                  }
+                }
+
+                .cmp-image__image{
+                  @include mobile{
+                    width: 35px;
+                  }
+                }
+              }
+          }
+          .teaser.view-more-btn{
+            margin-left: auto;
+
+            @include mobile{
+              width:100%;
+              margin-top: 16px;
+            }
+              .cmp-teaser{
+                background: transparent;
+                flex-direction: row;
+                display: flex;
+                gap: 9px;
+                height: 100%;
+                align-items: center;
+
+                @include mobile{
+                  justify-content: center;
+                  gap: 12px;
+                  align-items: center;
+                }
+
+                .cmp-teaser__action-link{
+                  font-size: 16px;
+                  font-weight: 500;
+                  color: #221F20;
+                }
+
+                .cmp-teaser__image{
+                  @include mobile{
+                    width: 24px;
+                    height: 24px;
+
+                    img{
+                          height: 24px;
+                          width: 24px;
+                    }
+                  }
+                }
+              }
+        }
+
+      }
+    }
+  
+  }
+}
+
+.accidental-container-bluebg{
+  .related-topics > .cmp-container .swiper-container-related-topics > .cmp-container .teaser.related-topics-cards .cmp-teaser{
+    background: #EDF4FD;
+    .cmp-teaser__content{
+      .cmp-teaser__title{
+            color: #00517F;
+      }
+    }
+  }
+}
+
+.want-see-your-policy{
+    .cmp-container{
+      padding: 80px 0;
+      @include mobile{
+        padding-top: 56px;
+        padding-bottom: 28px; 
+      }
+      .teaser{
+        .cmp-teaser{
+              display: flex;
+              justify-content: space-between;
+              @include mobile{
+                flex-direction: column;
+                gap: 32px;
+              }
+              .cmp-teaser__content{
+                display: flex;
+                flex-direction: column;
+                max-width: 628px;
+
+                @include mobile{
+                    margin-bottom: 32px;
+                }
+                .cmp-teaser__title{
+                  font-size: 32px;
+                  font-weight: 500;
+                  color: #FFFFFF;
+                  margin-bottom: 24px;
+
+                  @include mobile{
+                    font-size: 20px;
+                     margin-bottom: 16px;
+                  }
+                }
+
+                .cmp-teaser__description{
+                  p{
+                        font-size: 14px;
+                        color: #ffff;
+                        font-weight: 400;
+                        margin-bottom: 32px;
+                  }
+                }
+
+                .cmp-teaser__action-container{
+                    a{
+                          padding: 14.5px 28px;
+                          background: #19417A;
+                          border-radius: 100px;
+                          color: #ffff;
+                          display: inline-block;
+
+                          @include mobile{
+                            font-size: 16px;
+                            width: 100%;
+                            text-align: center;
+                          }
+                    }
+                }
+              }
+
+              .cmp-teaser__image{
+                @include mobile{
+                  display: none
+                }
+                img{
+                  max-width: 582px;
+                }
+              }
+        }
+      }
+      .image{
+        img{
+          display: none;
+          @include mobile{
+            display: block;
+            width: 100%;
+            margin: 0 auto;
+            max-width: 343px;
+          }
+        }
+      }
+    }
+}
+.accidental-container-bluebg{
+  .want-see-your-policy .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container a {
+    background: #F26522;
+  }
+}
+// background-orangebackground-css-end

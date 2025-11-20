@@ -41,4 +41,84 @@ document.addEventListener("DOMContentLoaded", function () {
       videoPlayer.pause();
     }
   }
+
+  // Related Topics Show More/Less functionality
+  function initRelatedTopics() {
+    const relatedTopicsContainer = document.querySelector('.swiper-container-related-topics > .cmp-container');
+    const viewMoreBtn = document.querySelector('.teaser.view-more-btn');
+    
+    if (!relatedTopicsContainer || !viewMoreBtn) {
+      return;
+    }
+    
+    const allCards = relatedTopicsContainer.querySelectorAll('.teaser.related-topics-cards');
+    
+    // Function to get initial visible count based on screen size
+    function getInitialVisibleCount() {
+      return window.innerWidth <= 767 ? 4 : 5; // 4 cards on mobile, 5 on desktop
+    }
+    
+    // Function to show/hide cards based on count
+    function toggleCards(showAll = false) {
+      const initialVisibleCount = getInitialVisibleCount();
+      
+      allCards.forEach((card, index) => {
+        if (showAll || index < initialVisibleCount) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      
+      // Update button text and functionality
+      const actionLink = viewMoreBtn.querySelector('.cmp-teaser__action-link');
+      const buttonImg = viewMoreBtn.querySelector('img');
+      
+      if (showAll) {
+        actionLink.textContent = 'View Less';
+        actionLink.dataset.expanded = 'true';
+        // Rotate image 180 degrees for "View Less" state
+        if (buttonImg) {
+          buttonImg.style.transform = 'rotate(180deg)';
+        }
+      } else {
+        actionLink.textContent = 'View All';
+        actionLink.dataset.expanded = 'false';
+        // Reset image rotation for "View More" state
+        if (buttonImg) {
+          buttonImg.style.transform = 'rotate(0deg)';
+        }
+      }
+    }
+    
+    // Add initialization class to container to enable CSS-based hiding
+    relatedTopicsContainer.classList.add('js-initialized');
+    
+    // Initialize - show cards based on screen size
+    toggleCards(false);
+    
+    // Add click event listener to view more button
+    viewMoreBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const actionLink = this.querySelector('.cmp-teaser__action-link');
+      const isExpanded = actionLink.dataset.expanded === 'true';
+      
+      // Toggle between show all and show less
+      toggleCards(!isExpanded);
+    });
+    
+    // Handle window resize to adjust card count if needed
+    window.addEventListener('resize', function() {
+      const actionLink = viewMoreBtn.querySelector('.cmp-teaser__action-link');
+      const isExpanded = actionLink.dataset.expanded === 'true';
+      
+      // Only re-initialize if not expanded
+      if (!isExpanded) {
+        toggleCards(false);
+      }
+    });
+  }
+  
+  // Initialize related topics functionality
+  initRelatedTopics();
 });
