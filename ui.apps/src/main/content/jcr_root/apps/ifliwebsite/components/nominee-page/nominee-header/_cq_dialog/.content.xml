@@ -147,7 +147,7 @@
                                 </columns>
                             </items>
                         </field>
-                    </search-cta-links>
+                    </search-cards>
                     <header-links
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -183,6 +183,50 @@
                             </items>
                         </field>
                     </header-links>
+                    <resultPagePath
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldLabel="Author Search Page Path"
+                        name="./resultPagePath" />
+                    <searchMultifield
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true"
+                        fieldLabel="Search Paths Authoring Multifield">
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                            name="./searchPaths">
+                            <items jcr:primaryType="nt:unstructured">
+                                <columns
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                    <items jcr:primaryType="nt:unstructured">
+                                        <resultCount
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                            fieldLabel="Author search result count"
+                                            name="./resultCount" />
+                                        <pageRootPaths
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                            fieldLabel="Author Page Root Path"
+                                            name="./pageRootPaths" />
+                                        <pdfRootPaths
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                            fieldLabel="Author PDF Root Path"
+                                            name="./pdfRootPaths" />
+                                        <cfRootPaths
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                            fieldLabel="Author CF Root Path"
+                                            name="./cfRootPaths" />
+                                    </items>
+                                </columns>
+                            </items>
+                        </field>
+                    </searchMultifield>
                 </items>
             </column>
         </items>

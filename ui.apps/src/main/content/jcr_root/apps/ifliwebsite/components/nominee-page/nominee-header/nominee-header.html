@@ -1,5 +1,18 @@
 <!-- nav section-->
 <section class="navigation">
+  <div class="search_paths">
+    <input type="text" value="${properties.resultPagePath}" id="resultPagePath" hidden />
+    <sly data-sly-list="${resource.children}">
+      <sly data-sly-test="${item.name == 'searchPaths'}">
+        <sly data-sly-list.itemList="${item.children}">
+          <input type="text" value="${itemList.resultCount}" class="resultCount" hidden />
+          <input type="text" value="${itemList.pageRootPaths}" class="pageRootPaths" hidden />
+          <input type="text" value="${itemList.pdfRootPaths}" class="pdfRootPaths" hidden />
+          <input type="text" value="${itemList.cfRootPaths}" class="cfRootPaths" hidden />
+        </sly>
+      </sly>
+    </sly>
+  </div>
     <div class="nav-container">
         <div class="brand">
             <a href="${properties.logoLink}"><img src="${properties.logoSrc}" alt="${properties.logoAlt}"></a>
@@ -21,7 +34,7 @@
         </nav>
     </div>
 
-<div class="search-container-nominee">
+<div class="search-container-nominee" style="display: none;">
     <div class="search-wrapper-nominee">
       <div class="search_wrapper-search_input_div">
         <img class="search_input_div-icon" src="${properties.searchInputIconSrc}" alt="search">

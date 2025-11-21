@@ -39,6 +39,12 @@
                                         fieldLabel="Enter Featured Image Path"
                                         name="./featuredImage"
                                         rootPath="/content/dam/"/>
+                                    <image-mob
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                        fieldLabel="Enter Featured Mobile Image Path"
+                                        name="./featuredImageMb"
+                                        rootPath="/content/dam/"/>
                                     <cattags
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="cq/gui/components/coral/common/form/tagfield"

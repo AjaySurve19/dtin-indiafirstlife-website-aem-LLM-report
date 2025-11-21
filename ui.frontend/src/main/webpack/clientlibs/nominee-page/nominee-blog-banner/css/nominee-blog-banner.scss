@@ -427,14 +427,14 @@
 				bottom: 15%;
 				left: 0;
 				right: 0;
-				margin-inline: auto;
+				margin: 0px 20px;
 				width: fit-content;
-				padding: 0 10px;
+				/* padding: 0 10px; */
 
 				& h4 {
 					font-size: 21px;
 					line-height: 28px;
-					text-align: center;
+					/* text-align: center; */
 					color: $Primary-color;
 					padding-bottom: 14px;
 					width: 300px;
@@ -505,6 +505,9 @@
 				right: 0;
 				margin-inline: auto;
 				width: fit-content;
+				&.blog-api{
+					margin: 0px 20px;
+				}
 
 				& img {
 					width: 100px;
