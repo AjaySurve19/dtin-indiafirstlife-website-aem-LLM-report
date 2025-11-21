@@ -48,7 +48,7 @@
         <img class="search_input_div-close search_input_div-close_evt"
           src="${properties.searchCloseIconSrc}" alt="close-search">
       </div>
-      <div class="search_wrapper-search_result_div">
+      <div class="search_wrapper-search_result_div" style="display: none;">
         <div class="search_result_div-default">
           <div class="search_result_div-popular_searches_div">
             <div class="popular_searches_div-popular_searches">
@@ -79,12 +79,6 @@
                 </sly>
               </sly>
           </div>
-        </div>
-        <div class="search_result_div-no_results dsp-none">
-            <div class="no-result-info">
-                <p class="no_results-heading">${properties.noResultTitle ? properties.noResultTitle : 'No results for' @context='html'}<span class="searchword"></span></p>
-                <p class="no_results-description">${properties.noResultDesc ? properties.noResultDesc : 'Check that your search query has been entered correctly or try another search.'}</p>
-            </div>
         </div>
       </div>
     </div>

@@ -155,25 +155,23 @@ function searchResultFn(inputValue, usedVoiceSearch) {
         callGetSearchResultApi(inputValue)
             .then(function (res) {
                 let resultData = res?.searchResult || [];
-                let assetData = res?.assetResult || [];
-                let cfResult = res?.cfResult || [];
 
                 // Check if any results are found
-                if (resultData.length > 0 || assetData.length > 0 || cfResult.length > 0) {
-                    // Render search results and return true
-                    renderSearchResult(resultData, assetData, cfResult, parseInt(count[0]));
-                    // document.querySelectorAll(".searchresultstate h3 a").addEventListener("click",function(event){
-                    /* if (usedVoiceSearch == true) {
-                        speechtotextSearch(inputValue, document.querySelectorAll(".search-search_wrapper .searchresultstate  h3").length, 'header search', '');
-                    } */
-                    // });
+                if (resultData.length >  0) {
+                    var $suggesionBox = document.querySelector(".navigation .search_wrapper-search_result_div .popular_searches-search_items");
+                    $suggesionBox.innerHTML = '';
+                    for(let i=0 ; i <= parseInt(count[0])-1 && i <resultData.length ; i++){
+                        $suggesionBox.innerHTML += `<a href="${resultData[i].url}" class="popular_searches-search_item">${resultData[i].blogtitle}</a>`;
+                    }
+                    $('.navigation .search_wrapper-search_result_div').css("display","block");
                     return true;
                 } else {
                     // If no results found, return false
+                    $('.navigation .search_wrapper-search_result_div').css("display","none");
                     return false;
                 }
             })
-            .then(function (resultsFound) {
+            /* .then(function (resultsFound) {
                 if (resultsFound) {
                     // Show search results if found
                     $('.search_result_div-default').removeClass("dsp-none").addClass("dsp-block");
@@ -202,7 +200,7 @@ function searchResultFn(inputValue, usedVoiceSearch) {
                     $('.popular_searches_div-popular_searches .searchresultstate').removeClass("dsp-block").addClass("dsp-none");
                     $('.popular_searches_div-popular_searches .searchresultstate').removeClass('apiHit');
                 }
-            })
+            }) */
             .catch(function (error) {
                 console.error(error);
             });
