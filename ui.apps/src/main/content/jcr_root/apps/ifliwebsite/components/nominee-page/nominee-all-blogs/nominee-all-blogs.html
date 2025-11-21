@@ -1,5 +1,5 @@
 <sly data-sly-unwrap="${!properties.showBlogFromAuth}" data-sly-use.allblogcardtest="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier='NomineeBlogs',
-    tags='',count='9',
+    tags='',count='',
     basepagepath='/content/ifliwebsite/in/en/nominee-central/blogs',
     specificpath='',pagepath='',pagetags='',categorypage=''}">
 <!--/* slidder start*/-->
@@ -53,12 +53,12 @@
         <div data-sly-test="${properties.showBlogFromAuth}" data-sly-list.card="${allblogcardtest.getListBlogDetails['details']}" class="slide">
             <div class="${cardList.even ? 'content2': 'content1'}">
                 <div data-sly-test="${cardList.even}" class="mask">
-                    <img src="${card.treasureimage}">
+                    <img src="${card.featuredImage}">
                 </div>
                 <div class="box-content">
                     <img src="/content/dam/ifliwebsite/nominee-page/top_border2.png">
-                    <a data-sly-unwrap="${!card.pageurl}" href="${card.pageurl @ extension='html'}" class="blog-title"><h4>${card.treasuretitle}</h4></a>
-                    <p>${card.treasuredescription @ context='html'}</p>
+                    <a data-sly-unwrap="${!card.pageurl}" href="${card.pageurl @ extension='html'}" class="blog-title"><h4>${card.blogtitle}</h4></a>
+                    <p>${card.blog_desc @ context='html'}</p>
                     <div class="cta">
                         <a href="${card.pageurl @ extension='html'}">
                             <button>
@@ -69,7 +69,7 @@
                     </div>
                 </div>
                 <div data-sly-test="${cardList.odd}" class="mask">
-                    <img src="${card.treasureimage}">
+                    <img src="${card.featuredImage}">
                 </div>
             </div>
         </div>

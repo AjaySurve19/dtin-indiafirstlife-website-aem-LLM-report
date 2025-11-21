@@ -3,7 +3,7 @@
 <sly data-sly-list.details="${blogdetails.getBlogDetails['blogdetails']}">
 <section class="banner">
     <div class="main-banner">
-        <img src="${details['featuredImage'] ? details['featuredImage'] : properties.blogBannerMainImage}" alt="${properties.blogBannerMainImageAlt}" title="${properties.blogBannerMainImageTitle}">
+        <img src="${details['featuredImageDt'] ? details['featuredImageDt'] : properties.blogBannerMainImage}" alt="${properties.blogBannerMainImageAlt}" title="${properties.blogBannerMainImageTitle}">
         <div class="banner-text">
             <img src="${properties.blogBannerLogo ? properties.blogBannerLogo : '/content/dam/ifliwebsite/nominee-page/site_banner.png'}" alt="${properties.blogBannerLogoAlt ? blogBannerLogoAlt : 'logo-img'}">
             <h1>${details['blogtitle'] ? details['blogtitle'] : properties.blogBannerTitle}</h1>

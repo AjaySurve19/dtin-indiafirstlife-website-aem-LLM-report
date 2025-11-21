@@ -129,6 +129,10 @@
 				.cmp-teaser__image{
 					.cmp-image{
 						display: flex;
+						mask-image: url(/content/dam/ifliwebsite/nominee-page/mask1.png);
+						background-position: center;
+						mask-size: contain;
+						mask-repeat: no-repeat;
 						img{
 							@include mobile{
 								width: 335px;
