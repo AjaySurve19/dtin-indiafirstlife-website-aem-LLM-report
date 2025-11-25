@@ -1562,3 +1562,10 @@ sub {
         height: 24px;
     }
 }
+
+.pdb-56{
+    padding-bottom: 56px;
+    @include mobile{
+        padding-bottom: 56px;
+    }
+}
