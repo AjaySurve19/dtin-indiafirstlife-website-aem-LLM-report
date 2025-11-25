@@ -28,7 +28,7 @@
                                     <blogtitle
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                        fieldLabel="Title for Blogs"
+                                        fieldLabel="Title for Blogs (This is also used for Nominee Search)"
                                         name="./blogtitle"
                                         renderReadOnly="{Boolean}true"/>
                                     <image
