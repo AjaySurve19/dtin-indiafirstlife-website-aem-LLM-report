@@ -1135,6 +1135,7 @@
           .teaser.related-topics-cards{
             @include mobile{
               max-width: 171px;
+              // width: 171px;
             }
             
             // Initially hide cards beyond the initial count to prevent FOUC
@@ -1156,12 +1157,13 @@
                 flex-direction: row-reverse;
                 align-items: center;
                 gap: 12px;
-                max-width: 194px;
+                // max-width: 194px;
 
                 @include mobile{
                     padding: 12px 16px;
                     gap: 16px;
                     max-width: 100%;
+                    width: 171px;
                 }
 
                 .cmp-teaser__content{
@@ -1170,6 +1172,7 @@
                       color: #C64A00;
                       font-size: 14px;
                       font-weight: 500;
+                      max-width: 104px;
 
                       @include mobile{
                         font-size: 12px;
