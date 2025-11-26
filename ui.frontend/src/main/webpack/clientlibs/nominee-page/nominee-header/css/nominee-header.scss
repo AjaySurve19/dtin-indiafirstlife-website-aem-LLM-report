@@ -109,7 +109,8 @@
 				cursor: pointer;
 
 				@include mobile{
-					display: none;
+					display: block;
+        			left: 74%;
 				}
 			}
 		}

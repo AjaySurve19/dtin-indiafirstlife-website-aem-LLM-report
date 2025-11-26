@@ -64,13 +64,18 @@
 			max-width: 290px;
 			background: #FFFFFF;
 			border-radius: 20px 20px 23px 40px;
+			height: 100%;
 			@include mobile{
 				border-radius: 20px 20px 31px 45px;
 				max-width: 335px;
 			}
 			.cmp-teaser{
+				    height: 100%;
+					display: flex;
+					flex-direction: column;
 				.cmp-teaser__content{
 					padding: 48px 30px 0 30px;
+					flex: 1;
 					@include mobile{
 						padding: 38px 20px 0 20px;
 					}
@@ -128,14 +133,18 @@
 				}
 				.cmp-teaser__image{
 					.cmp-image{
-						display: flex;
-						mask-image: url(/content/dam/ifliwebsite/nominee-page/mask1.png);
-						background-position: center;
-						mask-size: contain;
-						mask-repeat: no-repeat;
 						img{
+							max-width: 290px;
+							object-fit: cover;
+							object-position: top;
+							-webkit-mask-image: url('/content/dam/ifliwebsite/nominee-page/mask1.png');
+							mask-image: url("/content/dam/ifliwebsite/nominee-page/mask1.png");
+							-webkit-mask-repeat: no-repeat;
+							mask-repeat: no-repeat;
+							mask-size: 100% 100%;
 							@include mobile{
 								width: 335px;
+								max-width: 335px;	
 							}
 						}
 					}
@@ -188,5 +197,7 @@
 					}
 				}
 			}
+
+	
 }
 
