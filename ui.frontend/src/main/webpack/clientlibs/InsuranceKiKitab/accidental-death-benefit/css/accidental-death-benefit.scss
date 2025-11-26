@@ -335,6 +335,7 @@
       @include mobile {
         display: block;
         padding-top: 16px;
+        padding-bottom: 16px;
       }
       .cmp-text{
         p{
@@ -655,9 +656,13 @@
       @include mobile {
         display: block;
         padding-top: 16px;
+        padding-bottom: 16px;
       }
-      
-
+      > .cmp-teaser{
+        @include mobile {
+            display: flex;
+        }
+      } 
 
       // > .cmp-teaser {
       //   display: flex;
