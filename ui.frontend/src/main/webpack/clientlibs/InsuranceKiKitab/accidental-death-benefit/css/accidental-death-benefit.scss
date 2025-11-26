@@ -22,6 +22,8 @@
 
     .insu-kitab-teaser {
       display: none;
+
+    
     }
 
     .details-page-container {
@@ -482,7 +484,8 @@
     }
 
     .details-links {
-      border-bottom: 1px solid #ffefe4;
+      // border-bottom: 1px solid #ffefe4;
+      border-bottom: 1px solid #5571AF;
     }
 
     .accidental-picture {
@@ -673,7 +676,7 @@
     }
 
     .accidental-details-container {
-      background: #C64A00;
+      background: transparent;
       padding: 32px 0px;
       max-width: 674px;
 
@@ -957,6 +960,7 @@
         background: #FFEFE4;
         border-radius: 16px;
 
+
         .teaser {
             .cmp-teaser {
                 display: flex;
@@ -1087,6 +1091,14 @@
             }
         }
     }
+}
+
+.accidental-container-bluebg{
+  .talk-to-advisory{
+    >.cmp-container {
+        background: #EDF4FD;
+    }
+  }
 }
 
 .related-topics{
@@ -1466,6 +1478,7 @@
     }
 
     .newsletter-main-container{
+      // background-color: #A1CBF1;
       @include mobile{
             padding: 24px 20px;
             gap: 16px;
@@ -1528,3 +1541,20 @@
     }
   }
 }
+
+
+    .accidental-death-benefit-container.box-container .cmp-container .insu-kitab-teaser{
+      display: none;
+      @include mobile{
+        display: block;
+        padding: 16px 0px;
+      }
+      .cmp-teaser{
+        @include mobile{
+          display: flex;
+        }
+      }
+      @include mobile{
+        width: unset;
+      }
+    }
