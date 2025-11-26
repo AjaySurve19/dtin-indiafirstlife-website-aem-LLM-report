@@ -354,3 +354,37 @@
 }
 
 // Insurance ki kitab orange background end
+
+.accidental-container-bluebg.box-container{
+    max-width: inherit;
+ > .cmp-container .Insurance-ki-kitab-header .Inkitab-header-container{
+    .menu-wrap-header{
+        display: block;
+        padding: 16px 80px 0 0;
+        @include mobile{
+            display: none;
+        }
+    }
+ .header-logo .header-logo-href{
+    .logo-img{
+        display: block;
+        padding-top: 16px;
+        @include mobile{
+            display: none;
+        }
+    }
+    .index-logo-img{
+        display: none;
+        @include mobile{
+            display: block;
+        }
+    }
+}
+}
+} 
+
+.accidental-container-bluebg{
+        .newsletter-full-width .newsletter-main-container{
+            background: #A1CBF1;
+        }
+}
