@@ -54,9 +54,7 @@
             <div class="popular_searches_div-popular_searches">
               <div class="popular searchopenstate">
                 <h3 data-sly-test="${properties.searchCtaHeading}">${properties.searchCtaHeading}</h3>
-                <sly data-sly-list.searchCTAElements="${resource.children}">
-                  <sly data-sly-test="${searchCTAElements.name=='searchCta'}">
-                    <div data-sly-list.searchCTA="${searchCTAElements.children}" class="popular_searches-search_items">
+                    <div class="popular_searches-search_items">
                       <a href="${searchCTA.searchCTALink}" target="${searchCTA.searchCTATarget ? '_blank' : ''}"
                         class="popular_searches-search_item">${searchCTA.searchCTAText}</a>
                     </div>

@@ -1,6 +1,6 @@
 import { sanitizeInput } from "../../../common/common-style/js/commonFn";
 import { replaceDomain } from "../../../common/common-style/js/replace-domain";
-import { callGetSearchResultApi } from "../../../navigationifl/header/js/api";
+import { callGetSearchResultApi } from "../../../nominee-page/nominee-search/js/api";
 import { renderSearchResult } from "../../../navigationifl/header/js/render";
 
 //nav bar//

@@ -24,12 +24,16 @@ export function generateSearchResultRequest(searchText) {
         "data": {
             "requestJson": {
                 "pageRootPaths": pageRootPathsArray,
-                "pdfRootPaths": pdfRootPathsArray,
-                "cfRootPaths": cfRootPathsArray,
                 "searchText": searchText
             }
         }
     };
+    if (pdfRootPathsArray.length > 0) {
+        searchResultReqObj.data.requestJson.pdfRootPaths = pdfRootPathsArray;
+    }
+    if (cfRootPathsArray.length > 0) {
+        searchResultReqObj.data.requestJson.cfRootPaths = cfRootPathsArray;
+    }
 
     return searchResultReqObj;
 }
