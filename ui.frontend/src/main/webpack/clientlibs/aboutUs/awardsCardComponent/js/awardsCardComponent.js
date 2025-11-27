@@ -184,21 +184,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
 //Initially code for the load more/less button
 const loadMoreLessBtn = document.querySelector(".awards-rewamp .load-more-btn");
+let currentlyVisibleCards = 0;
 
 function loadMoreLess(){
     // Only run if awards-rewamp exists
-    if (!$('.awards-rewamp').length) return;
+    if (!$('.awards-rewamp').length) {
+        return;
+    }
     
     // Query elements dynamically each time the function is called
     const awardsCardList = document.querySelectorAll(".awards-rewamp .teaser");
     
+    // Determine initial cards to show based on screen size
+    const isMobile = window.innerWidth <= 767;
+    const initialCardsToShow = isMobile ? 4 : 6;
+    
     loadMoreLessBtn?.classList.add("hideLoadMoreBtn");
 
-    if(awardsCardList.length > 6){
+    if(awardsCardList.length > initialCardsToShow){
         loadMoreLessBtn?.classList.remove("hideLoadMoreBtn");
-        for(let i = 6;i<awardsCardList.length;i++){
-            awardsCardList[i].style.display = "none";
+        
+        // Show only initial cards
+        for(let i = 0; i < awardsCardList.length; i++){
+            if(i < initialCardsToShow){
+                awardsCardList[i].style.display = "block";
+            } else {
+                awardsCardList[i].style.display = "none";
+            }
         }
+        currentlyVisibleCards = initialCardsToShow;
+        
+        // Reset button text to "Load More"
+        const textElement = loadMoreLessBtn?.querySelector(".cmp-button__text");
+        if (textElement) {
+            textElement.textContent = "Load More";
+        }
+        loadMoreLessBtn?.classList.remove("rotate");
+    } else {
+        // If cards are less than or equal to initial count, show all and hide button
+        for(let i = 0; i < awardsCardList.length; i++){
+            awardsCardList[i].style.display = "block";
+        }
+        currentlyVisibleCards = awardsCardList.length;
     }
 }
 
@@ -207,6 +234,13 @@ if ($('.awards-rewamp').length) {
     loadMoreLess();
 }
 
+// Re-initialize on window resize to handle desktop/mobile switch
+window.addEventListener('resize', function() {
+    if ($('.awards-rewamp').length) {
+        loadMoreLess();
+    }
+});
+
 //on click of the load more and load less btn fucntionality
 document.querySelector(".awards-rewamp .button.load-more-btn")?.addEventListener("click", (e) => {
     // The container div that wraps the button
@@ -214,31 +248,55 @@ document.querySelector(".awards-rewamp .button.load-more-btn")?.addEventListener
     
     // Always find the span text element *inside this container only*
     const textElement = container.querySelector(".cmp-button__text");
-    if (!textElement) return; // safety check
+    if (!textElement) {
+        return; // safety check
+    }
 
     // Get all teaser cards dynamically
     const awardsCardList = document.querySelectorAll(".awards-rewamp .teaser");
     const currentText = textElement.textContent.trim();
+    
+    // Determine cards per load based on screen size
+    const isMobile = window.innerWidth <= 767;
+    const cardsPerLoad = isMobile ? 4 : 6;
+    const totalCards = awardsCardList.length;
 
     if (currentText === "Load More") {
-        // Show hidden cards
-        for (let i = 6; i < awardsCardList.length; i++) {
+        // Calculate how many more cards to show
+        const cardsToShow = Math.min(currentlyVisibleCards + cardsPerLoad, totalCards);
+        
+        // Show cards up to the new visible count
+        for (let i = currentlyVisibleCards; i < cardsToShow; i++) {
             awardsCardList[i].style.display = "block";
         }
-        // Change text only inside the span
-        textElement.textContent = "Load Less";
-
-        // Add rotate animation class
-        container.classList.add("rotate");
+        
+        currentlyVisibleCards = cardsToShow;
+        
+        // If all cards are now visible, change to "Load Less"
+        if (currentlyVisibleCards >= totalCards) {
+            textElement.textContent = "Load Less";
+            container.classList.add("rotate");
+        }
+        // Otherwise keep "Load More"
+        
     } else {
-        // Hide extra cards
-        for (let i = 6; i < awardsCardList.length; i++) {
+        // Load Less: hide all cards except initial count
+        const initialCardsToShow = cardsPerLoad;
+        
+        for (let i = initialCardsToShow; i < awardsCardList.length; i++) {
             awardsCardList[i].style.display = "none";
         }
-        // Change text back only inside the span
+        
+        currentlyVisibleCards = initialCardsToShow;
+        
+        // Change text back to "Load More"
         textElement.textContent = "Load More";
-
-        // Remove rotate class
         container.classList.remove("rotate");
+        
+        // Scroll to awards section smoothly
+        const awardsSection = document.querySelector(".awards-rewamp");
+        if (awardsSection) {
+            awardsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     }
 });
