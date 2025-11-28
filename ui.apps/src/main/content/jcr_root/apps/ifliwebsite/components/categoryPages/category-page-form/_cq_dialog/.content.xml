@@ -140,6 +140,11 @@
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                     fieldLabel="Enter Select Value"
                                                                                     name="./selectValue"/>
+                                                                                <iflYesNoRedirectLink
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldLabel="Employee of IFL Yes Redirect Link"
+                                                                                    name="./iflYesNoRedirectLink"/>
                                                                             </items>
                                                                         </columns>
                                                                     </items>
@@ -273,6 +278,11 @@
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                     fieldLabel="Enter Select Value"
                                                                                     name="./selectValueTwo"/>
+                                                                                <iflYesNoRedirectLinkTwo
+                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                    fieldLabel="Employee of IFL Redirect Link"
+                                                                                    name="./iflYesNoRedirectLinkTwo"/>
                                                                             </items>
                                                                         </columns>
                                                                     </items>

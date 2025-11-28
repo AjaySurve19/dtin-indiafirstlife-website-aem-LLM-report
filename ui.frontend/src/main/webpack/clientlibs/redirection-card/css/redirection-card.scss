@@ -1,0 +1,83 @@
+@import "./../../common/common-style/css/responsive";
+@import "./../../common/common-style/css/fonts";
+@import "./../../common/common-style/css/color";
+
+.rc{
+    &-main{
+        &-wrapper{
+            background-color: #FFEFE4;
+        }
+        padding-top: 40px;
+        padding-bottom: 40px;
+        @include mobile{
+            padding-top: 42px;
+            padding-bottom: 42px;
+        }
+    }
+    &-title{
+        color: $Aubergine;
+        font-family: $gotham-pro;
+        font-size: rem(32px);
+        font-weight: map-get($font-weights, medium );
+        line-height: 34.56px;
+        @include mobile{
+            font-size: rem(24px);
+            line-height: 25.92px;
+        }
+        &-wrapper{
+            margin-bottom: 40px;
+            @include mobile{
+                margin-bottom: 20px;
+            }
+        }
+    }
+    &-card{
+        width: calc((100% - 48px) / 3);
+        border-radius: 12px;
+        padding: 24px;
+        background-color: $white-1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 40px;
+        text-decoration: none;
+        @include mobile{
+            width: 100%;
+            padding: 16px;
+        }
+        &-wrapper{
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            @include mobile{
+                gap: 12px;
+            }
+        }
+        &-icon{
+            width: 36px;
+            height: 36px;
+            @include mobile{
+                width: 24px;
+                height: 24px;
+            }
+        }
+        &-text{
+            color: $Aubergine;
+            font-family: $gotham-pro;
+            font-size: rem(18px);
+            font-style: normal;
+            font-weight: map-get($font-weights, medium );
+            line-height: 20.88px;
+            @include mobile{
+                font-size: rem(14px);
+                line-height: 16.24px;
+                letter-spacing: -0.2px;
+            }
+        }
+        &-left,
+        &-right{
+            display: flex;
+            align-items: center;
+        }
+    }
+}

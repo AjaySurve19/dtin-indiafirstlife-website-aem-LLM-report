@@ -1,0 +1,32 @@
+<div class="section" data-section-name="section-1">
+  <div class="section-inner">
+    <div class="main-cont">
+      <div class="text-wrapper">
+        <div class="text-container text-1">
+          ${properties.firstTitle @ context='html'}
+        </div>
+        <div class="text-container text-2">
+          ${properties.secondTitle @ context='html'}
+        </div>
+      </div>
+      <div class="pill-container">
+          <img src="${properties.firstFeatherImg}" class="feather-element" alt="feather">
+          <sly data-sly-list="${resource.children}">
+              <sly data-sly-test="${item.name=='pillItems'}">
+                  <sly data-sly-list.pillItems="${item.children}">
+                      <div class="pill">${pillItems.pillLabel}</div>
+                  </sly>
+              </sly>
+          </sly>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ...existing section-1 code... -->
+
+<section class="section-2">
+    <!-- Feather image -->
+    <img src="${properties.secondFeatherImg}" alt="Feather" class="feather-new">
+    <!-- Text element -->
+    <div class="animated-text">${properties.secondSectionText @ context='html'}</div>
+</section>
