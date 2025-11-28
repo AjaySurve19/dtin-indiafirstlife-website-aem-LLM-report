@@ -28,10 +28,14 @@ document.addEventListener("DOMContentLoaded", function () {
 })
 var awardsresponse=null
 function awardscard(year) {
+    // Get current language from HTML lang attribute
+    const currentLang = document.getElementsByTagName('html')[0].getAttribute('lang') || 'en';
     var requestBody = {
         query: `
             {
-                awards_RecognitionIndiafirstLifeInsuranceList{
+                awards_RecognitionIndiafirstLifeInsuranceList(
+                    _locale: "${currentLang}"
+                ){
                   items{
                     _path,
                   awardsName,
@@ -49,7 +53,6 @@ function awardscard(year) {
       `,
         variables: {}
     }
-
     callgraphqlAPI(requestBody).then(function (response) {
         awardsresponse=response
         renderAwards(year)
