@@ -200,7 +200,7 @@
 						gap: 48px;
 					}
 					.search_result_div-popular_searches_div{
-						max-width: 343px;
+						max-width: 100%;
 
 						.searchopenstate{
 							h3{
@@ -215,6 +215,7 @@
 							.popular_searches-search_items{
 								    display: flex;
     								flex-direction: column;
+									gap: 16px;
 
 									.popular_searches-search_item{
 										    color: #221F20;

@@ -67,11 +67,11 @@
               <sly data-sly-list.searchCardElement="${resource.children}">
                 <sly data-sly-test="${searchCardElement.name=='searchCard'}">
                   <div data-sly-list.searchCard="${searchCardElement.children}" class="search_result_div-popular_image_div">
-                    <a href="${searchCard.searchCardLink}" target="${searchCard.searchCardTarget ? '_blank' : ''}" 
+                    <a href="${searchCard.redirectionLink}" target="${searchCard.searchCardTarget ? '_blank' : ''}" 
                       class="popular_image_div-popular_image">
-                      <img src="${searchCard.searchCardImage}" alt="image">
-                      <span data-sly-test="${searchCard.hideSearchCardTitle}" style="display: none;">${searchCard.searchCardTitle}</span>
-                      <span data-sly-test="${!searchCard.hideSearchCardTitle}">${searchCard.searchCardTitle}</span>
+                      <img src="${searchCard.cardImagePath}" alt="image">
+                      <span data-sly-test="${searchCard.hideSearchCardTitle}" style="display: none;">${searchCard.cardImageTitle}</span>
+                      <span data-sly-test="${!searchCard.hideSearchCardTitle}">${searchCard.cardImageTitle}</span>
                     </a>
                   </div>
                 </sly>
