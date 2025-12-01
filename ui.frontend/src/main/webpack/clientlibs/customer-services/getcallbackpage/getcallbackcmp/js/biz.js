@@ -86,7 +86,7 @@ export function generateCreateCaseRequest(){
         }
     })
     
-    var comment = document.querySelector('.select-concern-catergory .dropdown-content .active') ? document.querySelector('.select-concern-catergory .dropdown-content .active').innerText.trim() : "";
+    var comment = document.querySelector('.feedback-comment') ? document.querySelector('.feedback-comment').value : "";
     createCaseRequest.source = 'Website',
     createCaseRequest.channel = 'Website',
     createCaseRequest.comments = comment,

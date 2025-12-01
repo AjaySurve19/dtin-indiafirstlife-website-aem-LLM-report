@@ -397,8 +397,8 @@ function requestGenerate(data, identifer) {
                     "MemberAge": data.getGroupCoiResponse.data[0]?.memberAge,
                     "JointMemberName": data.getGroupCoiResponse.data[0]?.jointMember,
                     "jointMemberDOB": data.getGroupCoiResponse.data[0]?.jointMemberDOB,
-                    "DateOfBirth": data.getGroupCoiResponse.data[0]?.memberDateOfBirth,
-                    "Gender": data.getGroupCoiResponse.data[0]?.memberGender,
+                    "DateOfBirth": data.getGroupCoiResponse.data[0]?.borrowerDOB,
+                    "Gender": data.getGroupCoiResponse.data[0]?.borrowerGender,
                     "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
                     "PercentageShare": data.getGroupCoiResponse.data[0]?.percentageShare,
                     "AgeOfNominee": data.getGroupCoiResponse.data[0]?.nomineeAge,
@@ -463,19 +463,27 @@ function requestGenerate(data, identifer) {
                     "TotalRiderPremium": "",
                     "TotalPremium": "",
                     "JointLifeSumAssured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured,
+                    "relationshipwithmemberinsured": data.getGroupCoiResponse.data[0]?.relationshipwithmemberInsured,
                     "Schedule": data.getGroupCoiResponse.data[0]?.coverSchedule,
                     "LoanDetails": [
                         {
                             "LoanAccountNo":data.getGroupCoiResponse.data[0]?.loanNo,
                             "COINo": data.getGroupCoiResponse.data[0]?.coiNo,
                             "LoanAmount": data.getGroupCoiResponse.data[0]?.sumassured,
-                            "LoanTerm": "",
-                            "LoanInterestRate": "",
-                            "Schedule": data.getGroupCoiResponse.data[0]?.coverSchedule
+                            "LoanTerm": data.getGroupCoiResponse.data[0]?.coverTerm,
+                            "LoanInterestRate": data.getGroupCoiResponse.data[0]?.interestRate,
+                            "Schedule": ''
                         }
                     ]
                 }
             };
+            data.getGroupCoiResponse.data[0]?.loanScheduler.forEach(function (e) {
+                transactionArray.push({
+                    "Month": e.mrtamnth,
+                    "OutstandingLoanAmount": e.suminsu
+                })
+            });
+            requestData.data.LoanDetails[0].Schedule = transactionArray;
             break;
         case "GLP":
             requestData = {
