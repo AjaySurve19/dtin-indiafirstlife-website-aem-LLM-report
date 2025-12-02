@@ -51,6 +51,7 @@ function trackclaim(response) {
                 if (resp.getTrackClaimData.length > 0) {
                     sessionStorage.setItem("trackdetails", JSON.stringify(resp));
                     window.location.href = replaceDomain(document.querySelector(".claim-banner-form #trackButton").getAttribute("data-journey-page"));
+                    // window.location.href = 'http://localhost:9502' + document.querySelector(".claim-banner-form #trackButton").getAttribute("data-journey-page") + '.html';
                 }
             } else {
                 document.querySelector(".claim-banner-form__main-container .apierror").innerHTML = resp.errorStatus;

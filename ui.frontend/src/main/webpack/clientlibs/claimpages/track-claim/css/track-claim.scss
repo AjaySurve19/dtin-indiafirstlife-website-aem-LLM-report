@@ -622,9 +622,15 @@
                         line-height: 13.92px;
                     }
                 }
-                li {
-                padding: 14px 16px;
+                .hyper-personalization-dropdown{
+                    overflow-y: auto;
+                    max-height: 145px;
+                    scrollbar-width: none;
+                    li {
+                        padding: 14px 16px;
+                    }
                 }
+
             }
         }
     }

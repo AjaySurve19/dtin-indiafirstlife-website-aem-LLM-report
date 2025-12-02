@@ -96,6 +96,11 @@
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                     fieldLabel="Enter Select ID"
                                                                     name="./selectID"/>
+                                                                <selectDefault
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Enter Select First Default Value"
+                                                                    name="./selectDefault"/>
                                                                 <selectDropdown
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"

@@ -52,15 +52,18 @@ $(document).ready(function () {
             callHyperTokenization().then(function (access_token) {
                 callHyperDataApi(access_token).then(function (res) {
                     console.log(res);
-                    $('.hyper-personalization-popup .popup-thankyou').css('display', 'block');
+                    $('.hyper-personalization-popup.popup-thankyou').css('display', 'block');
                     document.body.style.overflow = 'hidden';
+                    $('.hyper-personalization-cont .selectedText').each(function () {
+                        $(this).text($(this).attr('data-text')); 
+                    });
                 });
             });
         }  
     });
 
-    $('.hyper-personalization-popup .popup-thankyou').on('click', function(){
-        $('.hyper-personalization-popup .popup-thankyou').css('display', 'none');
+    $('.hyper-personalization-popup.popup-thankyou').on('click', function(){
+        $('.hyper-personalization-popup.popup-thankyou').css('display', 'none');
         document.body.style.overflow = 'auto';
     });
 });
@@ -118,7 +121,7 @@ export function docsubmit() {
 
 function dropdownValidation() {
     Array.from($('.dropdown_container.hyper-personalization:visible')).forEach(function (ele) {
-        if ($(ele).find('.selectedText').text().toLowerCase() == 'select') {
+        if ($(ele).find('.selectedText').text().toLowerCase().includes('select')) {
             $(ele).next().addClass('dsp-block');
             $(ele).next().text('This field is required');
             $(ele).addClass('error-active');
@@ -132,18 +135,19 @@ function dropdownValidation() {
 
 export function getHyperPersonalizationData() {
 
-    var preferredLanguage = $('.pre-lang .dropdown-content li.active').data('value');
+    var preferredLanguageSpoken = $('.pre-lang-spoken .dropdown-content li.active').data('value');
+    var preferredLanguageWritten = $('.pre-lang-written .dropdown-content li.active').data('value');
     var preferredMode = $('.pre-mode .dropdown-content li.active').data('value');
     var preferredTime = $('.pre-time .dropdown-content li.active').data('value');
     let currentDate = getCurrentDateDDMMYYYY();
 
     let hyperPersonalizationData = {
         
-        "clientid": "50466829", 
-        "policy": "654321",  
-        "source_applications_name": "Web",  
-        "pref_lang_spoken": preferredLanguage ? preferredLanguage : "",     
-        "pref_lang_written": preferredLanguage ? preferredLanguage : "",    
+        "clientid": "", 
+        "policy": "10197376",  
+        "source_applications_name": "Website",  
+        "pref_lang_spoken": preferredLanguageSpoken ? preferredLanguageSpoken : "",     
+        "pref_lang_written": preferredLanguageWritten ? preferredLanguageWritten : "",    
         "pref_mode": preferredMode ? preferredMode : "", 
         "pref_time_slot": preferredTime ? preferredTime : "",   
         "updated_date": currentDate,  

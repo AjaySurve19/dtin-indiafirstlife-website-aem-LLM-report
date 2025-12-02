@@ -38,7 +38,7 @@
                     <label for="" class="input-label">${selectItem.selectLabel}</label>
                     <div class="dropdown_container hyper-personalization ${selectItem.selectID}">
                         <div class="dropdown_wrap">
-                            <p class="selectedText">Select</p>
+                            <p class="selectedText" data-text="${selectItem.selectDefault ? selectItem.selectDefault : 'Select'}">${selectItem.selectDefault ? selectItem.selectDefault : 'Select' }</p>
                             <ul class="dropdown-content hyper-personalization-dropdown dsp-none"
                                 id="${selectDropdown.selectId}">
                                 <sly data-sly-list="${selectItem.children}">
