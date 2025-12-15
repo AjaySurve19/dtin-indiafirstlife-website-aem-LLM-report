@@ -579,6 +579,26 @@
         }
     }
 }
+.language-selection{
+    width: 100%;
+    margin-top: 32px;
+    margin-bottom: 16px;
+    @include mobile{
+        margin-top: 24px;
+        margin-bottom: 16px;
+    }
+    .lang-form-toggle{
+        color: $dark-blue;
+        font-family: $gotham-pro;
+        font-size: rem(16px);
+        font-weight: 500;
+        letter-spacing: -.2px;
+        line-height: 1.16pc;
+        text-decoration-line: underline;
+        background: transparent;
+        border: none;
+    }
+}
 .hyper-personalization-cont{
     display: none;
     gap: 30px;
@@ -590,6 +610,7 @@
         flex: 1;
         display: flex;
         flex-direction: column;
+        justify-content: space-between;
         .input-label{
             color: var(--Grays-Black, #221f20);
             font-family: Gotham Pro, sans-serif;
@@ -633,6 +654,10 @@
 
             }
         }
+        .error-txt{
+            height: 14px;
+            margin-top: 8px;
+        }
     }
     .submit-btn-container{
         display: flex;
@@ -648,11 +673,13 @@
             line-height: 16.24px;
             // flex-basis: 20%;
             border: none;
+            margin-bottom: 22px;
 
             @include mobile {
                 padding: 12px 24px;
                 // flex-basis: auto;
                 width: 100%;
+                margin-bottom: 0px;
             }
         }
     }
