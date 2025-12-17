@@ -186,6 +186,8 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				stringBuffer.append("order by s.[blog_date] desc");
 			} else if(identifier.trim().equalsIgnoreCase("podcast")) {
 				stringBuffer.append("order by s.[podcastdate] desc");
+			} else if(identifier.trim().equalsIgnoreCase("NomineeBlogs")) {
+				stringBuffer.append("order by s.[blog_date] desc");
 			}
 			logger.info(" Inside Get all getListBlogDetails Sort Query{}"+stringBuffer);
 			int queryLimit = 1;
