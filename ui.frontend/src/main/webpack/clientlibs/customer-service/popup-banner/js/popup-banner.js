@@ -23,5 +23,5 @@ document.addEventListener('DOMContentLoaded', function () {
             popUpBannerContainer.style.display = "flex";
             document.querySelector("body").style.overflow = "hidden";
         }
-    }, 10000);
+    }, 30000); /* 11-12-2025 changed from 10 sec to 30 sec */
 })
