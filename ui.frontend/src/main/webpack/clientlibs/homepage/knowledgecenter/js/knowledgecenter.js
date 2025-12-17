@@ -29,12 +29,15 @@ $(document).ready(function() {
 
 function slickInit() {
   if (window.innerWidth > 319 && window.innerWidth < 767) {
-    $(".kldc-body-slick").slick({
-      arrows: false,
-      autoplay: false,
-      slidesToShow: 1.3,
-      slidesToScroll: 1,
-      infinite: false
+    $(".kldc-body-slick").each(function() {
+      var isRewamp = $(this).closest('.blogs-rewamp').length > 0;
+      $(this).slick({
+        arrows: false,
+        autoplay: false,
+        slidesToShow: isRewamp ? 1.23 : 1.3,
+        slidesToScroll: 1,
+        infinite: false
+      });
     });
   } else {
     console.log("Desktop View!!");
