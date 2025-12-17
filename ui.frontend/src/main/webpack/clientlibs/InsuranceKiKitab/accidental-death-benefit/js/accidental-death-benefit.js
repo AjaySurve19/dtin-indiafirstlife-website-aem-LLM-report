@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   let muteButton = document.getElementById("muteButton");
   let prevButton = document.getElementById("prevButton");
   let nextButton = document.getElementById("nextButton");
+  let accidlImg = document.querySelector(".accidl-img");
 
   muteButton.addEventListener("click", toggleMute);
   prevButton.addEventListener("click", playPrevious);
@@ -10,6 +11,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Toggle play/pause when clicking on the video
   videoPlayer.addEventListener("click", togglePlay);
+
+  // Add event listeners for play/pause to toggle play-btn class
+  videoPlayer.addEventListener("play", function() {
+    if (accidlImg) {
+      accidlImg.classList.remove("play-btn");
+    }
+  });
+
+  videoPlayer.addEventListener("pause", function() {
+    if (accidlImg) {
+      accidlImg.classList.add("play-btn");
+    }
+  });
+
+  // Initialize play-btn class based on video state
+  if (accidlImg && videoPlayer.paused) {
+    accidlImg.classList.add("play-btn");
+  }
 
   function toggleMute() {
     videoPlayer.muted = !videoPlayer.muted;
@@ -233,4 +252,92 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Initially show/hide tabs based on the count
     toggleTabs();
+});
+
+var sharelinks = document.querySelectorAll(".share-link__popup-links");
+sharelinks.forEach(function (element) {
+  element.addEventListener("click", function (event) {
+    try {
+      //event.stopPropagation();
+      var iconclicked = event.currentTarget.getAttribute("data-share-medium");
+      if (!iconclicked) {
+        console.warn("Share medium not found");
+        return;
+      }
+
+      var link = window.location.href;
+      var title = "";
+
+      // Try to get title from various page types
+      try {
+        if (document.querySelector(".custom-blog-banner .banner-text")) {
+          title = document.querySelector(".custom-blog-banner .banner-text").innerHTML;
+        } else if (
+          document.querySelector(
+            ".podcast_details-title .podcast-title__wrap .podcast_titleDesc .podcast_title"
+          )
+        ) {
+          title = document.querySelector(
+            ".podcast_details-title .podcast-title__wrap .podcast_titleDesc .podcast_title"
+          ).innerHTML;
+        } else if (
+          document.querySelector(".accidental-death-benefit .accidental-tittle p")
+        ) {
+          title = document.querySelector(
+            ".accidental-death-benefit .accidental-tittle p"
+          ).innerHTML;
+        } else if (document.querySelector(".treasure-content .treasure-title")) {
+          title = document.querySelector(
+            ".treasure-content .treasure-title"
+          ).innerHTML;
+        }
+      } catch (titleError) {
+        console.warn("Error getting page title:", titleError);
+        title = document.title || "";
+      }
+
+      var urlToRedirect;
+      if (iconclicked == "copylink") {
+        try {
+          var copyText = event.currentTarget.querySelector("p");
+          if (copyText && copyText.innerText == "Copied!") {
+            // copyText.innerText = "Copied!";
+            urlToRedirect = typeof getCleanUrl === 'function' ? getCleanUrl(window.location.href) : window.location.href;
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(urlToRedirect).catch(function(err) {
+                console.error("Failed to copy to clipboard:", err);
+              });
+            } else {
+              console.warn("Clipboard API not available");
+            }
+
+            // Reset text after 2 seconds
+            setTimeout(function() {
+              if (copyText) {
+                copyText.innerText = "Copy Link";
+              }
+            }, 2000);
+          }
+        } catch (copyError) {
+          console.error("Error copying link:", copyError);
+        }
+      } else {
+        try {
+          if (typeof shareUrlObj !== 'undefined' && shareUrlObj[iconclicked]) {
+            urlToRedirect = title && link ? shareUrlObj[iconclicked](link, title) : "";
+            if (urlToRedirect) {
+              window.open(urlToRedirect);
+            }
+          } else {
+            console.warn("Share URL object or method not found for:", iconclicked);
+          }
+        } catch (shareError) {
+          console.error("Error opening share URL:", shareError);
+        }
+      }
+    } catch (error) {
+      console.error("Error in share link handler:", error);
+    }
+  });
 });

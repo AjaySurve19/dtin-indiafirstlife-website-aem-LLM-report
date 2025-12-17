@@ -1618,7 +1618,7 @@
 
 
 .accidental-death-benefit-container{
-  .accidl-img{
+  .accidl-img.play-btn{
     position: relative;
     &::before{
     content: url("/content/dam/ifliwebsite/insurance-ki-kitaab/play-button.png");
@@ -1628,6 +1628,12 @@
     transform: translate(-50%, -50%);
     width: 48px;
     height: 48px;
+  }
+
+  @include mobile{
+    &::before{
+      content: url("/content/dam/ifliwebsite/insurance-ki-kitaab/mobile-play-btn.png");
+    }
   }
 }
 }
