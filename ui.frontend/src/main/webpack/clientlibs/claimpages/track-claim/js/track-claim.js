@@ -140,11 +140,15 @@ export function getHyperPersonalizationData() {
     var preferredMode = $('.pre-mode .dropdown-content li.active').data('value');
     var preferredTime = $('.pre-time .dropdown-content li.active').data('value');
     let currentDate = getCurrentDateDDMMYYYY();
+    var policyNumber;
+    if(JSON.parse(sessionStorage.getItem("trackdetails"))?.getTrackClaimData){
+        policyNumber = JSON.parse(sessionStorage.getItem("trackdetails"))?.getTrackClaimData[0]?.policyNumber;
+    }
 
     let hyperPersonalizationData = {
         
         "clientid": "", 
-        "policy": "10197376",  
+        "policy": policyNumber ? policyNumber : "20507629",  
         "source_applications_name": "Website",  
         "pref_lang_spoken": preferredLanguageSpoken ? preferredLanguageSpoken : "",     
         "pref_lang_written": preferredLanguageWritten ? preferredLanguageWritten : "",    
