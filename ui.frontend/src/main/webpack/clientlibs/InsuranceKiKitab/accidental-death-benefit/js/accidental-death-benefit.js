@@ -254,6 +254,43 @@ document.addEventListener("DOMContentLoaded", function () {
     toggleTabs();
 });
 
+var shareUrlObj = {
+    facebook(url, text = "") {
+        return (
+            "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url)
+        );
+    },
+    twitter(url, text = "") {
+        return (
+            "https://twitter.com/intent/tweet?text=" +
+            encodeURIComponent(text) +
+            "&url=" +
+            encodeURIComponent(url)
+        );
+    },
+    linkedIn(url, text = "") {
+        return (
+            "https://www.linkedin.com/shareArticle?url=" +
+            url +
+            "&title=" +
+            text +
+            "]"
+        );
+    },
+    instagram(url, text = "") {
+        return "https://www.instagram.com/indiafirst_life/";
+    },
+    whatsapp(url, text = "") {
+        return (
+            "https://api.whatsapp.com/send?text=" +
+            text +
+            " " +
+            encodeURIComponent(url) +
+            "&utm_srouce=whatsapp"
+        );
+    },
+};
+
 var sharelinks = document.querySelectorAll(".share-link__popup-links");
 sharelinks.forEach(function (element) {
   element.addEventListener("click", function (event) {

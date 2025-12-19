@@ -708,7 +708,7 @@
             width: 84px;
 
             &::after {
-              content: url("/content/dam/ifliwebsite/ikk-revamp/blue-down-arrow.png");
+              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/blue-down-arrow.svg");
             }
 
             @include mobile {
@@ -770,7 +770,7 @@
         .share-link {
           .share-link__button {
             &::before {
-              content: url("/content/dam/ifliwebsite/ikk-revamp/blue-share.png");
+              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/blue-share.svg");
             }
 
             @include mobile {
@@ -1636,4 +1636,82 @@
     }
   }
 }
+}
+
+.accidental-container-orangebg{
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container{
+    &::after{
+      content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-down-img.svg");
+    }
+
+    @include mobile{
+      &::after{
+        content: url("/content/dam/ifliwebsite/insurance-ki-kitab/arrow-down-icons.svg");
+      }
+    }
+    .dropdown_wrap p{
+       color: #c64a00;
+ 
+       @include mobile{
+         color: #fff;
+       }
+   }
+  }
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-orange-img{
+    display: block;
+    @include mobile{
+      display: none;
+    }
+  }
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link
+  {
+    .arrow-blue-img{
+      display: none;
+    }
+    .arrow-white-img{
+      display: none;
+
+      @include mobile{
+        display: block;
+      }
+    }
+  }
+
+   .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .share-link .share-link__button{
+    &::before{
+      content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-share-img.svg");
+    }
+    @include mobile{
+      &::before{
+        content: url("/content/dam/ifliwebsite/insurance-ki-kitab/share_link_white.svg");
+      }
+    }
+  }
+
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container .dropdown_wrap p{
+    color: #c64a00;
+  }
+  
+}
+.accidental-container-bluebg{
+
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-orange-img{
+    display: none;
+    @include mobile{
+      display: none;
+    }
+  }
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link
+  {
+    .arrow-blue-img{
+      display: block;
+    }
+    .arrow-white-img{
+      display: none;
+
+      @include mobile{
+        display: block;
+      }
+    }
+  }
 }
