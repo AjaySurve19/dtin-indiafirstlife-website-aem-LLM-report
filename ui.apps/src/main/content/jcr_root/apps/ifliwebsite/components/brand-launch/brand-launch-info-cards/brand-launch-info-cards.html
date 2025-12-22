@@ -1,0 +1,17 @@
+<div class="bl-info">
+    <div class="bl-info-heading">
+        <div class="bl-info-heading-text">${properties.headingText @ context='html'}</div>
+        <a data-sly-test="${properties.headingCtaLink || properties.headingCtaText}" href="${properties.headingCtaLink}" target="${properties.headingCtaTarget ? '_blank':''}" class="bl-info-heading-cta dsk">${properties.headingCtaText}</a>
+    </div>
+    <sly data-sly-list="${resource.children}">
+        <sly data-sly-test="${item.name=='infoCards'}">
+            <div data-sly-list.cardElem="${item.children}" class="bl-info-cards-wrapper">
+                <div class="bl-info-cards">
+                    <div class="bl-info-cards-heading">${cardElem.infoCardHeading  @ context='html'}</div>
+                    <div class="bl-info-cards-desc">${cardElem.infoCardDesc @ context='html'}</div>
+                </div>
+            </div>
+        </sly>
+    </sly>
+    <a data-sly-test="${properties.headingCtaLink || properties.headingCtaText}" href="${properties.headingCtaLink}" target="${properties.headingCtaTarget ? '_blank':''}" class="bl-info-heading-cta mob">${properties.headingCtaText}</a>
+</div>

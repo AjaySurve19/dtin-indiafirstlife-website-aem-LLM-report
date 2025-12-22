@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     crossIconFunctionalityEvents();
     submitButtonClickEvent();
+    proceedButtonClickEvent();
 });
 
 function crossIconFunctionalityEvents() {
@@ -103,7 +104,36 @@ document.addEventListener('DOMContentLoaded', function () {
             event.preventDefault(); // Prevent typing more than 4 digits for year
         }
     });
+
+
+    var personalRadio = document.getElementById("personal");
+    var corporateRadio = document.getElementById("corporate");
+
+    toggleDateFields();
+
+    if(personalRadio){
+        personalRadio.addEventListener("change", toggleDateFields);
+    }
+    if(corporateRadio){
+        corporateRadio.addEventListener("change", toggleDateFields);
+    }
+
+    function toggleDateFields() {
+
+        const dobLabel = document.querySelector(".date-of-birth");
+        const doiLabel = document.querySelector(".date-of-inception");
+
+        if (personalRadio.checked) {
+            dobLabel.style.display = "block";
+            doiLabel.style.display = "none";
+        } else if (corporateRadio.checked) {
+            dobLabel.style.display = "none";
+            doiLabel.style.display = "block";
+        }
+    }
+    
 });
+
 
 function airDatePickerFn(element) {
     var airDatepicker = new AirDatepicker(element, {
@@ -175,20 +205,37 @@ function submitButtonClickEvent() {
 
             var form = $(this).parent().find('.input_wrapper');
             var formvaldation = isFormValid(form);
-
             if (formvaldation) {
+                if (document.querySelector('.iflloader-section') != "") {
+                    document.querySelector('.iflloader-section').style.display = "block";
+                }
                 callTokenizationGetCustomerDetails()
                     .then(function (resp) {
                         callGetCustomerDetailsApi(resp).then(function (res) {
+                            if (document.querySelector('.iflloader-section') != "") {
+                                document.querySelector('.iflloader-section').style.display = "none";
+                            }
                             if (res.hasOwnProperty("clientDetailsResponse")) {
                                 if (res.clientDetailsResponse.length > 0) {
                                     console.log(res);
-                                    paypremiumproceedClick($('.policyNumber').val().trim(),$('.quick_pay_wapper .datecal').val().trim(),'quick pay',$('.mobileip').val().trim(),$('.emailip').val().trim(),'');
-                                    document.querySelector(".quick_pay_wapper .apierror").innerHTML = '';
-                                    let data = JSON.stringify({ "policyno": $('.policyNumber').val().trim(), "identifier": "WEBSITE" })
-                                    let encryptData = aes.encrypt(secretKey, data);
-                                    let pathLink = $('.pathLink').val().trim();
-                                    window.location.href = `${pathLink}.html?` + sanitizeInput(encryptData)
+                                    if(res.clientDetailsResponse.length > 1){
+                                        $('.multiple-policy-container').css('display', 'flex');
+                                        $('.left_side_wrapper').css('display', 'none');
+                                        $('.headings_warpper').css('display', 'none');
+                                        createMultiplePolicy(res);
+                                        initPolicySelection();
+                                    }else{
+                                        paypremiumproceedClick($('.policyNumber').val().trim(),$('.quick_pay_wapper .datecal').val().trim(),'quick pay',$('.mobileip').val().trim(),$('.emailip').val().trim(),'');
+                                        document.querySelector(".quick_pay_wapper .apierror").innerHTML = '';
+                                        let data = JSON.stringify({ 
+                                            "policyno": res.getPolicySummaryResponse[0].policyNumber,
+                                            "identifier": "WEBSITE" 
+                                        })
+                                        let encryptData = aes.encrypt(secretKey, data);
+                                        let pathLink = $('.pathLink').val().trim();
+                                        window.location.href = `${pathLink}.html?` + sanitizeInput(encryptData)
+                                    }
+                                    
                                 } else {
                                     document.querySelector(".quick_pay_wapper .apierror").innerHTML = res.message;
                                 }
@@ -206,6 +253,28 @@ function submitButtonClickEvent() {
         });
 }
 
+function proceedButtonClickEvent(){
+    const proceedBtn = document.querySelector(".proceed-button");
+    if(proceedBtn){
+        proceedBtn.addEventListener("click", function (event){
+            event.preventDefault();
+            let selectedPolicy = $('.policy-container input[name="policyNo"]:checked').val()?.trim();
+            paypremiumproceedClick(
+                selectedPolicy,
+                $('.quick_pay_wapper .datecal').val().trim(),'quick pay',
+                $('.mobileip').val().trim(),$('.emailip').val().trim(),''
+            );
+            let data = JSON.stringify({
+                "policyno": selectedPolicy,
+                "identifier": "WEBSITE"
+            });
+            let encryptData = aes.encrypt(secretKey, data);
+            let pathLink = $('.pathLink').val().trim();
+            window.location.href = `${pathLink}.html?` + sanitizeInput(encryptData);
+        });
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     const mobileNumberInput = document.querySelector('.mobileip');
 
@@ -218,6 +287,72 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // quick pay banner cta click analytics start
+
+document.addEventListener('DOMContentLoaded', function () {
+    const tabButtons = document.querySelectorAll(".left_side_inputs_wrap .tab-button");
+    const tabPanes = document.querySelectorAll(".tab-pane");
+
+    if(tabButtons){
+        tabButtons.forEach(button => {
+            button.addEventListener("click", function () {
+                tabButtons.forEach(btn => btn.classList.remove("activetab"));
+                this.classList.add("activetab");
+                tabPanes.forEach(pane => pane.classList.remove("activetab"));
+                const target = this.getAttribute("data-target");
+                document.querySelector("." + target).classList.add("activetab");
+                document.querySelectorAll('.left_side_inputs_wrap input').forEach(inp => {
+                    inp.value = "";
+                    inp.classList.remove("error-active");
+                });
+                document.querySelectorAll('.error-txt').forEach(err => {
+                    err.textContent = "";
+                    err.classList.remove("d-block");
+                });
+                document.querySelectorAll('.input_wrap .right-icon-place').forEach(icon => {
+                    icon.style.display = "none"; 
+                });
+                document.getElementById("personal").checked = true;
+                document.getElementById("corporate").checked = false;
+                const dobLabel = document.querySelector(".date-of-birth");
+                const doiLabel = document.querySelector(".date-of-inception");
+                dobLabel.style.display = "block";
+                doiLabel.style.display = "none";
+            });
+        });
+    }
+});
+
+function createMultiplePolicy(res){
+    $(".policy-container").empty();
+    const policyDetails = res.getPolicySummaryResponse;
+    policyDetails.forEach((item, index) => {
+        let label = $('<label>', {
+            class: 'policy-number' + (index === 0 ? ' selected' : '')
+        });
+
+        let span = $('<span>').text(item.policyNumber);
+
+        let input = $('<input>', {
+            type: 'radio',
+            name: 'policyNo',
+            value: item.policyNumber,
+            checked: index === 0 
+        });
+        label.append(span, input);
+        $(".policy-container").append(label);
+    });
+}
+
+function initPolicySelection() {
+  const policyNum = document.querySelectorAll(".policy-number");
+  policyNum.forEach(option => {
+    option.addEventListener("click", () => {
+      policyNum.forEach(o => o.classList.remove("selected"));
+      option.classList.add("selected");
+      option.querySelector("input").checked = true;
+    });
+  });
+}
 
 
 try{

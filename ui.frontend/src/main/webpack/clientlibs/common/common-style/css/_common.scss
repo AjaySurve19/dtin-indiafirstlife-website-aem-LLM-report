@@ -87,6 +87,14 @@ b {
     }
 }
 
+.d-none__desktop {
+    display: none;
+
+    @include mobile{
+        display: block;
+    }
+}
+
 .title-with-buttons {
     &.teaser {
         margin-bottom: 24px;
@@ -281,6 +289,15 @@ b {
     padding-bottom: 108px;
     @include mobile{
         padding-bottom: 65px;
+    }
+}
+
+.pdtb-80-mb{
+    padding-top: 80px;
+    padding-bottom: 80px;
+    @include mobile{
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
     }
 }
 
@@ -638,6 +655,30 @@ sub {
 
     }
 
+    &.teaser{
+        .cmp-teaser__image{
+            .cmp-image{
+                img {
+                    object-fit: cover;
+                    object-position: top;
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/fullbanner-desk-mask.png");
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                        mask-size: 100% 100%;
+                    }
+                }
+            }
+        }
+    }
+
 
 }
 
@@ -726,6 +767,27 @@ sub {
 
     }
 
+    &.teaser{
+        .cmp-teaser__image{
+            .cmp-image{ 
+                img { 
+                    object-fit: cover; 
+                    object-position: top; 
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/flip-mob.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/flip-mob.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat; 
+                    mask-size: 100% 100%; 
+                    @include mobile { 
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/flip-mob.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/flip-mob.png");
+                        -webkit-mask-repeat: no-repeat; 
+                        mask-repeat: no-repeat; 
+                    } 
+                } 
+            } 
+        } 
+    } 
 
 }
 
@@ -1184,6 +1246,28 @@ sub {
         }
 
     }
+
+    &.teaser{
+         .cmp-teaser__image{
+            .cmp-image{
+                img {
+                    object-fit: cover;
+                    object-position: top;
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png') !important;
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png") !important;
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                    }
+                }
+            }
+        }
+    }
 }   
 
 .esg-pillar-mask1 {
@@ -1427,6 +1511,70 @@ sub {
 
 
 }
+
+.support-mask-1{
+    &.teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap {
+            .cmp-teaser__picture {
+                img {
+                    object-fit: cover;
+                    object-position: top;
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/support-mask1.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/support-mask1.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/support-mask1mob.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/support-mask1mob.png");
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                        mask-size: 100% 100%;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.protect-term-insurance{
+    .banner-img-desktop{
+        object-fit: cover;
+        object-position: top;
+        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/support-mask-2.png');
+        mask-image: url("/content/dam/ifliwebsite/mask-img/support-mask-2.png");
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        mask-size: 100% 100%;
+    }
+    .banner-img-mob{
+        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/support-mask-mob-2.png');
+        mask-image: url("/content/dam/ifliwebsite/mask-img/support-mask-mob-2.png");
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        mask-size: 100% 100%;
+    }
+}
+.protect-term-insurance-rewamp{
+    .banner-img-desktop{
+        object-fit: cover;
+        object-position: top;
+        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/support-mask-desktop3.png');
+        mask-image: url("/content/dam/ifliwebsite/mask-img/support-mask-desktop3.png");
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        mask-size: 100% 100%;
+    }
+    .banner-img-mob{
+        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/support-mask-mob3.png');
+        mask-image: url("/content/dam/ifliwebsite/mask-img/support-mask-mob3.png");
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        mask-size: 100% 100%;
+    }
+}
+
 
 // table without header
 .tbl-no-header {

@@ -5,7 +5,8 @@ export function callTokenizationGetCustomerDetails() {
         let apiUrl = apiConfig.tokenbasedapi;
         //var data = "grant_type=client_credentials";
         var data = new FormData();
-        data.append("siteidentifier", "tokenizationGetCustomerDetails");
+        // data.append("siteidentifier", "tokenizationGetCustomerDetails");
+        data.append("siteidentifier", "tokenizationGetCustomerDetailsWrapper");
         var xhr = new XMLHttpRequest();
 
         xhr.addEventListener("readystatechange", function () {
@@ -35,19 +36,24 @@ export function callGetCustomerDetailsApi(access_token) {
         var requestData = generateGetCustomerDetailsRequest();
 
         var requestJson = {
-            "requestJson": { "data": dataAes.encrypt(JSON.stringify(requestData))},
+            "requestJson": { 
+                "data": aes.encrypt(secretKey, JSON.stringify(requestData)),
+            },
             "headerJson": {
-                "Authorization": "Bearer " + access_token,
+                "TYK_Authorization": "Bearer " + access_token,
                 // "encryptedIsFalse": "true"
             }
         }
 
-        let apiUrl = apiConfig.getCustomerDetails;
+        // let apiUrl = apiConfig.getCustomerDetails;
+        let apiUrl = apiConfig.getCustomerDetailsWrapper;
+        
 
         callPostAPI(apiUrl, requestJson)
             .then(function (resp) {
-                var resp = dataAes.decrypt(resp.responseJson.data);
-                resolve(JSON.parse(resp))
+                var resp = JSON.parse(aes.decrypt(secretKey,resp.responseJson.response)); 
+                // dataAes.decrypt(resp.responseJson.response);
+                resolve(resp)
             })
             .catch(function (err) {
                 console.error(err);

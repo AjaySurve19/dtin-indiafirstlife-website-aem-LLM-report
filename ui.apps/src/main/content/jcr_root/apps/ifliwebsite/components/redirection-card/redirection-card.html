@@ -1,0 +1,21 @@
+<div class="rc-main-wrapper">
+    <div class="rc-main box-container">
+        <div class="rc-title-wrapper">
+            <h3 class="rc-title">${properties.mainTitle}</h3>
+        </div>
+        <sly data-sly-list.rccards="${resource.children}">
+            <sly data-sly-test="${rccards.name=='redirectionCard'}">
+                <div data-sly-list.card="${rccards.children}" class="rc-card-wrapper">
+                    <a data-sly-test="${card.cardTitle}" href="${card.cardLink}" target="${ card.cardTarget ? '_blank' : ''}" class="rc-card">
+                        <div class="rc-card-left">
+                            <span class="rc-card-text">${card.cardTitle}</span>
+                        </div>
+                        <div class="rc-card-right">
+                            <img class="rc-card-icon" src="${card.cardIcon ? '' : '/content/dam/ifliwebsite/icons/right-arrow-button.svg'}" alt="redirection-card-icon">
+                        </div>
+                    </a>
+                </div>
+            </sly>
+        </sly>
+    </div>
+</div>
