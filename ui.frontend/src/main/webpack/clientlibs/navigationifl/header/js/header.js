@@ -17,12 +17,37 @@ window.onscroll = function () {
   }
 }; */
 
+/* BLOCK TEXT SELECTION (FIX) */
+
+var dropdownContainers = document.querySelectorAll(".dropdown_container");
+
+dropdownContainers.forEach(function (element) {
+
+  // Stop mouse drag text selection
+  element.addEventListener("mousedown", function (e) {
+    e.preventDefault();
+  });
+
+  // Stop browser text selection API
+  element.addEventListener("selectstart", function (e) {
+    e.preventDefault();
+  });
+
+  // Stop drag-based selection (Chrome / Edge)
+  element.addEventListener("dragstart", function (e) {
+    e.preventDefault();
+  });
+
+});
+
+/* DROPDOWN OPEN / CLOSE LOGIC*/
+
 var dropdown = document.querySelectorAll(".dropdown_container");
 if (dropdown.length > 0) {
   dropdown.forEach(function (element) {
     element.addEventListener('click', function (event) {
-      //closeDropdown();
-      var selectContainer = event.target.querySelector('.dropdown-content')
+
+      var selectContainer = event.target.querySelector('.dropdown-content');
       selectContainer = selectContainer != null ? selectContainer : event.target.nextElementSibling;
 
       if (selectContainer && selectContainer.classList.contains("dropdown-content")) {
@@ -38,7 +63,7 @@ if (dropdown.length > 0) {
           }
           if (document.querySelector('.menu-image') && document.querySelector('.menu-image').classList.contains('turnImg')) {
             document.querySelector('.menu-image').src = '/content/dam/ifliwebsite/header/menu.svg';
-            document.querySelector('.turnImg').classList.remove('turnImg')
+            document.querySelector('.turnImg').classList.remove('turnImg');
           }
           resetHam();
           if (document.getElementById('navbar-overlay-evt') && document.getElementById('navbar-overlay-evt').length > 0) {
@@ -54,57 +79,79 @@ if (dropdown.length > 0) {
   });
 }
 
-var dropdownOptions = document.querySelectorAll(".dropdown-content");
-if (dropdownOptions.length > 0) {
-  dropdownOptions.forEach(function (element) {
-    var selectedText = element;
-    element.addEventListener('click', function (event) {
-      var selectedDropdown = event.target.textContent;
-      selectedText.previousElementSibling.textContent = selectedDropdown;
-      try {
-        if (event.currentTarget.classList.contains("dropdown-content")) {
-          if (event.currentTarget.querySelector(".active")) {
-            event.currentTarget.querySelector(".active").classList.remove("active");
-          }
-          if (event.target.tagName == 'LI') {
-            event.target.classList.add("active");
-          }
-          else {
-            event.target.parentElement.classList.add("active");
-          }
-        }
-      } catch (error) {
-        console.log(error);
-      }
+/*DROPDOWN OPTION SELECTION*/
 
-      if (event.target.tagName == "A") {
-        event.target.parentNode.parentNode.classList.remove("dsp-block");
-        event.target.parentNode.parentNode.classList.add("dsp-none");
-      } else {
+var dropdownOptions = document.querySelectorAll(".dropdown-content li");
 
-        event.target.parentNode.classList.remove("dsp-block");
-        event.target.parentNode.classList.add("dsp-none");
-      }
-      event.target.closest(".dropdown_container").classList.remove("rotate_img");
-    });
+dropdownOptions.forEach(function (li) {
+
+  // 🔒 Prevent text selection
+  li.addEventListener("mousedown", function (e) {
+    e.preventDefault();
   });
-}
 
-// Close dropdown when clicking outside of it
+  li.addEventListener("selectstart", function (e) {
+    e.preventDefault();
+  });
+
+  li.addEventListener("click", function (event) {
+
+    var anchor = li.querySelector("a");
+    var hasHref = anchor && anchor.getAttribute("href");
+
+    /* TYPE 1: REDIRECTION DROPDOWN*/
+    if (hasHref) {
+      // ✅ Let browser redirect naturally
+      return;
+    }
+
+    /* TYPE 2: SELECTION DROPDOWN*/
+    event.preventDefault();
+
+    var selectedValue = (anchor ? anchor.textContent : li.textContent).trim();
+
+    var dropdownContainer = li.closest(".dropdown_container");
+    var selectedTextEl = dropdownContainer.querySelector(".selectedText");
+
+    if (selectedTextEl) {
+      selectedTextEl.textContent = selectedValue;
+    }
+
+    // 🔁 Active class handling
+    li
+      .closest(".dropdown-content")
+      .querySelectorAll("li")
+      .forEach(function (el) {
+        el.classList.remove("active");
+      });
+
+    li.classList.add("active");
+
+    // 🔽 Close dropdown
+    var dropdownContent = li.closest(".dropdown-content");
+    dropdownContent.classList.remove("dsp-block");
+    dropdownContent.classList.add("dsp-none");
+
+    dropdownContainer.classList.remove("rotate_img");
+  });
+});
+
+/* CLOSE DROPDOWN ON OUTSIDE CLICK*/
+
 document.addEventListener('click', function (event) {
+
   if (!event.target.closest('.dropdown_container')) {
     closeDropdown();
   }
 
-  if ($(event.target).hasClass("notif_img_evt") || $(event.target).parents().hasClass("notificication_wrapper-evt")) {
-    console.log('');
+  if ($(event.target).hasClass("notif_img_evt") ||
+      $(event.target).parents().hasClass("notificication_wrapper-evt")) {
   } else {
     $('.notificication_wrapper-evt').addClass('dsp-none');
   }
 
-  if ($(event.target).hasClass("header-search-open-evt") || $(event.target).parents().hasClass("search-search_wrapper_evt")) {
-    // document.body.style.overflow = "hidden";
-    console.log('');
+  if ($(event.target).hasClass("header-search-open-evt") ||
+      $(event.target).parents().hasClass("search-search_wrapper_evt")) {
   } else {
     clearSearchResult();
   }
