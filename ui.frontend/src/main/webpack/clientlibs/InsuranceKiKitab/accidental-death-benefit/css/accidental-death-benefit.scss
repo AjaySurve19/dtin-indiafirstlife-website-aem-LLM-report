@@ -1154,8 +1154,10 @@
           }
 
           .teaser.related-topics-cards{
+            width: 202px;
             @include mobile{
               max-width: 171px;
+              width: unset;
               // width: 171px;
             }
             
@@ -1690,6 +1692,9 @@
 
   .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container .dropdown_wrap p{
     color: #c64a00;
+    @include mobile{
+      color: #fff;
+    }
   }
   
 }
