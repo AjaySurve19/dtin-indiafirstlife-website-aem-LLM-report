@@ -551,3 +551,106 @@
         margin-bottom: 32px;
     }
 }
+
+.website-blogs-rewamp{
+    .blogcontainer{
+        .cmp-container > .aem-Grid {
+                display: flex;
+                flex-direction: row-reverse;
+                justify-content: flex-end;
+
+                .newsletter-right-section{
+                    >.cmp-container{
+                        display: flex;
+                        .text{
+                                max-width: 737px;
+                        }
+                        .text.drop-down-slider{
+                            min-width: 193px;
+                            margin-right: 24px;
+                            .cmp-text{
+                                ul{
+                                    padding: unset;
+                                    li{
+                                        list-style: none;
+                                        padding-bottom: 24px;
+                                        padding-left: 16px;
+                                        position: relative;
+                                        border-left: 1.5px solid #C8C6C7;
+
+                                        &:last-child{
+                                            padding-bottom: unset;
+                                        }
+
+                                        // &::after{
+                                        //     content: '';
+                                        //     display: block;
+                                        //     width: 1.5px;
+                                        //     height: 100%;
+                                        //     background-color: #F26E10;
+                                        //     position: absolute;
+                                        //     top: 0;
+                                        //     left: 0;
+                                        // }
+                                        h2{
+                                            font-size: 14px;
+                                            line-height: 115.99999999999999%;
+                                            margin-bottom: 12px;
+                                            color: #221F20;
+                                            font-weight: 500;
+                
+                                        }
+                                        p{
+                                                font-size: 14px;
+                                                margin-bottom: unset;
+                                                color: #898587;
+                                                line-height: 115.99999999999999%;
+                                                margin-bottom: 12px;
+                                                &:last-child{
+                                                    margin-bottom: unset;
+                                                }
+                
+                                        }
+                                    }
+                                    li.active{
+                                        border-left: 1.5px solid #F26E10;
+                                        position: relative;
+                                        &::before{
+                                            content: '';
+                                            display: block;
+                                            width: 8px;
+                                            height: 8px;
+                                            background-color: #F26E10;
+                                            position: absolute;
+                                            top: 0px;
+                                            left: -4px;
+                                            border-radius: 50%;
+                                        }
+                                    }
+                                    li.active + li{
+                                        position: relative;
+                                        &::before{
+                                            content: '';
+                                            display: block;
+                                            width: 8px;
+                                            height: 8px;
+                                            background-color: #FFFFFF;
+                                            border:1px solid #F26E10;
+                                            position: absolute;
+                                            top: 0px;
+                                            left: -4px;
+                                            border-radius: 50%;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } 
+
+        }
+    }
+    .newsletter-left-section{
+        display: none;
+    }
+}
