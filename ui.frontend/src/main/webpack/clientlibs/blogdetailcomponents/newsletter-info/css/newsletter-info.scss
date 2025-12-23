@@ -556,18 +556,27 @@
     .blogcontainer{
         .cmp-container > .aem-Grid {
                 display: flex;
-                flex-direction: row-reverse;
+                flex-direction: row;
                 justify-content: flex-end;
 
                 .newsletter-right-section{
+                    max-width: 100%;
                     >.cmp-container{
                         display: flex;
                         .text{
-                                max-width: 737px;
+                            max-width: 737px;
                         }
-                        .text.drop-down-slider{
-                            min-width: 193px;
-                            margin-right: 24px;
+                       
+                    }
+                } 
+
+                .slider-container{
+                    max-width: 193px;
+                    >.cmp-container{
+                        position: sticky;
+                        top: 139px;
+                         .text.drop-down-slider{
+                            // margin-right: 24px;
                             .cmp-text{
                                 ul{
                                     padding: unset;
@@ -646,11 +655,11 @@
                             }
                         }
                     }
-                } 
+                }
+                .newsletter-left-section{
+                   order: 3;
+                }
 
         }
-    }
-    .newsletter-left-section{
-        display: none;
     }
 }
