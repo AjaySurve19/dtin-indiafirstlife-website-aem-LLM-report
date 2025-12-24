@@ -554,10 +554,62 @@
 
 .website-blogs-rewamp{
     .blogcontainer{
+        padding: 60px 0 60px 0;
         .cmp-container > .aem-Grid {
                 display: flex;
                 flex-direction: row;
                 justify-content: flex-end;
+
+                .blogs-revamp-left-section{
+                    max-width: 193px;
+                    margin-right: 25px;
+                    >.cmp-container{ 
+                        .text{ 
+                            .cmp-text{
+                                h1,h2,h3,h4,h5,h6,p{
+                                    color: var(--Brand-Dark-Blue-True-Dark-Blue, #221F20);
+                                    font-family: "Gotham Pro";
+                                    font-weight: 500;
+                                    line-height: 108%;
+                                    font-size: rem(32px);
+
+                                    @include mobile {
+                                        font-size: rem(24px);
+                                        line-height: 108%;
+                                    }
+
+                                }
+                            }
+                        }
+                    }
+
+                }
+                
+                .blogs-revamp-right-section{
+                    width: 100%;
+                    max-width: 100%; 
+                    >.cmp-container{ 
+                        display: flex; 
+                        .text{ 
+                            .cmp-text{
+                                h1,h2,h3,h4,h5,h6,p{
+                                    color: var(--Brand-Dark-Blue-True-Dark-Blue, #221F20);
+                                    font-family: "Gotham Pro";
+                                    font-weight: map-get($font-weights, regular);
+                                    line-height: 25.6px;
+                                    font-size: rem(16px);
+                                    margin-bottom: 25px;
+
+                                    @include mobile {
+                                        font-size: rem(14px);
+                                        line-height: 22.4px;
+                                    }
+
+                                }
+                            }
+                        }
+                    }
+                }
 
                 .newsletter-right-section{
                     max-width: 100%;
