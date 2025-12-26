@@ -559,6 +559,10 @@
                 flex-direction: row;
                 justify-content: flex-end;
 
+                @include mobile{
+                    flex-direction: column;
+                }
+
                 .newsletter-right-section{
                     max-width: 100%;
                     >.cmp-container{
@@ -591,6 +595,14 @@
                                     @media (min-width: 768px) {
                                         padding: unset;
                                     }
+                                    @include mobile{
+                                            padding: 16px;
+                                            border: 1px solid #F4F3F4;
+                                            border-radius: 8px;
+                                            max-height: 257px;
+                                            overflow: auto;
+                                    }
+                                        
                                     li{
                                         @media (min-width: 768px) {
                                             list-style: none;
@@ -600,9 +612,21 @@
                                             border-left: 1.5px solid #C8C6C7;
                                         }
 
+                                        @include mobile{
+                                            padding-bottom: 4px;
+                                            border-bottom: 1px solid #DEDCDD;
+                                            margin-bottom: 16px;
+                                        }
+
                                         &:last-child{
                                             @media (min-width: 768px) {
                                                 padding-bottom: unset;
+                                            }
+
+                                            @include mobile{
+                                            padding-bottom: 0px;
+                                            border-bottom: 0px solid #DEDCDD;
+                                            margin-bottom: 0px;
                                             }
                                         }
 
@@ -624,8 +648,24 @@
                                                 color: #221F20;
                                                 font-weight: 500;
                                             }
-                
+
+                                            @include mobile{
+                                                font-size: 16px;
+                                                margin-bottom: 12px;
+                                                line-height: 115.99999999999999%;
+                                                color: #221F20;
+                                                font-weight: 500;
+                                            }
+
+                                         
+
+                                        &:last-child{
+                                            @include mobile{
+                                                // margin-bottom: unset;
+                                            }
+                                            
                                         }
+                                    }
                                         p{
                                             @media (min-width: 768px) {
                                                 font-size: 14px;
@@ -634,9 +674,24 @@
                                                 line-height: 115.99999999999999%;
                                                 margin-bottom: 12px;
                                             }
+
+                                            @include mobile{
+                                                font-size: 16px;
+                                                color: #898587;
+                                                /* font-size: 14px; */
+                                                margin-bottom: unset;
+                                                color: #898587;
+                                                line-height: 115.99999999999999%;
+                                                margin-bottom: 12px;
+                                            }
+
                                                 &:last-child{
                                                     @media (min-width: 768px) {
                                                         margin-bottom: unset;
+                                                    }
+
+                                                    @include mobile{
+                                                        // margin-bottom: unset;
                                                     }
                                                 }
                 
@@ -679,6 +734,31 @@
                                                 border-radius: 50%;
                                             }
                                         }
+                                    }
+                                }
+                                .table-content{
+                                    p{
+                                        @include mobile{
+                                            padding: 16px;
+                                            font-size: 16px;
+                                            line-height: 115.99999999999999%;
+                                            font-weight: 500;
+                                            border: 1px solid #F4F3F4;
+                                            box-shadow: 2px 4px 12px 0 #0000000F;
+                                            margin-bottom: 8px;
+                                            border-radius: 8px;
+                                            position: relative;
+
+                                            &::after{
+                                                content: url("/content/dam/ifliwebsite/blog/blogs-rewamp/right-icon.svg");
+                                                position: absolute;
+                                                top: 50%;
+                                                right: 11px;
+                                                transform: translateY(-50%);
+                                                height: 24px;
+                                                width: 24px;
+                                        }
+                                    }
                                     }
                                 }
                             }
