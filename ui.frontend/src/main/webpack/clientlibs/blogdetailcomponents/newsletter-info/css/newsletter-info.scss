@@ -555,181 +555,192 @@
 .website-blogs-rewamp{
     .blogcontainer{
         padding: 60px 0 60px 0;
+        @include mobile{
+            padding: 24px 0 24px 0;
+        }
         .cmp-container > .aem-Grid {
-                display: flex;
-                flex-direction: row;
-                justify-content: flex-end;
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-end;
+            
+            @include mobile{
+                flex-direction: column;
+            }
 
-                .blogs-revamp-left-section{
-                    max-width: 193px;
-                    margin-right: 25px;
-                    >.cmp-container{ 
-                        .text{ 
-                            .cmp-text{
-                                h1,h2,h3,h4,h5,h6,p{
-                                    color: var(--Brand-Dark-Blue-True-Dark-Blue, #221F20);
-                                    font-family: "Gotham Pro";
-                                    font-weight: 500;
-                                    line-height: 108%;
-                                    font-size: rem(32px);
-
-                                    @include mobile {
-                                        font-size: rem(24px);
-                                        line-height: 108%;
-                                    }
-
-                                }
-                            }
-                        }
-                    }
-
-                }
-                
-                .blogs-revamp-right-section{
-                    width: 100%;
-                    max-width: 100%; 
-                    >.cmp-container{ 
-                        display: flex; 
-                        .text{ 
-                            .cmp-text{
-                                h1,h2,h3,h4,h5,h6,p{
-                                    color: var(--Brand-Dark-Blue-True-Dark-Blue, #221F20);
-                                    font-family: "Gotham Pro";
-                                    font-weight: map-get($font-weights, regular);
-                                    line-height: 25.6px;
-                                    font-size: rem(16px);
-                                    margin-bottom: 25px;
-
-                                    @include mobile {
-                                        font-size: rem(14px);
-                                        line-height: 22.4px;
-                                    }
-
-                                }
-                            }
-                        }
-                    }
-                }
-
-                .newsletter-right-section{
+            .blogs-revamp-left-section{
+                max-width: 193px;
+                margin-right: 25px;
+                @include mobile{
+                    width: 75%;
                     max-width: 100%;
-                    >.cmp-container{
-                        display: flex;
-                        .text{
-                            max-width: 737px;
-                            .cmp-text{
-                                h2,h3{
-                                    font-size: 28px;
+                    padding-bottom: 16px;
+                }
+                >.cmp-container{ 
+                    .text{ 
+                        .cmp-text{
+                            h1,h2,h3,h4,h5,h6,p{
+                                color: var(--Brand-Dark-Blue-True-Dark-Blue, #221F20);
+                                font-family: "Gotham Pro";
+                                font-weight: 500;
+                                line-height: 108%;
+                                font-size: rem(32px);
+
+                                @include mobile {
+                                    font-size: rem(24px);
+                                    line-height: 108%;
                                 }
+
                             }
                         }
-                       
                     }
-                } 
+                }
 
-                .slider-container{
+            }
+            
+            .blogs-revamp-right-section{
+                width: 100%;
+                max-width: 100%; 
+                >.cmp-container{ 
+                    display: flex; 
+                    .text{ 
+                        .cmp-text{
+                            h1,h2,h3,h4,h5,h6,p{
+                                color: var(--Brand-Dark-Blue-True-Dark-Blue, #221F20);
+                                font-family: "Gotham Pro";
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 25.6px;
+                                font-size: rem(16px);
+                                margin-bottom: 25px;
+
+                                @include mobile {
+                                    font-size: rem(14px);
+                                    line-height: 22.4px;
+                                }
+
+                            }
+                        }
+                    }
+                }
+            }
+
+            .newsletter-right-section{
+                max-width: 100%;
+                >.cmp-container{
+                    display: flex;
+                    .text{
+                        max-width: 737px;
+                        .cmp-text{
+                            h2,h3{
+                                font-size: 28px;
+                            }
+                        }
+                    }
+                    
+                }
+            } 
+
+            .slider-container{
+                @media (min-width: 768px) {
+                    max-width: 193px;
+                }
+                >.cmp-container{
                     @media (min-width: 768px) {
-                        max-width: 193px;
+                        position: sticky;
+                        top: 139px;
                     }
-                    >.cmp-container{
-                        @media (min-width: 768px) {
-                            position: sticky;
-                            top: 139px;
-                        }
-                         .text.drop-down-slider{
-                            // margin-right: 24px;
-                            .cmp-text{
-                                ul{
+                        .text.drop-down-slider{
+                        // margin-right: 24px;
+                        .cmp-text{
+                            ul{
+                                @media (min-width: 768px) {
+                                    padding: unset;
+                                }
+                                li{
                                     @media (min-width: 768px) {
-                                        padding: unset;
+                                        list-style: none;
+                                        padding-bottom: 24px;
+                                        padding-left: 16px;
+                                        position: relative;
+                                        border-left: 1.5px solid #C8C6C7;
                                     }
-                                    li{
+
+                                    &:last-child{
                                         @media (min-width: 768px) {
-                                            list-style: none;
-                                            padding-bottom: 24px;
-                                            padding-left: 16px;
-                                            position: relative;
-                                            border-left: 1.5px solid #C8C6C7;
+                                            padding-bottom: unset;
                                         }
+                                    }
 
-                                        &:last-child{
-                                            @media (min-width: 768px) {
-                                                padding-bottom: unset;
-                                            }
+                                    // &::after{
+                                    //     content: '';
+                                    //     display: block;
+                                    //     width: 1.5px;
+                                    //     height: 100%;
+                                    //     background-color: #F26E10;
+                                    //     position: absolute;
+                                    //     top: 0;
+                                    //     left: 0;
+                                    // }
+                                    h2{
+                                        @media (min-width: 768px) {
+                                            font-size: 14px;
+                                            line-height: 115.99999999999999%;
+                                            margin-bottom: 12px;
+                                            color: #221F20;
+                                            font-weight: 500;
                                         }
-
-                                        // &::after{
-                                        //     content: '';
-                                        //     display: block;
-                                        //     width: 1.5px;
-                                        //     height: 100%;
-                                        //     background-color: #F26E10;
-                                        //     position: absolute;
-                                        //     top: 0;
-                                        //     left: 0;
-                                        // }
-                                        h2{
-                                            @media (min-width: 768px) {
-                                                font-size: 14px;
-                                                line-height: 115.99999999999999%;
-                                                margin-bottom: 12px;
-                                                color: #221F20;
-                                                font-weight: 500;
-                                            }
-                
+            
+                                    }
+                                    p{
+                                        @media (min-width: 768px) {
+                                            font-size: 14px;
+                                            margin-bottom: unset;
+                                            color: #898587;
+                                            line-height: 115.99999999999999%;
+                                            margin-bottom: 12px;
                                         }
-                                        p{
-                                            @media (min-width: 768px) {
-                                                font-size: 14px;
-                                                margin-bottom: unset;
-                                                color: #898587;
-                                                line-height: 115.99999999999999%;
-                                                margin-bottom: 12px;
-                                            }
-                                                &:last-child{
-                                                    @media (min-width: 768px) {
-                                                        margin-bottom: unset;
-                                                    }
+                                            &:last-child{
+                                                @media (min-width: 768px) {
+                                                    margin-bottom: unset;
                                                 }
-                
+                                            }
+            
+                                    }
+                                }
+                                li.active{
+                                    @media (min-width: 768px) {
+                                        border-left: 1.5px solid #F26E10;
+                                        position: relative;
+                                    }
+                                    &::before{
+                                        @media (min-width: 768px) {
+                                            content: '';
+                                            display: block;
+                                            width: 8px;
+                                            height: 8px;
+                                            background-color: #F26E10;
+                                            position: absolute;
+                                            top: 0px;
+                                            left: -4px;
+                                            border-radius: 50%;
                                         }
                                     }
-                                    li.active{
-                                        @media (min-width: 768px) {
-                                            border-left: 1.5px solid #F26E10;
-                                            position: relative;
-                                        }
-                                        &::before{
-                                            @media (min-width: 768px) {
-                                                content: '';
-                                                display: block;
-                                                width: 8px;
-                                                height: 8px;
-                                                background-color: #F26E10;
-                                                position: absolute;
-                                                top: 0px;
-                                                left: -4px;
-                                                border-radius: 50%;
-                                            }
-                                        }
+                                }
+                                li.active + li:not(.active){
+                                    @media (min-width: 768px) {
+                                        position: relative;
                                     }
-                                    li.active + li:not(.active){
+                                    &::before{
                                         @media (min-width: 768px) {
-                                            position: relative;
-                                        }
-                                        &::before{
-                                            @media (min-width: 768px) {
-                                                content: '';
-                                                display: block;
-                                                width: 8px;
-                                                height: 8px;
-                                                background-color: #FFFFFF;
-                                                border:1px solid #F26E10;
-                                                position: absolute;
-                                                top: 0px;
-                                                left: -4px;
-                                                border-radius: 50%;
-                                            }
+                                            content: '';
+                                            display: block;
+                                            width: 8px;
+                                            height: 8px;
+                                            background-color: #FFFFFF;
+                                            border:1px solid #F26E10;
+                                            position: absolute;
+                                            top: 0px;
+                                            left: -4px;
+                                            border-radius: 50%;
                                         }
                                     }
                                 }
@@ -737,15 +748,169 @@
                         }
                     }
                 }
-                .newsletter-left-section{
-                   order: 3;
-                    max-width: 302px;
+            }
+            .newsletter-left-section{
+                order: 3;
+                max-width: 302px;
 
-                    .blog-detail-quote{
-                        max-width: 100%;
+                .blog-detail-quote{
+                    max-width: 100%;
+                }
+            }
+
+        }
+    }
+
+    .blogs-revamp-expert{
+        font-family: $gotham-pro;
+
+        >.cmp-container {
+            background: #FFEFE4;
+            .teaser {
+                .cmp-teaser {
+                    display: flex;
+                    justify-content: space-between;
+                    flex-direction: row-reverse;
+                    align-items: center;
+
+                    @include mobile {
+                        flex-direction: column-reverse;
+                        gap: 20px;
+                    }
+
+                    .cmp-teaser__content {
+                        padding: 30px 0px;
+                        width: 60%;
+
+                        .cmp-teaser__pretitle {
+                            color: #221F20;
+                            font-weight: 400;
+                            font-size: 14px;
+                            line-height: 160%;
+                            letter-spacing: 0px;
+                            padding-bottom: 16px;
+                        }
+
+                        .cmp-teaser__description p {
+                            color: #221F20;
+                            font-size: 1rem;
+                            font-weight: 400;
+                            line-height: 160%;
+                            letter-spacing: 0px;
+                            padding-bottom: 16px;
+                        }
+
+                        .cmp-teaser__title {
+                            color: #221F20;
+                            font-size: 2rem;
+                            font-weight: 500;
+                            line-height: 108%;
+                            padding-bottom: 16px;
+
+                            @include mobile {
+                                font-size: 18px;
+                                font-weight: 600;
+                            }
+                        }
+
+                        @include mobile {
+                            padding: 16px;
+                            width: unset;
+                        }
+
+
+                        .cmp-teaser__action-container {
+                            display: flex;
+                            gap: 16px;
+                            padding-top: 40px;
+
+                            @include mobile {
+                                padding-top: 16px;
+                                padding-bottom: 16px;
+                                flex-direction: column;
+                                align-items: center;
+                            }
+
+                            a:first-child {
+                                display: flex;
+                                // width: 100%;
+                                width: 286px;
+                                height: 64px;
+                                padding: 0px 24px;
+                                justify-content: center;
+                                align-items: center;
+                                border-radius: 100px;
+                                background: var(--brand-dark-blue-true-dark-blue, #19417A);
+                                color: var(--grays-white, #FFF);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-style: normal;
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 18px;
+
+                                @include mobile {
+                                    font-size: rem(14px);
+                                    line-height: 16px;
+                                    width: 350px;
+                                    height: 40px;
+                                }
+
+                            }
+
+                            a:last-child {
+                                display: flex;
+                                // width: 100%;
+                                width: 286px;
+                                height: 64px;
+                                padding: 0px 24px;
+                                justify-content: center;
+                                align-items: center;
+                                border-radius: 100px;
+                                border: 0.4px solid var(--grays-gray-600, #757172);
+                                color: var(--brand-dark-blue-dark-blue-1000, #1C2945);
+                                font-family: Gotham Pro;
+                                font-size: rem(16px);
+                                font-style: normal;
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 18.56px;
+
+                                @include mobile {
+                                    font-size: rem(14px);
+                                    line-height: 16px;
+                                    width: 350px;
+                                    height: 40px;
+                                }
+                            }
+                        }
+                    }
+
+                    .cmp-teaser__image {
+                        // width: 50%;
+                        // padding: 40px 80px;
+
+                        @include mobile {
+                            width: unset;
+                            padding: 16px;
+                        }
                     }
                 }
 
+                &.img-padding{
+                    .cmp-teaser {
+                        .cmp-teaser__image{
+                            padding: 90px 0px;
+                        }
+                    }
+
+                }
+                &.content-padding{
+                    .cmp-teaser {
+                        .cmp-teaser__content {
+                            padding: 90px 0px;
+                        }
+                    }
+                }
+            }
         }
     }
 }

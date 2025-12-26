@@ -1164,7 +1164,6 @@
                 flex-wrap: nowrap;
                 gap: 16px;
                 border-bottom: none;
-                padding-left: 16px;
 
             }
 
@@ -1215,10 +1214,6 @@
             }
 
             .contentfragmentlist {
-                @include mobile {
-                    padding-right: 16px;
-                    padding-left: 16px;
-                }
 
                 .cmp-contentfragment {
                     position: relative;
