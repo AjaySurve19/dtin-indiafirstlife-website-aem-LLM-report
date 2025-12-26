@@ -798,6 +798,9 @@
                             line-height: 160%;
                             letter-spacing: 0px;
                             padding-bottom: 16px;
+                            @include mobile{
+                                font-size: 14px;
+                            }
                         }
 
                         .cmp-teaser__title {
@@ -808,7 +811,7 @@
                             padding-bottom: 16px;
 
                             @include mobile {
-                                font-size: 18px;
+                                font-size: 20px;
                                 font-weight: 600;
                             }
                         }
