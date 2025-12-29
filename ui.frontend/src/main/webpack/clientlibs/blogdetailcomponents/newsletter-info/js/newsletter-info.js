@@ -202,7 +202,7 @@ if(innerWidth > 768){
       sourceH2Elements.forEach(element => {
         if (element.textContent.trim() === text) {
           const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-          const offsetPosition = elementPosition - 200;
+          const offsetPosition = elementPosition - 400;
           
           window.scrollTo({
             top: offsetPosition,
@@ -227,7 +227,7 @@ if(innerWidth > 768){
       sourceH3Elements.forEach(element => {
         if (element.textContent.trim() === text) {
           const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-          const offsetPosition = elementPosition - 300;
+          const offsetPosition = elementPosition - 400;
           
           window.scrollTo({
             top: offsetPosition,
@@ -306,32 +306,52 @@ if(innerWidth > 768){
     // Get the slider container's top position in viewport
     const containerTop = sliderContainer.getBoundingClientRect().top;
 
-    let currentActiveLi = null;
+    let lastActiveLi = null;
 
-    // Find which heading has reached the container top
-    sourceHeadings.forEach(heading => {
-      const headingRect = heading.getBoundingClientRect();
-      
-      // Check if this heading has reached or passed the container top
-      if (headingRect.top <= containerTop) {
-        currentActiveLi = map.get(heading.textContent.trim());
-      }
-    });
-
-    // If no heading has reached container top, activate first one
-    if (!currentActiveLi && sliderItems.length > 0) {
-      currentActiveLi = sliderItems[0].closest("li");
+    if (isScrollingDown) {
+      // Scrolling forward: Add active class to all reached headings without removing existing ones
+      sourceHeadings.forEach(heading => {
+        const headingRect = heading.getBoundingClientRect();
+        
+        // Check if this heading has reached or passed the container top
+        if (headingRect.top <= containerTop) {
+          const li = map.get(heading.textContent.trim());
+          if (li && !li.classList.contains("active")) {
+            li.classList.add("active");
+          }
+          lastActiveLi = li;
+        }
+      });
+    } else {
+      // Scrolling reverse: Remove active class from headings that are no longer reached
+      sourceHeadings.forEach(heading => {
+        const headingRect = heading.getBoundingClientRect();
+        const li = map.get(heading.textContent.trim());
+        
+        if (headingRect.top <= containerTop) {
+          // This heading is still reached, keep it active
+          if (li && !li.classList.contains("active")) {
+            li.classList.add("active");
+          }
+          lastActiveLi = li;
+        } else {
+          // This heading is no longer reached, remove active
+          if (li && li.classList.contains("active")) {
+            li.classList.remove("active");
+          }
+        }
+      });
     }
 
-    if (!currentActiveLi) return;
+    // If no heading has reached container top, activate first one
+    if (!lastActiveLi && sliderItems.length > 0) {
+      lastActiveLi = sliderItems[0].closest("li");
+      lastActiveLi.classList.add("active");
+    }
 
-    document
-      .querySelectorAll(".text.drop-down-slider li.active")
-      .forEach(li => li.classList.remove("active"));
-
-    currentActiveLi.classList.add("active");
-
-    translateUlIfNeeded(currentActiveLi);
+    if (lastActiveLi) {
+      translateUlIfNeeded(lastActiveLi);
+    }
   }
 
   // Run on scroll
