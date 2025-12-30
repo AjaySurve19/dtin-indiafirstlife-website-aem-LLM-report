@@ -915,8 +915,48 @@
                 order: 3;
                 max-width: 302px;
 
+                >.cmp-container{
+                    >.aem-Grid{
+                        display: flex;
+                        flex-direction: column;
+
+                        .category-form-wrapper .category-main-container{
+                            padding: 24px 16px;
+                            .term-form-title{
+                                font-size: 18px;
+                            }
+                            .term-insurance-form{
+                                    padding-top: 24px;
+
+                                    .input-wrapper {
+                                        .input-div{
+                                            label{
+                                                font-size: 12px;
+                                            }
+                                            .term-insurance-form-input {
+                                                padding: 14px 12px;
+                                            }
+                                            .dropdown_container.term-campaign-dropdown .selectedText{
+                                                font-weight: 300;
+                                            }
+                                        } 
+
+                                    }
+                                    .proceed-btn{
+                                        margin-top: 32px;
+                                        width: 100%;
+                                        padding: 12px;
+                                        font-size: 14px;
+                                    }
+                            }
+                        }
+                    }
+                }
                 .blog-detail-quote{
                     max-width: 100%;
+                }
+                .newsletter-info{
+                    display: none;
                 }
             }
 
