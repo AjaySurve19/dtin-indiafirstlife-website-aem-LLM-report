@@ -955,6 +955,21 @@
                                         padding: 12px;
                                         font-size: 14px;
                                     }
+                                    .second-screen-form{
+                                        .input-wrapper{
+                                            flex-direction: column;
+                                        }
+                                    }
+                                    .personalized-quote{
+                                        font-size: 14px;
+                                        padding: 12px;
+                                        width: 100%;
+                                    }
+                                    .checkbox-wrapper{
+                                     label .checkbox-label{
+                                        max-width: 86.5%;
+                                     }
+                                    }
                             }
                         }
 
