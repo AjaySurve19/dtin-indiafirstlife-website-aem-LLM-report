@@ -1,0 +1,50 @@
+<sly data-sly-use.model="${'com.ifli.website.core.models.KnowledgeCenterModel'}">
+    <div class="blog-related-articles-main">
+        <div class="bra-heading">
+            <h2>${properties.heading ? properties.heading : 'Related Articles'}</h2>
+        </div>
+        <div class="bra-body-main">
+            <div class="bra-body bra-body-slick">
+                <sly data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ 
+                    identifier=(properties.identifier ? properties.identifier : 'Blogs'),
+                    tags=(properties.cat_type ? properties.cat_type : ''),
+                    count=(properties.count ? properties.count : '3'),
+                    basepagepath=(properties.basepagepath ? properties.basepagepath : '/content/ifliwebsite/in/en/knowledge-center'),
+                    specificpath='',
+                    pagepath='',
+                    pagetags=model.cqTags,
+                    blogpage='true', 
+                    blogpagepath=currentPage.path}">
+                
+                    <sly data-sly-test="${precontents.getListBlogDetails['details']}" 
+                         data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
+                        <div class="bra-card">
+                            <a href="${dataListitem.pageurl @ extension='html'}">
+                                <sly data-sly-test="${properties.identifier!='videos'}">
+                                    <div class="bra-card-head">
+                                        <img src="${ '/content/dam/ifliwebsite/blog/blogs-rewamp/demo.jpg'}" 
+                                             alt="${ '/content/dam/ifliwebsite/blog/blogs-rewamp/demo.jpg'}">
+                                    </div>
+                                </sly>
+                                <sly data-sly-test="${properties.identifier=='videos'}">
+                                    <div class="bra-card-head" data-video-link="https://www.youtube.com/embed/${dataListitem.youtubeId}">
+                                        <img src="${dataListitem.podcastimage || dataListitem.featuredImage || '/content/dam/ifliwebsite/blog/blogs-rewamp/demo.jpg'}" 
+                                             alt="${dataListitem.podcasttitle || dataListitem.blogtitle  || '/content/dam/ifliwebsite/blog/blogs-rewamp/demo.jpg'}">
+                                    </div>
+                                </sly>
+                                <div class="bra-card-body">
+                                    <p class="bra-card-title">${dataListitem.podcasttitle || dataListitem.blogtitle}</p>
+                                   
+                                    <p class="bra-views">${dataListitem.poddesc || dataListitem.authorName} 
+                                        • ${dataListitem.podcastdate || dataListitem.blog_date}
+                                        <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly>
+                                    </p>
+                                </div>
+                            </a>
+                        </div>
+                    </sly>
+                </sly>
+            </div>
+        </div>
+    </div>
+</sly>
