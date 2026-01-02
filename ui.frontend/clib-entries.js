@@ -174,6 +174,7 @@ const blogdetailscomponent = {
   customblogbanner: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/customblogbanner/main.ts',
   newsletterinfo: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/newsletter-info/main.ts',
   blogquote: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/blogdetailsquote/main.ts',
+  blogRevamp : SOURCE_ROOT + '/clientlibs/blogdetailcomponents/blog-revamp/main.ts',
 
 
 }
