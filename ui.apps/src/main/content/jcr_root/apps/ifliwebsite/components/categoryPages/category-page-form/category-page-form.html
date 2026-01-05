@@ -171,7 +171,7 @@
                     </sly>
                 </sly>
             </sly>
-            <button class="personalized-quote" id="personalized-quote" data-sucess-redirect="${properties.buttonRedirect}"
+            <button class="personalized-quote" id="personalized-quote" data-sucess-redirect="${properties.buttonRedirect ? properties.buttonRedirect : (inheritedPageProperties.blogPageRedirection ? inheritedPageProperties.blogPageRedirection : '')}"
                 data-sly-test="${properties.buttonName}">${properties.buttonName}</button>
         </form>
     </div>     
