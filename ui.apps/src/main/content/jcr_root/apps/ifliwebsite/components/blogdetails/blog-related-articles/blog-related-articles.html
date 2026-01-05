@@ -22,8 +22,8 @@
                             <a href="${dataListitem.pageurl @ extension='html'}">
                                 <sly data-sly-test="${properties.identifier!='videos'}">
                                     <div class="bra-card-head">
-                                        <img src="${ '/content/dam/ifliwebsite/blog/blogs-rewamp/demo.jpg'}" 
-                                             alt="${ '/content/dam/ifliwebsite/blog/blogs-rewamp/demo.jpg'}">
+                                        <img src="${dataListitem.podcastimage || dataListitem.featuredImage || '/content/dam/ifliwebsite/blog/blogs-rewamp/demo.jpg'}" 
+                                             alt="${dataListitem.podcasttitle || dataListitem.blogtitle  || '/content/dam/ifliwebsite/blog/blogs-rewamp/demo.jpg'}">
                                     </div>
                                 </sly>
                                 <sly data-sly-test="${properties.identifier=='videos'}">
