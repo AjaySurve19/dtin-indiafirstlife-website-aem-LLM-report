@@ -1003,9 +1003,10 @@
                                                 img{
                                                     width: 126px;
                                                     border-radius: 8px;
+                                                    height: 88px;
+                                                    object-fit: cover;
                                                     @include mobile{
                                                         height: 56px;
-                                                        object-fit: cover;
                                                     }
                                                 }
                                             }
