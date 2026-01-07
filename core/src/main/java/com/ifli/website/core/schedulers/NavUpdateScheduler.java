@@ -102,6 +102,10 @@ public class NavUpdateScheduler implements Runnable{
 			session = resourceResolver.adaptTo(Session.class);
 			logger.info("session=" + session.isLive());
 			JcrPackageManager packageManager = PackagingService.getPackageManager(session);
+			
+			// Delete packages older than 4 days
+			deleteOldPackages(packageManager, "fundsNavCreation", 4);
+			
 			String fundspkggroup = "fundsNavCreation";
 			Date date = new Date(System.currentTimeMillis());
 			String fundsPageCreation = "fundsNavCreation"
@@ -166,6 +170,36 @@ public class NavUpdateScheduler implements Runnable{
 			if (session != null && session.isLive()) {
 				session.logout();
 			}
+		}
+	}
+	
+	private void deleteOldPackages(JcrPackageManager packageManager, String groupName, int daysOld) {
+		try {
+			long cutoffTime = System.currentTimeMillis() - (daysOld * 24L * 60L * 60L * 1000L);
+			Date cutoffDate = new Date(cutoffTime);
+			logger.info("Deleting packages from group '{}' older than {} days (before {})", groupName, daysOld, cutoffDate);
+			
+			for (JcrPackage pkg : packageManager.listPackages(groupName, false)) {
+				try {
+					JcrPackageDefinition pkgDef = pkg.getDefinition();
+					if (pkgDef != null && pkgDef.getLastModified() != null) {
+						Date pkgDate = pkgDef.getLastModified().getTime();
+						if (pkgDate.before(cutoffDate)) {
+							String pkgPath = pkg.getNode() != null ? pkg.getNode().getPath() : "unknown";
+							logger.info("Deleting old package: {} (last modified: {})", pkgPath, pkgDate);
+							packageManager.remove(pkg);
+						}
+					}
+				} catch (Exception e) {
+					logger.error("Error deleting package: {}", e.getMessage());
+				} finally {
+					if (pkg != null) {
+						pkg.close();
+					}
+				}
+			}
+		} catch (Exception e) {
+			logger.error("Error listing packages for deletion: {}", e.getMessage());
 		}
 	}
 }
