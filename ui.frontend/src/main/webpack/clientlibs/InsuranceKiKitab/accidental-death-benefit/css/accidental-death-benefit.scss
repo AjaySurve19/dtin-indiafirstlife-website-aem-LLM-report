@@ -181,12 +181,33 @@
               letter-spacing: -0.3px;
               text-align: left;
 
+              &.clamped-text {
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 4;
+                overflow: hidden;
+              }
+
               @include mobile {
                 font-size: rem(14px);
                 line-height: 19.6px;
                 letter-spacing: -0.2px;
               }
             }
+          }
+        }
+        .read-more-btn {
+          background: none;
+          border: none;
+          color: var(--Grays-White, #fff);
+          cursor: pointer;
+          margin-top: 8px;
+          font-size: 14px;
+          font-weight: 500;
+          padding: 0;
+
+          &:hover {
+            text-decoration: underline;
           }
         }
       }

@@ -121,40 +121,48 @@ document.addEventListener("DOMContentLoaded", function () {
   // Initialize related topics functionality
   initRelatedTopics();
 
-  const para = document.querySelector(".accidental-texts .cmp-text p");
-  if (!para) return;
+  clampText();
+  function clampText() {
+    const paras = document.querySelectorAll(".accidental-texts .cmp-text p");
 
-  // ----- Step 1: Check line height -----
-  const style = window.getComputedStyle(para);
-  const lineHeight = parseFloat(style.lineHeight);
-  const maxHeight = lineHeight * 4;
+    if (!paras.length) return;
+    paras.forEach((para) => {
 
-  // If content <= 4 lines → no read more
-  if (para.scrollHeight <= maxHeight) return;
+      // ----- Step 1: Check line height -----
+      const style = window.getComputedStyle(para);
+      const lineHeight = parseFloat(style.lineHeight);
+      const maxHeight = lineHeight * 4;
 
-  // ----- Step 2: Add clamp class -----
-  para.classList.add("clamped-text");
+      // If content <= 4 lines → no read more
+      if (para.scrollHeight <= maxHeight) return;
 
-  // ----- Step 3: Create Read More button -----
-  const btn = document.createElement("a");
-  btn.className = "read-more-btn";
-  btn.textContent = "Read More";
+      // ----- Step 2: Add clamp class -----
+      para.classList.add("clamped-text");
 
-  // Insert after paragraph
-  para.insertAdjacentElement("afterend", btn);
+      // ----- Step 3: Create Read More button -----
+      const btn = document.createElement("a");
+      btn.className = "read-more-btn";
+      btn.textContent = "Read More";
 
-  // ----- Step 4: Toggle expand/collapse -----
-  btn.addEventListener("click", function () {
-      const isClamped = para.classList.contains("clamped-text");
+      // Insert after paragraph
+      para.insertAdjacentElement("afterend", btn);
 
-      if (isClamped) {
+      // ----- Step 4: Toggle expand/collapse -----
+      btn.addEventListener("click", () => {
+        const isClamped = para.classList.contains("clamped-text");
+
+        if (isClamped) {
           para.classList.remove("clamped-text");
           btn.textContent = "Read Less";
-      } else {
+        } else {
           para.classList.add("clamped-text");
           btn.textContent = "Read More";
-      }
-  });
+        }
+      });
+
+    });
+ 
+  }
 });
 
 
