@@ -22,6 +22,8 @@
 
     .insu-kitab-teaser {
       display: none;
+
+    
     }
 
     .details-page-container {
@@ -504,7 +506,8 @@
     }
 
     .details-links {
-      border-bottom: 1px solid #ffefe4;
+      // border-bottom: 1px solid #ffefe4;
+      border-bottom: 1px solid #5571AF;
     }
 
     .accidental-picture {
@@ -642,6 +645,10 @@
       }
     }
   }
+  .faq-component.faq-component-rewamp > .cmp-container .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value p a{
+    color: #F4F3F4;
+    text-decoration: underline;
+  }
 }
 
 .accidental-death-benefit-container.box-container.accidental-contian-orange-bg {
@@ -699,7 +706,7 @@
     }
 
     .accidental-details-container {
-      background: #C64A00;
+      background: transparent;
       padding: 32px 0px;
       max-width: 674px;
 
@@ -722,7 +729,7 @@
             width: 84px;
 
             &::after {
-              content: url("/content/dam/ifliwebsite/ikk-revamp/blue-down-arrow.png");
+              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/blue-down-arrow.svg");
             }
 
             @include mobile {
@@ -784,7 +791,7 @@
         .share-link {
           .share-link__button {
             &::before {
-              content: url("/content/dam/ifliwebsite/ikk-revamp/blue-share.png");
+              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/blue-share.svg");
             }
 
             @include mobile {
@@ -983,6 +990,7 @@
         background: #FFEFE4;
         border-radius: 16px;
 
+
         .teaser {
             .cmp-teaser {
                 display: flex;
@@ -1115,6 +1123,14 @@
     }
 }
 
+.accidental-container-bluebg{
+  .talk-to-advisory{
+    >.cmp-container {
+        background: #EDF4FD;
+    }
+  }
+}
+
 .related-topics{
   background: #FFFFFF;
   >.cmp-container{
@@ -1159,8 +1175,10 @@
           }
 
           .teaser.related-topics-cards{
+            width: 202px;
             @include mobile{
               max-width: 171px;
+              width: unset;
               // width: 171px;
             }
             
@@ -1179,18 +1197,26 @@
                 background: #FFEEEA;
                 border-radius: 20px;
                 padding: 20px 16px;
-                display: flex;
-                flex-direction: row-reverse;
-                align-items: center;
-                gap: 12px;
                 // max-width: 194px;
-
                 @include mobile{
-                    padding: 12px 16px;
-                    gap: 16px;
-                    max-width: 100%;
-                    width: 171px;
+                  padding: 12px 16px;
+                  max-width: 100%;
+                  width: 171px;
                 }
+                
+                .cmp-teaser__link{
+                  display: flex;
+                  flex-direction: row-reverse;
+                  align-items: center;
+                  gap: 12px;
+                  justify-content: flex-end;
+                  
+                  @include mobile{
+                    gap: 16px;
+                  }
+                  
+                }
+
 
                 .cmp-teaser__content{
                   max-width: 120px;
@@ -1268,6 +1294,11 @@
             color: #00517F;
       }
     }
+
+  }
+  .faq-component.faq-component-rewamp > .cmp-container .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value p a{
+    color: #F4F3F4;
+    text-decoration: underline;
   }
 }
 
@@ -1492,6 +1523,7 @@
     }
 
     .newsletter-main-container{
+      // background-color: #A1CBF1;
       @include mobile{
             padding: 24px 20px;
             gap: 16px;
@@ -1551,6 +1583,161 @@
   .news-letter-rewamp{
     .newsletter-main-container{
       background: #A1CBF1;
+    }
+  }
+}
+
+
+    .accidental-death-benefit-container.box-container .cmp-container .insu-kitab-teaser{
+      display: none;
+      @include mobile{
+        display: block;
+        padding: 16px 0px;
+      }
+      .cmp-teaser{
+        @include mobile{
+          display: flex;
+        }
+      }
+      @include mobile{
+        width: unset;
+      }
+    }
+
+
+.accidental-container-bluebg .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links{
+  border: unset;
+  border-bottom: 1px solid #849ad6;
+}
+
+
+.blogs-rewamp{
+  .knowledgecenter-main .kldc-card .kldc-card-head{
+    @include mobile{
+      height: 194px;
+    }
+    img{
+      object-fit: cover;
+      object-position: top;
+      -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png');
+      mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png");
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      mask-size: 100% 100%;
+  
+  
+      @include mobile {
+          -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png');
+          mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png");
+          -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+          mask-size: 100% 100%;
+          max-height: 100%;
+      }
+    }
+  }
+  
+}
+
+
+.accidental-death-benefit-container{
+  .accidl-img.play-btn{
+    position: relative;
+    &::before{
+    content: url("/content/dam/ifliwebsite/insurance-ki-kitaab/play-button.png");
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+  }
+
+  @include mobile{
+    &::before{
+      content: url("/content/dam/ifliwebsite/insurance-ki-kitaab/mobile-play-btn.png");
+    }
+  }
+}
+}
+
+.accidental-container-orangebg{
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container{
+    &::after{
+      content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-down-img.svg");
+    }
+
+    @include mobile{
+      &::after{
+        content: url("/content/dam/ifliwebsite/insurance-ki-kitab/arrow-down-icons.svg");
+      }
+    }
+    .dropdown_wrap p{
+       color: #c64a00;
+ 
+       @include mobile{
+         color: #fff;
+       }
+   }
+  }
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-orange-img{
+    display: block;
+    @include mobile{
+      display: none;
+    }
+  }
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link
+  {
+    .arrow-blue-img{
+      display: none;
+    }
+    .arrow-white-img{
+      display: none;
+
+      @include mobile{
+        display: block;
+      }
+    }
+  }
+
+   .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .share-link .share-link__button{
+    &::before{
+      content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-share-img.svg");
+    }
+    @include mobile{
+      &::before{
+        content: url("/content/dam/ifliwebsite/insurance-ki-kitab/share_link_white.svg");
+      }
+    }
+  }
+
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container .dropdown_wrap p{
+    color: #c64a00;
+    @include mobile{
+      color: #fff;
+    }
+  }
+  
+}
+.accidental-container-bluebg{
+
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-orange-img{
+    display: none;
+    @include mobile{
+      display: none;
+    }
+  }
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link
+  {
+    .arrow-blue-img{
+      display: block;
+    }
+    .arrow-white-img{
+      display: none;
+
+      @include mobile{
+        display: block;
+      }
     }
   }
 }

@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   let muteButton = document.getElementById("muteButton");
   let prevButton = document.getElementById("prevButton");
   let nextButton = document.getElementById("nextButton");
+  let accidlImg = document.querySelector(".accidl-img");
 
   muteButton.addEventListener("click", toggleMute);
   prevButton.addEventListener("click", playPrevious);
@@ -10,6 +11,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Toggle play/pause when clicking on the video
   videoPlayer.addEventListener("click", togglePlay);
+
+  // Add event listeners for play/pause to toggle play-btn class
+  videoPlayer.addEventListener("play", function() {
+    if (accidlImg) {
+      accidlImg.classList.remove("play-btn");
+    }
+  });
+
+  videoPlayer.addEventListener("pause", function() {
+    if (accidlImg) {
+      accidlImg.classList.add("play-btn");
+    }
+  });
+
+  // Initialize play-btn class based on video state
+  if (accidlImg && videoPlayer.paused) {
+    accidlImg.classList.add("play-btn");
+  }
 
   function toggleMute() {
     videoPlayer.muted = !videoPlayer.muted;
@@ -242,3 +261,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // Initially show/hide tabs based on the count
     toggleTabs();
 });
+
+
+
