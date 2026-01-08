@@ -175,6 +175,14 @@
 
         .text {
           .cmp-text {
+            &.clamped-text {
+              max-height: calc(1.6em * 4); /* fallback */
+              overflow: hidden;
+              display: -webkit-box;
+              -webkit-box-orient: vertical;
+              -webkit-line-clamp: 4;
+              margin-bottom: 24px;
+            }
             p {
               font-family: $gotham-pro;
               font-size: rem(16px);
@@ -182,13 +190,6 @@
               line-height: 26px;
               letter-spacing: -0.3px;
               text-align: left;
-
-              &.clamped-text {
-                display: -webkit-box;
-                -webkit-box-orient: vertical;
-                -webkit-line-clamp: 4;
-                overflow: hidden;
-              }
 
               @include mobile {
                 font-size: rem(14px);
@@ -822,12 +823,14 @@
             @include mobile{
               margin-bottom: 16px;
             }
-            &.clamped-text {
-                display: -webkit-box;
-                -webkit-box-orient: vertical;
-                -webkit-line-clamp: 4;
-                overflow: hidden;
-            }
+          }
+          .clamped-text {
+            max-height: calc(1.6em * 4); /* fallback */
+            overflow: hidden;
+            margin-bottom: 24px;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 4;
           }
         }
         .read-more-btn {
