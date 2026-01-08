@@ -175,6 +175,7 @@
 
         .text {
           .cmp-text {
+            margin-bottom: 24px;
             &.clamped-text {
               max-height: calc(1.6em * 4); /* fallback */
               overflow: hidden;
@@ -817,11 +818,14 @@
 
       .accidental-texts {
         .text {
-          .cmp-text p {
-            color: var(--Grays-White, #fff);
+          .cmp-text{
             margin-bottom: 24px;
-            @include mobile{
-              margin-bottom: 16px;
+            p {
+              color: var(--Grays-White, #fff);
+              margin-bottom: 24px;
+              @include mobile{
+                margin-bottom: 16px;
+              }
             }
           }
           .clamped-text {
