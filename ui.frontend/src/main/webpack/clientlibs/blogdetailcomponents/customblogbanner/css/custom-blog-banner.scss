@@ -183,13 +183,74 @@
     }
 }
 
-// .blogpage {
-//     .pdtb-40-mb-24{
-//         padding-top: 0;
-//         padding-bottom: 0;
-//         @include mobile{
-//             padding-top: 24px;
-//             padding-bottom: 24px;
-//         }
-//     }
-// }
+.blogpage {
+    .pdtb-40-mb-24{
+        padding-top: 0;
+        padding-bottom: 0;
+        @include mobile{
+            padding-top: 24px;
+            padding-bottom: 24px;
+        }
+    }
+}
+
+.website-blogs-rewamp{
+    .box-container>.cmp-container>.aem-Grid{
+        display: flex;
+        align-items: center;
+        @include mobile{
+            flex-direction: column;
+        }
+        .blog_banner_custom{
+            margin-bottom: 0px;
+            .cmp-image{
+                .cmp-image__picture{
+                    height: 100%;
+                    max-height: 365px;
+                    @include mobile {
+                        height: 200px;
+                    }
+                    &::before {
+                        content: none;
+                    }
+                    img{
+                        margin: 0px;
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/blog-revamp-masking.png");
+                        padding-bottom: 0px;
+                        background-position: center;
+                        mask-size: 100% 100%;
+                        mask-repeat: no-repeat;
+                        width: 100%;
+                        height: auto;
+                        border-radius: unset;
+                    }
+                }
+            }
+            @include mobile{
+                margin: 0px;
+            }
+        }
+        &::before,
+        &::after{
+            content: none;
+        }
+    }
+    .custom-blog-banner{
+        max-width: 519px;
+        .sub-blog-section{
+            padding: 0px;
+            border: none;
+            @include mobile{
+                padding-bottom: 24px;
+            }
+            .banner-text{
+                font-size: rem(40px);
+                line-height: 46.6px;
+                @include mobile{
+                    font-size: rem(28px);
+                    line-height: 30.24px;
+                }
+            }
+        }
+    }
+}
