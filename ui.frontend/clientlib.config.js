@@ -248,9 +248,10 @@ const cliArray = [
   { name: 'nomineeconversation', module: 'nomineeComponents' },  
   { name: 'nomineeinfo', module: 'nomineeComponents' },  
   { name: 'nomineeinfoslider', module: 'nomineeComponents' },  
+  { name: 'nomineeSearch', module: 'nomineeComponents' },  
   { name: 'nomineebanner', module: 'nomineeComponents' },  
   { name: 'nomineewealth', module: 'nomineeComponents' },  
-  { name: 'nomineecomponents', embed: ['ifliwebsite.nomineecommon','ifliwebsite.nomineeheader','ifliwebsite.nomineeblogbanner','ifliwebsite.nomineeallblogs','ifliwebsite.nomineenavigator','ifliwebsite.nomineevideoslider','ifliwebsite.nomineebigimage','ifliwebsite.nomineeconversation','ifliwebsite.nomineeinfo','ifliwebsite.nomineeinfoslider','ifliwebsite.nomineebanner','ifliwebsite.nomineewealth'], dependencies: ['iflwebsite.slick-old','iflwebsite.nominee-page-thirdparty','iflwebsite.aos']},  
+  { name: 'nomineecomponents', embed: ['ifliwebsite.nomineecommon','ifliwebsite.nomineeheader','ifliwebsite.nomineeblogbanner','ifliwebsite.nomineeallblogs','ifliwebsite.nomineenavigator','ifliwebsite.nomineevideoslider','ifliwebsite.nomineebigimage','ifliwebsite.nomineeconversation','ifliwebsite.nomineeinfo','ifliwebsite.nomineeinfoslider','ifliwebsite.nomineeSearch','ifliwebsite.nomineebanner','ifliwebsite.nomineewealth'], dependencies: ['iflwebsite.slick-old','iflwebsite.nominee-page-thirdparty','iflwebsite.aos']},  
   { name: 'redirectioncards', module: 'redirectioncards' },  
 
   { name: 'brandLaunchCommon' , module: 'brandLaunch'},
