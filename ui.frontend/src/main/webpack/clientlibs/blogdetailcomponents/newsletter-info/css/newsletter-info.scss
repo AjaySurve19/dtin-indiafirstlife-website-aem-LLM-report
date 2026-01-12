@@ -1119,8 +1119,8 @@
                             a:first-child {
                                 display: flex;
                                 // width: 100%;
-                                width: 286px;
-                                height: 64px;
+                                width: 260px;
+                                height: 48px;
                                 padding: 0px 24px;
                                 justify-content: center;
                                 align-items: center;
@@ -1136,7 +1136,7 @@
                                 @include mobile {
                                     font-size: rem(14px);
                                     line-height: 16px;
-                                    width: 350px;
+                                    width: 343px;
                                     height: 40px;
                                 }
 
@@ -1145,8 +1145,8 @@
                             a:last-child {
                                 display: flex;
                                 // width: 100%;
-                                width: 286px;
-                                height: 64px;
+                                width: 260px;
+                                height: 48px;
                                 padding: 0px 24px;
                                 justify-content: center;
                                 align-items: center;
@@ -1162,7 +1162,7 @@
                                 @include mobile {
                                     font-size: rem(14px);
                                     line-height: 16px;
-                                    width: 350px;
+                                    width: 343px;
                                     height: 40px;
                                 }
                             }
