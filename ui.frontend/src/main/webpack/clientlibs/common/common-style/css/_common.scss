@@ -813,6 +813,30 @@ sub {
             } 
         } 
     } 
+    &.teaser-with-picture-tag {
+        .cmp-teaser__picture-wrap {
+            .cmp-teaser__picture {
+                img {
+                    object-fit: cover;
+                    object-position: top;
+                    -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/flip-banner.png');
+                    mask-image: url("/content/dam/ifliwebsite/mask-img/flip-banner.png");
+                    -webkit-mask-repeat: no-repeat;
+                    mask-repeat: no-repeat;
+                    mask-size: 100% 100%;
+                    // transform: scaleX(-1);
+                    @include mobile {
+                        -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/flip-mob.png');
+                        mask-image: url("/content/dam/ifliwebsite/mask-img/flip-mob.png");
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                        mask-size: 100% 100%;
+                        // transform: scaleX(-1);
+                    }
+                }
+            }
+        }
+    }
 }
 
 //  

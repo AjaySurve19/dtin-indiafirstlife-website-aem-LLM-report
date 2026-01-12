@@ -633,6 +633,9 @@
                         .cmp-text{
                             h2,h3{
                                 font-size: 28px;
+                                @include mobile{
+                                    font-size: 24px;
+                                }
                             }
                                  table{
                                     tbody{
@@ -1177,6 +1180,19 @@
                         @include mobile {
                             width: unset;
                             padding: 16px;
+                        }
+                    }
+                }
+                &.teaser-with-picture-tag{
+                    .cmp-teaser__picture-wrap{
+                        width: 420px;
+                        @include mobile{
+                            width: auto;
+                        }
+                        .cmp-teaser__image{
+                            img{
+                                width: 100%;
+                            }
                         }
                     }
                 }
