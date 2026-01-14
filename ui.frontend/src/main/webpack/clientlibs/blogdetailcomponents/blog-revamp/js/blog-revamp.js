@@ -46,4 +46,39 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
+
+  const quoteBtnWrapper = document.querySelector(".get-quote-button");
+  const quoteBtn = document.querySelector(".get-quote-button .cmp-teaser__action-link");
+  const targetSection = document.querySelector(".category-page-form");
+
+  if (!quoteBtnWrapper ||!quoteBtn || !targetSection) return;
+
+  if(quoteBtnWrapper && quoteBtn && targetSection){
+    quoteBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      const headerOffset = 150;
+      const elementPosition = targetSection.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    });
+    const toggleCTAVisibility = () => {
+      const formRect = targetSection.getBoundingClientRect();
+
+      if (formRect.bottom <= 0) {
+        quoteBtnWrapper.style.opacity = "0";
+        quoteBtnWrapper.style.visibility = "hidden";
+      } else {
+        quoteBtnWrapper.style.opacity = "1";
+        quoteBtnWrapper.style.visibility = "visible";
+
+      }
+    };
+    toggleCTAVisibility();
+    window.addEventListener("scroll", toggleCTAVisibility);
+  }
 });

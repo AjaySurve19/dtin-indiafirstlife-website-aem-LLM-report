@@ -308,3 +308,45 @@
         }
     }
 }
+
+.get-quote-button{
+    display: none;
+    @include mobile{
+        display: block;
+        position: fixed;
+        z-index: 999;
+        width: 199px !important;
+        right: 33px;
+        transform: translateY(-15px);
+        bottom: 160px;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        .teaser{
+            .cmp-teaser{
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: center;
+                gap: 5px;
+                width: 199px;
+                height: 42px;
+                padding: 0px 24px;
+                border-radius: 100px;
+                background: var(--brand-dark-blue-true-dark-blue, #19417A);
+                .cmp-teaser__content{
+                    .cmp-teaser__action-container {
+                        a {
+                            color: var(--grays-white, #FFF);
+                            font-family: $gotham-pro;
+                            font-size: rem(14px);
+                            line-height: 16px;
+                            font-weight: map-get($font-weights, medium);
+                        }
+                    }
+                } 
+                .cmp-teaser__image{
+                    width: 18px;
+                    height: 18px;
+                }
+            }
+        }
+    }
+}
