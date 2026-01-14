@@ -657,6 +657,7 @@
                                                 width: 50%;
                                                 @include mobile{
                                                     width: 100%;
+                                                    gap: 24px;
                                                 }
                                                 td{
                                                     padding-top: 24px;
@@ -716,10 +717,12 @@
                                     font-family: 'Gotham Pro';
                                     border-left: 4px solid #221F20;
                                     padding-left: 40px;
+                                    margin-bottom: 40px;
 
                                     @include mobile{
                                         padding-left: 24px;
                                         font-size: 16px;
+                                        margin-bottom: 25px;
                                     }
                                 }
                                 img{
