@@ -963,3 +963,94 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
+// Add 'level-two' class to mobile-menu-container when clicking next-arrow in level-one-menu-list
+document.addEventListener('DOMContentLoaded', function () {
+  const nextArrows = document.querySelectorAll('.level-one-menu-list li .next-arrow');
+  const mobileMenuContainer = document.querySelector('.mobile-menu-container');
+
+  if (nextArrows.length > 0 && mobileMenuContainer) {
+    nextArrows.forEach(function (arrow) {
+      arrow.addEventListener('click', function (event) {
+        mobileMenuContainer.classList.add('level-two');
+        
+        // Get text from closest .level-one-menu-list-item and set it to .next-level-menu .title
+        const menuItem = event.target.closest('li').querySelector('.level-one-menu-list-item');
+        const nextLevelTitle = document.querySelector('.next-level-menu .title');
+        
+        if (menuItem && nextLevelTitle) {
+          nextLevelTitle.innerText = menuItem.textContent;
+        }
+
+        // Get closest li id and show/hide matching .level-two-faq
+        const closestLi = event.target.closest('li');
+        const liId = closestLi ? closestLi.getAttribute('id') : null;
+        const allLevelTwoFaqs = document.querySelectorAll('.level-two-menu-list .level-two-faq');
+
+        if (liId && allLevelTwoFaqs.length > 0) {
+          allLevelTwoFaqs.forEach(function (faq) {
+            if (faq.getAttribute('id') === liId) {
+              faq.style.display = ''; // Show matching FAQ
+            } else {
+              faq.style.display = 'none'; // Hide non-matching FAQs
+            }
+          });
+        }
+      });
+    });
+  }
+
+  // Close button - add dsp-none class to mobile_menu_container
+  const closeBtn = document.querySelector('.close-btn-mob');
+  const mobileMenuContainerParent = document.querySelector('.mobile_menu_container');
+
+  if (closeBtn && mobileMenuContainerParent) {
+    closeBtn.addEventListener('click', function (event) {
+      mobileMenuContainerParent.classList.add('dsp-none');
+    });
+  }
+
+  // Back button - remove level-two class from mobile-menu-container
+  const backBtn = document.querySelector('.back-btn');
+
+  if (backBtn && mobileMenuContainer) {
+    backBtn.addEventListener('click', function (event) {
+      mobileMenuContainer.classList.remove('level-two');
+    });
+  }
+
+  // FAQ accordion functionality
+  const faqTitles = document.querySelectorAll('.level-two-faq-title');
+
+  if (faqTitles.length > 0) {
+    faqTitles.forEach(function (title) {
+      title.addEventListener('click', function (event) {
+        event.preventDefault();
+        
+        // Find the parent faq-item
+        const faqItem = event.currentTarget.closest('.level-two-faq-item');
+        
+        if (faqItem) {
+          // Find the data list and icons within this FAQ item
+          const faqData = faqItem.querySelector('.level-two-faq-data');
+          const closeIcon = faqItem.querySelector('.close');
+          const openIcon = faqItem.querySelector('.open');
+          
+          // Toggle the FAQ data visibility
+          if (faqData && closeIcon && openIcon) {
+            if (faqData.classList.contains('dsp-none')) {
+              // Show the FAQ data
+              faqData.classList.remove('dsp-none');
+              closeIcon.classList.remove('dsp-none');
+              openIcon.classList.add('dsp-none');
+            } else {
+              // Hide the FAQ data
+              faqData.classList.add('dsp-none');
+              closeIcon.classList.add('dsp-none');
+              openIcon.classList.remove('dsp-none');
+            }
+          }
+        }
+      });
+    });
+  }
+});
