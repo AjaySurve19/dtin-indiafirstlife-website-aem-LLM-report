@@ -14,7 +14,7 @@
     top: 0;
     width: 100%;
     z-index: 16;
-     >.cmp-container{
+    >.cmp-container{
         width: 550px;
         border: 2px solid #FFFFFF;
         border-radius: 16px;
@@ -72,22 +72,32 @@
             }
             .cmp-teaser__title{
                 font-weight: map-get($font-weights, bold);
+                color: #1973A2;
+                font-family: Gotham Pro, sans-serif;
                 font-size: 42px;
-                font-family: $gotham-pro;
-                line-height: 108%;
-                text-align: center;
-                background: linear-gradient(90deg, #3C5691, #1A6D9B, #1973A2, #70ADC7);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-                color: transparent; 
-                margin: unset;
-                margin-bottom: 16px;
+                font-weight: 700;
                 line-height: 33px;
+                margin-bottom: 1pc;
+                text-align: center;
 
                 @include mobile{
                     font-size: 30px;
                     line-height: 26px;
+                }
+            }
+            .cmp-teaser__description{
+                h1,h2,h3,h4,h5,h6,p{
+                    color: #1973A2;
+                    font-family: Gotham Pro, sans-serif;
+                    font-size: 42px;
+                    font-weight: 700;
+                    line-height: 33px;
+                    margin-bottom: 1pc;
+                    text-align: center;
+                    @include mobile{
+                        font-size: 30px;
+                        line-height: 26px;
+                    }
                 }
             }
             .cmp-teaser__action-container {
@@ -124,6 +134,6 @@
                 }
             }
         }
-     }
+    }
 }
 

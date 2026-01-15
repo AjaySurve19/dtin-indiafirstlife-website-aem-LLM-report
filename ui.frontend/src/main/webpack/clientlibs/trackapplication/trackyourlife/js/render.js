@@ -122,8 +122,19 @@ function generateApplicationHTML(data, policyStatus, ptsData, cfrDetailsData) {
         } else {
             html += ` <button class="track-now-btn"><span>Track Now</span</button>`
         }
-        html += `</div>
-                </li>
+        html += `</div>`
+        if($('.basba-redirect')){
+            const redirectEl = $('.basba-redirect');
+            const link = redirectEl.data('link') + '?application_no=' + data.applicationNumber;
+            const text = redirectEl.data('text');
+            html += ` <div class="track-btn-wrapper">
+                        <a href="${link}" class="basba-redirect-btn" style="background-color: unset; opacity: 0.5;">
+                            <span>${text}</span>
+                        </a>
+                    </div>`
+        }
+        html +=
+                `</li>
             </ul>
             ${!isMobile() ? ptsHTMLDesktop(ptsData, policyStatus, 'desktop', cfrDetailsData) : ''}
         </div>`;
@@ -412,6 +423,15 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, cfrDetailsDa
         <button class="track-now-btn" disabled style="background-color: unset;opacity: 0.5;"><span>Track Now</span></button>`
         } else {
             html += `<button class="track-now-btn" style="background-color: unset"><span>Track Now</span></button>`
+        }
+        if($('.basba-redirect')){
+            const redirectEl = $('.basba-redirect');
+            const link = redirectEl.data('link') + '?application_no=' + data.applicationNumber;
+            const text = redirectEl.data('text');
+
+            html += ` <a href="${link}" class="basba-redirect-btn" style="background-color: unset; opacity: 0.5;">
+                        <span>${text}</span>
+                    </a>`
         }
         html += `</div>
     </div>`;
