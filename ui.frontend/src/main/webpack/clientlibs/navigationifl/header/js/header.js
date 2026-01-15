@@ -1053,4 +1053,54 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   }
+
+  // Desktop header section navigation - Set initial display state
+  const desktopSectionOneItems = document.querySelectorAll('.desktop-header-section-one li');
+  const allSectionTwoUls = document.querySelectorAll('.desktop-header-section-two ul');
+  
+  // Set initial display state based on active class
+  if (desktopSectionOneItems.length > 0 && allSectionTwoUls.length > 0) {
+    desktopSectionOneItems.forEach(function (li) {
+      if (li.classList.contains('active')) {
+        const activeId = li.getAttribute('id');
+        allSectionTwoUls.forEach(function (ul) {
+          if (ul.getAttribute('id') === activeId) {
+            ul.style.display = '';
+          } else {
+            ul.style.display = 'none';
+          }
+        });
+      }
+    });
+    
+    // Add click event listeners
+    desktopSectionOneItems.forEach(function (item) {
+      item.addEventListener('click', function (event) {
+        event.preventDefault();
+        
+        // Remove active class from all li elements
+        desktopSectionOneItems.forEach(function (li) {
+          li.classList.remove('active');
+        });
+        
+        // Add active class to clicked li
+        event.currentTarget.classList.add('active');
+        
+        // Get the id from the clicked li
+        const liId = event.currentTarget.getAttribute('id');
+        
+        if (liId) {
+          allSectionTwoUls.forEach(function (ul) {
+            if (ul.getAttribute('id') === liId) {
+              // Show matching ul
+              ul.style.display = '';
+            } else {
+              // Hide non-matching uls
+              ul.style.display = 'none';
+            }
+          });
+        }
+      });
+    });
+  }
 });
