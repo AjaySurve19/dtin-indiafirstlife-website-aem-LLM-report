@@ -224,7 +224,7 @@
               <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
                 <a data-sly-repeat.notification="${headerLevelZeroNoti.children}" href="${notification.notiLink}"
                   target="${notification.notiTarget ? '_blank' : ''}"
-                  class="notificication_wrapper-notification_div${notification.activeNoti? ' active': ''}">
+                  class="notificication_wrapper-notification_div${notification.activeNoti? ' active': ''} ${notification.pwaEvent? ' pwa-popup': ''}">
 
                   <div class="notification_div-img">
                     <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
@@ -683,7 +683,7 @@
               <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
                 <a data-sly-repeat.notification="${headerLevelZeroNoti.children}" href="${notification.notiLink}"
                   target="${notification.notiTarget ? '_blank' : ''}"
-                  class="notificication_wrapper-notification_div ${notification.activeNoti? ' active': ''}">
+                  class="notificication_wrapper-notification_div ${notification.activeNoti? ' active': ''} ${notification.pwaEvent? ' pwa-popup': ''}">
                   <div class="notification_div-img">
                     <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
                     <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
