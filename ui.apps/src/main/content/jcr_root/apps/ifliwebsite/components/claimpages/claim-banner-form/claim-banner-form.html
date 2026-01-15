@@ -81,7 +81,7 @@
             <label for="LifeAssured" class="input_label">${model.dob}</label>
             <div class=" calendar-box calender_img">
                 <div class="input-field-with-img" id="calendar-box">
-                    <input type="text" id="dobInput" placeholder="DD/MM/YYYY" autocomplete="off" readonly>
+                    <input type="text" id="dobInput" placeholder="DD/MM/YYYY" autocomplete="off" data-validation="dobValidation">
                     <!-- <img src="/content/dam/ifliwebsite/icons/calnder-icon.svg" alt="calendar-icon" id="calendarImage"> -->
                 </div>
                 <!-- <div id="calendarContainer">
@@ -93,6 +93,7 @@
                     <div id="calendar"></div>
                 </div> -->
             </div>
+            <span class="error-txt"></span>
         </div>
     </div>
     <div class="claim-banner-form__button-wrap">

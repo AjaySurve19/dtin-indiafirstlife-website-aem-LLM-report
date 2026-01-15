@@ -53,6 +53,93 @@
                                                 text="Check for Upload Document Section"
                                                 uncheckedValue="false"
                                                 value="{Boolean}true"/>
+                                            <hyperPersonalizationBtn
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldDescription="Hyper Personalization Button Text"
+                                                fieldLabel="Hyper Personalization Button Text"
+                                                name="./hyperPersonalizationBtn"/>
+                                            <personalizatioSubmitBtnText
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldDescription="Hyper Personalization Submit Button Text"
+                                                fieldLabel="Hyper Personalization SubmitButton Text"
+                                                name="./personalizatioSubmitBtnText"/>
+                                            <selectMultifield
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                composite="{Boolean}true"
+                                                fieldLabel="Select Multifield">
+                                                <field
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                    name="./hyperPersonalization">
+                                                    <items jcr:primaryType="nt:unstructured">
+                                                        <columns
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                            <items jcr:primaryType="nt:unstructured">
+                                                                <hideSelectCheck
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                    name="./termHideSelectCheck"
+                                                                    text="Select if want Select?"
+                                                                    uncheckedValue="false"
+                                                                    value="true"/>
+                                                                <selectLabel
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Enter Select Label"
+                                                                    name="./selectLabel"/>
+                                                                <selectID
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Enter Select ID"
+                                                                    name="./selectID"/>
+                                                                <selectDefault
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Enter Select First Default Value"
+                                                                    name="./selectDefault"/>
+                                                                <selectDropdown
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                    composite="{Boolean}true"
+                                                                    fieldLabel="Select Multifield">
+                                                                    <field
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                        name="./selectDropdown">
+                                                                        <items jcr:primaryType="nt:unstructured">
+                                                                            <columns
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                                <items jcr:primaryType="nt:unstructured">
+                                                                                    <selectLabel
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Enter Select Label"
+                                                                                        name="./selectLabel"/>
+                                                                                    <selectId
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Enter SelectID"
+                                                                                        name="./selectId"/>
+                                                                                    <selectValue
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Enter Select Value"
+                                                                                        name="./selectValue"/>
+                                                                                </items>
+                                                                            </columns>
+                                                                        </items>
+                                                                    </field>
+                                                                </selectDropdown>
+                                                            </items>
+                                                        </columns>
+                                                    </items>
+                                                </field>
+                                            </selectMultifield>
                                         </items>
                                     </column>
                                 </items>
