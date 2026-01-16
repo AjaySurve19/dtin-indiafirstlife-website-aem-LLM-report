@@ -626,192 +626,101 @@
             <div class="desktop-open-state-header" style="display: flex;">
               <div class="desktop-header-section-one">
                 <ul>
-                  <li class="active" id="term-insurance">
-                    <a href="#" target="">
-                        Term Insurance Plan
-                        <img src="/content/dam/ifliwebsite/header/right-arrow.svg" alt="icon"/>
-                    </a>
-                  </li>
-                  <li id="ulip-plans">
-                    <a href="#" target="">
-                        ULIP Plans
-                        <img src="/content/dam/ifliwebsite/header/right-arrow.svg" alt="icon"/>
-                    </a>
-                  </li>
-                  <li id="savings-plans">
-                    <a href="#" target="">
-                        Savings Plans
-                        <img src="/content/dam/ifliwebsite/header/right-arrow.svg" alt="icon"/>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        Retirement & Pension Plans
-                        <img src="/content/dam/ifliwebsite/header/right-arrow.svg" alt="icon"/>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        Guaranteed Returns Plans
-                        <img src="/content/dam/ifliwebsite/header/right-arrow.svg" alt="icon"/>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        Life Insurance Rider
-                        <img src="/content/dam/ifliwebsite/header/right-arrow.svg" alt="icon"/>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        Group & Insurance Life Insurance Plans
-                        <img src="/content/dam/ifliwebsite/header/right-arrow.svg" alt="icon"/>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        Child Insurance Plans
-                        <img src="/content/dam/ifliwebsite/header/right-arrow.svg" alt="icon"/>
-                    </a>
-                  </li>
-              
+                  <sly data-sly-list.hoverNavItemsSec1="${hoverDiv.children}">
+                    <sly data-sly-test="${hoverNavItemsSec1.name =='hoverNavItems'}">
+                      <sly data-sly-list.hoverNavItemSec1="${hoverNavItemsSec1.children}">
+                        <sly data-sly-test.dynamicId="${'nav-item-{0}' @ format=[hoverNavItemSec1List.count]}">
+                          <li class="${hoverNavItemSec1List.count == 1 ? 'active' : ''}" id="${dynamicId}">
+                            <a href="${hoverNavItemSec1.hoverNavItemsTitleLink}" target="${hoverNavItemSec1.titleItemsLinkTarget ? '_blank' : ''}">
+                              ${hoverNavItemSec1.hoverNavItemsTitle}
+                              <img src="/content/dam/ifliwebsite/header/right-arrow.svg" alt="icon"/>
+                            </a>
+                          </li>
+                        </sly>
+                      </sly>
+                    </sly>
+                  </sly>
                 </ul>
               </div>
               <div class="desktop-header-section-two">
-                <ul id="term-insurance">
-                  <li class="active">
-                    <a href="#" target="">
-                        IndiaFirst Life Elite Term Plan 
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li class="active">
-                    <a href="#" target="">
-                        IndiaFirst Life Plan
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        IndiaFirst Life TULIP Plus Plan
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        IndiaFirst Life Protect Shield Plan
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        IndiaFirst Life Elite Term Plan 
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                
-                </ul>
-                <ul id="ulip-plans">
-                  <li class="active">
-                    <a href="#" target="">
-                        ULIP PLANS
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li class="active">
-                    <a href="#" target="">
-                        IndiaFirst Life Plan
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        IndiaFirst Life TULIP Plus Plan
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        IndiaFirst Life Protect Shield Plan
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        IndiaFirst Life Elite Term Plan 
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                
-                </ul>
-                <ul id="savings-plans">
-                  <li class="active">
-                    <a href="#" target="">
-                        ULIP PLANS
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li class="active">
-                    <a href="#" target="">
-                        IndiaFirst Life Plan
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        IndiaFirst Life TULIP Plus Plan
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        IndiaFirst Life Protect Shield Plan
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" target="">
-                        IndiaFirst Life Elite Term Plan 
-                        <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                
-                </ul>
+                <sly data-sly-list.hoverNavItemsSec2="${hoverDiv.children}">
+                  <sly data-sly-test="${hoverNavItemsSec2.name =='hoverNavItems'}">
+                    <sly data-sly-list.hoverNavItemSec2="${hoverNavItemsSec2.children}">
+                      <sly data-sly-test.dynamicIdUl="${'nav-item-{0}' @ format=[hoverNavItemSec2List.count]}">
+                        <ul id="${dynamicIdUl}">
+                          <sly data-sly-list.hoverNavContentItemsSec2="${hoverNavItemSec2.children}">
+                            <sly data-sly-test="${hoverNavContentItemsSec2.name =='hoverNavContent'}">
+                              <sly data-sly-list.hoverNavContentSec2="${hoverNavContentItemsSec2.children}">
+                                <sly data-sly-test.planItemId="${'{0}-{1}-{2}' @ format=[hoverNavItemSec2List.count, hoverNavContentSec2List.count, hoverNavContentSec2.hoverNavContentTitle]}">
+                                  <li class="${hoverNavContentSec2.hoverNavtitleTag ? 'show-new' : ''}" data-plan-id="${planItemId}">
+                                    <a href="${hoverNavContentSec2.hoverNavContentTitleLink}" target="${hoverNavContentSec2.titleLinkTarget ? '_blank' : ''}">
+                                      ${hoverNavContentSec2.hoverNavContentTitle}
+                                      <img data-sly-test="${hoverNavContentSec2.newTagImage}" src="${hoverNavContentSec2.newTagImage}" alt="New">
+                                    </a>
+                                  </li>
+                                </sly>
+                              </sly>
+                            </sly>
+                          </sly>
+                        </ul>
+                      </sly>
+                    </sly>
+                  </sly>
+                </sly>
+                <!-- <p class="more-items">+2 more</p> -->
               </div>
               <div class="desktop-header-section-three">
-                <div>
-                          <div class="money-bal-container">
-                            <img src="/content/dam/ifliwebsite/header/elite.png" alt="drop-header-img">
-                            <div class="money-bal-title">
-                              <img src="" alt=""/>
-                              <p>Money Balance Plan</p>
-                            </div>
-                          </div>
-                          <ul class="premium-list">
-                            <li>
-                              <img src="/content/dam/ifliwebsite/header/orange-tick.svg" alt=""/>
-                              <p>Benefits at Maturity & Life cover</p>
-                            </li>
-                            <li><img src="/content/dam/ifliwebsite/header/orange-tick.svg" alt=""/>
-                              <p>Benefits at Maturity & Life cover</p></li>
-                            <li><img src="/content/dam/ifliwebsite/header/orange-tick.svg" alt=""/>
-                              <p>Benefits at Maturity & Life cover</p></li>
-                            <li><img src="/content/dam/ifliwebsite/header/orange-tick.svg" alt=""/>
-                              <p>Benefits at Maturity & Life cover</p></li>
-                          </ul>
-                          <div class="btn-list">
-                            <button class="btn">
-                             <a href="#" target="">Calculate Premium</a>
-                            </button>
-                            <button class="btn know-more">
-                             <a href="#" target="">Know More</a>
-                            </button>
-                          </div>
-                          <div class="download">
-                            <img src="/content/dam/ifliwebsite/header/download-btn.png" alt=""/>
-                            <p>Download:  <span><a href="#" target=""> Brochure</a></span> <span><a href="#" target="">One Pager</a></span></p>
-                          </div>
-                  </div>
+                <sly data-sly-list.hoverNavItemsSec3="${hoverDiv.children}">
+                  <sly data-sly-test="${hoverNavItemsSec3.name =='hoverNavItems'}">
+                    <sly data-sly-list.hoverNavItemSec3="${hoverNavItemsSec3.children}">
+                      <sly data-sly-list.hoverNavContentItemsSec3="${hoverNavItemSec3.children}">
+                        <sly data-sly-test="${hoverNavContentItemsSec3.name =='hoverNavContent'}">
+                          <sly data-sly-list.hoverNavContentSec3="${hoverNavContentItemsSec3.children}">
+                            <sly data-sly-test.sectionThreeId="${'{0}-{1}-{2}' @ format=[hoverNavItemSec3List.count, hoverNavContentSec3List.count, hoverNavContentSec3.hoverNavContentTitle]}">
+                              <div data-sly-test="${hoverNavContentSec3.sectionThreeCardImage || hoverNavContentSec3.sectionThreeCardTitle}" class="section-three-container" data-plan-id="${sectionThreeId}">
+                                  <div class="money-bal-container">
+                                    <img src="${hoverNavContentSec3.sectionThreeCardImage}" alt="drop-header-img">
+                                    <div class="money-bal-title">
+                                      <img src="" alt=""/>
+                                      <p>${hoverNavContentSec3.sectionThreeCardTitle}</p>
+                                    </div>
+                                  </div>
+                                  <ul class="premium-list" data-sly-test="${hoverNavContentSec3.children}">
+                                    <sly data-sly-list.premiumItems="${hoverNavContentSec3.children}">
+                                      <sly data-sly-test="${premiumItems.name =='sectionThreePremiumList'}">
+                                        <sly data-sly-list.premiumItem="${premiumItems.children}">
+                                          <li>
+                                            <img src="/content/dam/ifliwebsite/header/orange-tick.svg" alt=""/>
+                                            <p>${premiumItem.premiumText}</p>
+                                          </li>
+                                        </sly>
+                                      </sly>
+                                    </sly>
+                                  </ul>
+                                  <div class="btn-list" data-sly-test="${hoverNavContentSec3.calcPremiumText || hoverNavContentSec3.knowMoreText}">
+                                    <button class="btn" data-sly-test="${hoverNavContentSec3.calcPremiumText}">
+                                      <a href="${hoverNavContentSec3.calcPremiumLink}" target="${hoverNavContentSec3.calcPremiumTarget ? '_blank' : ''}">${hoverNavContentSec3.calcPremiumText}</a>
+                                    </button>
+                                    <button class="btn know-more" data-sly-test="${hoverNavContentSec3.knowMoreText}">
+                                      <a href="${hoverNavContentSec3.knowMoreLink}" target="${hoverNavContentSec3.knowMoreTarget ? '_blank' : ''}">${hoverNavContentSec3.knowMoreText}</a>
+                                    </button>
+                                  </div>
+                                  <div class="download" data-sly-test="${hoverNavContentSec3.brochureText || hoverNavContentSec3.onePagerText}">
+                                    <img src="/content/dam/ifliwebsite/header/download-btn.png" alt=""/>
+                                    <p>Download:  
+                                      <span data-sly-test="${hoverNavContentSec3.brochureText}"><a href="${hoverNavContentSec3.brochureLink}" target="${hoverNavContentSec3.brochureTarget ? '_blank' : ''}"> ${hoverNavContentSec3.brochureText}</a></span> 
+                                      <span data-sly-test="${hoverNavContentSec3.onePagerText}"><a href="${hoverNavContentSec3.onePagerLink}" target="${hoverNavContentSec3.onePagerTarget ? '_blank' : ''}">${hoverNavContentSec3.onePagerText}</a></span>
+                                    </p>
+                                  </div>
+                                </div>
+                              </sly>
+                            </sly>
+                          </sly>
+                        </sly>
+                      </sly>
+                    </sly>
+                  </sly>
+                </sly>
               </div>
            </div>
           </div>
@@ -821,7 +730,7 @@
     </sly>
   </sly>
   <!-- hover end navbar  -->
-  <!-- <div class="navbar-overlay dsp-none" id="navbar-overlay-evt"></div> -->
+  <div class="navbar-overlay dsp-none" id="navbar-overlay-evt"></div>
 </header>
 
 <!-- mobile start header  -->
@@ -1424,9 +1333,9 @@
 
         <div class="mobile-menu-container">
           <!-- Ask expert constant -->
-          <div class="ask-expert-section">
-            <a href="#ask-expertheader" target="">
-              <p class="ask-expert-title">Ask an Expert</p>
+          <div class="ask-expert-section" data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink}">
+            <a href="${properties.rightCtaLink}" target="${properties.rightCtaTarget ? '_blank' : ''}">
+              <p class="ask-expert-title">${properties.rightCtaTitle}</p>
               <img src="/content/dam/ifliwebsite/header/orange-arrow.svg" alt="" />
             </a>
           </div>
@@ -1434,7 +1343,7 @@
           <!-- Menu Ask expert constant -->
           <div class="menu-container level-one">
             <div class="level-one-menu" >
-              <p class="title">Menu</p>
+              <p class="title">${properties.Menutitle}</p>
               <img class="close-btn-mob" src="/content/dam/ifliwebsite/header/menu-cross.png" />
             </div>
             <div class="next-level-menu">
@@ -1445,148 +1354,74 @@
           </div>
 
           <div class="level-one-menu-list">
-            <ul>
-              <li id="term-insurance">
-                <a href="#" class="level-one-menu-list-item">Term Insurance</a>
-                <img class="next-arrow" src="/content/dam/ifliwebsite/header/left-arrrow.png" alt="">
-              </li>
-              <li id="term-insurance2">
-                <a href="#" class="level-one-menu-list-item">Term Insurance2</a>
-                <img class="next-arrow" src="/content/dam/ifliwebsite/header/left-arrrow.png" alt="">
-              </li>
-              <li id="term-insurance3">
-                <a href="#" class="level-one-menu-list-item">Term Insurance3</a>
-                <img class="next-arrow" src="/content/dam/ifliwebsite/header/left-arrrow.png" alt="">
-              </li>
-              <li id="term-insurance4">
-                <a href="#" class="level-one-menu-list-item">Term Insurance4</a>
-                <img class="next-arrow" src="/content/dam/ifliwebsite/header/left-arrrow.png" alt="">
-              </li>
-              <li id="term-insurance5">
-                <a href="#" class="level-one-menu-list-item">Term Insurance5</a>
-                <img class="next-arrow" src="/content/dam/ifliwebsite/header/left-arrrow.png" alt="">
-              </li>
-            </ul>
+            <sly data-sly-list.mobLvlOneItems="${resource.children}">
+              <sly data-sly-test="${mobLvlOneItems.name =='levelone'}">
+                <ul data-sly-list.mobLvlOne="${mobLvlOneItems.children}">
+                  <sly data-sly-test="${mobLvlOne.children}">
+                    <sly data-sly-test.mobLevelOneId="${'mob-level-{0}' @ format=[mobLvlOneList.count]}">
+                      <li id="${mobLevelOneId}">
+                        <a href="${mobLvlOne.level_link}" target="${mobLvlOne.checkbox ? '_blank' : ''}" class="level-one-menu-list-item">${mobLvlOne.levelname}</a>
+                        <img class="next-arrow" src="/content/dam/ifliwebsite/header/left-arrrow.png" alt="">
+                      </li>
+                    </sly>
+                  </sly>
+                </ul>
+              </sly>
+            </sly>
 
             <div class="btn-list">
-              <button class="get-call">
-                <a href="#" class="btn-list-item">Get a Call Back</a>
-              </button>
-              <button class="premium-pay">
-                <a href="#" class="btn-list-item">Pay Premium</a>
-              </button>
+              <!-- <sly data-sly-list.mobBtnItems="${resource.children}">
+                <sly data-sly-test="${mobBtnItems.name=='mobileBottomCTA'}">
+                  <sly data-sly-list.mobBtn="${mobBtnItems.children}"> -->
+                    <!-- <button class="${mobBtn.mobBtnClass}">
+                      <a href="${mobBtn.mobBtnLink}" target="${mobBtn.mobBtnTarget ? '_blank' : ''}" class="btn-list-item">${mobBtn.mobBtnText}</a>
+                    </button> -->
+                  <!-- </sly>
+                </sly>
+              </sly> -->
             </div>
           </div>
 
           <div class="level-two-menu-list">
-            <ul class="level-two-faq" id="term-insurance">
-              <li class="level-two-faq-item">
-                <p class="level-two-faq-title">
-                  <a href="#" target="">Term Insurance Plans</a>
-                  <img class="close dsp-none" src="/content/dam/ifliwebsite/header/close-faq.svg" alt=""/>
-                  <img class="open" src="/content/dam/ifliwebsite/header/open-faq.svg" alt=""/>
-                </p>
-                <ul class="level-two-faq-data dsp-none">
-                  <li > <a href="#"> IndiaFirst Life Super Protection Plan
-                      <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-                    </a>
-                  </li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan <img src="/content/dam/ifliwebsite/header/buy-onine-tag.png" alt="New">
-</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan</a></li>
-                </ul>
-              </li>
-              <li class="level-two-faq-item">
-                <p class="level-two-faq-title">
-                  <a href="#" target="">Term Insurance Plans</a>
-                  <img class="close dsp-none" src="/content/dam/ifliwebsite/header/close-faq.svg" alt=""/>
-                  <img class="open" src="/content/dam/ifliwebsite/header/open-faq.svg" alt=""/>
-                </p>
-                <ul class="level-two-faq-data dsp-none">
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan</a></li>
-                </ul>
-              </li>
-            </ul>
-            <ul class="level-two-faq" id="term-insurance2">
-              <li class="level-two-faq-item">
-                <p class="level-two-faq-title">
-                  <a href="#" target="">Term Insurance Plans</a>
-                  <img class="close dsp-none" src="/content/dam/ifliwebsite/header/close-faq.svg" alt=""/>
-                  <img class="open" src="/content/dam/ifliwebsite/header/open-faq.svg" alt=""/>
-                </p>
-                <ul class="level-two-faq-data dsp-none">
-                  <li > <a href="#"> IndiaFirst Life Super Protection Plan2</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan2</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan2</a></li>
-                </ul>
-              </li>
-              <li class="level-two-faq-item">
-                <p class="level-two-faq-title">
-                  <a href="#" target="">Term Insurance Plans</a>
-                  <img class="close dsp-none" src="/content/dam/ifliwebsite/header/close-faq.svg" alt=""/>
-                  <img class="open" src="/content/dam/ifliwebsite/header/open-faq.svg" alt=""/>
-                </p>
-                <ul class="level-two-faq-data dsp-none">
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan2</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan2</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan</a></li>
-                </ul>
-              </li>
-            </ul>
-            <ul class="level-two-faq" id="term-insurance3">
-              <li class="level-two-faq-item">
-                <p class="level-two-faq-title">
-                  <a href="#" target="">Term Insurance Plans</a>
-                  <img class="close dsp-none" src="/content/dam/ifliwebsite/header/close-faq.svg" alt=""/>
-                  <img class="open" src="/content/dam/ifliwebsite/header/open-faq.svg" alt=""/>
-                </p>
-                <ul class="level-two-faq-data dsp-none">
-                  <li > <a href="#"> IndiaFirst Life Super Protection Plan3</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan3</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan3</a></li>
-                </ul>
-              </li>
-              <li class="level-two-faq-item">
-                <p class="level-two-faq-title">
-                  <a href="#" target="">Term Insurance Plans</a>
-                  <img class="close dsp-none" src="/content/dam/ifliwebsite/header/close-faq.svg" alt=""/>
-                  <img class="open" src="/content/dam/ifliwebsite/header/open-faq.svg" alt=""/>
-                </p>
-                <ul class="level-two-faq-data dsp-none">
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan3</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan3</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan3</a></li>
-                </ul>
-              </li>
-            </ul>
-            <ul class="level-two-faq" id="term-insurance4">
-              <li class="level-two-faq-item">
-                <p class="level-two-faq-title">
-                  <a href="#" target="">Term Insurance Plans</a>
-                  <img class="close dsp-none" src="/content/dam/ifliwebsite/header/close-faq.svg" alt=""/>
-                  <img class="open" src="/content/dam/ifliwebsite/header/open-faq.svg" alt=""/>
-                </p>
-                <ul class="level-two-faq-data dsp-none">
-                  <li > <a href="#"> IndiaFirst Life Super Protection Plan4</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan4</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan4</a></li>
-                </ul>
-              </li>
-              <li class="level-two-faq-item">
-                <p class="level-two-faq-title">
-                  <a href="#" target="">Term Insurance Plans</a>
-                  <img class="close dsp-none" src="/content/dam/ifliwebsite/header/close-faq.svg" alt=""/>
-                  <img class="open" src="/content/dam/ifliwebsite/header/open-faq.svg" alt=""/>
-                </p>
-                <ul class="level-two-faq-data dsp-none">
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan4</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan4</a></li>
-                  <li> <a href="#"> IndiaFirst Life Super Protection Plan4</a></li>
-                </ul>
-              </li>
-            </ul>
+            <sly data-sly-list.mobMenuLvlOne="${resource.children}">
+              <sly data-sly-test="${mobMenuLvlOne.name =='levelone'}">
+                <sly data-sly-list.mobMenuLvl="${mobMenuLvlOne.children}">
+                  <sly data-sly-test="${mobMenuLvl.children}">
+                    <sly data-sly-test.mobLvlTwoId="${'mob-level-{0}' @ format=[mobMenuLvlList.count]}">
+                      <ul class="level-two-faq" id="${mobLvlTwoId}">
+                        <sly data-sly-list.mobNavItems="${mobMenuLvl.children}">
+                          <sly data-sly-test="${mobNavItems.name =='hoverNavItems'}">
+                            <sly data-sly-list.mobNavItem="${mobNavItems.children}">
+                              <li class="level-two-faq-item">
+                                <p class="level-two-faq-title">
+                                  <a href="${mobNavItem.hoverNavItemsTitleLink}" target="${mobNavItem.titleItemsLinkTarget ? '_blank' : ''}">${mobNavItem.hoverNavItemsTitle}</a>
+                                  <img class="close dsp-none" src="/content/dam/ifliwebsite/header/close-faq.svg" alt=""/>
+                                  <img class="open" src="/content/dam/ifliwebsite/header/open-faq.svg" alt=""/>
+                                </p>
+                                <sly data-sly-list.mobNavContentItems="${mobNavItem.children}">
+                                  <sly data-sly-test="${mobNavContentItems.name =='hoverNavContent'}">
+                                    <ul class="level-two-faq-data dsp-none">
+                                      <sly data-sly-list.mobNavContent="${mobNavContentItems.children}">
+                                        <li>
+                                          <a href="${mobNavContent.hoverNavContentTitleLink}" target="${mobNavContent.titleLinkTarget ? '_blank' : ''}">
+                                            ${mobNavContent.hoverNavContentTitle}
+                                            <img data-sly-test="${mobNavContent.newTagImage}" src="${mobNavContent.newTagImage}" alt="New">
+                                          </a>
+                                        </li>
+                                      </sly>
+                                    </ul>
+                                  </sly>
+                                </sly>
+                              </li>
+                            </sly>
+                          </sly>
+                        </sly>
+                      </ul>
+                    </sly>
+                  </sly>
+                </sly>
+              </sly>
+            </sly>
           </div>
 
         </div>

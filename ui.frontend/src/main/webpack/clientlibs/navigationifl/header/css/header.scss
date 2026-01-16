@@ -1946,17 +1946,34 @@
                         }
                     }
 
-                    &.active{
-                        a{
-                            color: #00517F;
-                           
-                        }
+                
+
+                    &.active-item{
+                           background: #EDF4FD;
+                     a{
+                         color: #00517F;
+                     }
                     }
+               
+
+                    &.hidden-item {
+                        display: none;
+                    }
+                }
+                .more-items{
+                    color: #F26E10;
+                    font-size: 14px;
+                    font-weight: 500;
+                    line-height: 115.99999999999999%;
+                    padding: 12px 20px;
+                    cursor: pointer;
+                    transition: color 0.3s ease;
                 }
         }
         .desktop-header-section-three{
             flex: 1;
             padding: 36px 52px 20px 36px;
+            background-color: #EDF4FD;
             .money-bal-container{
                 display: flex;
                 gap: 8px;
@@ -1982,7 +1999,7 @@
             
         
     }
-}
+                }
     .premium-list{
             margin-bottom: 12px;
             li{

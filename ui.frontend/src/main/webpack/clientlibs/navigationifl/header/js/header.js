@@ -1054,53 +1054,201 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Desktop header section navigation - Set initial display state
-  const desktopSectionOneItems = document.querySelectorAll('.desktop-header-section-one li');
-  const allSectionTwoUls = document.querySelectorAll('.desktop-header-section-two ul');
+  // Desktop header section navigation - Work with each section independently
+  const desktopOpenStateHeaders = document.querySelectorAll('.desktop-open-state-header');
   
-  // Set initial display state based on active class
-  if (desktopSectionOneItems.length > 0 && allSectionTwoUls.length > 0) {
-    desktopSectionOneItems.forEach(function (li) {
-      if (li.classList.contains('active')) {
-        const activeId = li.getAttribute('id');
-        allSectionTwoUls.forEach(function (ul) {
-          if (ul.getAttribute('id') === activeId) {
-            ul.style.display = '';
+  desktopOpenStateHeaders.forEach(function(header) {
+    const sectionOneItems = header.querySelectorAll('.desktop-header-section-one li');
+    const sectionTwoUls = header.querySelectorAll('.desktop-header-section-two ul');
+    
+    // Function to handle show more functionality
+    function handleShowMore(ul) {
+      const allItems = ul.querySelectorAll('li:not(.more-items)');
+      const maxVisibleItems = 5;
+      
+      // Remove any existing more-items element
+      const existingMoreItem = ul.querySelector('.more-items');
+      if (existingMoreItem) {
+        existingMoreItem.remove();
+      }
+      
+      if (allItems.length > maxVisibleItems) {
+        // Hide items after the 5th
+        allItems.forEach(function(item, index) {
+          if (index >= maxVisibleItems) {
+            item.style.display = 'none';
+            item.classList.add('hidden-item');
           } else {
-            ul.style.display = 'none';
+            item.style.display = '';
+            item.classList.remove('hidden-item');
           }
         });
-      }
-    });
-    
-    // Add click event listeners
-    desktopSectionOneItems.forEach(function (item) {
-      item.addEventListener('click', function (event) {
-        event.preventDefault();
         
-        // Remove active class from all li elements
-        desktopSectionOneItems.forEach(function (li) {
-          li.classList.remove('active');
+        // Create and append the more-items element
+        const remainingCount = allItems.length - maxVisibleItems;
+        const moreItem = document.createElement('div');
+        moreItem.className = 'more-items';
+        moreItem.textContent = '+' + remainingCount + ' more';
+        moreItem.style.cursor = 'pointer';
+        
+        // Add click handler to show all items
+        moreItem.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          allItems.forEach(function(item) {
+            item.style.display = '';
+            item.classList.remove('hidden-item');
+          });
+          moreItem.remove();
         });
         
-        // Add active class to clicked li
-        event.currentTarget.classList.add('active');
-        
-        // Get the id from the clicked li
-        const liId = event.currentTarget.getAttribute('id');
-        
-        if (liId) {
-          allSectionTwoUls.forEach(function (ul) {
-            if (ul.getAttribute('id') === liId) {
-              // Show matching ul
+        ul.appendChild(moreItem);
+      } else {
+        // Show all items if less than or equal to 5
+        allItems.forEach(function(item) {
+          item.style.display = '';
+          item.classList.remove('hidden-item');
+        });
+      }
+    }
+    
+    // Set initial display state based on active class
+    if (sectionOneItems.length > 0 && sectionTwoUls.length > 0) {
+      sectionOneItems.forEach(function (li) {
+        if (li.classList.contains('active')) {
+          const activeId = li.getAttribute('id');
+          sectionTwoUls.forEach(function (ul) {
+            if (ul.getAttribute('id') === activeId) {
               ul.style.display = '';
+              handleShowMore(ul);
             } else {
-              // Hide non-matching uls
               ul.style.display = 'none';
             }
           });
         }
       });
-    });
-  }
+      
+      // Add hover event listeners scoped to this header section
+      sectionOneItems.forEach(function (item) {
+        item.addEventListener('mouseenter', function (event) {
+          event.preventDefault();
+          
+          // Remove active class from all li elements in THIS section only
+          sectionOneItems.forEach(function (li) {
+            li.classList.remove('active');
+          });
+          
+          // Add active class to hovered li
+          event.currentTarget.classList.add('active');
+          
+          // Get the id from the hovered li
+          const liId = event.currentTarget.getAttribute('id');
+          
+          if (liId) {
+            // Only affect ul elements in THIS section
+            sectionTwoUls.forEach(function (ul) {
+              if (ul.getAttribute('id') === liId) {
+                // Show matching ul
+                ul.style.display = '';
+                handleShowMore(ul);
+              } else {
+                // Hide non-matching uls
+                ul.style.display = 'none';
+              }
+            });
+          }
+        });
+      });
+      
+      // Handle section three show/hide on hover of section two li items
+      const sectionThreeContainers = header.querySelectorAll('.desktop-header-section-three .section-three-container');
+      const sectionTwoItems = header.querySelectorAll('.desktop-header-section-two li');
+      const sectionTwoContainer = header.querySelector('.desktop-header-section-two');
+      
+      if (sectionTwoItems.length > 0 && sectionThreeContainers.length > 0) {
+        // Set active-item class on first li of first visible ul in section two
+        const firstVisibleUl = header.querySelector('.desktop-header-section-two ul[style*="display: block"], .desktop-header-section-two ul:not([style*="display: none"])');
+        var firstLi = null;
+        
+        if (firstVisibleUl) {
+          firstLi = firstVisibleUl.querySelector('li');
+        }
+        
+        // If no visible ul found, get first ul
+        if (!firstLi) {
+          const firstUl = header.querySelector('.desktop-header-section-two ul');
+          if (firstUl) {
+            firstLi = firstUl.querySelector('li');
+          }
+        }
+        
+        if (firstLi) {
+          firstLi.classList.add('active-item');
+          
+          // Show section-three-container matching the first li's data-plan-id
+          const firstLiId = firstLi.getAttribute('data-plan-id');
+          if (firstLiId) {
+            sectionThreeContainers.forEach(function (container) {
+              if (container.getAttribute('data-plan-id') === firstLiId) {
+                container.style.display = '';
+              } else {
+                container.style.display = 'none';
+              }
+            });
+          }
+        }
+        
+        sectionTwoItems.forEach(function (liItem) {
+          liItem.addEventListener('mouseenter', function () {
+            // Remove active-item from all li items
+            sectionTwoItems.forEach(function (item) {
+              item.classList.remove('active-item');
+            });
+            
+            // Add active-item class to hovered item
+            this.classList.add('active-item');
+            
+            const itemId = this.getAttribute('data-plan-id');
+            
+            if (itemId) {
+              sectionThreeContainers.forEach(function (container) {
+                if (container.getAttribute('data-plan-id') === itemId) {
+                  container.style.display = '';
+                } else {
+                  container.style.display = 'none';
+                }
+              });
+            }
+          });
+        });
+        
+        // When mouse leaves section two area, restore first li active state
+        if (sectionTwoContainer) {
+          sectionTwoContainer.addEventListener('mouseleave', function () {
+            // Remove active-item from all
+            sectionTwoItems.forEach(function (item) {
+              item.classList.remove('active-item');
+            });
+            
+            // Add active-item back to first li
+            if (firstLi) {
+              firstLi.classList.add('active-item');
+              
+              const firstLiId = firstLi.getAttribute('data-plan-id');
+              if (firstLiId) {
+                sectionThreeContainers.forEach(function (container) {
+                  if (container.getAttribute('data-plan-id') === firstLiId) {
+                    container.style.display = '';
+                  } else {
+                    container.style.display = 'none';
+                  }
+                });
+              }
+            }
+          });
+        }
+      }
+    }
+  });
 });
