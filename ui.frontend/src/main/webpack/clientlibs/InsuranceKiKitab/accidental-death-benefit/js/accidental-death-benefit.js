@@ -45,12 +45,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function playPrevious() {
     videoPlayer.src = "previous_video_url.mp4";
-    videoPlayer.play();
+    videoPlayer.pause();
   }
 
   function playNext() {
     videoPlayer.src = "next_video_url.mp4";
-    videoPlayer.play();
+    videoPlayer.pause();
   }
 
   function togglePlay() {
