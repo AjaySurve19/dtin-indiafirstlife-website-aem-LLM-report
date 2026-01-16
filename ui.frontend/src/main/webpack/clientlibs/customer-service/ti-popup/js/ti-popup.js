@@ -3,12 +3,14 @@ document.addEventListener('DOMContentLoaded', function () {
     let targetinvestcontainer = document.querySelector(".ti-popup-main");
     let crosscloseticontainer = document.querySelector(".ti-popup-main .cross-close-ticontainer");
 
-    openticonatiner.addEventListener('click', function () {
-        if(targetinvestcontainer){
-            targetinvestcontainer.style.display = "flex";
-            document.querySelector("body").style.overflow = "hidden";
-        }
-    });
+    if(openticonatiner){
+        openticonatiner.addEventListener('click', function () {
+            if(targetinvestcontainer){
+                targetinvestcontainer.style.display = "flex";
+                document.querySelector("body").style.overflow = "hidden";
+            }
+        });
+    }
 
     crosscloseticontainer.addEventListener('click', function () {
         targetinvestcontainer.style.display = "none";

@@ -57,7 +57,7 @@
                         <div data-sly-repeat.popup="${videoPopup.children}" class="modal modal_multi">
                             <div class="modal-content">
                                 <span class="close close_multi">×</span>
-                                <iframe data-sly-test="${!popup.videoTag}" src="${popup.videoLink}" title="Iframe Example"></iframe>
+                                <iframe data-sly-test="${!popup.videoTag}" src="${popup.videoLink}" title="Iframe Example" allowfullscreen></iframe>
                                 <video class="video-tag" data-sly-test="${popup.videoTag}" controls>
                                     <source src="${properties.videoLink}" type="video/mp4">
                                     Your browser does not support the video tag.

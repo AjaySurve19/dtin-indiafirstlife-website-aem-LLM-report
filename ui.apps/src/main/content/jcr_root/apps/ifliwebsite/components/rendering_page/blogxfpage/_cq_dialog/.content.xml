@@ -37,6 +37,18 @@
                                         fieldLabel="Enter Featured Image Path"
                                         name="./featuredImage"
                                         rootPath="/content/dam/"/>
+                                    <image-dsktp
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                        fieldLabel="Enter Nominee Desktop Image Path"
+                                        name="./featuredImageDt"
+                                        rootPath="/content/dam/"/>
+                                    <image-mob
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                        fieldLabel="Enter Nominee Mobile Image Path"
+                                        name="./featuredImageMb"
+                                        rootPath="/content/dam/"/>
                                     <cattags
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="cq/gui/components/coral/common/form/tagfield"
