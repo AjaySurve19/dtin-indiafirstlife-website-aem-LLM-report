@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", function () {
   let nextButton = document.getElementById("nextButton");
   let accidlImg = document.querySelector(".accidl-img");
 
+  if (videoPlayer) videoPlayer.pause();
+
   muteButton.addEventListener("click", toggleMute);
   prevButton.addEventListener("click", playPrevious);
   nextButton.addEventListener("click", playNext);
@@ -45,12 +47,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function playPrevious() {
     videoPlayer.src = "previous_video_url.mp4";
-    videoPlayer.pause();
+    videoPlayer.play();
   }
 
   function playNext() {
     videoPlayer.src = "next_video_url.mp4";
-    videoPlayer.pause();
+    videoPlayer.play();
   }
 
   function togglePlay() {
