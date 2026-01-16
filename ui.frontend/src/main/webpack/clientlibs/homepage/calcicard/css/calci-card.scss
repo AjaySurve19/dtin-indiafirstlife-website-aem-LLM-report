@@ -586,7 +586,7 @@
                         justify-content: center;
                         align-items: center;
                         &::after{
-                            content: url("/content/dam/ifliwebsite/accidental-benefits/orange-right-arrow.png");
+                            content: url("/content/dam/ifliwebsite/accidental-benefits/orange-right-arrow.svg");
                             height: 24px;
                             width: 24px;
                             display: inline-block;
@@ -704,11 +704,11 @@
     }
     .calci-card-section-rewamp.calci-card-section > .cmp-container .cmp-teaser__action-container .cmp-teaser__action-link{
         &::after{
-            content: url("/content/dam/ifliwebsite/accidental-benefits/blue-arrow-24x24.png");
+            content: url("/content/dam/ifliwebsite/accidental-benefits/blue-arrow-24x24.svg");
         }
         @include mobile{
             &::after{
-                content: url("/content/dam/ifliwebsite/accidental-benefits/blue-arrow-24x24.png");
+                content: url("/content/dam/ifliwebsite/accidental-benefits/blue-arrow-24x24.svg");
             }
         }
     }
