@@ -413,6 +413,7 @@
         width: 100%;
         opacity: 0;
         visibility: hidden;
+        background: transparent;
         // transition: height 0.3s ease-in-out, opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;\
 
         .hover-navbar {
@@ -2171,29 +2172,33 @@
                 gap: 16px;
                 padding: 16px;
 
-                .get-call{
+                .pay-prem-btn.white-btn{
                         width: 163px;
                         padding: 12px;
                         background: transparent;
                         border: 1px solid #19417A;
                         border-radius: 100px;
+                        text-align: center;
 
                         a{
                             color: #19417A;
                             font-size: 14px;
                             font-weight: 500;
                             line-height: 115.99999999999999%;
+                            font-family: $gotham-pro;
                         }
                 }
-                .premium-pay{
+                .pay-prem-btn.orange-btn{
                      width: 163px;
                     padding: 12px;
                     background: #F26E10;
                     border: unset;
                     border-radius: 100px;
+                    text-align: center;
 
                     a{
                         color: #FFFFFF;
+                        font-family: $gotham-pro;
                     }
                 }
             }
@@ -2259,5 +2264,12 @@
         .level-two-menu-list{
             display: block;
         }
+    }
+}
+
+
+.cmp-experiencefragment--header .header{
+    @include mobile{
+        height: unset;
     }
 }
