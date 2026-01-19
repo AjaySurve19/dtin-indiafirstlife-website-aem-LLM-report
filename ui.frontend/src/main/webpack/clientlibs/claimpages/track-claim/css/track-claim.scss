@@ -15,6 +15,8 @@
     }
 
     &-heading {
+        display: flex;
+        justify-content: space-between;
         &__title {
             color: $Aubergine;
             font-family: $gotham-pro;
@@ -180,6 +182,26 @@
                             flex-basis: 30%;
                         }
                     }
+                }
+            }
+        }
+        .language-selection{
+            .lang-form-toggle{
+                padding: 14px 24px;
+                border-radius: 100px;
+                background-color: $honorable-blue;
+                color: $white-1;
+                font-family: $gotham-pro;
+                font-size: rem(14px);
+                font-weight: 500;
+                line-height: 16.24px;
+                flex-basis: 20%;
+                border: none;
+
+                @include mobile {
+                    padding: 12px 24px;
+                    flex-basis: auto;
+                    width: 100%;
                 }
             }
         }
@@ -554,6 +576,111 @@
         @include mobile{
             margin-top: 24px;
             margin-bottom: 16px;
+        }
+    }
+}
+.language-selection{
+    width: 100%;
+    margin-top: 32px;
+    margin-bottom: 16px;
+    @include mobile{
+        margin-top: 24px;
+        margin-bottom: 16px;
+    }
+    .lang-form-toggle{
+        color: $dark-blue;
+        font-family: $gotham-pro;
+        font-size: rem(16px);
+        font-weight: 500;
+        letter-spacing: -.2px;
+        line-height: 1.16pc;
+        text-decoration-line: underline;
+        background: transparent;
+        border: none;
+    }
+}
+.hyper-personalization-cont{
+    display: none;
+    gap: 30px;
+    @include mobile{
+        gap: 20px;
+        flex-direction: column;
+    }
+    .input-div{
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        .input-label{
+            color: var(--Grays-Black, #221f20);
+            font-family: Gotham Pro, sans-serif;
+            font-size: .875rem;
+            font-weight: 400;
+            letter-spacing: -.2px;
+            line-height: 19.6px;
+            margin-bottom: 8px;
+        }
+        .dropdown_container{
+            &.hyper-personalization{
+                display: flex;
+                padding: 10px 12px;
+                align-items: center;
+                align-self: stretch;
+                border-radius: 8px;
+                border: 0.4px solid $Lily;
+                background: $white-1;
+                justify-content: space-between;
+    
+                .selectedText {
+                    color: $Aubergine;
+                    font-family: $gotham-pro;
+                    font-size: rem(14px);
+                    font-weight: map-get($font-weights, medium);
+                    line-height: 16.24px;
+                    letter-spacing: -0.2px;
+        
+                    @include mobile {
+                        line-height: 13.92px;
+                    }
+                }
+                .hyper-personalization-dropdown{
+                    overflow-y: auto;
+                    max-height: 145px;
+                    scrollbar-width: none;
+                    li {
+                        padding: 14px 16px;
+                    }
+                }
+
+            }
+        }
+        .error-txt{
+            height: 14px;
+            margin-top: 8px;
+        }
+    }
+    .submit-btn-container{
+        display: flex;
+        align-items: flex-end;
+        .submit-btn{
+            padding: 14px 24px;
+            border-radius: 100px;
+            background-color: $honorable-blue;
+            color: $white-1;
+            font-family: $gotham-pro;
+            font-size: rem(14px);
+            font-weight: 500;
+            line-height: 16.24px;
+            // flex-basis: 20%;
+            border: none;
+            margin-bottom: 22px;
+
+            @include mobile {
+                padding: 12px 24px;
+                // flex-basis: auto;
+                width: 100%;
+                margin-bottom: 0px;
+            }
         }
     }
 }
