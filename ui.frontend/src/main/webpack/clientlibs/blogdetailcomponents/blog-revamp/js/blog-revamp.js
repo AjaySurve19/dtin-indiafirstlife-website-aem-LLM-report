@@ -68,8 +68,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     const toggleCTAVisibility = () => {
       const formRect = targetSection.getBoundingClientRect();
+      const offset = 900;
 
-      if (formRect.bottom <= 0) {
+      if (formRect.top <= offset) {
         quoteBtnWrapper.style.opacity = "0";
         quoteBtnWrapper.style.visibility = "hidden";
       } else {
