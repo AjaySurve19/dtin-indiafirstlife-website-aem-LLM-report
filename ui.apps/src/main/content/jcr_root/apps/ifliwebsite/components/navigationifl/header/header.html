@@ -630,8 +630,7 @@
                     <sly data-sly-test="${hoverNavItemsSec1.name =='hoverNavItems'}">
                       <sly data-sly-list.hoverNavItemSec1="${hoverNavItemsSec1.children}">
                         <sly data-sly-test.dynamicId="${'nav-item-{0}' @ format=[hoverNavItemSec1List.count]}">
-                          <li class="${hoverNavItemSec1List.count == 1 ? 'active' : ''}" id="${dynamicId}">
-                            <a href="${hoverNavItemSec1.hoverNavItemsTitleLink}" target="${hoverNavItemSec1.titleItemsLinkTarget ? '_blank' : ''}">
+                          <li class="${hoverNavItemSec1List.count == 1 ? 'active' : ''}" id="${dynamicId}" data-hide-section-three="${hoverNavItemSec1.hideItemSectionThree == 'true' ? 'true' : 'false'}">                            <a href="${hoverNavItemSec1.hoverNavItemsTitleLink}" target="${hoverNavItemSec1.titleItemsLinkTarget ? '_blank' : ''}">
                               ${hoverNavItemSec1.hoverNavItemsTitle}
                               <img src="/content/dam/ifliwebsite/header/right-arrow.svg" alt="icon"/>
                             </a>

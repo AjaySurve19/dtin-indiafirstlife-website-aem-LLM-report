@@ -1892,6 +1892,7 @@
         display: flex;
         // border-radius: 0 20px 20px 0;
         border-radius: 0px 0px 20px 20px;
+        max-width: fit-content;
         .desktop-header-section-one{
             max-width: 340px;
             width: 340px;
@@ -1929,7 +1930,7 @@
         .desktop-header-section-two{
             max-width: 340px;
             width: 340px;
-            border-right: 1px solid #DEDCDD;
+            // border-right: 1px solid #DEDCDD;
             border-left: 1px solid #DEDCDD;
                li{
                     padding: 16px 20px;
@@ -1950,6 +1951,14 @@
                 
 
                     &.active-item{
+                        cursor: pointer;
+                           background: #EDF4FD;
+                     a{
+                         color: #00517F;
+                     }
+                    }
+                    &:hover{
+                        cursor: pointer;
                            background: #EDF4FD;
                      a{
                          color: #00517F;
@@ -1972,10 +1981,13 @@
                 }
         }
         .desktop-header-section-three{
-            flex: 1;
+            // flex: 1;
+            max-width: 524px;
+            width: 524px;
             padding: 36px 52px 20px 36px;
             background-color: #EDF4FD;
             border-radius: 0 0px 20px 0;
+            border-left: 1px solid #DEDCDD;
             .money-bal-container{
                 display: flex;
                 gap: 8px;

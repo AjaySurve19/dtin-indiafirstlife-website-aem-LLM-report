@@ -1118,6 +1118,19 @@ document.addEventListener('DOMContentLoaded', function () {
       sectionOneItems.forEach(function (li) {
         if (li.classList.contains('active')) {
           const activeId = li.getAttribute('id');
+
+           // Check if this active nav item should hide section three initially
+          const hideSectionThree = li.getAttribute('data-hide-section-three') === 'true';
+          const sectionThree = header.querySelector('.desktop-header-section-three');
+
+          if (sectionThree) {
+            if (hideSectionThree) {
+              sectionThree.style.display = 'none';
+            } else {
+              sectionThree.style.display = '';
+            }
+          }
+
           sectionTwoUls.forEach(function (ul) {
             if (ul.getAttribute('id') === activeId) {
               ul.style.display = '';
@@ -1144,6 +1157,18 @@ document.addEventListener('DOMContentLoaded', function () {
           
           // Get the id from the hovered li
           const liId = event.currentTarget.getAttribute('id');
+
+              // Check if this nav item should hide section three
+          const hideSectionThree = event.currentTarget.getAttribute('data-hide-section-three') === 'true';
+          const sectionThree = header.querySelector('.desktop-header-section-three');
+
+          if (sectionThree) {
+            if (hideSectionThree) {
+              sectionThree.style.display = 'none';
+            } else {
+              sectionThree.style.display = '';
+            }
+          }
           
           if (liId) {
             // Only affect ul elements in THIS section
