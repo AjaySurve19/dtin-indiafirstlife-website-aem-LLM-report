@@ -1078,17 +1078,7 @@
                                                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                                         fieldLabel="Premium Item Text"
                                                                                                                         name="./premiumText"/>
-                                                                                                                    <columns
-                                                                                                                        jcr:primaryType="nt:unstructured"
-                                                                                                                        sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                                                        <items jcr:primaryType="nt:unstructured">
-                                                                                                                            <premium-text
-                                                                                                                                jcr:primaryType="nt:unstructured"
-                                                                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                                                                                fieldLabel="Premium Item Text"
-                                                                                                                                name="./premiumText"/>
-                                                                                                                        </items>
-                                                                                                                    </columns>
+                                                                                                                    
                                                                                                                 </items>
                                                                                                             </field>
                                                                                                         </section-three-premium-list>
