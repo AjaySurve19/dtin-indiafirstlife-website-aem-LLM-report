@@ -554,7 +554,9 @@
 .breadcrumb.page-breadcrumb.box-container.accidental-blue-dbbg {
   max-width: initial;
   // background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-
+  @include laptop{
+    padding: 24px 10px;
+  }
   .cmp-breadcrumb {
     max-width: 1280px;
     margin: 0 auto;
