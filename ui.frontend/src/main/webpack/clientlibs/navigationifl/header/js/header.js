@@ -1195,6 +1195,53 @@ document.addEventListener('DOMContentLoaded', function () {
                 // Show matching ul
                 ul.style.display = '';
                 handleShowMore(ul);
+                
+                // Remove active-item from all section two items first
+                const allSectionTwoItems = header.querySelectorAll('.desktop-header-section-two li:not(.more-items)');
+                allSectionTwoItems.forEach(function(item) {
+                  item.classList.remove('active-item');
+                });
+                
+                // Only process section-two li if section-one doesn't hide section-three
+                if (!hideSectionThree) {
+                  // Get first li of this ul
+                  const firstLiInUl = ul.querySelector('li:not(.more-items)');
+                  
+                  // Check if first li has data-hide-section-three="true"
+                  const firstLiHidesSection = firstLiInUl && firstLiInUl.getAttribute('data-hide-section-three') === 'true';
+                  
+                  const sectionThree = header.querySelector('.desktop-header-section-three');
+                  const hoverShowContent = header.closest('.hover-show-content');
+                  
+                  // If first li hides section-three, hide it and add adjust class
+                  if (firstLiHidesSection && sectionThree) {
+                    sectionThree.style.display = 'none';
+                    if (hoverShowContent) {
+                      hoverShowContent.classList.add("adjust-hover-content");
+                    }
+                  } else if (firstLiInUl && sectionThree) {
+                    // Only add active-item and show section-three if first li doesn't hide section
+                    firstLiInUl.classList.add('active-item');
+                    sectionThree.style.display = '';
+                    if (hoverShowContent) {
+                      hoverShowContent.classList.remove("adjust-hover-content");
+                    }
+                    
+                    // Show corresponding section-three-container
+                    const firstLiId = firstLiInUl.getAttribute('data-plan-id');
+                    const sectionThreeContainers = header.querySelectorAll('.desktop-header-section-three .section-three-container');
+                    
+                    if (firstLiId && sectionThreeContainers.length > 0) {
+                      sectionThreeContainers.forEach(function (container) {
+                        if (container.getAttribute('data-plan-id') === firstLiId) {
+                          container.style.display = '';
+                        } else {
+                          container.style.display = 'none';
+                        }
+                      });
+                    }
+                  }
+                }
               } else {
                 // Hide non-matching uls
                 ul.style.display = 'none';
@@ -1251,31 +1298,41 @@ document.addEventListener('DOMContentLoaded', function () {
               item.classList.remove('active-item');
             });
             
-            // Add active-item class to hovered item
-            this.classList.add('active-item');
-            
-            const itemId = this.getAttribute('data-plan-id');
-            
-            if (itemId) {
-              sectionThreeContainers.forEach(function (container) {
-                if (container.getAttribute('data-plan-id') === itemId) {
-                  container.style.display = '';
-                } else {
-                  container.style.display = 'none';
-                }
-              });
-            }
-
             const sectionThree = header.querySelector('.desktop-header-section-three');
             const hoverShowContent = header.closest('.hover-show-content');
-            if(liItem.getAttribute('data-hide-section-three') === 'true'){
-                sectionThree.style.display = 'none';
-                hoverShowContent.classList.add("adjust-hover-content");
-
-            }
-            else{
-                sectionThree.style.display = '';
-                hoverShowContent.classList.remove("adjust-hover-content");
+            
+            // Check if this item hides section-three
+            if(this.getAttribute('data-hide-section-three') === 'true'){
+                // Don't add active-item class
+                // Hide section-three
+                if (sectionThree) {
+                  sectionThree.style.display = 'none';
+                }
+                if (hoverShowContent) {
+                  hoverShowContent.classList.add("adjust-hover-content");
+                }
+            } else {
+                // Add active-item class to hovered item only if it doesn't hide section-three
+                this.classList.add('active-item');
+                
+                const itemId = this.getAttribute('data-plan-id');
+                
+                if (itemId) {
+                  sectionThreeContainers.forEach(function (container) {
+                    if (container.getAttribute('data-plan-id') === itemId) {
+                      container.style.display = '';
+                    } else {
+                      container.style.display = 'none';
+                    }
+                  });
+                }
+                
+                if (sectionThree) {
+                  sectionThree.style.display = '';
+                }
+                if (hoverShowContent) {
+                  hoverShowContent.classList.remove("adjust-hover-content");
+                }
             }
           });
         });

@@ -2176,6 +2176,7 @@
     .mobile-menu-container{
         position: relative;
         height: 100%;
+        overflow-y: auto;
         .ask-expert-section{
             a{
                 @include mobile{
@@ -2230,8 +2231,11 @@
             }
         }
         .level-one-menu-list{
+             // height: calc(100vh - 120px);
+        
             ul{
                 padding: 0 16px;
+                margin-bottom: 30px;
                 li{
                     padding: 24px 0;
                     display: flex;
@@ -2254,11 +2258,12 @@
                 }
             }
             .btn-list{
-                position: absolute;
-                bottom: 0px;
+                // position: absolute;
+                // bottom: 0px;
                 display: flex;
                 gap: 16px;
                 padding: 16px;
+                flex-direction: row-reverse;
 
                 .pay-prem-btn.white-btn{
                         width: 163px;
@@ -2343,6 +2348,7 @@
     }
 
     .level-two.mobile-menu-container{
+        overflow-y: auto;
         .menu-container{
             .level-one-menu{
                display: none;
@@ -2353,9 +2359,11 @@
         }
         .level-one-menu-list{
             display: none;
+           
         }
         .level-two-menu-list{
             display: block;
+            // height: calc(100vh - 120px);
         }
     }
 }
