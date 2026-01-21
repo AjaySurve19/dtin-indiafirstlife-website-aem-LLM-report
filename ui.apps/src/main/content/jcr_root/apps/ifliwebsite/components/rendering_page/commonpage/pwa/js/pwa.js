@@ -158,6 +158,9 @@ if (document.querySelectorAll('.notificication_wrapper-notification_div.pwa-popu
             } else {
                 alert('Install prompt not available (maybe already installed or not installable yet).');
             }
+            if ($('.notificication_wrapper-notification_div.active').length > 0) {
+                $('.notificication_wrapper-notification_div.active').removeClass('active');
+            }
         });
     });
 }

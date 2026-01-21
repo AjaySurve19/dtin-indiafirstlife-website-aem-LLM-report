@@ -100,6 +100,9 @@ document.addEventListener('click', function (event) {
     console.log('');
   } else {
     $('.notificication_wrapper-evt').addClass('dsp-none');
+    if ($('.notificication_wrapper-notification_div.active').length > 0) {
+      $('.notificication_wrapper-notification_div.active').removeClass('active');
+    }
   }
 
   if ($(event.target).hasClass("header-search-open-evt") || $(event.target).parents().hasClass("search-search_wrapper_evt")) {
@@ -522,6 +525,9 @@ if ($('.notif_img_evt').length > 0) {
     $('.notificication_wrapper-evt').toggleClass('dsp-none');
     $("body").css("overflow", "auto");
     document.getElementById('navbar-overlay-evt').classList.add('dsp-none');
+    if ($('.notificication_wrapper-notification_div.active').length > 0) {
+      $('.notificication_wrapper-notification_div.active').removeClass('active');
+    }
     resetHam();
     document.querySelector(".desktopHumburger").classList.remove("hidden");
     if (document.querySelector('.menu-image').classList.contains('turnImg')) {
@@ -958,6 +964,18 @@ document.addEventListener('DOMContentLoaded', function () {
         nameInputs.forEach(function (nameInput) {
           nameInput.setAttribute('class', '');
         });
+      });
+    });
+  }
+
+  const notificationItems = document.querySelectorAll('.notificication_wrapper-notification_div');
+  if (notificationItems && notificationItems.length > 0) {
+    notificationItems.forEach(function (item) {
+      item.addEventListener('click', function (e) {
+        notificationItems.forEach(function (el) {
+          el.classList.remove('active');
+        });
+        this.classList.add('active');
       });
     });
   }
