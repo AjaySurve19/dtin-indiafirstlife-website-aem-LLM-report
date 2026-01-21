@@ -1986,6 +1986,8 @@
 
                         img{
                                 // display: none;
+                                height: 16px;
+                                margin-left: 5px;
                         }
                     }
 
@@ -2326,6 +2328,11 @@
                                     align-items: center;
                                     justify-content: space-between;
                                     gap: 6px;
+
+                                    img{
+                                        height: 16px;
+                                        margin-left: 5px;
+                                    }
                             }
                         }
                     }
