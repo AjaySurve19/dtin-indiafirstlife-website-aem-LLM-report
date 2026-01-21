@@ -1122,12 +1122,21 @@ document.addEventListener('DOMContentLoaded', function () {
            // Check if this active nav item should hide section three initially
           const hideSectionThree = li.getAttribute('data-hide-section-three') === 'true';
           const sectionThree = header.querySelector('.desktop-header-section-three');
+          const hoverShowContent = header.closest('.hover-show-content');
+          const isLeveloneOneDrop = hoverShowContent && hoverShowContent.getAttribute('id') === 'levelone_1-drop';
 
           if (sectionThree) {
             if (hideSectionThree) {
               sectionThree.style.display = 'none';
+              if (isLeveloneOneDrop) {
+                // header.style.marginLeft = '8.5%';
+                hoverShowContent.classList.add("adjust-hover-content");
+              }
             } else {
               sectionThree.style.display = '';
+              // header.style.marginLeft = '';
+              hoverShowContent.classList.remove("adjust-hover-content");
+
             }
           }
 
@@ -1161,12 +1170,21 @@ document.addEventListener('DOMContentLoaded', function () {
               // Check if this nav item should hide section three
           const hideSectionThree = event.currentTarget.getAttribute('data-hide-section-three') === 'true';
           const sectionThree = header.querySelector('.desktop-header-section-three');
+          const hoverShowContent = header.closest('.hover-show-content');
+          const isLeveloneOneDrop = hoverShowContent && hoverShowContent.getAttribute('id') === 'levelone_1-drop';
 
           if (sectionThree) {
             if (hideSectionThree) {
               sectionThree.style.display = 'none';
+              if (isLeveloneOneDrop) {
+                // header.style.marginLeft = '8.5%';
+                hoverShowContent.classList.add("adjust-hover-content");
+              }
             } else {
               sectionThree.style.display = '';
+              // header.style.marginLeft = '';
+              hoverShowContent.classList.remove("adjust-hover-content");
+
             }
           }
           
