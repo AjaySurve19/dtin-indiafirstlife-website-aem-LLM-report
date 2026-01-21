@@ -1241,6 +1241,8 @@ document.addEventListener('DOMContentLoaded', function () {
             });
           }
         }
+
+
         
         sectionTwoItems.forEach(function (liItem) {
           liItem.addEventListener('mouseenter', function () {
@@ -1262,6 +1264,18 @@ document.addEventListener('DOMContentLoaded', function () {
                   container.style.display = 'none';
                 }
               });
+            }
+
+            const sectionThree = header.querySelector('.desktop-header-section-three');
+            const hoverShowContent = header.closest('.hover-show-content');
+            if(liItem.getAttribute('data-hide-section-three') === 'true'){
+                sectionThree.style.display = 'none';
+                hoverShowContent.classList.add("adjust-hover-content");
+
+            }
+            else{
+                sectionThree.style.display = '';
+                hoverShowContent.classList.remove("adjust-hover-content");
             }
           });
         });

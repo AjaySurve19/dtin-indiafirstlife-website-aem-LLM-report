@@ -651,7 +651,7 @@
                             <sly data-sly-test="${hoverNavContentItemsSec2.name =='hoverNavContent'}">
                               <sly data-sly-list.hoverNavContentSec2="${hoverNavContentItemsSec2.children}">
                                 <sly data-sly-test.planItemId="${'{0}-{1}-{2}' @ format=[hoverNavItemSec2List.count, hoverNavContentSec2List.count, hoverNavContentSec2.hoverNavContentTitle]}">
-                                  <li class="${hoverNavContentSec2.hoverNavtitleTag ? 'show-new' : ''}" data-plan-id="${planItemId}">
+                                  <li class="${hoverNavContentSec2.hoverNavtitleTag ? 'show-new' : ''}" data-plan-id="${planItemId}" data-hide-section-three="${hoverNavContentSec2.hideSectionThreeForInnerItem == 'true' ? 'true' : 'false'}">
                                     <a href="${hoverNavContentSec2.hoverNavContentTitleLink}" target="${hoverNavContentSec2.titleLinkTarget ? '_blank' : ''}">
                                       ${hoverNavContentSec2.hoverNavContentTitle}
                                       <img data-sly-test="${hoverNavContentSec2.newTagImage}" src="${hoverNavContentSec2.newTagImage}" alt="New">

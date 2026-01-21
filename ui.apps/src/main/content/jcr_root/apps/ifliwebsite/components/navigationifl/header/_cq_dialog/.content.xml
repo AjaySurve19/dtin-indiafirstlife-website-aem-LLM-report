@@ -1046,6 +1046,14 @@
                                                                                                             text="Has 'New' Tag"
                                                                                                             uncheckedValue="false"
                                                                                                             value="true"/>
+
+                                                                                                        <hide-section-three-for-inner-item
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                            name="./hideSectionThreeForInnerItem"
+                                                                                                            text="Hide Section Three for this Inner Navigation Item"
+                                                                                                            uncheckedValue="false"
+                                                                                                            value="true"/>
                                                                                                         <hover-nav-tag-txt
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
