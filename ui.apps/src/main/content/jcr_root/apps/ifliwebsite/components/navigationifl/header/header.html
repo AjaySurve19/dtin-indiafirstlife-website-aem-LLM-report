@@ -676,42 +676,72 @@
                         <sly data-sly-test="${hoverNavContentItemsSec3.name =='hoverNavContent'}">
                           <sly data-sly-list.hoverNavContentSec3="${hoverNavContentItemsSec3.children}">
                             <sly data-sly-test.sectionThreeId="${'{0}-{1}-{2}' @ format=[hoverNavItemSec3List.count, hoverNavContentSec3List.count, hoverNavContentSec3.hoverNavContentTitle]}">
-                              <div data-sly-test="${hoverNavContentSec3.sectionThreeCardImage || hoverNavContentSec3.sectionThreeCardTitle}" class="section-three-container" data-plan-id="${sectionThreeId}">
-                                  <div class="money-bal-container">
-                                    <img src="${hoverNavContentSec3.sectionThreeCardImage}" alt="drop-header-img">
-                                    <div class="money-bal-title">
-                                      <img src="/content/dam/ifliwebsite/header/IndianFIrstLife-image.png" alt="IndianFirstLife"/>
-                                      <p>${hoverNavContentSec3.sectionThreeCardTitle}</p>
+                              <!-- Default variation: Show when newVariationSectionThree is NOT true -->
+                              <sly data-sly-test="${hoverNavContentSec3.newVariationSectionThree != 'true'}">
+                                <div data-sly-test="${hoverNavContentSec3.sectionThreeCardImage || hoverNavContentSec3.sectionThreeCardTitle}" class="section-three-container" data-plan-id="${sectionThreeId}">
+                                    <div class="money-bal-container">
+                                      <img src="${hoverNavContentSec3.sectionThreeCardImage}" alt="drop-header-img">
+                                      <div class="money-bal-title">
+                                        <img src="/content/dam/ifliwebsite/header/IndianFIrstLife-image.png" alt="IndianFirstLife"/>
+                                        <p>${hoverNavContentSec3.sectionThreeCardTitle}</p>
+                                      </div>
                                     </div>
-                                  </div>
-                                  <ul class="premium-list" data-sly-test="${hoverNavContentSec3.children}">
-                                    <sly data-sly-list.premiumItems="${hoverNavContentSec3.children}">
-                                      <sly data-sly-test="${premiumItems.name =='sectionThreePremiumList'}">
-                                        <sly data-sly-list.premiumItem="${premiumItems.children}">
-                                          <li>
-                                            <img src="/content/dam/ifliwebsite/header/orange-tick.svg" alt=""/>
-                                            <p>${premiumItem.premiumText}</p>
-                                          </li>
+                                    <ul class="premium-list" data-sly-test="${hoverNavContentSec3.children}">
+                                      <sly data-sly-list.premiumItems="${hoverNavContentSec3.children}">
+                                        <sly data-sly-test="${premiumItems.name =='sectionThreePremiumList'}">
+                                          <sly data-sly-list.premiumItem="${premiumItems.children}">
+                                            <li>
+                                              <img src="/content/dam/ifliwebsite/header/orange-tick.svg" alt=""/>
+                                              <p>${premiumItem.premiumText}</p>
+                                            </li>
+                                          </sly>
                                         </sly>
                                       </sly>
-                                    </sly>
-                                  </ul>
-                                  <div class="btn-list" data-sly-test="${hoverNavContentSec3.calcPremiumText || hoverNavContentSec3.knowMoreText}">
-                                    <button class="btn" data-sly-test="${hoverNavContentSec3.calcPremiumText}">
-                                      <a href="${hoverNavContentSec3.calcPremiumLink}" target="${hoverNavContentSec3.calcPremiumTarget ? '_blank' : ''}">${hoverNavContentSec3.calcPremiumText}</a>
-                                    </button>
-                                    <button class="btn know-more" data-sly-test="${hoverNavContentSec3.knowMoreText}">
-                                      <a href="${hoverNavContentSec3.knowMoreLink}" target="${hoverNavContentSec3.knowMoreTarget ? '_blank' : ''}">${hoverNavContentSec3.knowMoreText}</a>
-                                    </button>
+                                    </ul>
+                                    <div class="btn-list" data-sly-test="${hoverNavContentSec3.calcPremiumText || hoverNavContentSec3.knowMoreText}">
+                                      <button class="btn" data-sly-test="${hoverNavContentSec3.calcPremiumText}">
+                                        <a href="${hoverNavContentSec3.calcPremiumLink}" target="${hoverNavContentSec3.calcPremiumTarget ? '_blank' : ''}">${hoverNavContentSec3.calcPremiumText}</a>
+                                      </button>
+                                      <button class="btn know-more" data-sly-test="${hoverNavContentSec3.knowMoreText}">
+                                        <a href="${hoverNavContentSec3.knowMoreLink}" target="${hoverNavContentSec3.knowMoreTarget ? '_blank' : ''}">${hoverNavContentSec3.knowMoreText}</a>
+                                      </button>
+                                    </div>
+                                    <div class="download" data-sly-test="${hoverNavContentSec3.brochureText || hoverNavContentSec3.onePagerText}">
+                                      <img src="/content/dam/ifliwebsite/header/download-btn.png" alt=""/>
+                                      <p>Download:  
+                                        <span data-sly-test="${hoverNavContentSec3.brochureText}"><a href="${hoverNavContentSec3.brochureLink}" target="${hoverNavContentSec3.brochureTarget ? '_blank' : ''}"> ${hoverNavContentSec3.brochureText}</a></span> 
+                                        <span data-sly-test="${hoverNavContentSec3.onePagerText}"><a href="${hoverNavContentSec3.onePagerLink}" target="${hoverNavContentSec3.onePagerTarget ? '_blank' : ''}">${hoverNavContentSec3.onePagerText}</a></span>
+                                      </p>
+                                    </div>
                                   </div>
-                                  <div class="download" data-sly-test="${hoverNavContentSec3.brochureText || hoverNavContentSec3.onePagerText}">
-                                    <img src="/content/dam/ifliwebsite/header/download-btn.png" alt=""/>
-                                    <p>Download:  
-                                      <span data-sly-test="${hoverNavContentSec3.brochureText}"><a href="${hoverNavContentSec3.brochureLink}" target="${hoverNavContentSec3.brochureTarget ? '_blank' : ''}"> ${hoverNavContentSec3.brochureText}</a></span> 
-                                      <span data-sly-test="${hoverNavContentSec3.onePagerText}"><a href="${hoverNavContentSec3.onePagerLink}" target="${hoverNavContentSec3.onePagerTarget ? '_blank' : ''}">${hoverNavContentSec3.onePagerText}</a></span>
-                                    </p>
+                              </sly>
+                              
+                              <!-- New variation: Show when newVariationSectionThree is true -->
+                              <sly data-sly-test="${hoverNavContentSec3.newVariationSectionThree == 'true'}">
+                                <div data-sly-test="${hoverNavContentSec3.sectionThreeCardImage || hoverNavContentSec3.sectionThreeCardTitle}" class="section-three-container-new" data-plan-id="${sectionThreeId}">
+                                    <div class="new-image">
+                                      <img src="${hoverNavContentSec3.sectionThreeCardImage}" alt="drop-header-img">
+                                    </div>
+                                    <div class="new-content">
+                                      <p class="new-title">${hoverNavContentSec3.sectionThreeCardTitle}</p>
+                                      <sly data-sly-list.premiumItems="${hoverNavContentSec3.children}">
+                                        <sly data-sly-test="${premiumItems.name =='sectionThreePremiumList'}">
+                                          <sly data-sly-list.premiumItem="${premiumItems.children}">
+                                              <p class="new-subtitle">${premiumItem.premiumText}</p>
+                                          </sly>
+                                        </sly>
+                                      </sly>
+                                      <div class="btn-list" data-sly-test="${hoverNavContentSec3.calcPremiumText || hoverNavContentSec3.knowMoreText}">
+                                        <button class="btn" data-sly-test="${hoverNavContentSec3.calcPremiumText}">
+                                          <a href="${hoverNavContentSec3.calcPremiumLink}" target="${hoverNavContentSec3.calcPremiumTarget ? '_blank' : ''}">${hoverNavContentSec3.calcPremiumText}</a>
+                                        </button>
+                                        <button class="btn know-more" data-sly-test="${hoverNavContentSec3.knowMoreText}">
+                                          <a href="${hoverNavContentSec3.knowMoreLink}" target="${hoverNavContentSec3.knowMoreTarget ? '_blank' : ''}">${hoverNavContentSec3.knowMoreText}</a>
+                                        </button>
+                                      </div>
+                                    </div>
                                   </div>
-                                </div>
+                              </sly>
                               </sly>
                             </sly>
                           </sly>

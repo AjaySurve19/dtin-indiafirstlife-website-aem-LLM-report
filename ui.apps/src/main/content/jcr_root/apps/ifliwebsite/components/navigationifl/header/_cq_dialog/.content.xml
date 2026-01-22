@@ -1071,10 +1071,18 @@
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                             fieldLabel="New Tag Image"
                                                                                                             name="./newTagImage"/>
+
+                                                                                                        <new-variation-section-three
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                            name="./newVariationSectionThree"
+                                                                                                            text="Select to show new variation for section three"
+                                                                                                            uncheckedValue="false"
+                                                                                                            value="true"/>
                                                                                                         <section-three-card-image
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                                                                            fieldLabel="Section Three Card Image"
+                                                                                                            fieldLabel="Section Three Card Image / New variation Image"
                                                                                                             name="./sectionThreeCardImage"/>
                                                                                                         <section-three-card-title
                                                                                                             jcr:primaryType="nt:unstructured"

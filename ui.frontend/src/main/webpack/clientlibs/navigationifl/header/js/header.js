@@ -1229,7 +1229,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     
                     // Show corresponding section-three-container
                     const firstLiId = firstLiInUl.getAttribute('data-plan-id');
-                    const sectionThreeContainers = header.querySelectorAll('.desktop-header-section-three .section-three-container');
+                    const sectionThreeContainers = header.querySelectorAll('.desktop-header-section-three .section-three-container, .desktop-header-section-three .section-three-container-new');
                     
                     if (firstLiId && sectionThreeContainers.length > 0) {
                       sectionThreeContainers.forEach(function (container) {
@@ -1252,7 +1252,7 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       
       // Handle section three show/hide on hover of section two li items
-      const sectionThreeContainers = header.querySelectorAll('.desktop-header-section-three .section-three-container');
+      const sectionThreeContainers = header.querySelectorAll('.desktop-header-section-three .section-three-container, .desktop-header-section-three .section-three-container-new');
       const sectionTwoItems = header.querySelectorAll('.desktop-header-section-two li');
       const sectionTwoContainer = header.querySelector('.desktop-header-section-two');
       
