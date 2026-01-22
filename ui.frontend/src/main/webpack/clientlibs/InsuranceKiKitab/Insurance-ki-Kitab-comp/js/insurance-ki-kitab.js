@@ -1,5 +1,5 @@
 
-document.querySelector(".search-bar .index-search-input").addEventListener('input', function (event) {
+document.querySelector(".search-bar .index-search-input")?.addEventListener('input', function (event) {
     keyPressSearch(event)
 })
 

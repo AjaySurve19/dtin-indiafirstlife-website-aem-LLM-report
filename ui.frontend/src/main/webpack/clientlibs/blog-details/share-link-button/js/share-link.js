@@ -113,9 +113,15 @@ sharelinks.forEach(function (element) {
       title = document.querySelector(
         ".accidental-death-benefit .accidental-tittle p"
       ).innerHTML;
-    } else if (document.querySelector(".treasure-content .treasure-title")) {
+    } 
+    else if (document.querySelector(".treasure-content .treasure-title")) {
       title = document.querySelector(
         ".treasure-content .treasure-title"
+      ).innerHTML;
+    }
+    else if (document.querySelector(".accidental-death-benefit .accidental-tittle h1")) {
+      title = document.querySelector(
+        ".accidental-death-benefit .accidental-tittle h1"
       ).innerHTML;
     }
     var urlToRedirect;
