@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Nominee Card"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <column
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <card-title
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter the card title"
+                        fieldLabel="Card Title"
+                        name="./cardTitle"/>
+                    <card-description
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                        fieldDescription="Enter the card description text"
+                        fieldLabel="Card Description"
+                        name="./cardDescription"/>
+                    <action-link-text
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter the action link text (e.g., Read More)"
+                        fieldLabel="Action Link Text"
+                        name="./actionLinkText"/>
+                    <action-link-href
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldDescription="Enter the action link URL or path"
+                        fieldLabel="Action Link URL"
+                        name="./actionLinkHref"/>
+                    <action-link-target
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./actionLinkTarget"
+                        text="Open link in new tab"
+                        value="{Boolean}true"/>
+                    <card-image-src
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                        fieldDescription="Select the card image"
+                        fieldLabel="Card Image"
+                        name="./cardImageSrc"/>
+                    <card-image-alt
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldDescription="Enter the card image alt text for accessibility"
+                        fieldLabel="Card Image Alt Text"
+                        name="./cardImageAlt"/>
+                </items>
+            </column>
+        </items>
+    </content>
+</jcr:root>

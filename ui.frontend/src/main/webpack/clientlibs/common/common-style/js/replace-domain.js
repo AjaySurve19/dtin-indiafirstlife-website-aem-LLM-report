@@ -26,6 +26,7 @@ export function replaceContentDomain(url) {
     let isTeluguUrl = url.includes('/te');
     let isMarathiUrl = url.includes('/mr');
     let isBengali = url.includes('/bn');
+    let isNomineeCentral = url.includes('/nominee-central');
 
     // Extract the path from the provided URL
     let urlParts = new URL(url);
@@ -41,6 +42,9 @@ export function replaceContentDomain(url) {
     // If it's an English URL, replace '/en' with the content domain path
     else if (isEnglishUrl) {
         replaceUrl = replaceUrl.replace('/en', '/content/ifliwebsite/in/en');
+        if (isNomineeCentral) {
+            replaceUrl = '/content/ifliwebsite/in/en/nominee-central';
+        }
     }
     // If it's a Gujarati URL, replace '/gu' with the content domain path
     else if (isGujaratiUrl) {
@@ -65,6 +69,9 @@ export function replaceContentDomain(url) {
     // If no language-specific path, default to English content domain
     else {
         replaceUrl = '/content/ifliwebsite/in/en';
+        if (isNomineeCentral) {
+            replaceUrl = '/content/ifliwebsite/in/en/nominee-central';
+        }
     }
 
     return replaceUrl;
