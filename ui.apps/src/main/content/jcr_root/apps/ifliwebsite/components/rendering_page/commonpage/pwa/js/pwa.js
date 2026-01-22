@@ -137,6 +137,35 @@ if(document.querySelector('.pwa-popup-cont .pwa-left .cmp-teaser .cmp-teaser__ac
     });
 }
 
+if (document.querySelectorAll('.notificication_wrapper-notification_div.pwa-popup').length) {
+    document.querySelectorAll('.notificication_wrapper-notification_div.pwa-popup').forEach(function (el) {
+        el.addEventListener('click', async (e) => {
+            e.preventDefault();
+            if (deferredPrompt) {
+                // Show the install prompt
+                deferredPrompt.prompt();
+
+                // Wait for the user to respond to the prompt
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User response to the install prompt: ${outcome}`);
+
+                // Clear the saved prompt
+                deferredPrompt = null;
+                /* pwaiconClick("Install", "PWA CTA", ""); */ /* Cta Analytics Changes 13-10-2025 */
+                let ctaText = e.target?.innerText.trim();
+                let ctaTitle = e.target?.innerText.trim();
+                ctaInteraction(ctaText,ctaTitle,'pwa popup','','');
+            } else {
+                alert('Install prompt not available (maybe already installed or not installable yet).');
+            }
+            if ($('.notificication_wrapper-notification_div.active').length > 0) {
+                $('.notificication_wrapper-notification_div.active').removeClass('active');
+            }
+        });
+    });
+}
+
+
 function pwaiconClick(ctaText,componentName,productId){
     window.adobeDataLayer.push({
         "event":"pwaiconClick",
