@@ -1006,6 +1006,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (closeBtn && mobileMenuContainerParent) {
     closeBtn.addEventListener('click', function (event) {
       mobileMenuContainerParent.classList.add('dsp-none');
+      document.body.style.overflow = 'visible';
     });
   }
 
