@@ -2037,7 +2037,8 @@
             .money-bal-container{
                 display: flex;
                 gap: 8px;
-                margin-bottom: 28.5px;
+                margin-bottom: 16px;
+                align-items: center;
 
                 >img{
                     height: 36px
@@ -2061,7 +2062,7 @@
     }
                 }
     .premium-list{
-            margin-bottom: 12px;
+            margin-bottom: 16px;
             li{
                 display: flex;
                 margin-bottom: 8px;
@@ -2225,6 +2226,7 @@
         height: 100%;
         overflow-y: auto;
         .ask-expert-section{
+                border-bottom: 0.2px solid #B3B0B1;
             a{
                 @include mobile{
                     padding: 20px;
@@ -2258,7 +2260,7 @@
                 }
             }
             .next-level-menu{
-                padding: 16px 8px;
+                padding: 8px 16px;
                 display: flex;
                 gap: 8px;
                 align-items: center;
@@ -2274,6 +2276,10 @@
                     @include mobile{
                         margin-top: unset;
                     }
+                }
+                .close-btn-mob{
+                    margin-left: auto;
+                    // margin-right: 7px;
                 }
             }
         }
@@ -2295,7 +2301,10 @@
                         line-height: 160%;
                         letter-spacing: -0.3px;
                         color: #221F20;
-                        font-weight: 400;
+                        font-weight: 400;    
+                        flex: 1;
+                        margin-right: 5px;
+
                     }
 
                     img{
@@ -2311,6 +2320,7 @@
                 gap: 16px;
                 padding: 16px;
                 flex-direction: row-reverse;
+                justify-content: center;
 
                 .pay-prem-btn.white-btn{
                         width: 163px;
@@ -2365,6 +2375,8 @@
                                 font-weight: 500;
                                 // padding: 16px 0;
                                 display: block;
+                                flex: 1;
+                                margin-right: 5px;
                             }
                         }
                         .level-two-faq-data{

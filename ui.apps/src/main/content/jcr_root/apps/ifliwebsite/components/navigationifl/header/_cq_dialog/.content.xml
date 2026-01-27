@@ -925,6 +925,13 @@
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                     fieldLabel="Level One Redirection Link"
                                                                     name="./level_link"/>
+                                                                <enableNavChecked
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                    name="./enableNavChecked"
+                                                                    text="Enable Navigation Checked Attribute"
+                                                                    uncheckedValue="false"
+                                                                    value="true"/>
                                                                 <hover-nav-multifield
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"

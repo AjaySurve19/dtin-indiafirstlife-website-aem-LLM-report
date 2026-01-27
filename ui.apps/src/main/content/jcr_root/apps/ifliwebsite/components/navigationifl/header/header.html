@@ -522,7 +522,7 @@
     <sly data-sly-test="${hoverItems.name =='levelone'}">
       <sly data-sly-list.hoverDiv="${hoverItems.children}">
         <sly data-sly-test.hoverDivId="${'{0}_{1}-drop' @ format =[hoverItems.name, hoverDivList.count]}">
-          <div data-sly-test="${hoverDiv.children}" class="hover-show-content" id="${hoverDivId}">
+          <div data-sly-test="${hoverDiv.children}" class="hover-show-content" id="${hoverDivId}" data-nav-checked="${hoverDiv.enableNavChecked ? 'true' : 'false'}">
             <div class="hover-navbar box-container" style="display: none;">
               <div class="navbar-link-section">
                 <div class="nav-first">
@@ -707,7 +707,7 @@
                                       </button>
                                     </div>
                                     <div class="download" data-sly-test="${hoverNavContentSec3.brochureText || hoverNavContentSec3.onePagerText}">
-                                      <img src="/content/dam/ifliwebsite/header/download-btn.png" alt=""/>
+                                      <img src="/content/dam/ifliwebsite/header/download-btn.svg" alt=""/>
                                       <p>Download:  
                                         <span data-sly-test="${hoverNavContentSec3.brochureText}"><a href="${hoverNavContentSec3.brochureLink}" target="${hoverNavContentSec3.brochureTarget ? '_blank' : ''}"> ${hoverNavContentSec3.brochureText}</a></span> 
                                         <span data-sly-test="${hoverNavContentSec3.onePagerText}"><a href="${hoverNavContentSec3.onePagerLink}" target="${hoverNavContentSec3.onePagerTarget ? '_blank' : ''}">${hoverNavContentSec3.onePagerText}</a></span>
@@ -1378,6 +1378,7 @@
             <div class="next-level-menu">
               <img class="back-btn" src="/content/dam/ifliwebsite/header/left-arrrow.png" />
               <p class="title">Term insurance</p>
+              <img class="close-btn-mob" src="/content/dam/ifliwebsite/header/menu-cross.png" />
             </div>
 
           </div>

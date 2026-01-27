@@ -1000,13 +1000,20 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Close button - add dsp-none class to mobile_menu_container
-  const closeBtn = document.querySelector('.close-btn-mob');
+  const closeBtns = document.querySelectorAll('.close-btn-mob');
   const mobileMenuContainerParent = document.querySelector('.mobile_menu_container');
 
-  if (closeBtn && mobileMenuContainerParent) {
-    closeBtn.addEventListener('click', function (event) {
-      mobileMenuContainerParent.classList.add('dsp-none');
-      document.body.style.overflow = 'visible';
+  if (closeBtns.length > 0 && mobileMenuContainerParent) {
+    closeBtns.forEach(function(closeBtn) {
+      closeBtn.addEventListener('click', function (event) {
+        mobileMenuContainerParent.classList.add('dsp-none');
+        document.body.style.overflow = 'visible';
+        
+        // If close button is inside next-level-menu, also remove level-two class
+        if (closeBtn.closest('.next-level-menu') && mobileMenuContainer) {
+          mobileMenuContainer.classList.remove('level-two');
+        }
+      });
     });
   }
 
@@ -1025,7 +1032,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (faqTitles.length > 0) {
     faqTitles.forEach(function (title) {
       title.addEventListener('click', function (event) {
-        event.preventDefault();
+        // event.preventDefault();
         
         // Find the parent faq-item
         const faqItem = event.currentTarget.closest('.level-two-faq-item');
@@ -1064,6 +1071,25 @@ document.addEventListener('DOMContentLoaded', function () {
     
     // Function to handle show more functionality
     function handleShowMore(ul) {
+      // Check if parent hover-show-content has data-nav-checked="true"
+      const hoverShowContent = header.closest('.hover-show-content');
+      const isNavChecked = hoverShowContent && hoverShowContent.getAttribute('data-nav-checked') === 'true';
+      
+      // If nav-checked is true, skip more-items logic and show all items
+      if (isNavChecked) {
+        const allItems = ul.querySelectorAll('li:not(.more-items)');
+        allItems.forEach(function(item) {
+          item.style.display = '';
+          item.classList.remove('hidden-item');
+        });
+        // Remove any existing more-items element
+        const existingMoreItem = ul.querySelector('.more-items');
+        if (existingMoreItem) {
+          existingMoreItem.remove();
+        }
+        return; // Exit function early
+      }
+      
       const allItems = ul.querySelectorAll('li:not(.more-items)');
       const maxVisibleItems = 5;
       
@@ -1074,37 +1100,47 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       
       if (allItems.length > maxVisibleItems) {
-        // Hide items after the 5th
-        allItems.forEach(function(item, index) {
-          if (index >= maxVisibleItems) {
-            item.style.display = 'none';
-            item.classList.add('hidden-item');
-          } else {
-            item.style.display = '';
-            item.classList.remove('hidden-item');
-          }
-        });
-        
-        // Create and append the more-items element
         const remainingCount = allItems.length - maxVisibleItems;
-        const moreItem = document.createElement('div');
-        moreItem.className = 'more-items';
-        moreItem.textContent = '+' + remainingCount + ' more';
-        moreItem.style.cursor = 'pointer';
         
-        // Add click handler to show all items
-        moreItem.addEventListener('click', function(e) {
-          e.preventDefault();
-          e.stopPropagation();
+        // Only show more-items if there are 2 or more items remaining
+        if (remainingCount > 1) {
+          // Hide items after the 5th
+          allItems.forEach(function(item, index) {
+            if (index >= maxVisibleItems) {
+              item.style.display = 'none';
+              item.classList.add('hidden-item');
+            } else {
+              item.style.display = '';
+              item.classList.remove('hidden-item');
+            }
+          });
           
+          // Create and append the more-items element
+          const moreItem = document.createElement('div');
+          moreItem.className = 'more-items';
+          moreItem.textContent = '+' + remainingCount + ' more';
+          moreItem.style.cursor = 'pointer';
+          
+          // Add click handler to show all items
+          moreItem.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            allItems.forEach(function(item) {
+              item.style.display = '';
+              item.classList.remove('hidden-item');
+            });
+            moreItem.remove();
+          });
+          
+          ul.appendChild(moreItem);
+        } else {
+          // If only 1 item remaining, just show all items
           allItems.forEach(function(item) {
             item.style.display = '';
             item.classList.remove('hidden-item');
           });
-          moreItem.remove();
-        });
-        
-        ul.appendChild(moreItem);
+        }
       } else {
         // Show all items if less than or equal to 5
         allItems.forEach(function(item) {
@@ -1257,7 +1293,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const sectionTwoItems = header.querySelectorAll('.desktop-header-section-two li');
       const sectionTwoContainer = header.querySelector('.desktop-header-section-two');
       
-      if (sectionTwoItems.length > 0 && sectionThreeContainers.length > 0) {
+      if (sectionTwoItems.length > 0) {
         // Set active-item class on first li of first visible ul in section two
         const firstVisibleUl = header.querySelector('.desktop-header-section-two ul[style*="display: block"], .desktop-header-section-two ul:not([style*="display: none"])');
         var firstLi = null;
@@ -1328,7 +1364,7 @@ document.addEventListener('DOMContentLoaded', function () {
                   });
                 }
                 
-                if (sectionThree) {
+                if (sectionThree && sectionThreeContainers.length > 0) {
                   sectionThree.style.display = '';
                 }
                 if (hoverShowContent) {
