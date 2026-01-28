@@ -398,8 +398,24 @@
               line-height: 14px;
               letter-spacing: -0.2px;
             }
+            &.collapsed {
+              display: -webkit-box;
+              -webkit-line-clamp: 3;
+              -webkit-box-orient: vertical;
+              overflow: hidden;
+            }
           }
         }
+        .read-more-btn-campaign {
+          color: #19417a;
+          cursor: pointer;
+          display: inline-block;
+          font-family: Gotham Pro, sans-serif;
+          font-size: 10px;
+          font-weight: 500;
+          margin-left: 25px;
+        }
+        
         .error-checkbox {
           color: #ed1c24;
           display: none;

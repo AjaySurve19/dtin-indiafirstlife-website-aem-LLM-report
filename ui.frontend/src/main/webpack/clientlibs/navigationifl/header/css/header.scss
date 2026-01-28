@@ -867,15 +867,15 @@
             &.active {
                 background-color: #EDF4FD;
                 border-left: 2px solid #19417A;
-                padding-left: 14px;
+                // padding-left: 14px;
 
-                .img-notif-grey {
-                    display: none;
-                }
+                // .img-notif-grey {
+                //     display: none;
+                // }
 
-                .img-notif-blue {
-                    display: block;
-                }
+                // .img-notif-blue {
+                //     display: block;
+                // }
             }
 
             .notification_div-img {
@@ -921,6 +921,10 @@
                     letter-spacing: -0.1px;
                     margin-top: 8px;
                 }
+            }
+            &:hover{
+                background-color: #edf4fd;
+                border-left: 2px solid #19417a;
             }
         }
     }

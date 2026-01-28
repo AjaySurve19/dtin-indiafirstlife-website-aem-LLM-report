@@ -1576,3 +1576,97 @@
 
     
 }
+.faq-component.faq-component-rewamp{
+    >.cmp-container{
+        padding: 80px 0;
+        position: relative;
+        @include mobile{
+            padding-top: 28px;
+            padding-bottom: 84px;
+        }
+
+        .teaser .cmp-teaser__content .cmp-teaser__title{
+            color: #FFFFFF;
+        }
+        .teaser .cmp-teaser__content .cmp-teaser__description p{
+            color: #ffffff;
+            @include mobile{
+                position: absolute;
+                bottom: 0px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 16px;
+                font-weight: 400;
+                gap: 10px;
+                font-weight: 500;
+            }
+        }
+        .teaser .cmp-teaser__content .cmp-teaser__description img{
+            @include mobile{
+                transform: rotate(90deg);
+                height: 24px;
+                width: 24px;
+            }
+        }
+            .cmp-tabs__tablist .cmp-tabs__tab{
+            color: #FFFFFF;
+            @include mobile{
+                background: #F1F3FC;
+                border: 0.5px solid #A1CBF1;
+                color: #00517F;
+            }
+        }
+        .cmp-tabs__tablist .cmp-tabs__tab--active{
+            color: #FFFFFF;
+            border-left: 4px solid #FFFFFF;
+            @include mobile{
+                background: #324A7C;
+                border: unset;
+                font-size: 16px;
+            }
+        }
+    
+        .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__title{
+                color: #FFFFFF;
+
+                @include mobile{
+                    margin-top: 8px;
+                    margin-bottom: 8px;
+                    font-size: 14px;
+                }
+        }
+        .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value ul li{
+            color: #FFFFFF;
+        }
+        .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value p{
+                color: #F4F3F4;
+
+                @include mobile{
+                  font-size: 14px;
+                }
+        }
+        .teaser .cmp-teaser__content .cmp-teaser__description{
+            display: block;
+        }
+        .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__title.negative{
+            &::before{
+                background: url("/content/dam/ifliwebsite/accidental-benefits/minus.png");
+            }
+        }
+        .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__title{
+            &::before{
+                background: url("/content/dam/ifliwebsite/accidental-benefits/plus.png");
+            }
+        }
+    }
+}
+
+.accidental-container-bluebg{
+    .faq-component.faq-component-rewamp > .cmp-container .cmp-tabs__tablist .cmp-tabs__tab--active {
+        border-left: 4px solid #F26E10;
+        @include mobile{
+             border: unset;
+        }
+    }
+}
+

@@ -28,7 +28,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   submitbtnfunctionality();
   Countrycodematch();
-  sortCountryDropDown()
+  sortCountryDropDown();
+  readMoreCheckbox();
 
 });
 
@@ -225,5 +226,21 @@ if (dropdownOptions.length > 0) {
       }
       event.target.closest(".dropdown_container").classList.remove("rotate_img");
     });
+  });
+}
+
+function readMoreCheckbox() {
+  const label = document.querySelector(".checkbox-label");
+  const btn = document.querySelector(".read-more-btn-campaign");
+
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (label.classList.contains("collapsed")) {
+      label.classList.remove("collapsed");
+      btn.textContent = "Read Less";
+    } else {
+      label.classList.add("collapsed");
+      btn.textContent = "Read More";
+    }
   });
 }
