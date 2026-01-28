@@ -227,6 +227,22 @@ document.addEventListener("DOMContentLoaded", function () {
         document.querySelector("body").style.overflow = "hidden";
         resetlognoti()
 
+        // Calculate left position and apply margin-left only if data-apply-margin is true
+        const shouldApplyMargin = item.getAttribute('data-apply-margin') === 'true';
+        
+        if (shouldApplyMargin) {
+          const itemRect = item.closest('li').getBoundingClientRect();
+          const leftValue = itemRect.left;
+          
+          if (content) {
+            const desktopOpenState = content.querySelector('.desktop-open-state-header');
+            if (desktopOpenState) {
+              desktopOpenState.style.marginLeft = leftValue + 'px';
+              desktopOpenState.classList.add("open-state-variation");
+            }
+          }
+        }
+
         if ($('.desktopHumburger').hasClass("hidden")) {
           desktopHamburger.classList.remove("turnImg");
           navbarOverlay.classList.remove('dsp-none');
@@ -1068,6 +1084,15 @@ document.addEventListener('DOMContentLoaded', function () {
   desktopOpenStateHeaders.forEach(function(header) {
     const sectionOneItems = header.querySelectorAll('.desktop-header-section-one li');
     const sectionTwoUls = header.querySelectorAll('.desktop-header-section-two ul');
+    
+    // Check if section one has only one li, if so hide it and style section two
+    const sectionOne = header.querySelector('.desktop-header-section-one');
+    const sectionTwo = header.querySelector('.desktop-header-section-two');
+    
+    if (sectionOneItems.length === 1 && sectionOne && sectionTwo) {
+      sectionOne.style.display = 'none';
+      sectionTwo.style.borderRadius = '0 0px 20px 20px';
+    }
     
     // Function to handle show more functionality
     function handleShowMore(ul) {

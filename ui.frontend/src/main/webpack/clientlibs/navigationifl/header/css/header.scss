@@ -1935,7 +1935,7 @@
             width: 340px;
             border-radius: 0 0px 0 20px;
             background: #FFFFFF;
-
+            overflow: hidden;
 
             ul{
                     // border-right: 1px solid black;
@@ -1974,6 +1974,7 @@
             // border-right: 1px solid #DEDCDD;
             border-left: 1px solid #DEDCDD;
             background: #FFFFFF;
+            overflow: hidden;
 
                li{
                     padding: 16px 20px;
@@ -2200,21 +2201,33 @@
         }
     }
 
-        .hover-show-content.adjust-hover-content{
+    .hover-show-content.adjust-hover-content{
     .desktop-open-state-header{
-        justify-content:flex-start;
+    justify-content:flex-start;
 
-        .desktop-header-section-one{
-            border-radius: 0 0px 0 20px;
-        }
-        .desktop-header-section-two{
-            border-radius: 0 0px 20px 0px;
-            
-        }
-       
+    .desktop-header-section-one{
+        border-radius: 0 0px 0 20px;
+    }
+    .desktop-header-section-two{
+        border-radius: 0 0px 20px 0px;
+        
     }
 
+    }
+
+    }
+
+    .desktop-open-state-header.open-state-variation{
+        justify-content: flex-start;
+        .desktop-header-section-one{
+            width: 250px;
+            max-width: 294px;
         }
+        .desktop-header-section-two{
+            width: 250px;
+            max-width: 294px;
+        }
+    }
 }
 
 //new open state UI for mobile header

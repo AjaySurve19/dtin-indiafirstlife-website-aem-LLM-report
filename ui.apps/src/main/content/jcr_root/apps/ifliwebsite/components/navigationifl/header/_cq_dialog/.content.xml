@@ -932,6 +932,13 @@
                                                                     text="Enable Navigation Checked Attribute"
                                                                     uncheckedValue="false"
                                                                     value="true"/>
+                                                                <applyMarginLeft
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                    name="./applyMarginLeft"
+                                                                    text="Apply Dynamic Margin Left on Click"
+                                                                    uncheckedValue="false"
+                                                                    value="true"/>
                                                                 <hover-nav-multifield
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
