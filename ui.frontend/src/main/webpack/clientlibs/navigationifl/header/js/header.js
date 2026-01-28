@@ -1401,7 +1401,14 @@ document.addEventListener('DOMContentLoaded', function () {
         
         // When mouse leaves section two area, restore first li active state
         if (sectionTwoContainer) {
-          sectionTwoContainer.addEventListener('mouseleave', function () {
+          sectionTwoContainer.addEventListener('mouseleave', function (e) {
+            // Check if mouse is moving to section three
+            const sectionThree = header.querySelector('.desktop-header-section-three');
+            if (sectionThree && sectionThree.contains(e.relatedTarget)) {
+              // Don't restore if moving to section three
+              return;
+            }
+            
             // Remove active-item from all
             sectionTwoItems.forEach(function (item) {
               item.classList.remove('active-item');
