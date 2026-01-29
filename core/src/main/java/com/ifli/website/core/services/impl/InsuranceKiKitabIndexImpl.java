@@ -331,7 +331,8 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 		for (Object item : itemList) {
 			Map<String, String> itemMap = (Map<String, String>) item;
 			String title = itemMap.get("title");
-			String firstLetter = title.substring(3, 4).toUpperCase(); // Assuming title starts with "<p>"
+			String cleanTitle = title.replaceAll("<[^>]*>", "").trim();
+			String firstLetter = cleanTitle.substring(0, 1).toUpperCase();
 			groupedItems.putIfAbsent(firstLetter, new ArrayList<>());
 			groupedItems.get(firstLetter).add(item);
 		}
