@@ -1047,8 +1047,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (faqTitles.length > 0) {
     faqTitles.forEach(function (title) {
+      // Add click event to title container
       title.addEventListener('click', function (event) {
-        // event.preventDefault();
+        // If clicking on an anchor tag, allow navigation without toggling FAQ
+        if (event.target.tagName === 'A' || event.target.closest('a')) {
+          return;
+        }
         
         // Find the parent faq-item
         const faqItem = event.currentTarget.closest('.level-two-faq-item');
