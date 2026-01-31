@@ -243,13 +243,24 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if(innerWidth > 768){
-        const sliderContainer = document.querySelector(".slider-container .cmp-container");
+        const sliderContainer = document.querySelector(".slider-container");
+        const sliderCmpContainer = document.querySelector(".slider-container > .cmp-container");
         const sliderItems = document.querySelectorAll(".text.drop-down-slider li h2");
         const sourceHeadings = document.querySelectorAll(".newsletter-right-section h2");
+        const rightSection = document.querySelector(".newsletter-right-section");
 
-        if (!sliderContainer || !sliderItems.length || !sourceHeadings.length) return;
+        if (!sliderContainer || !sliderCmpContainer || !sliderItems.length || !sourceHeadings.length || !rightSection) return;
+
+        // Add position relative to slider-container
+        sliderContainer.style.position = 'relative';
+
+        // Remove position sticky from CSS and handle manually
+        sliderCmpContainer.style.position = 'relative';
+        sliderCmpContainer.style.top = '0';
 
         let lastScrollY = window.scrollY;
+        const headerHeight = 139;
+        let sliderStartOffset = null;
 
         // Map source H2 text -> slider LI
         const map = new Map();
@@ -260,40 +271,68 @@ document.addEventListener("DOMContentLoaded", function () {
 
         function translateUlIfNeeded(activeLi) {
             const ul = document.querySelector(".text.drop-down-slider .cmp-text ul");
-            if (!ul) return;
+            const cmpText = document.querySelector(".text.drop-down-slider .cmp-text");
+            if (!ul || !cmpText) return;
 
-            const headerHeight = 139; // sticky header height
             const availableHeight = window.innerHeight - headerHeight;
             const ulHeight = ul.scrollHeight;
 
-            // If UL fits completely, no translation needed
+            // Set parent to relative for absolute positioning context
+            cmpText.style.position = 'relative';
+            
+            // Always use absolute positioning
+            ul.style.position = 'absolute';
+            ul.style.transform = 'none';
+            ul.style.transition = 'top 0.3s ease, bottom 0.3s ease';
+
+            // If UL fits completely, anchor to top
             if (ulHeight <= availableHeight) {
-            ul.style.transform = `translateY(0px)`;
-            ul.style.transition = 'transform 0.3s ease';
-            return;
+                ul.style.top = '0';
+                ul.style.bottom = 'unset';
+                return;
             }
 
-            // Get position of active li relative to ul
+            // Check if content is fully scrolled
+            const rightSectionRect = rightSection.getBoundingClientRect();
+            const isContentFullyScrolled = rightSectionRect.bottom <= window.innerHeight;
+
+            // Check if slider container is in absolute position (bottom mode)
+            const isAbsolutePosition = sliderCmpContainer.style.position === 'absolute';
+
+            // If slider is in absolute position, anchor ul to bottom
+            if (isAbsolutePosition) {
+                ul.style.top = 'unset';
+                ul.style.bottom = '0';
+                return;
+            }
+
+            // Calculate top position based on active item
             const activeLiTop = activeLi.offsetTop;
             const activeLiHeight = activeLi.offsetHeight;
             const activeLiBottom = activeLiTop + activeLiHeight;
 
-            // Position active li at bottom of container
-            let translateValue = activeLiBottom - availableHeight;
+            // Maximum offset (when showing bottom items)
+            const maxOffset = ulHeight - availableHeight;
 
-            // Don't translate if item is at top
-            if (translateValue < 0) {
-            translateValue = 0;
+            let topValue = 0;
+
+            if (!isContentFullyScrolled) {
+                // Content not fully scrolled - position to show active item
+                // Calculate how much to offset to keep active item visible
+                const targetOffset = activeLiBottom - availableHeight;
+                
+                if (targetOffset > 0) {
+                    topValue = -Math.min(targetOffset, maxOffset);
+                } else {
+                    topValue = 0;
+                }
+            } else {
+                // Content fully scrolled - show bottom items
+                topValue = -maxOffset;
             }
 
-            // Maximum translate = ul height - available viewport height
-            const maxTranslate = ulHeight - availableHeight;
-
-            // Cap translation to prevent over-scroll
-            translateValue = Math.min(translateValue, maxTranslate);
-
-            ul.style.transform = `translateY(-${translateValue}px)`;
-            ul.style.transition = 'transform 0.3s ease';
+            ul.style.top = `${topValue}px`;
+            ul.style.bottom = 'unset';
         }
 
         function updateActiveSlider() {
@@ -301,72 +340,162 @@ document.addEventListener("DOMContentLoaded", function () {
             const isScrollingDown = currentScrollY > lastScrollY;
             lastScrollY = currentScrollY;
 
+            // Calculate slider start position if not set
+            if (sliderStartOffset === null) {
+                sliderStartOffset = sliderContainer.getBoundingClientRect().top + window.scrollY - headerHeight;
+            }
+
+            // Handle manual sticky positioning
+            const scrollTop = window.scrollY;
+            const rightSectionRect = rightSection.getBoundingClientRect();
+            const isContentFullyScrolled = rightSectionRect.bottom <= window.innerHeight;
+
+            // Check if newsletter-right-section bottom is visible in viewport
+            const rightSectionBottomVisible = rightSectionRect.bottom <= window.innerHeight;
+
+            if (scrollTop >= sliderStartOffset) {
+                if (!rightSectionBottomVisible) {
+                    // Newsletter section bottom not yet visible - keep sticky
+                    sliderCmpContainer.style.position = 'fixed';
+                    sliderCmpContainer.style.top = `${headerHeight}px`;
+                    sliderCmpContainer.style.bottom = 'unset';
+                    sliderCmpContainer.style.width = sliderContainer.offsetWidth + 'px';
+                } else {
+                    // Newsletter section bottom is visible - make absolute with bottom: 0
+                    sliderCmpContainer.style.position = 'absolute';
+                    sliderCmpContainer.style.top = 'unset';
+                    sliderCmpContainer.style.bottom = '0';
+                    sliderCmpContainer.style.width = sliderContainer.offsetWidth + 'px';
+                }
+            } else {
+                // Not sticky yet - before scroll starts
+                sliderCmpContainer.style.position = 'relative';
+                sliderCmpContainer.style.top = '0';
+                sliderCmpContainer.style.bottom = 'unset';
+                sliderCmpContainer.style.width = 'auto';
+            }
+
             // Get the slider container's top position in viewport
-            const containerTop = sliderContainer.getBoundingClientRect().top;
+            const containerTop = sliderCmpContainer.getBoundingClientRect().top;
 
             let lastActiveLi = null;
 
             if (isScrollingDown) {
-            // Scrolling forward: Add active class to all reached headings without removing existing ones
-            sourceHeadings.forEach(heading => {
-                const headingRect = heading.getBoundingClientRect();
+                // Scrolling forward: Add active class to all reached headings
+                sourceHeadings.forEach((heading, index) => {
+                    const headingRect = heading.getBoundingClientRect();
+                    
+                    // Check if this heading has reached or passed the container top
+                    if (headingRect.top <= containerTop + 50) {
+                        const li = map.get(heading.textContent.trim());
+                        if (li && !li.classList.contains("active")) {
+                            li.classList.add("active");
+                        }
+                        lastActiveLi = li;
+                    }
+                });
                 
-                // Check if this heading has reached or passed the container top
-                if (headingRect.top <= containerTop) {
-                const li = map.get(heading.textContent.trim());
-                if (li && !li.classList.contains("active")) {
-                    li.classList.add("active");
+                // If content fully scrolled, force activate last heading
+                if (isContentFullyScrolled) {
+                    const lastHeading = sourceHeadings[sourceHeadings.length - 1];
+                    const lastLi = map.get(lastHeading.textContent.trim());
+                    if (lastLi && !lastLi.classList.contains("active")) {
+                        lastLi.classList.add("active");
+                    }
+                    lastActiveLi = lastLi;
                 }
-                lastActiveLi = li;
-                }
-            });
             } else {
-            // Scrolling reverse: Remove active class from headings that are no longer reached
-            sourceHeadings.forEach(heading => {
-                const headingRect = heading.getBoundingClientRect();
-                const li = map.get(heading.textContent.trim());
+                // Scrolling reverse: Remove active class from headings that are no longer reached
+                sourceHeadings.forEach((heading, index) => {
+                    const headingRect = heading.getBoundingClientRect();
+                    const li = map.get(heading.textContent.trim());
+                    
+                    if (headingRect.top <= containerTop + 50) {
+                        // This heading is still reached, keep it active
+                        if (li && !li.classList.contains("active")) {
+                            li.classList.add("active");
+                        }
+                        lastActiveLi = li;
+                    } else {
+                        // This heading is no longer reached, remove active
+                        if (!isContentFullyScrolled && li && li.classList.contains("active")) {
+                            li.classList.remove("active");
+                        }
+                    }
+                });
                 
-                if (headingRect.top <= containerTop) {
-                // This heading is still reached, keep it active
-                if (li && !li.classList.contains("active")) {
-                    li.classList.add("active");
+                // If content fully scrolled, keep last heading active
+                if (isContentFullyScrolled) {
+                    const lastHeading = sourceHeadings[sourceHeadings.length - 1];
+                    const lastLi = map.get(lastHeading.textContent.trim());
+                    if (lastLi && !lastLi.classList.contains("active")) {
+                        lastLi.classList.add("active");
+                    }
+                    lastActiveLi = lastLi;
                 }
-                lastActiveLi = li;
-                } else {
-                // This heading is no longer reached, remove active
-                if (li && li.classList.contains("active")) {
-                    li.classList.remove("active");
-                }
-                }
-            });
             }
 
             // If no heading has reached container top, activate first one
             if (!lastActiveLi && sliderItems.length > 0) {
-            lastActiveLi = sliderItems[0].closest("li");
-            lastActiveLi.classList.add("active");
+                lastActiveLi = sliderItems[0].closest("li");
+                lastActiveLi.classList.add("active");
             }
 
             if (lastActiveLi) {
-            translateUlIfNeeded(lastActiveLi);
+                translateUlIfNeeded(lastActiveLi);
             }
         }
 
         // Run on scroll
         window.addEventListener("scroll", updateActiveSlider);
         
+        // Handle resize
+        window.addEventListener("resize", () => {
+            sliderStartOffset = null;
+            updateActiveSlider();
+        });
+        
         // Run once on load
         updateActiveSlider();
 
-        // Optional: Click to scroll to section
+        // Click to scroll to h2 section
         sliderItems.forEach((sliderH2) => {
             sliderH2.addEventListener("click", function() {
-            const text = this.textContent.trim();
-            sourceHeadings.forEach((heading) => {
-                if (heading.textContent.trim() === text) {
-                heading.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
+                const text = this.textContent.trim();
+                sourceHeadings.forEach((heading) => {
+                    if (heading.textContent.trim() === text) {
+                        const headerOffset = 120;
+                        const elementPosition = heading.getBoundingClientRect().top + window.scrollY;
+                        const offsetPosition = elementPosition - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
             });
+        });
+
+        // Click to scroll to h3 section (p tags in slider)
+        const sliderPItems = document.querySelectorAll(".text.drop-down-slider li p");
+        sliderPItems.forEach((sliderP) => {
+            sliderP.addEventListener("click", function() {
+                const text = this.textContent.trim();
+                const sourceH3Elements = document.querySelectorAll(".newsletter-right-section h3");
+                
+                sourceH3Elements.forEach((heading) => {
+                    if (heading.textContent.trim() === text) {
+                        const headerOffset = 120;
+                        const elementPosition = heading.getBoundingClientRect().top + window.scrollY;
+                        const offsetPosition = elementPosition - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
             });
         });
     }
