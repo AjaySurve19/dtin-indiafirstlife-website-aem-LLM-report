@@ -261,6 +261,7 @@ document.addEventListener("DOMContentLoaded", function () {
         let lastScrollY = window.scrollY;
         const headerHeight = 139;
         let sliderStartOffset = null;
+        let hasSetAbsolutePosition = false; // Track if we've set absolute position
 
         // Map source H2 text -> slider LI
         const map = new Map();
@@ -345,6 +346,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 sliderStartOffset = sliderContainer.getBoundingClientRect().top + window.scrollY - headerHeight;
             }
 
+            // Calculate if all slider items are visible on screen
+            const ul = document.querySelector(".text.drop-down-slider .cmp-text ul");
+            const availableHeight = window.innerHeight - headerHeight;
+            const isAllItemsVisible = ul ? ul.scrollHeight <= availableHeight : false;
+
             // Handle manual sticky positioning
             const scrollTop = window.scrollY;
             const rightSectionRect = rightSection.getBoundingClientRect();
@@ -360,12 +366,26 @@ document.addEventListener("DOMContentLoaded", function () {
                     sliderCmpContainer.style.top = `${headerHeight}px`;
                     sliderCmpContainer.style.bottom = 'unset';
                     sliderCmpContainer.style.width = sliderContainer.offsetWidth + 'px';
+                    hasSetAbsolutePosition = false; // Reset flag when going back to fixed
                 } else {
-                    // Newsletter section bottom is visible - make absolute with bottom: 0
-                    sliderCmpContainer.style.position = 'absolute';
-                    sliderCmpContainer.style.top = 'unset';
-                    sliderCmpContainer.style.bottom = '0';
-                    sliderCmpContainer.style.width = sliderContainer.offsetWidth + 'px';
+                    // Newsletter section bottom is visible - make absolute
+                    if (!hasSetAbsolutePosition) {
+                        // First time setting to absolute - calculate and set position
+                        sliderCmpContainer.style.position = 'absolute';
+                        if (isAllItemsVisible) {
+                            // All items visible - set top based on current scroll position
+                            const currentTopPosition = scrollTop - sliderStartOffset;
+                            sliderCmpContainer.style.top = `${currentTopPosition}px`;
+                            sliderCmpContainer.style.bottom = 'unset';
+                        } else {
+                            // Items overflow - use bottom positioning
+                            sliderCmpContainer.style.top = 'unset';
+                            sliderCmpContainer.style.bottom = '0';
+                        }
+                        sliderCmpContainer.style.width = sliderContainer.offsetWidth + 'px';
+                        hasSetAbsolutePosition = true; // Mark that we've set absolute position
+                    }
+                    // Don't update position again - let it scroll naturally with page
                 }
             } else {
                 // Not sticky yet - before scroll starts

@@ -740,6 +740,13 @@
                                             height: 217px;
                                         }
                                 }
+
+                                ol{
+                                    li{
+                                            font-size: 28px;
+                                            font-weight: 500;
+                                    }
+                                }
                         }
                     }
                     
@@ -809,6 +816,7 @@
                                             margin-bottom: 12px;
                                             color: #221F20;
                                             font-weight: 500;
+                                            cursor: pointer;
                                         }
                                         @include mobile{
                                             font-size: 16px;
@@ -830,6 +838,7 @@
                                             color: #898587;
                                             line-height: 115.99999999999999%;
                                             margin-bottom: 12px;
+                                            cursor: pointer;
                                         }
                                         @include mobile{
                                             font-size: 16px;
@@ -839,6 +848,7 @@
                                             color: #898587;
                                             line-height: 115.99999999999999%;
                                             margin-bottom: 12px;
+                                            cursor: pointer;
                                         }
                                             &:last-child{
                                                 @media (min-width: 768px) {
