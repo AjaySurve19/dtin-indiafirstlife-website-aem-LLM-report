@@ -341,7 +341,7 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 	public static Map<String, List<Object>> groupItems(List<Object> itemList) {
 		Collator collator = Collator.getInstance(Locale.ENGLISH);
 		Map<String, List<Object>> groupedItems = new TreeMap<>(collator);
-	
+ 
 		for (Object item : itemList) {
 			Map<String, String> itemMap = (Map<String, String>) item;
 			String title = itemMap.get("title");
@@ -361,8 +361,8 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 				}
 			}
 		}
-	
-	
+ 
+  
 		for (List<Object> groupList : groupedItems.values()) {
 			groupList.sort((o1, o2) -> {
 				String title1 = ((Map<String, String>) o1).get("title").replaceAll("<[^>]*>", "").trim();
@@ -370,7 +370,7 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 				return collator.compare(title1, title2);
 			});
 		}
-	
-		return groupedItems;
+ 
+   	 	return groupedItems;
 	}
 }
