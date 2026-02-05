@@ -143,9 +143,10 @@
                                     <input type="checkbox" id="${listItem.checkboxID}" value="${listItem.checkboxValue}"
                                         checked>
                                     <span class="checkbox"></span>
-                                    <span class="checkbox-label">${listItem.checkboxLabel}</span>
+                                    <span class="checkbox-label collapsed">${listItem.checkboxLabel @ context='html'}</span>
                                 </label>
                             </div>
+                            <a class="read-more-btn-campaign">Read More</a>
                             <span class="error-checkbox">Please agree to checkbox</span>
                         </div>
                     </sly>

@@ -33,7 +33,7 @@ var rightIconPlace = document.querySelector('.right-icon-place');
 const searchInput = document.querySelector('.emailid-input');
 const imgElement = document.querySelector('.right-icon-place');
 
-rightIconPlace.addEventListener('click', function() {
+rightIconPlace?.addEventListener('click', function() {
     // Hide the cross icon
     if(document.querySelector('.right-icon-place')!='')
     
