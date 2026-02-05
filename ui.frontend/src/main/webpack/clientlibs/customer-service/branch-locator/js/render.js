@@ -324,11 +324,10 @@ export function filterCard(state, city) {
         const stateUL = c.state.toLowerCase();
         const cityUL = c.city.toLowerCase();
 
-        if ((selectedCity === cityUL && selectedState == stateUL) || (selectedState === stateUL && selectedCity == '')) {
-            if ((selectedCity === cityUL && selectedState == stateUL) || (selectedState === stateUL && selectedCity == '')) {
-                map.data.branchLocatorList.items.push(c);
-            }
-        } else if (selectedState != "" && selectedState === stateUL) {
+        /*  || (selectedState === stateUL && selectedCity == '') */
+        if (selectedCity === cityUL && selectedState == stateUL && selectedCity != '') {
+            map.data.branchLocatorList.items.push(c);
+        } else if (selectedState != "" && selectedState === stateUL && selectedCity == '') {
             map.data.branchLocatorList.items.push(c)
         } else if (selectedState.includes("select") || selectedState == '') {
             map.data.branchLocatorList.items.push(c)
