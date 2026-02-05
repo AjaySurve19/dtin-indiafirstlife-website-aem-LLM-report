@@ -326,15 +326,51 @@ public class InsuranceKiKitabIndexImpl implements InsuranceKiKitabIndexModelServ
 		}
 		return title;
 	}
+	// public static Map<String, List<Object>> groupItems(List<Object> itemList) {
+	// 	Map<String, List<Object>> groupedItems = new LinkedHashMap<>();
+	// 	for (Object item : itemList) {
+	// 		Map<String, String> itemMap = (Map<String, String>) item;
+	// 		String title = itemMap.get("title");
+	// 		String firstLetter = title.substring(3, 4).toUpperCase(); // Assuming title starts with "<p>"
+	// 		groupedItems.putIfAbsent(firstLetter, new ArrayList<>());
+	// 		groupedItems.get(firstLetter).add(item);
+	// 	}
+	// 	return groupedItems;
+	// }
+
 	public static Map<String, List<Object>> groupItems(List<Object> itemList) {
-		Map<String, List<Object>> groupedItems = new LinkedHashMap<>();
+		Collator collator = Collator.getInstance(Locale.ENGLISH);
+		Map<String, List<Object>> groupedItems = new TreeMap<>(collator);
+	
 		for (Object item : itemList) {
 			Map<String, String> itemMap = (Map<String, String>) item;
 			String title = itemMap.get("title");
-			String firstLetter = title.substring(3, 4).toUpperCase(); // Assuming title starts with "<p>"
-			groupedItems.putIfAbsent(firstLetter, new ArrayList<>());
-			groupedItems.get(firstLetter).add(item);
+	
+			if (title != null && !title.isEmpty()) {
+				// Clean HTML tags and whitespace
+				String cleanTitle = title.replaceAll("<[^>]*>", "").trim();
+	
+				if (!cleanTitle.isEmpty()) {
+					char firstChar = cleanTitle.charAt(0);
+					String firstLetter = Character.isLetter(firstChar)
+							? String.valueOf(Character.toUpperCase(firstChar))
+							: "#";
+	
+					groupedItems.putIfAbsent(firstLetter, new ArrayList<>());
+					groupedItems.get(firstLetter).add(itemMap);
+				}
+			}
 		}
+	
+	
+		for (List<Object> groupList : groupedItems.values()) {
+			groupList.sort((o1, o2) -> {
+				String title1 = ((Map<String, String>) o1).get("title").replaceAll("<[^>]*>", "").trim();
+				String title2 = ((Map<String, String>) o2).get("title").replaceAll("<[^>]*>", "").trim();
+				return collator.compare(title1, title2);
+			});
+		}
+	
 		return groupedItems;
 	}
 }
