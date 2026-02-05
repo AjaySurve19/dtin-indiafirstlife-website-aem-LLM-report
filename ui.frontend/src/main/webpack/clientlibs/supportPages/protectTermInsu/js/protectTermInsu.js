@@ -32,13 +32,16 @@ if(bannerCount > 1){
     });
 }
 
-const rewampBannerCard = document.querySelector(".protect-term-insurance-rewamp .banner-card-redirect");
-if(rewampBannerCard){
-    rewampBannerCard.addEventListener("click", function(event){
-        event.stopImmediatePropagation();
-    })
+const rewampBannerCards = document.querySelectorAll(".protect-term-insurance-rewamp .banner-card-redirect");
 
-    document.querySelectorAll('[data-video-link]')?.forEach(function (element) {
-            element?.removeAttribute('data-video-link');
+if(rewampBannerCards){
+    rewampBannerCards.forEach(function (rewampBannerCard) {
+        rewampBannerCard.addEventListener("click", function (event) {
+            event.stopImmediatePropagation();
+        });
+
+        rewampBannerCard.querySelectorAll("[data-video-link]").forEach(function (element) {
+            element.removeAttribute("data-video-link");
+        });
     });
 }

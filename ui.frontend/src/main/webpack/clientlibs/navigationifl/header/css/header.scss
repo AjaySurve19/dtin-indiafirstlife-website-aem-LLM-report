@@ -1459,6 +1459,19 @@
 
 }
 
+.dropdown_container,
+.dropdown_wrap,
+.dropdown-content,
+.dropdown-content li,
+.dropdown-content a,
+.selectedText {
+    -webkit-user-select: none; /* Chrome, Safari */
+    -moz-user-select: none;    /* Firefox */
+    -ms-user-select: none;     /* IE/Edge */
+    user-select: none;         /* Standard */
+    cursor: pointer;
+}
+
 .rotate_img {
     &::after {
         content: url("/content/dam/ifliwebsite/header/drop-down.svg");
