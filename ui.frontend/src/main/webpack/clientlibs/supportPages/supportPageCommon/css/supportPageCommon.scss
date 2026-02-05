@@ -406,6 +406,9 @@
                 .cmp-teaser {
                     .cmp-teaser__image{
                         padding: 90px 0px;
+                        @include mobile{
+                            padding: 16px;
+                        }
                     }
                 }
 
@@ -414,6 +417,9 @@
                 .cmp-teaser {
                     .cmp-teaser__content {
                         padding: 90px 0px;
+                        @include mobile{
+                            padding: 16px;  
+                        }
                     }
                 }
             }
