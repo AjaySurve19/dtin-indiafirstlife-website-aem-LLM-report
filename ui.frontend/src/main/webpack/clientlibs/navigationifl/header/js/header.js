@@ -19,26 +19,67 @@ window.onscroll = function () {
 
 /* BLOCK TEXT SELECTION (FIX) */
 
-var dropdownContainers = document.querySelectorAll(".dropdown_container");
 
-dropdownContainers.forEach(function (element) {
+/* DROPDOWN OPTION SELECTION – FIXED (DELEGATED) */
 
-  // Stop mouse drag text selection
-  element.addEventListener("mousedown", function (e) {
+document.addEventListener("mousedown", function (e) {
+  if (e.target.closest(".dropdown-content li")) {
     e.preventDefault();
-  });
-
-  // Stop browser text selection API
-  element.addEventListener("selectstart", function (e) {
-    e.preventDefault();
-  });
-
-  // Stop drag-based selection (Chrome / Edge)
-  element.addEventListener("dragstart", function (e) {
-    e.preventDefault();
-  });
-
+  }
 });
+
+document.addEventListener("selectstart", function (e) {
+  if (e.target.closest(".dropdown-content li")) {
+    e.preventDefault();
+  }
+});
+
+/*DROPDOWN OPTION SELECTION*/
+
+document.addEventListener("click", function (event) {
+
+  var li = event.target.closest(".dropdown-content li");
+  if (!li) return;
+
+  var anchor = li.querySelector("a");
+  var hasHref = anchor && anchor.getAttribute("href");
+
+  /* TYPE 1: REDIRECTION DROPDOWN */
+  if (hasHref) {
+    return; // allow navigation
+  }
+
+  /* TYPE 2: SELECTION DROPDOWN */
+  event.preventDefault();
+
+  var selectedValue = (anchor ? anchor.textContent : li.textContent).trim();
+
+  var dropdownContainer = li.closest(".dropdown_container");
+  if (!dropdownContainer) return;
+
+  var selectedTextEl = dropdownContainer.querySelector(".selectedText");
+  if (selectedTextEl) {
+    selectedTextEl.textContent = selectedValue;
+  }
+
+  // 🔁 Active class handling
+  li.closest(".dropdown-content")
+    .querySelectorAll("li")
+    .forEach(function (el) {
+      el.classList.remove("active");
+    });
+
+  li.classList.add("active");
+
+  // 🔽 Close dropdown
+  var dropdownContent = li.closest(".dropdown-content");
+  dropdownContent.classList.remove("dsp-block");
+  dropdownContent.classList.add("dsp-none");
+
+  dropdownContainer.classList.remove("rotate_img");
+});
+
+
 
 /* DROPDOWN OPEN / CLOSE LOGIC*/
 
@@ -79,62 +120,6 @@ if (dropdown.length > 0) {
   });
 }
 
-/*DROPDOWN OPTION SELECTION*/
-
-var dropdownOptions = document.querySelectorAll(".dropdown-content li");
-
-dropdownOptions.forEach(function (li) {
-
-  // 🔒 Prevent text selection
-  li.addEventListener("mousedown", function (e) {
-    e.preventDefault();
-  });
-
-  li.addEventListener("selectstart", function (e) {
-    e.preventDefault();
-  });
-
-  li.addEventListener("click", function (event) {
-
-    var anchor = li.querySelector("a");
-    var hasHref = anchor && anchor.getAttribute("href");
-
-    /* TYPE 1: REDIRECTION DROPDOWN*/
-    if (hasHref) {
-      // ✅ Let browser redirect naturally
-      return;
-    }
-
-    /* TYPE 2: SELECTION DROPDOWN*/
-    event.preventDefault();
-
-    var selectedValue = (anchor ? anchor.textContent : li.textContent).trim();
-
-    var dropdownContainer = li.closest(".dropdown_container");
-    var selectedTextEl = dropdownContainer.querySelector(".selectedText");
-
-    if (selectedTextEl) {
-      selectedTextEl.textContent = selectedValue;
-    }
-
-    // 🔁 Active class handling
-    li
-      .closest(".dropdown-content")
-      .querySelectorAll("li")
-      .forEach(function (el) {
-        el.classList.remove("active");
-      });
-
-    li.classList.add("active");
-
-    // 🔽 Close dropdown
-    var dropdownContent = li.closest(".dropdown-content");
-    dropdownContent.classList.remove("dsp-block");
-    dropdownContent.classList.add("dsp-none");
-
-    dropdownContainer.classList.remove("rotate_img");
-  });
-});
 
 /* CLOSE DROPDOWN ON OUTSIDE CLICK*/
 
