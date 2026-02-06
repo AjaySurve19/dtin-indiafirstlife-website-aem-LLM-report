@@ -207,7 +207,7 @@
     }
 
     @include mobile {
-        padding: 16px;
+        padding: unset;
     }
 }
 
@@ -281,6 +281,9 @@
 
     @include laptop {
         padding: 16px;
+    }
+    @include mobile{
+        padding: unset;
     }
 }
 
