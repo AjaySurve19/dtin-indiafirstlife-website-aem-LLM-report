@@ -36,48 +36,88 @@ document.addEventListener("selectstart", function (e) {
 
 /*DROPDOWN OPTION SELECTION*/
 
-document.addEventListener("click", function (event) {
+/* Check later start */
 
-  var li = event.target.closest(".dropdown-content li");
-  if (!li) return;
+// document.addEventListener("click", function (event) {
 
-  var anchor = li.querySelector("a");
-  var hasHref = anchor && anchor.getAttribute("href");
+//   var li = event.target.closest(".dropdown-content li");
+//   if (!li) return;
 
-  /* TYPE 1: REDIRECTION DROPDOWN */
-  if (hasHref) {
-    return; // allow navigation
-  }
+//   var anchor = li.querySelector("a");
+//   var hasHref = anchor && anchor.getAttribute("href");
 
-  /* TYPE 2: SELECTION DROPDOWN */
-  event.preventDefault();
+//   /* TYPE 1: REDIRECTION DROPDOWN */
+//   if (hasHref) {
+//     return; // allow navigation
+//   }
 
-  var selectedValue = (anchor ? anchor.textContent : li.textContent).trim();
+//   /* TYPE 2: SELECTION DROPDOWN */
+//   event.preventDefault();
 
-  var dropdownContainer = li.closest(".dropdown_container");
-  if (!dropdownContainer) return;
+//   var selectedValue = (anchor ? anchor.textContent : li.textContent).trim();
 
-  var selectedTextEl = dropdownContainer.querySelector(".selectedText");
-  if (selectedTextEl) {
-    selectedTextEl.textContent = selectedValue;
-  }
+//   var dropdownContainer = li.closest(".dropdown_container");
+//   if (!dropdownContainer) return;
 
-  // 🔁 Active class handling
-  li.closest(".dropdown-content")
-    .querySelectorAll("li")
-    .forEach(function (el) {
-      el.classList.remove("active");
+//   var selectedTextEl = dropdownContainer.querySelector(".selectedText");
+//   if (selectedTextEl) {
+//     selectedTextEl.textContent = selectedValue;
+//   }
+
+//   // 🔁 Active class handling
+//   li.closest(".dropdown-content")
+//     .querySelectorAll("li")
+//     .forEach(function (el) {
+//       el.classList.remove("active");
+//     });
+
+//   li.classList.add("active");
+
+//   // 🔽 Close dropdown
+//   var dropdownContent = li.closest(".dropdown-content");
+//   dropdownContent.classList.remove("dsp-block");
+//   dropdownContent.classList.add("dsp-none");
+
+//   dropdownContainer.classList.remove("rotate_img");
+// });
+
+/* Check later end*/
+
+var dropdownOptions = document.querySelectorAll(".dropdown-content");
+if (dropdownOptions.length > 0) {
+  dropdownOptions.forEach(function (element) {
+    var selectedText = element;
+    element.addEventListener('click', function (event) {
+      var selectedDropdown = event.target.textContent;
+      selectedText.previousElementSibling.textContent = selectedDropdown;
+      try {
+        if (event.currentTarget.classList.contains("dropdown-content")) {
+          if (event.currentTarget.querySelector(".active")) {
+            event.currentTarget.querySelector(".active").classList.remove("active");
+          }
+          if (event.target.tagName == 'LI') {
+            event.target.classList.add("active");
+          }
+          else {
+            event.target.parentElement.classList.add("active");
+          }
+        }
+      } catch (error) {
+        console.log(error);
+      }
+
+      if (event.target.tagName == "A") {
+        event.target.parentNode.parentNode.classList.remove("dsp-block");
+        event.target.parentNode.parentNode.classList.add("dsp-none");
+      } else {
+
+        event.target.parentNode.classList.remove("dsp-block");
+        event.target.parentNode.classList.add("dsp-none");
+      }
+      event.target.closest(".dropdown_container").classList.remove("rotate_img");
     });
-
-  li.classList.add("active");
-
-  // 🔽 Close dropdown
-  var dropdownContent = li.closest(".dropdown-content");
-  dropdownContent.classList.remove("dsp-block");
-  dropdownContent.classList.add("dsp-none");
-
-  dropdownContainer.classList.remove("rotate_img");
-});
+  });
+}
 
 
 
