@@ -17,71 +17,42 @@ window.onscroll = function () {
   }
 }; */
 
-/* BLOCK TEXT SELECTION (FIX) */
+var dropdown = document.querySelectorAll(".dropdown_container");
+if (dropdown.length > 0) {
+  dropdown.forEach(function (element) {
+    element.addEventListener('click', function (event) {
+      //closeDropdown();
+      var selectContainer = event.target.querySelector('.dropdown-content')
+      selectContainer = selectContainer != null ? selectContainer : event.target.nextElementSibling;
 
-
-/* DROPDOWN OPTION SELECTION – FIXED (DELEGATED) */
-
-document.addEventListener("mousedown", function (e) {
-  if (e.target.closest(".dropdown-content li")) {
-    e.preventDefault();
-  }
-});
-
-document.addEventListener("selectstart", function (e) {
-  if (e.target.closest(".dropdown-content li")) {
-    e.preventDefault();
-  }
-});
-
-/*DROPDOWN OPTION SELECTION*/
-
-/* Check later start */
-
-// document.addEventListener("click", function (event) {
-
-//   var li = event.target.closest(".dropdown-content li");
-//   if (!li) return;
-
-//   var anchor = li.querySelector("a");
-//   var hasHref = anchor && anchor.getAttribute("href");
-
-//   /* TYPE 1: REDIRECTION DROPDOWN */
-//   if (hasHref) {
-//     return; // allow navigation
-//   }
-
-//   /* TYPE 2: SELECTION DROPDOWN */
-//   event.preventDefault();
-
-//   var selectedValue = (anchor ? anchor.textContent : li.textContent).trim();
-
-//   var dropdownContainer = li.closest(".dropdown_container");
-//   if (!dropdownContainer) return;
-
-//   var selectedTextEl = dropdownContainer.querySelector(".selectedText");
-//   if (selectedTextEl) {
-//     selectedTextEl.textContent = selectedValue;
-//   }
-
-//   // 🔁 Active class handling
-//   li.closest(".dropdown-content")
-//     .querySelectorAll("li")
-//     .forEach(function (el) {
-//       el.classList.remove("active");
-//     });
-
-//   li.classList.add("active");
-
-//   // 🔽 Close dropdown
-//   var dropdownContent = li.closest(".dropdown-content");
-//   dropdownContent.classList.remove("dsp-block");
-//   dropdownContent.classList.add("dsp-none");
-
-//   dropdownContainer.classList.remove("rotate_img");
-// });
-
-/* Check later end*/
+      if (selectContainer && selectContainer.classList.contains("dropdown-content")) {
+        if (selectContainer.classList.contains("dsp-block")) {
+          selectContainer.classList.add("dsp-none");
+          selectContainer.classList.remove("dsp-block");
+          event.target.closest(".dropdown_container").classList.remove("rotate_img");
+          closeDropdown(selectContainer);
+        } else {
+          selectContainer.classList.add("dsp-block");
+          if (document.querySelector(".desktopHumburger") && document.querySelector(".desktopHumburger").classList.contains('hidden')) {
+            document.querySelector(".desktopHumburger").classList.remove("hidden");
+          }
+          if (document.querySelector('.menu-image') && document.querySelector('.menu-image').classList.contains('turnImg')) {
+            document.querySelector('.menu-image').src = '/content/dam/ifliwebsite/header/menu.svg';
+            document.querySelector('.turnImg').classList.remove('turnImg')
+          }
+          resetHam();
+          if (document.getElementById('navbar-overlay-evt') && document.getElementById('navbar-overlay-evt').length > 0) {
+            document.getElementById('navbar-overlay-evt').classList.add('dsp-none')
+          }
+          document.querySelector("body").style.overflow = "auto";
+          selectContainer.classList.remove("dsp-none");
+          event.target.closest(".dropdown_container").classList.add("rotate_img");
+          closeDropdown(selectContainer);
+        }
+      }
+    });
+  });
+}
 
 var dropdownOptions = document.querySelectorAll(".dropdown-content");
 if (dropdownOptions.length > 0) {
@@ -119,58 +90,14 @@ if (dropdownOptions.length > 0) {
   });
 }
 
-
-
-/* DROPDOWN OPEN / CLOSE LOGIC*/
-
-var dropdown = document.querySelectorAll(".dropdown_container");
-if (dropdown.length > 0) {
-  dropdown.forEach(function (element) {
-    element.addEventListener('click', function (event) {
-
-      var selectContainer = event.target.querySelector('.dropdown-content');
-      selectContainer = selectContainer != null ? selectContainer : event.target.nextElementSibling;
-
-      if (selectContainer && selectContainer.classList.contains("dropdown-content")) {
-        if (selectContainer.classList.contains("dsp-block")) {
-          selectContainer.classList.add("dsp-none");
-          selectContainer.classList.remove("dsp-block");
-          event.target.closest(".dropdown_container").classList.remove("rotate_img");
-          closeDropdown(selectContainer);
-        } else {
-          selectContainer.classList.add("dsp-block");
-          if (document.querySelector(".desktopHumburger") && document.querySelector(".desktopHumburger").classList.contains('hidden')) {
-            document.querySelector(".desktopHumburger").classList.remove("hidden");
-          }
-          if (document.querySelector('.menu-image') && document.querySelector('.menu-image').classList.contains('turnImg')) {
-            document.querySelector('.menu-image').src = '/content/dam/ifliwebsite/header/menu.svg';
-            document.querySelector('.turnImg').classList.remove('turnImg');
-          }
-          resetHam();
-          if (document.getElementById('navbar-overlay-evt') && document.getElementById('navbar-overlay-evt').length > 0) {
-            document.getElementById('navbar-overlay-evt').classList.add('dsp-none')
-          }
-          document.querySelector("body").style.overflow = "auto";
-          selectContainer.classList.remove("dsp-none");
-          event.target.closest(".dropdown_container").classList.add("rotate_img");
-          closeDropdown(selectContainer);
-        }
-      }
-    });
-  });
-}
-
-
-/* CLOSE DROPDOWN ON OUTSIDE CLICK*/
-
+// Close dropdown when clicking outside of it
 document.addEventListener('click', function (event) {
-
   if (!event.target.closest('.dropdown_container')) {
     closeDropdown();
   }
 
-  if ($(event.target).hasClass("notif_img_evt") ||
-      $(event.target).parents().hasClass("notificication_wrapper-evt")) {
+  if ($(event.target).hasClass("notif_img_evt") || $(event.target).parents().hasClass("notificication_wrapper-evt")) {
+    console.log('');
   } else {
     $('.notificication_wrapper-evt').addClass('dsp-none');
     if ($('.notificication_wrapper-notification_div.active').length > 0) {
@@ -178,8 +105,9 @@ document.addEventListener('click', function (event) {
     }
   }
 
-  if ($(event.target).hasClass("header-search-open-evt") ||
-      $(event.target).parents().hasClass("search-search_wrapper_evt")) {
+  if ($(event.target).hasClass("header-search-open-evt") || $(event.target).parents().hasClass("search-search_wrapper_evt")) {
+    // document.body.style.overflow = "hidden";
+    console.log('');
   } else {
     clearSearchResult();
   }
