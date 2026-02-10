@@ -651,10 +651,11 @@
                             <sly data-sly-test="${hoverNavContentItemsSec2.name =='hoverNavContent'}">
                               <sly data-sly-list.hoverNavContentSec2="${hoverNavContentItemsSec2.children}">
                                 <sly data-sly-test.planItemId="${'{0}-{1}-{2}' @ format=[hoverNavItemSec2List.count, hoverNavContentSec2List.count, hoverNavContentSec2.hoverNavContentTitle]}">
-                                  <li class="${hoverNavContentSec2.hoverNavtitleTag ? 'show-new' : ''}" data-plan-id="${planItemId}" data-hide-section-three="${hoverNavContentSec2.hideSectionThreeForInnerItem == 'true' ? 'true' : 'false'}">
+                                  <li class="${hoverNavContentSec2.hoverNavtitleTag ? 'show-new' : ''} ${hoverNavContentSec2.retirementTag ? 'rewamp-tag' : ''}" data-plan-id="${planItemId}" data-hide-section-three="${hoverNavContentSec2.hideSectionThreeForInnerItem == 'true' ? 'true' : 'false'}">
                                     <a href="${hoverNavContentSec2.hoverNavContentTitleLink}" target="${hoverNavContentSec2.titleLinkTarget ? '_blank' : ''}">
                                       ${hoverNavContentSec2.hoverNavContentTitle}
-                                      <img data-sly-test="${hoverNavContentSec2.newTagImage}" src="${hoverNavContentSec2.newTagImage}" alt="New">
+                                      <!-- <img data-sly-test="${hoverNavContentSec2.newTagImage}" src="${hoverNavContentSec2.newTagImage}" alt="New"> -->
+                                       <p data-sly-test="${hoverNavContentSec2.rewampTagText}">${hoverNavContentSec2.rewampTagText}</p>
                                     </a>
                                   </li>
                                 </sly>
@@ -1398,34 +1399,6 @@
                 </ul>
               </sly>
             </sly>
-
-            <div class="btn-list">
-              <!-- <sly data-sly-list.mobBtnItems="${resource.children}">
-                <sly data-sly-test="${mobBtnItems.name=='mobileBottomCTA'}">
-                  <sly data-sly-list.mobBtn="${mobBtnItems.children}"> -->
-                    <!-- </sly>
-                  </sly>
-                </sly> -->
-                <!-- <button data-sly-test="${properties.trackapp}" class="pay-prem-btn white-btn get-call">
-                  <a data-sly-attribute.href="${properties.trackapplink}"  class="btn-list-item logo-href">${properties.trackapp}</a>
-                </button>
-                <button data-sly-test="${properties.paypremium}" class="pay-prem-btn orange-btn premium-pay">
-                  <a data-sly-attribute.href="${properties.paypremiumlink}"  class="btn-list-item logo-href">${properties.paypremium}</a>
-                </button> -->
-
-                 <sly data-sly-list.headerLevelZeroCta="${resource.children}">
-                  <sly data-sly-test="${headerLevelZeroCta.name=='levelZeroCTA'}">
-                    <div data-sly-repeat.lvlZeroCta="${headerLevelZeroCta.children}" class="pay-prem-btn ${lvlZeroCta.bgColor}">
-                      <a href="${lvlZeroCta.lvlZeroCTALink}" target="${lvlZeroCta.headerCtaNewTab ? '_blank' : ''}"
-                        class="logo-href">
-                        ${lvlZeroCta.lvlZeroCTAText}
-                      </a>
-                    </div>
-                  </sly>
-                </sly>
-
-
-            </div>
           </div>
 
           <div class="level-two-menu-list">
@@ -1448,10 +1421,11 @@
                                   <sly data-sly-test="${mobNavContentItems.name =='hoverNavContent'}">
                                     <ul class="level-two-faq-data dsp-none">
                                       <sly data-sly-list.mobNavContent="${mobNavContentItems.children}">
-                                        <li>
+                                        <li class="${mobNavContent.retirementTag ? 'rewamp-tag' : ''}">
                                           <a href="${mobNavContent.hoverNavContentTitleLink}" target="${mobNavContent.titleLinkTarget ? '_blank' : ''}">
                                             ${mobNavContent.hoverNavContentTitle}
-                                            <img data-sly-test="${mobNavContent.newTagImage}" src="${mobNavContent.newTagImage}" alt="New">
+                                            <!-- <img data-sly-test="${mobNavContent.newTagImage}" src="${mobNavContent.newTagImage}" alt="New"> -->
+                                            <p data-sly-test="${mobNavContent.rewampTagText}">${mobNavContent.rewampTagText}</p>
                                           </a>
                                         </li>
                                       </sly>
@@ -1468,6 +1442,26 @@
                 </sly>
               </sly>
             </sly>
+          </div>
+
+          <div class="btn-list">
+
+            <div  class="pay-prem-btn orange-btn" data-sly-test="${properties.mobileCtaText || properties.mobileCtaHref}">
+              <a data-sly-test="${properties.mobileCtaText || properties.mobileCtaHref}"
+                href="${properties.mobileCtaHref}"
+                target="${properties.mobileCtaTarget ? '_blank' : ''}"
+                >
+                ${properties.mobileCtaText}
+              </a>
+            </div>
+            <div  class="pay-prem-btn white-btn" data-sly-test="${properties.mobileCta2Text || properties.mobileCta2Href}">
+              <a data-sly-test="${properties.mobileCta2Text || properties.mobileCta2Href}"
+                href="${properties.mobileCta2Href}"
+                target="${properties.mobileCta2Target ? '_blank' : ''}"
+                >
+                ${properties.mobileCta2Text}
+              </a>
+            </div>
           </div>
 
         </div>
