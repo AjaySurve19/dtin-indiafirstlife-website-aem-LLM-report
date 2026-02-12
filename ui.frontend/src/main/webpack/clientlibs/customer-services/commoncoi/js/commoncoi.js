@@ -815,6 +815,98 @@ function requestGenerate(data, identifer) {
                 }
             };
             break;
+        case "GCL PLUS":
+            requestData = {
+                "triggerName": "IFL_OnDemand_GroupCreditLife",
+                "to": [],
+                "cc": [],
+                "bcc": [],
+                "mobileNumber": data.getGroupCoiResponse.data[0]?.mobileNo,
+                "communicationCode": "0",
+                "attachementRequired": "yes",
+                "isPdfRequired": true,
+                "data": {
+                    "borrowerName": data.getGroupCoiResponse.data[0]?.borrowerName,
+                    "AddressLine01": data.getGroupCoiResponse.data[0]?.addressLine01,
+                    "AddressLine02":data.getGroupCoiResponse.data[0]?.addressLine02,
+                    "AddressLine03":data.getGroupCoiResponse.data[0]?.addressLine03,
+                    "AddressLine04":data.getGroupCoiResponse.data[0]?.addressLine04,
+                    "state": data.getGroupCoiResponse.data[0]?.state ? data.getGroupCoiResponse.data[0]?.state : '', //new
+                    "pinCode": data.getGroupCoiResponse.data[0]?.pinCode ? data.getGroupCoiResponse.data[0]?.pinCode : '',
+                    "MobileNo": data.getGroupCoiResponse.data[0]?.mobileNo,
+                    "MasterPolicyholderName": data.getGroupCoiResponse.data[0]?.masterPolicyHolderName,
+                    "MasterPolicyNo": data.getGroupCoiResponse.data[0]?.masterPolicyNumber,
+                    "loanType": data.getGroupCoiResponse.data[0]?.loanType,
+                    "borrowerLoanAccNo": data.getGroupCoiResponse.data[0]?.loanNo ? data.getGroupCoiResponse.data[0]?.loanNo  : '', //new
+                    "borrowerName": data.getGroupCoiResponse.data[0]?.borrowerName ? data.getGroupCoiResponse.data[0]?.borrowerName : '', //new
+                    "borrowerDOB": data.getGroupCoiResponse.data[0]?.borrowerDOB,
+                    "borrowerGender": data.getGroupCoiResponse.data[0]?.borrowerGender,
+                    "borrowerMemberID": data.getGroupCoiResponse.data[0]?.borrowerMemberID,
+                    "jointborrowerName": data.getGroupCoiResponse.data[0]?.jointborrowerName,
+                    "secondaryBorrowerDOB": data.getGroupCoiResponse.data[0]?.secondaryBorrowerDOB ? data.getGroupCoiResponse.data[0]?.secondaryBorrowerDOB : '', //new
+                    "jointborrowerGender": data.getGroupCoiResponse.data[0]?.jointborrowerGender,
+                    "jointborrowerMemberID": data.getGroupCoiResponse.data[0]?.jointborrowerMemberID,
+                    "NomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
+                    "AppointeeName": data.getGroupCoiResponse.data[0]?.appointeeName,
+                    "premiumPaid": data.getGroupCoiResponse.data[0]?.dprem01,
+                    "PremiumPaidLife2": data.getGroupCoiResponse.data[0]?.dprem02,
+                    "sumassured": data.getGroupCoiResponse.data[0]?.totalsumassured, // need to verify
+                    "PlanOption": data.getGroupCoiResponse.data[0]?.benefitOption,
+                    "CoverType": data.getGroupCoiResponse.data[0]?.typeOfCover,
+                    "InterestRate":data.getGroupCoiResponse.data[0]?.interestRate,
+                    "PaymentMode":data.getGroupCoiResponse.data[0]?.PayMode,
+                    "CoverTerm": data.getGroupCoiResponse.data[0]?.coverTerm,
+                    "PremiumPaymentTerm": data.getGroupCoiResponse.data[0]?.premiumPaymentTerm,
+                    "PremiumPayingFrequency": data.getGroupCoiResponse.data[0]?.premiumPayingFrequency,
+                    "CoverCommencementDate": data.getGroupCoiResponse.data[0]?.coverCommencementDate,
+                    "CoverCeasingDate": data.getGroupCoiResponse.data[0]?.coverEndDate,
+                    "PremiumDueDate": data.getGroupCoiResponse.data[0]?.pduedat,
+                    "LastPremiumDueDate": '',
+                    "MoratoriumPeriod": data.getGroupCoiResponse.data[0]?.mordur,
+                    "jointLifeSumAssuredlife1": data.getGroupCoiResponse.data[0]?.lprcnt01, // need to verify
+                    "jointLifeSumAssuredlife2": data.getGroupCoiResponse.data[0]?.lprcnt02, // need to verify
+                    "JointBorrowerSumAssured":data.getGroupCoiResponse.data[0]?.totalsumassured,  // need to verify
+                    "LoanDetails": [
+                        {
+                            "LoanAccountNo":data.getGroupCoiResponse.data[0]?.loanNo,
+                            "COINo": data.getGroupCoiResponse.data[0]?.coiNo,
+                            "LoanAmount": data.getGroupCoiResponse.data[0]?.totalsumassured, // need to verify
+                            "LoanTerm": data.getGroupCoiResponse.data[0]?.coverTerm, // need to verify
+                            "LoanInterestRate": data.getGroupCoiResponse.data[0]?.interestRate,
+                            "Schedule": ''
+                        }
+                    ], // need to verify  
+                    
+                }
+            };
+            
+            data.getGroupCoiResponse.data[0]?.loanScheduler.forEach(function (e) {
+                transactionArray.push({
+                    "Month": e.mrtamnth,
+                    "OutstandingLoanAmount": e.suminsu
+                })
+            });
+            requestData.data.LoanDetails[0].Schedule = transactionArray;
+
+            var newnominees = [];
+            // Get the bnfcryDetails array (which contains multiple nominee details)
+            var newbnfcryDetails = data.getGroupCoiResponse.data[0]?.bnfcryDetails || [];
+
+            if (newbnfcryDetails.length > 0) {
+                // Loop through each bnfcryDetails item (which could contain multiple nominees)
+                newnominees = newbnfcryDetails.flatMap((bnfcry) =>
+                    (bnfcry?.bnf1 || []).map(bnf => ({
+                        "PercentageShare": bnf.bfnper,
+                        "AgeOfNominee": bnf.bnfage,
+                        "RelationshipOfNominee": bnf.bnfrel,
+                    }))
+                );
+            } else {
+                newnominees = [];  // If bnfcryDetails is empty, set nominees as an empty array.
+            }
+
+            requestData.data.Nominee = newnominees
+            break;
         default:
             console.log("Identifier Not Found")
             break;
