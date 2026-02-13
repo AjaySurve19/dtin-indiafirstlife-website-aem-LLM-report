@@ -146,6 +146,8 @@ document.addEventListener("DOMContentLoaded", function () {
     tableContent.appendChild(tocP);
 
     const ul = document.createElement("ul");
+    ul.style.display = 'none';
+
 
     let currentLi = null;
 

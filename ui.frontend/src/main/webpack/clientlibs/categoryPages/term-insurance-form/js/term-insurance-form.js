@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const proceedBtn = document.getElementById("proceed-btn");
     const quoteBtn = document.getElementById("personalized-quote");
+    const backBtn = document.getElementById("back-button");
      // Show only first 3 input-wrapper elements
     // allWrappers.forEach((wrapper, index) => {
     //     wrapper.classList.toggle("visible", index < 3);
@@ -93,6 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.querySelector('.term-form-title.first-screen-title').classList.add('dsp-none');
             proceedBtn.style.display = "none";
             quoteBtn.style.display = "block";
+            backBtn.style.display = "block";
             document.querySelector('.checkbox-wrapper').style.display = "block";
 
         }
@@ -242,6 +244,24 @@ document.addEventListener('DOMContentLoaded', function () {
             })
         }
     });
+
+    if (backBtn) {
+        backBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            document.querySelector('.second-screen-form').classList.add('dsp-none');
+            document.querySelector('.first-screen-form').classList.remove('dsp-none');
+
+            document.querySelector('.term-form-title.second-screen-title').classList.add('dsp-none');
+            document.querySelector('.term-form-title.first-screen-title').classList.remove('dsp-none');
+
+            proceedBtn.style.display = "block";
+            quoteBtn.style.display = "none";
+            backBtn.style.display = "none";
+
+            document.querySelector('.checkbox-wrapper').style.display = "none";
+        });
+    }
 
     const amountin = document.querySelector('#incomeip[data-validation="annualIncomeValidation"]');
 

@@ -203,6 +203,7 @@
         }
         .blog_banner_custom{
             margin-bottom: 0px;
+            margin-top: 20px;
             .cmp-image{
                 .cmp-image__picture{
                     height: 100%;
@@ -237,6 +238,14 @@
     }
     .custom-blog-banner{
         max-width: 519px;
+        padding-right: 20px;
+        align-self: flex-start;
+        margin-top: 20px;
+        @include mobile{
+            padding-right: unset;
+            margin-top: unset;
+            align-self: unset;
+        }
         .sub-blog-section{
             padding: 0px;
             border: none;

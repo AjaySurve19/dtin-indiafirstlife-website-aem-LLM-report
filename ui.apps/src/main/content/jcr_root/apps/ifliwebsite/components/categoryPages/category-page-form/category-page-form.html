@@ -171,8 +171,11 @@
                     </sly>
                 </sly>
             </sly>
-            <button class="personalized-quote" id="personalized-quote" data-sucess-redirect="${properties.buttonRedirect ? properties.buttonRedirect : (inheritedPageProperties.blogPageRedirection ? inheritedPageProperties.blogPageRedirection : '')}"
-                data-sly-test="${properties.buttonName}">${properties.buttonName}</button>
+            <div class="form-btn">
+                <button class="form-back-btn" id="back-button" data-sly-test="${properties.backButtonName}">${properties.backButtonName}</button>
+                <button class="personalized-quote" id="personalized-quote" data-sucess-redirect="${properties.buttonRedirect ? properties.buttonRedirect : (inheritedPageProperties.blogPageRedirection ? inheritedPageProperties.blogPageRedirection : '')}"
+                    data-sly-test="${properties.buttonName}">${properties.buttonName}</button>
+            </div>
         </form>
     </div>     
 </div>

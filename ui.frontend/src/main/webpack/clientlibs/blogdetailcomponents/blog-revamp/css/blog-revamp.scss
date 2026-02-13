@@ -61,7 +61,9 @@
 
                         .text {
                             flex: 0 0 auto;
-
+                            @include mobile{
+                                max-width: 50%;
+                            }
                             .cmp-text {
                                 p {
                                     margin: 0;
@@ -136,6 +138,10 @@
 
                         .teaser {
                             flex: 0 0 100%;
+                            max-height: 0;
+                            overflow: hidden;
+                            opacity: 0;
+                            transition: max-height 0.35s ease, opacity 0.35s ease;
 
                             .cmp-teaser__image {
                                 display: none;
@@ -264,11 +270,23 @@
                             font-size: 22px;
                             font-weight: 900;
                         }
+
+                        .teaser {
+                            max-height: 2000px;
+                            opacity: 1;
+                        }
                     }
 
                     &:not(.is-open) {
-                        .teaser{
-                            display: none;
+                        >.cmp-container{
+                            align-items: center;
+
+                            @include mobile{
+                                &::after{
+                                    top: 50%;
+                                    transform: translateY(-68%);
+                                }
+                            }
                         }
                         // >.cmp-container::after {
                         //     right: -100px;

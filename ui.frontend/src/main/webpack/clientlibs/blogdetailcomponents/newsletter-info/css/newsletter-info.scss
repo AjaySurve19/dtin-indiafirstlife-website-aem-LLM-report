@@ -630,8 +630,10 @@
                     display: flex;
                     .text{
                         max-width: 737px;
+                        margin-right: 24px;
                         @include mobile{
-                            width:100%
+                            width:100%;
+                            margin-right:unset;
                         }
                         .cmp-text{
                             h2,h3{
@@ -954,7 +956,7 @@
                             }
                             .term-insurance-form{
                                     padding-top: 24px;
-                                    max-height: 340px;
+                                    max-height: 413px;
                                     overflow: auto;
 
                                     &::-webkit-scrollbar{
@@ -991,10 +993,27 @@
                                             flex-direction: column;
                                         }
                                     }
+                                    .form-btn{
+                                        display: flex;
+                                        gap: 16px;
+                                        margin-top: 11px;
+                                        .form-back-btn{
+                                            display: none;
+                                            padding: 12px;
+                                            color: #1C2945;
+                                            background: transparent;
+                                            border: 0.4px solid #757172;
+                                            line-height: 116%;
+                                            border-radius: 100px;
+                                            width: 49%;
+                                        }
+                                    }
                                     .personalized-quote{
                                         font-size: 14px;
                                         padding: 12px;
                                         width: 100%;
+                                        width: 49%;
+                                        margin:unset;
                                     }
                                     .checkbox-wrapper{
                                      label .checkbox-label{
