@@ -246,6 +246,12 @@
             margin-top: unset;
             align-self: unset;
         }
+        .custom-blog-banner{
+            margin-top: unset;
+              @include mobile{
+                margin-top: unset;
+              }
+        }
         .sub-blog-section{
             padding: 0px;
             border: none;

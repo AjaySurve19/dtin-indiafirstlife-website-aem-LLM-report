@@ -977,7 +977,7 @@
                                                 padding: 14px 12px;
                                             }
                                             .dropdown_container.term-campaign-dropdown .selectedText{
-                                                font-weight: 300;
+                                                font-weight: 500;
                                             }
                                         } 
 
@@ -997,6 +997,7 @@
                                         display: flex;
                                         gap: 16px;
                                         margin-top: 11px;
+                                            justify-content: center;
                                         .form-back-btn{
                                             display: none;
                                             padding: 12px;
@@ -1005,15 +1006,17 @@
                                             border: 0.4px solid #757172;
                                             line-height: 116%;
                                             border-radius: 100px;
-                                            width: 49%;
+                                            // width: 49%;
+                                            flex: 1;
                                         }
                                     }
                                     .personalized-quote{
                                         font-size: 14px;
                                         padding: 12px;
                                         width: 100%;
-                                        width: 49%;
+                                        // width: 49%;
                                         margin:unset;
+                                        flex: 1;
                                     }
                                     .checkbox-wrapper{
                                      label .checkbox-label{
