@@ -70,4 +70,12 @@ document.addEventListener('DOMContentLoaded', function () {
     toggleCTAVisibility();
     window.addEventListener("scroll", toggleCTAVisibility);
   }
+
+  const websiteBlogRewampPage = document.querySelector(".website-blogs-rewamp");
+  if(websiteBlogRewampPage){
+    quoteBtnWrapper.style.display = "block";
+  }
+  else{
+    quoteBtnWrapper.style.display = "none";
+  }
 });
