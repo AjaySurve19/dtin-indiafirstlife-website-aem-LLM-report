@@ -1122,6 +1122,13 @@
                                                                                                             text="Retirement Tag"
                                                                                                             uncheckedValue="false"
                                                                                                             value="true"/>
+                                                                                                        <need-orange-cta
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                            name="./needOrangeCta"
+                                                                                                            text="Need Orange CTA"
+                                                                                                            uncheckedValue="false"
+                                                                                                            value="true"/>
                                                                                                         <hover-nav-tag-txt
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"

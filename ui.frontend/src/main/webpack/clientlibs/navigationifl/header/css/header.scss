@@ -1999,9 +1999,14 @@
                                 background: #FEE5CB;
                                 font-size: 10px;
                                 margin-left: 5px;
+                                text-align: center;
+                                // width: 78px;
+                            }
+                            span{
+                               width: 70%;
+                            }
+                        
                         }
-                    }
-
                 
                     &.rewamp-tag{
                         a{
@@ -2009,6 +2014,7 @@
                                     color: #ED1C24;
                                     border-radius: 16px;
                                     background: #ED1C241A;
+                                    width: initial;
                             }
                         }
                     }
@@ -2027,6 +2033,11 @@
                          color: #00517F;
                      }
                     }
+                      &.orange-cta{
+                        a{
+                            color: #F26522;
+                        }
+                       }
                
 
                     &.hidden-item {
@@ -2400,6 +2411,11 @@
                                         font-size: 9.5px;
                                         margin-left: 5px;
                                         line-height: 16px;
+                                        // width: 100px;
+                                        text-align: center;
+                                    }
+                                    span{
+                                        width: 70%;
                                     }
                             }
                             li.rewamp-tag a{
@@ -2407,6 +2423,12 @@
                                     color: #ED1C24;
                                     border-radius: 16px;
                                     background: #ED1C241A;
+                                    width: initial;
+                                }
+                            }
+                            li.orange-cta{
+                                a{
+                                    color: #F26E10;
                                 }
                             }
                         }

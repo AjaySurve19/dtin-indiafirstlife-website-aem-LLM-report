@@ -651,9 +651,9 @@
                             <sly data-sly-test="${hoverNavContentItemsSec2.name =='hoverNavContent'}">
                               <sly data-sly-list.hoverNavContentSec2="${hoverNavContentItemsSec2.children}">
                                 <sly data-sly-test.planItemId="${'{0}-{1}-{2}' @ format=[hoverNavItemSec2List.count, hoverNavContentSec2List.count, hoverNavContentSec2.hoverNavContentTitle]}">
-                                  <li class="${hoverNavContentSec2.hoverNavtitleTag ? 'show-new' : ''} ${hoverNavContentSec2.retirementTag ? 'rewamp-tag' : ''}" data-plan-id="${planItemId}" data-hide-section-three="${hoverNavContentSec2.hideSectionThreeForInnerItem == 'true' ? 'true' : 'false'}">
+                                  <li class="${hoverNavContentSec2.hoverNavtitleTag ? 'show-new' : ''} ${hoverNavContentSec2.retirementTag ? 'rewamp-tag' : ''} ${hoverNavContentSec2.needOrangeCta ? 'orange-cta' : ''}" data-plan-id="${planItemId}" data-hide-section-three="${hoverNavContentSec2.hideSectionThreeForInnerItem == 'true' ? 'true' : 'false'}" >
                                     <a href="${hoverNavContentSec2.hoverNavContentTitleLink}" target="${hoverNavContentSec2.titleLinkTarget ? '_blank' : ''}">
-                                      ${hoverNavContentSec2.hoverNavContentTitle}
+                                      <span>${hoverNavContentSec2.hoverNavContentTitle}</span>
                                       <!-- <img data-sly-test="${hoverNavContentSec2.newTagImage}" src="${hoverNavContentSec2.newTagImage}" alt="New"> -->
                                        <p data-sly-test="${hoverNavContentSec2.rewampTagText}">${hoverNavContentSec2.rewampTagText}</p>
                                     </a>
@@ -1421,9 +1421,9 @@
                                   <sly data-sly-test="${mobNavContentItems.name =='hoverNavContent'}">
                                     <ul class="level-two-faq-data dsp-none">
                                       <sly data-sly-list.mobNavContent="${mobNavContentItems.children}">
-                                        <li class="${mobNavContent.retirementTag ? 'rewamp-tag' : ''}">
+                                        <li class="${mobNavContent.retirementTag ? 'rewamp-tag' : ''} ${mobNavContent.needOrangeCta ? 'orange-cta' : ''}">
                                           <a href="${mobNavContent.hoverNavContentTitleLink}" target="${mobNavContent.titleLinkTarget ? '_blank' : ''}">
-                                            ${mobNavContent.hoverNavContentTitle}
+                                           <span> ${mobNavContent.hoverNavContentTitle}</span>
                                             <!-- <img data-sly-test="${mobNavContent.newTagImage}" src="${mobNavContent.newTagImage}" alt="New"> -->
                                             <p data-sly-test="${mobNavContent.rewampTagText}">${mobNavContent.rewampTagText}</p>
                                           </a>
