@@ -73,6 +73,27 @@ if (searchInput) {
 
 //blogs rewamp js
 document.addEventListener("DOMContentLoaded", function () {
+
+    const isBlogsRewamp = document.querySelector(".hide-slide-container");
+    if (!isBlogsRewamp) {   
+        const rightSection = document.querySelector(".blogcontainer .newsletter-right-section");
+        
+        if (rightSection) {
+            const parent = rightSection.parentElement;
+            if (parent) {
+                const siblings = Array.from(parent.children);
+                siblings.forEach((sibling) => {
+                if (sibling !== rightSection && 
+                    !sibling.classList.contains("newsletter-left-section") && 
+                    !sibling.classList.contains("newsletter-right-section")) {
+                    sibling.style.display = "none";
+                }
+                });
+            }
+        }
+        // For regular pages: hide siblings of newsletter-right-section that don't have newsletter-left-section or newsletter-right-section class
+    }
+
     if(innerWidth > 768){
 
 
@@ -522,26 +543,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    const isBlogsRewamp = document.querySelector(".website-blogs-rewamp");
   
-    if (!isBlogsRewamp) {   
-        const rightSection = document.querySelector(".blogcontainer .newsletter-right-section");
-        
-        if (rightSection) {
-            const parent = rightSection.parentElement;
-            if (parent) {
-                const siblings = Array.from(parent.children);
-                siblings.forEach((sibling) => {
-                if (sibling !== rightSection && 
-                    !sibling.classList.contains("newsletter-left-section") && 
-                    !sibling.classList.contains("newsletter-right-section")) {
-                    sibling.style.display = "none";
-                }
-                });
-            }
-        }
-        // For regular pages: hide siblings of newsletter-right-section that don't have newsletter-left-section or newsletter-right-section class
-    }
 
     const mainContainers = document.querySelectorAll(
         ".container.responsivegrid.box-container.blogcontainer.aem-GridColumn.aem-GridColumn--default--12");

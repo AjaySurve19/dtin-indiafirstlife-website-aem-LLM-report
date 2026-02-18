@@ -71,12 +71,5 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener("scroll", toggleCTAVisibility);
   }
 
-  const websiteBlogRewampPage = document.querySelector(".website-blogs-rewamp");
-  
-  // Show quote button only on mobile if on website-blogs-rewamp page
-  if(websiteBlogRewampPage && window.innerWidth < 768){
-    quoteBtnWrapper.style.display = "block";
-  } else {
-    quoteBtnWrapper.style.display = "none";
-  }
+
 });
