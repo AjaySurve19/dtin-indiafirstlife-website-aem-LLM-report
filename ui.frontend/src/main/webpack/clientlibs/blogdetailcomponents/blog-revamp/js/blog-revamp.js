@@ -72,10 +72,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   const websiteBlogRewampPage = document.querySelector(".website-blogs-rewamp");
-  if(websiteBlogRewampPage){
+  
+  // Show quote button only on mobile if on website-blogs-rewamp page
+  if(websiteBlogRewampPage && window.innerWidth < 768){
     quoteBtnWrapper.style.display = "block";
-  }
-  else{
+  } else {
     quoteBtnWrapper.style.display = "none";
   }
 });
