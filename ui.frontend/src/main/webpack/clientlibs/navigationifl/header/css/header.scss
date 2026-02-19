@@ -2002,7 +2002,7 @@
                                 text-align: center;
                                 // width: 78px;
                             }
-                            span{
+                            span:has(~ p){
                                width: 70%;
                             }
                         
@@ -2414,7 +2414,7 @@
                                         // width: 100px;
                                         text-align: center;
                                     }
-                                    span{
+                                    span:has(~ p){
                                         width: 70%;
                                     }
                             }
