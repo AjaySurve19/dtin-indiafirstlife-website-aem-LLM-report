@@ -815,7 +815,7 @@ function requestGenerate(data, identifer) {
                 }
             };
             break;
-        case "GCL PLUS":
+         case "GCL PLUS":
             requestData = {
                 "triggerName": "IFL_OnDemand_GroupCreditLife",
                 "to": [],
@@ -826,7 +826,7 @@ function requestGenerate(data, identifer) {
                 "attachementRequired": "yes",
                 "isPdfRequired": true,
                 "data": {
-                    "borrowerName": data.getGroupCoiResponse.data[0]?.borrowerName,
+                    // "borrowerName": data.getGroupCoiResponse.data[0]?.borrowerName,
                     "AddressLine01": data.getGroupCoiResponse.data[0]?.addressLine01,
                     "AddressLine02":data.getGroupCoiResponse.data[0]?.addressLine02,
                     "AddressLine03":data.getGroupCoiResponse.data[0]?.addressLine03,
@@ -837,7 +837,7 @@ function requestGenerate(data, identifer) {
                     "MasterPolicyholderName": data.getGroupCoiResponse.data[0]?.masterPolicyHolderName,
                     "MasterPolicyNo": data.getGroupCoiResponse.data[0]?.masterPolicyNumber,
                     "loanType": data.getGroupCoiResponse.data[0]?.loanType,
-                    "borrowerLoanAccNo": data.getGroupCoiResponse.data[0]?.loanNo ? data.getGroupCoiResponse.data[0]?.loanNo  : '', //new
+                    "borrowerLoanAccNo": data.getGroupCoiResponse.data[0]?.borrowerLoanAccNo ? data.getGroupCoiResponse.data[0]?.borrowerLoanAccNo  : '', //new
                     "borrowerName": data.getGroupCoiResponse.data[0]?.borrowerName ? data.getGroupCoiResponse.data[0]?.borrowerName : '', //new
                     "borrowerDOB": data.getGroupCoiResponse.data[0]?.borrowerDOB,
                     "borrowerGender": data.getGroupCoiResponse.data[0]?.borrowerGender,
@@ -851,12 +851,13 @@ function requestGenerate(data, identifer) {
                     "premiumPaid": data.getGroupCoiResponse.data[0]?.dprem01,
                     "PremiumPaidLife2": data.getGroupCoiResponse.data[0]?.dprem02,
                     "sumassured": data.getGroupCoiResponse.data[0]?.totalsumassured, // need to verify
+                    "totalsumassured": data.getGroupCoiResponse.data[0]?.totalsumassured, // need to verify
                     "PlanOption": data.getGroupCoiResponse.data[0]?.benefitOption,
                     "CoverType": data.getGroupCoiResponse.data[0]?.typeOfCover,
                     "InterestRate":data.getGroupCoiResponse.data[0]?.interestRate,
                     "PaymentMode":data.getGroupCoiResponse.data[0]?.PayMode,
                     "CoverTerm": data.getGroupCoiResponse.data[0]?.coverTerm,
-                    "PremiumPaymentTerm": data.getGroupCoiResponse.data[0]?.premiumPaymentTerm,
+                    "PremiumPaymentTerm": data.getGroupCoiResponse.data[0]?.premiumPayingTerm,
                     "PremiumPayingFrequency": data.getGroupCoiResponse.data[0]?.premiumPayingFrequency,
                     "CoverCommencementDate": data.getGroupCoiResponse.data[0]?.coverCommencementDate,
                     "CoverCeasingDate": data.getGroupCoiResponse.data[0]?.coverEndDate,
@@ -868,7 +869,7 @@ function requestGenerate(data, identifer) {
                     "JointBorrowerSumAssured":data.getGroupCoiResponse.data[0]?.totalsumassured,  // need to verify
                     "LoanDetails": [
                         {
-                            "LoanAccountNo":data.getGroupCoiResponse.data[0]?.loanNo,
+                            "LoanAccountNo":data.getGroupCoiResponse.data[0]?.borrowerLoanAccNo,
                             "COINo": data.getGroupCoiResponse.data[0]?.coiNo,
                             "LoanAmount": data.getGroupCoiResponse.data[0]?.totalsumassured, // need to verify
                             "LoanTerm": data.getGroupCoiResponse.data[0]?.coverTerm, // need to verify
