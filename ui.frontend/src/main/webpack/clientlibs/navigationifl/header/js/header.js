@@ -1024,6 +1024,7 @@ document.addEventListener('DOMContentLoaded', function () {
       closeBtn.addEventListener('click', function (event) {
         mobileMenuContainerParent.classList.add('dsp-none');
         document.body.style.overflow = 'visible';
+        closeAllFaqs();
         
         // If close button is inside next-level-menu, also remove level-two class
         if (closeBtn.closest('.next-level-menu') && mobileMenuContainer) {
@@ -1033,12 +1034,33 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Function to close all FAQs
+  function closeAllFaqs() {
+    const allFaqItems = document.querySelectorAll('.level-two-faq-item');
+    allFaqItems.forEach(function(item) {
+      const itemData = item.querySelector('.level-two-faq-data');
+      const itemCloseIcon = item.querySelector('.close');
+      const itemOpenIcon = item.querySelector('.open');
+      
+      if (itemData) {
+        itemData.classList.add('dsp-none');
+      }
+      if (itemCloseIcon) {
+        itemCloseIcon.classList.add('dsp-none');
+      }
+      if (itemOpenIcon) {
+        itemOpenIcon.classList.remove('dsp-none');
+      }
+    });
+  }
+
   // Back button - remove level-two class from mobile-menu-container
   const backBtn = document.querySelector('.back-btn');
 
   if (backBtn && mobileMenuContainer) {
     backBtn.addEventListener('click', function (event) {
       mobileMenuContainer.classList.remove('level-two');
+      closeAllFaqs();
     });
   }
 
