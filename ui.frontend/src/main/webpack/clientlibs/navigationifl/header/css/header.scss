@@ -152,8 +152,8 @@
 
         .desktopHumburger {
             position: absolute;
-            z-index: 1;
-            top: 114px;
+            z-index: 4;
+            top: 71px;
             right: -100%;
             visibility: hidden;
             // transition: 0.8s all ease;
@@ -169,7 +169,7 @@
 
             .deskHumbMenu {
                 width: 388px;
-                height: calc(100vh - 114px);
+                height: calc(100vh - 71px);
                 top: 150px;
                 left: 1052px;
                 padding: 32px 16px 32px 16px;
