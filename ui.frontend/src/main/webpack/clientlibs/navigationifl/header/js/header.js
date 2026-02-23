@@ -371,6 +371,7 @@ document.addEventListener("DOMContentLoaded", function () {
         desktopHumburgerContent.classList.remove("hidden");
         navbarOverlay.classList.add('dsp-none');
         document.querySelector('body').style.overflow = "auto";
+        document.documentElement.style.overflow = "auto";
         resetHam();
       } else {
         desktopHamburger.classList.add("turnImg");
@@ -378,6 +379,7 @@ document.addEventListener("DOMContentLoaded", function () {
         desktopHumburgerContent.classList.add("hidden");
         navbarOverlay.classList.remove('dsp-none');
         document.querySelector('body').style.overflow = "hidden";
+        document.documentElement.style.overflow = "hidden";
         const contents = document.querySelectorAll('.hover-show-content');
         let showClassFound = false;
   
