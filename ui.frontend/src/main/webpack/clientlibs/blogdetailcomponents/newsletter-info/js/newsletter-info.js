@@ -422,14 +422,16 @@ document.addEventListener("DOMContentLoaded", function () {
             const containerTop = sliderCmpContainer.getBoundingClientRect().top;
 
             let lastActiveLi = null;
+            const viewportBottom = window.innerHeight;
+            const bottomOffset = 100;
 
             if (isScrollingDown) {
-                // Scrolling forward: Add active class to all reached headings
+                // Scrolling forward: Add active class to headings visible from bottom
                 sourceHeadings.forEach((heading, index) => {
                     const headingRect = heading.getBoundingClientRect();
                     
-                    // Check if this heading has reached or passed the container top
-                    if (headingRect.top <= containerTop + 50) {
+                    // Check if heading is visible in viewport from bottom with 100px offset
+                    if (headingRect.top <= viewportBottom - bottomOffset && headingRect.bottom > 0) {
                         const li = map.get(heading.textContent.trim());
                         if (li && !li.classList.contains("active")) {
                             li.classList.add("active");
@@ -448,7 +450,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     lastActiveLi = lastLi;
                 }
             } else {
-                // Scrolling reverse: Remove active class from headings that are no longer reached
                 sourceHeadings.forEach((heading, index) => {
                     const headingRect = heading.getBoundingClientRect();
                     const li = map.get(heading.textContent.trim());
@@ -460,7 +461,6 @@ document.addEventListener("DOMContentLoaded", function () {
                         }
                         lastActiveLi = li;
                     } else {
-                        // This heading is no longer reached, remove active
                         if (!isContentFullyScrolled && li && li.classList.contains("active")) {
                             li.classList.remove("active");
                         }
