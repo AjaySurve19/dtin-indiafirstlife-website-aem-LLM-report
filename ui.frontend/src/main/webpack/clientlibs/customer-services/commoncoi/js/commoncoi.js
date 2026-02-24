@@ -817,7 +817,7 @@ function requestGenerate(data, identifer) {
             break;
          case "GCL PLUS":
             requestData = {
-                "triggerName": "IFL_OnDemand_GroupCreditLife",
+                "triggerName": "IFL_OnDemand_GroupCreditLifePlus",
                 "to": [],
                 "cc": [],
                 "bcc": [],
