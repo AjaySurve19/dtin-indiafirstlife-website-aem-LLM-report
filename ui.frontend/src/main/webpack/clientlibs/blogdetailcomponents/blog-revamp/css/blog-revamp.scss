@@ -340,6 +340,9 @@
             transform: translateY(-15px);
             bottom: 160px;
             transition: opacity 0.3s ease, visibility 0.3s ease;
+            left: 0;
+            margin-left: 0;
+            bottom: 74px;
             .teaser{
                 .cmp-teaser{
                     display: flex;
