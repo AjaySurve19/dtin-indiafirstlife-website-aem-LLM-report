@@ -1,6 +1,7 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 // import { callTokenization, callGetLeadCreationApi } from "./api";
 import { callTokenization, callGetLeadCreationApi, callTokenLead, callGoalsHome } from "./api";
+import { anayticsForStepOne , anayticsForStepTwo} from "./analytics";
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -85,6 +86,8 @@ document.addEventListener('DOMContentLoaded', function () {
             //     if (index < 3) wrapper.classList.remove("visible");
             // });
 
+            //analytics for step one
+            anayticsForStepOne();
             
             document.querySelector('.second-screen-form').classList.remove('dsp-none');
             document.querySelector('.first-screen-form').classList.add('dsp-none');
@@ -221,6 +224,8 @@ document.addEventListener('DOMContentLoaded', function () {
                                 basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
                                 console.log(basicDetailsObj);
+                                var leadId = detailsObj.basicDetails.policyHolder.leadId;
+                                anayticsForStepTwo(leadId);
 
                                 let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
