@@ -1,7 +1,9 @@
 import { ctaInteraction , generatequotestepOne , generatequotestepTwo } from "../../../analytics/js/data-layer";
 
 export function anayticsForStepOne(){
-    var planName = $('.term-insurance-banner-left .radiance-smart-invest-plan-teser .cmp-teaser__description h1').text().trim(); 
+    var planName = $('.term-insurance-banner-left .radiance-smart-invest-plan-teser .cmp-teaser__description h1').text().trim() 
+                    ? $('.term-insurance-banner-left .radiance-smart-invest-plan-teser .cmp-teaser__description h1').text().trim()
+                    : $('.prod-detail-leftupper .cmp-teaser__description h1').text().trim(); 
     var dob = $('#dateinput').val(); 
     var gender = $('.term-campaign-dropdown.gender .selectedText').text().trim(); 
     var resident = $('.term-campaign-dropdown.resident .selectedText').text().trim();
@@ -11,7 +13,9 @@ export function anayticsForStepOne(){
 }
 
 export function anayticsForStepTwo(leadId){
-    var planName = $('.term-insurance-banner-left .radiance-smart-invest-plan-teser .cmp-teaser__description h1').text().trim(); 
+    var planName = $('.term-insurance-banner-left .radiance-smart-invest-plan-teser .cmp-teaser__description h1').text().trim() 
+                    ? $('.term-insurance-banner-left .radiance-smart-invest-plan-teser .cmp-teaser__description h1').text().trim()
+                    : $('.prod-detail-leftupper .cmp-teaser__description h1').text().trim(); 
     var mobileNo = $('#mobileNo').val(); 
     var emailId = $('#email').val();
     var pinCode = $('#pincode').val();
