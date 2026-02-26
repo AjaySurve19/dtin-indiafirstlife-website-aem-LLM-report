@@ -224,6 +224,10 @@
                         width: 100%;
                         height: auto;
                         border-radius: unset;
+                        object-position: -49px;
+                        @include mobile{
+                            object-position: -21px;
+                        }
                     }
                 }
             }

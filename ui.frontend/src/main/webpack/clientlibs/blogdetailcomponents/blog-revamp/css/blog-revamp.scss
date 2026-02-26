@@ -141,7 +141,7 @@
                             max-height: 0;
                             overflow: hidden;
                             opacity: 0;
-                            transition: max-height 0.35s ease, opacity 0.35s ease;
+                            transition: max-height .5s ease, opacity 0.5s ease;
 
                             .cmp-teaser__image {
                                 display: none;
@@ -279,12 +279,12 @@
 
                     &:not(.is-open) {
                         >.cmp-container{
-                            align-items: center;
+                            align-items: flex-start;
 
                             @include mobile{
                                 &::after{
-                                    top: 50%;
-                                    transform: translateY(-68%);
+                                    // top: 50%;
+                                    transform: translateY(-17%);
                                 }
                             }
                         }
