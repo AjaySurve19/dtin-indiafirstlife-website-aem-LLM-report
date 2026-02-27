@@ -815,7 +815,7 @@ function requestGenerate(data, identifer) {
                 }
             };
             break;
-         case "GCL PLUS":
+        case "GCL PLUS":
             requestData =  {
                     "triggerName": "IFL_OnDemand_GCLPlus",
                     "to": [],
@@ -956,6 +956,27 @@ function requestGenerate(data, identifer) {
             }
 
             requestData.data.bnfcryDetails = newnominees
+            
+            // Loop through all keys in data object and replace null/undefined with "null"
+            for (var key in requestData.data) {
+                if (requestData.data[key] === null || requestData.data[key] === undefined) {
+                    requestData.data[key] = "null";
+                }
+            }
+            
+            // Format specific fields to 2 decimal places
+            if (requestData.data.dprem01 !== null && requestData.data.dprem01 !== undefined && requestData.data.dprem01 !== "null") {
+                var dprem01Value = parseFloat(requestData.data.dprem01);
+                requestData.data.dprem01 = dprem01Value === 0 ? "0" : dprem01Value.toFixed(2);
+            }
+            if (requestData.data.dprem02 !== null && requestData.data.dprem02 !== undefined && requestData.data.dprem02 !== "null") {
+                var dprem02Value = parseFloat(requestData.data.dprem02);
+                requestData.data.dprem02 = dprem02Value === 0 ? "0" : dprem02Value.toFixed(2);
+            }
+            if (requestData.data.interestRate !== null && requestData.data.interestRate !== undefined && requestData.data.interestRate !== "null") {
+                var interestRateValue = parseFloat(requestData.data.interestRate);
+                requestData.data.interestRate = interestRateValue === 0 ? "0" : interestRateValue.toFixed(2);
+            }
             break;
         default:
             console.log("Identifier Not Found")
