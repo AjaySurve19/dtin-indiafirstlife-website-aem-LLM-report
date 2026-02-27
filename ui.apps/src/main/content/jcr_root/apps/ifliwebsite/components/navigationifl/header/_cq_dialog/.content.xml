@@ -1217,6 +1217,11 @@
                                                                                                             text="Select if link is external?"
                                                                                                             uncheckedValue="false"
                                                                                                             value="true"/>
+                                                                                                        <download-label
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                            fieldLabel="Download Label"
+                                                                                                            name="./downloadLabel"/>
                                                                                                         <brochure-text
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
