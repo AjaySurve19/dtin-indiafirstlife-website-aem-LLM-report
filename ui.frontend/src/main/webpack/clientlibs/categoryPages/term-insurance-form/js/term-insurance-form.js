@@ -94,7 +94,9 @@ document.addEventListener('DOMContentLoaded', function () {
             document.querySelector('.term-form-title.first-screen-title').classList.add('dsp-none');
             proceedBtn.style.display = "none";
             quoteBtn.style.display = "block";
-            backBtn.style.display = "block";
+            if(backBtn){
+                backBtn.style.display = "block";
+            }
             document.querySelector('.checkbox-wrapper').style.display = "block";
 
         }
