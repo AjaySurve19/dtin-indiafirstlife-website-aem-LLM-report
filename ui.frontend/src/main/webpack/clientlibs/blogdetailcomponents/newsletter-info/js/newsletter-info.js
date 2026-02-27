@@ -135,7 +135,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (el.tagName === "H3" && currentLi) {
         // Only create and append p tag if hide-subheading class is not present
-        if (!document.querySelector('.hide-subheading')) {
+        if (document.querySelector('.hide-subheading')) {
             const p = document.createElement("p");
             p.textContent = el.textContent;
             currentLi.appendChild(p);
@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (el.tagName === "H3" && currentLi) {
         // Only create and append p tag if hide-subheading class is not present
-        if (!document.querySelector('.hide-subheading')) {
+        if (document.querySelector('.hide-subheading')) {
             const p = document.createElement("p");
             p.textContent = el.textContent;
             currentLi.appendChild(p);
