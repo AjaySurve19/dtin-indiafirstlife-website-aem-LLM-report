@@ -569,6 +569,8 @@
             @include mobile{
                 flex-direction: column;
                 padding: 0 16px;
+                padding-left: 0;
+                padding-right: 0;
             }
 
             .blogs-revamp-left-section{
@@ -714,7 +716,7 @@
                                                            margin-bottom: unset;
                                                            padding-top: unset;
                                                            border-top: 0px solid #DEDCDD;
-                                                           
+                                                           margin-top: unset;
                                                        }
                                                        
                                                    }
