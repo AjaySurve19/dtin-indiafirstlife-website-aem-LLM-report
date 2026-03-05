@@ -815,6 +815,169 @@ function requestGenerate(data, identifer) {
                 }
             };
             break;
+        case "GCL PLUS":
+            requestData =  {
+                    "triggerName": "IFL_OnDemand_GCLPlus",
+                    "to": [],
+                    "cc": [],
+                    "bcc": [],
+                    "mobileNumber": data.getGroupCoiResponse.data[0]?.mobileNo,
+                    "communicationCode": "0",
+                    "attachementRequired": "YES",
+                    "isPdfRequired": true,
+                    "requestId": "", 
+                    "data": {
+                    "memberAge": data.getGroupCoiResponse.data[0]?.memberAge,
+                    "sumassuredJointBorrower": data.getGroupCoiResponse.data[0]?.sumassuredJointBorrower,
+                    "relationshipNomineeAppointee": data.getGroupCoiResponse.data[0]?.relationshipNomineeAppointee,
+                    "dprem01": data.getGroupCoiResponse.data[0]?.dprem01,
+                    "PayMode": data.getGroupCoiResponse.data[0]?.PayMode,
+                    "lpmendt": data.getGroupCoiResponse.data[0]?.lpmendt,
+                    "secondaryBorrowerDOB": data.getGroupCoiResponse.data[0]?.secondaryBorrowerDOB,
+                    "dateofbirthofNominee": data.getGroupCoiResponse.data[0]?.dateofbirthofNominee,
+                    "secondaryBorrowerMBRNO": data.getGroupCoiResponse.data[0]?.secondaryBorrowerMBRNO,
+                    "nomineeAge": data.getGroupCoiResponse.data[0]?.nomineeAge,
+                    "coverEndDate": data.getGroupCoiResponse.data[0]?.coverEndDate,
+                    "masterPolicyHolderName": data.getGroupCoiResponse.data[0]?.masterPolicyHolderName,
+                    "jointborrowerName": data.getGroupCoiResponse.data[0]?.jointborrowerName,
+                    "dprem02": data.getGroupCoiResponse.data[0]?.dprem02,
+                    "lprcnt01": data.getGroupCoiResponse.data[0]?.lprcnt01,
+                    "lprcnt02": data.getGroupCoiResponse.data[0]?.lprcnt02,
+                    "lprcnt03": data.getGroupCoiResponse.data[0]?.lprcnt03,
+                    "totalPremiumAmount": data.getGroupCoiResponse.data[0]?.totalPremiumAmount,
+                    "lprcnt04": data.getGroupCoiResponse.data[0]?.lprcnt04,
+                    "typeOfCover": data.getGroupCoiResponse.data[0]?.typeOfCover,
+                    "state": data.getGroupCoiResponse.data[0]?.state,
+                    "coverCommencementDate": data.getGroupCoiResponse.data[0]?.coverCommencementDate,
+                    "basePremiumPaid": data.getGroupCoiResponse.data[0]?.basePremiumPaid,
+                    "secondaryBorrowerGender": data.getGroupCoiResponse.data[0]?.secondaryBorrowerGender,
+                    "thirdBorrowerMBRNO": data.getGroupCoiResponse.data[0]?.thirdBorrowerMBRNO,
+                    "mordur": data.getGroupCoiResponse.data[0]?.mordur,
+                    "thirdBorrowerGender": data.getGroupCoiResponse.data[0]?.thirdBorrowerGender,
+                    "premiumPayingTerm": data.getGroupCoiResponse.data[0]?.premiumPayingTerm,
+                    "thirdBorrowerName": data.getGroupCoiResponse.data[0]?.thirdBorrowerName,
+                    "thirdBorrowerDOB": data.getGroupCoiResponse.data[0]?.thirdBorrowerDOB,
+                    "relationshipwithmemberInsured": data.getGroupCoiResponse.data[0]?.relationshipwithmemberInsured,
+                    "letterCtl": data.getGroupCoiResponse.data[0]?.letterCtl,
+                    "secondaryBorrowerName": data.getGroupCoiResponse.data[0]?.secondaryBorrowerName,
+                    "jointMemberDOB": data.getGroupCoiResponse.data[0]?.jointMemberDOB,
+                    "borrowerMemberID": data.getGroupCoiResponse.data[0]?.borrowerMemberID,
+                    "fourthBorrowerGender": data.getGroupCoiResponse.data[0]?.fourthBorrowerGender,
+                    "fourthBorrowerName": data.getGroupCoiResponse.data[0]?.fourthBorrowerName,
+                    "pinCode": data.getGroupCoiResponse.data[0]?.pinCode,
+                    "masterPolicyNumber": data.getGroupCoiResponse.data[0]?.masterPolicyNumber,
+                    "coiNo": data.getGroupCoiResponse.data[0]?.coiNo,
+                    "borrowerDOB": data.getGroupCoiResponse.data[0]?.borrowerDOB,
+                    "jointLifeSumAssured": data.getGroupCoiResponse.data[0]?.jointLifeSumAssured,
+                    "appointeeName": data.getGroupCoiResponse.data[0]?.appointeeName,
+                    "installementPremium": data.getGroupCoiResponse.data[0]?.installementPremium,
+                    "fourthBorrowerDOB": data.getGroupCoiResponse.data[0]?.fourthBorrowerDOB,
+                    "coverTerm": data.getGroupCoiResponse.data[0]?.coverTerm,
+                    "loanType": data.getGroupCoiResponse.data[0]?.loanType,
+                    "loanNo": data.getGroupCoiResponse.data[0]?.loanNo,
+                    "borrowerName": data.getGroupCoiResponse.data[0]?.borrowerName,
+                    "premiumPayingFrequency": data.getGroupCoiResponse.data[0]?.premiumPayingFrequency,
+                    "memberName": data.getGroupCoiResponse.data[0]?.memberName,
+                    "jointborrowerMemberID": data.getGroupCoiResponse.data[0]?.jointborrowerMemberID,
+                    "paymth": data.getGroupCoiResponse.data[0]?.paymth,
+                    "addressLine03": data.getGroupCoiResponse.data[0]?.addressLine03,
+                    "addressLine02": data.getGroupCoiResponse.data[0]?.addressLine02,
+                    "borrowerGender": data.getGroupCoiResponse.data[0]?.borrowerGender,
+                    "addressLine01": data.getGroupCoiResponse.data[0]?.addressLine01,
+                    "cvrLoanAmt": data.getGroupCoiResponse.data[0]?.cvrLoanAmt,
+                    "addressLine05": data.getGroupCoiResponse.data[0]?.addressLine05,
+                    "life3SumAssured": data.getGroupCoiResponse.data[0]?.life3SumAssured,
+                    "addressLine04": data.getGroupCoiResponse.data[0]?.addressLine04,
+                    "interestRate": data.getGroupCoiResponse.data[0]?.interestRate,
+                    "jointborrowerGender": data.getGroupCoiResponse.data[0]?.jointborrowerGender,
+                    "borrowerLoanAccNo": data.getGroupCoiResponse.data[0]?.borrowerLoanAccNo,
+                    "nomineeName": data.getGroupCoiResponse.data[0]?.nomineeName,
+                    "mobileNo": data.getGroupCoiResponse.data[0]?.mobileNo,
+                    "pduedat": data.getGroupCoiResponse.data[0]?.pduedat,
+                    "fourthBorrowerMBRNO": data.getGroupCoiResponse.data[0]?.fourthBorrowerMBRNO,
+                    "productCode": data.getGroupCoiResponse.data[0]?.productCode,
+                    "benefitOption": data.getGroupCoiResponse.data[0]?.benefitOption,
+                    "planNo": data.getGroupCoiResponse.data[0]?.planNo,
+                    "life4SumAssured": data.getGroupCoiResponse.data[0]?.life4SumAssured,
+                    "jointLifeCoverOption": data.getGroupCoiResponse.data[0]?.jointLifeCoverOption,
+                    "sumassured": data.getGroupCoiResponse.data[0]?.sumassured,
+                    "totalsumassured": data.getGroupCoiResponse.data[0]?.totalsumassured,
+                    "memberNumber": data.getGroupCoiResponse.data[0]?.memberNumber,
+                    "relationshipOfAppointee": data.getGroupCoiResponse.data[0]?.relationshipOfAppointee,
+                    "relationshipOfNominee": data.getGroupCoiResponse.data[0]?.relationshipOfNominee,
+                    "jointMember": data.getGroupCoiResponse.data[0]?.jointMember,
+                    "baseSumAssured": data.getGroupCoiResponse.data[0]?.baseSumAssured,
+                    "riskCessationAge": data.getGroupCoiResponse.data[0]?.riskCessationAge,
+                    "periodOfCover": data.getGroupCoiResponse.data[0]?.periodOfCover,
+                    "memberDateOfBirth": data.getGroupCoiResponse.data[0]?.memberDateOfBirth,
+                    "memberGender": data.getGroupCoiResponse.data[0]?.memberGender,
+                    "percentageShare": data.getGroupCoiResponse.data[0]?.percentageShare,
+                    "coverSchedule": data.getGroupCoiResponse.data[0]?.coverSchedule,
+                    "UIN": data.getGroupCoiResponse.data[0]?.UIN,
+                    "premiumPaymentTerm": data.getGroupCoiResponse.data[0]?.premiumPaymentTerm,
+                    }
+         };
+ 
+            
+            data.getGroupCoiResponse.data[0]?.loanScheduler.forEach(function (e) {
+                transactionArray.push({
+                    "dpntno": e.dpntno,
+                    "mrtamnth": e.mrtamnth,
+                    "suminsu": e.suminsu
+                })
+            });
+            requestData.data.loanScheduler = transactionArray;
+            // data.getGroupCoiResponse.data[0]?.bnfcryDetails.forEach(function (e) {
+            //     transactionArray.push({
+            //         "dpntno": e.dpntno,
+            //         "mrtamnth": e.mrtamnth,
+            //         "suminsu": e.suminsu
+            //     })
+            // });
+            
+
+            var newnominees = [];
+            // Get the bnfcryDetails array (which contains multiple nominee details)
+            var newbnfcryDetails = data.getGroupCoiResponse.data[0]?.bnfcryDetails || [];
+
+            if (newbnfcryDetails.length > 0) {
+                // Loop through each bnfcryDetails item (which could contain multiple nominees)
+                newnominees = newbnfcryDetails.flatMap((bnfcry) =>
+                    (bnfcry?.bnf1 || []).map(bnf => ({
+                        "nomineeName": bnf.bnfname,
+                        "bfnper": bnf.bfnper,
+                        "bnfage": bnf.bnfage,
+                        "bnfrel": bnf.bnfrel,
+                        "appointeeName": bnf.bnfappname,
+                    }))
+                );
+            } else {
+                newnominees = [];  // If bnfcryDetails is empty, set nominees as an empty array.
+            }
+
+            requestData.data.bnfcryDetails = newnominees
+            
+            // Loop through all keys in data object and replace null/undefined with "null"
+            for (var key in requestData.data) {
+                if (requestData.data[key] === null || requestData.data[key] === undefined) {
+                    requestData.data[key] = "null";
+                }
+            }
+            
+            // Format specific fields to 2 decimal places
+            if (requestData.data.dprem01 !== null && requestData.data.dprem01 !== undefined && requestData.data.dprem01 !== "null") {
+                var dprem01Value = parseFloat(requestData.data.dprem01);
+                requestData.data.dprem01 = dprem01Value === 0 ? "0" : dprem01Value.toFixed(2);
+            }
+            if (requestData.data.dprem02 !== null && requestData.data.dprem02 !== undefined && requestData.data.dprem02 !== "null") {
+                var dprem02Value = parseFloat(requestData.data.dprem02);
+                requestData.data.dprem02 = dprem02Value === 0 ? "0" : dprem02Value.toFixed(2);
+            }
+            if (requestData.data.interestRate !== null && requestData.data.interestRate !== undefined && requestData.data.interestRate !== "null") {
+                var interestRateValue = parseFloat(requestData.data.interestRate);
+                requestData.data.interestRate = interestRateValue === 0 ? "0" : interestRateValue.toFixed(2);
+            }
+            break;
         default:
             console.log("Identifier Not Found")
             break;
