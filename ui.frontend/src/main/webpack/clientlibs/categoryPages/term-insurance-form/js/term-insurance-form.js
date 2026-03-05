@@ -2,6 +2,7 @@ import { isFormValid } from "../../../navigationifl/header/js/validation";
 // import { callTokenization, callGetLeadCreationApi } from "./api";
 import { callTokenization, callGetLeadCreationApi, callTokenLead, callGoalsHome } from "./api";
 import { anayticsForStepOne , anayticsForStepTwo} from "./analytics";
+import { ctaInteraction } from "../../../analytics/js/data-layer";
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -255,6 +256,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (backBtn) {
         backBtn.addEventListener("click", function (e) {
             e.preventDefault();
+            var ctaText = e.currentTarget.innerText.trim();
+            var ctaTitle = $('.term-form-title.second-screen-title').text().trim();
+            var componentName = "knowledge center";
+            ctaInteraction(ctaText,ctaTitle,componentName,'','');
 
             document.querySelector('.second-screen-form').classList.add('dsp-none');
             document.querySelector('.first-screen-form').classList.remove('dsp-none');
