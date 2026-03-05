@@ -1,4 +1,4 @@
-<div class="rc-main-wrapper">
+<div class="rc-main-wrapper${properties.blogRevamp ? ' blog-revamp' : ''}">
     <div class="rc-main box-container">
         <div class="rc-title-wrapper">
             <h3 class="rc-title">${properties.mainTitle}</h3>
@@ -11,7 +11,7 @@
                             <span class="rc-card-text">${card.cardTitle}</span>
                         </div>
                         <div class="rc-card-right">
-                            <img class="rc-card-icon" src="${card.cardIcon ? '' : '/content/dam/ifliwebsite/icons/right-arrow-button.svg'}" alt="redirection-card-icon">
+                            <img class="rc-card-icon" src="${card.cardIcon ? card.cardIcon : '/content/dam/ifliwebsite/icons/right-arrow-button.svg'}" alt="redirection-card-icon">
                         </div>
                     </a>
                 </div>
