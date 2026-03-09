@@ -12,10 +12,19 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    crosscloseticontainer.addEventListener('click', function () {
+    crosscloseticontainer?.addEventListener('click', function () {
         targetinvestcontainer.style.display = "none";
         document.querySelector("body").style.overflow = "auto";
     });
+
+    setTimeout(function () {
+    if (targetinvestcontainer) {
+        targetinvestcontainer.style.display = "flex";
+        document.querySelector("body").style.overflow = "hidden";
+    }
+    }, 30000);
+
+
 })
 
 document.addEventListener('DOMContentLoaded', function () {
