@@ -1,6 +1,8 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 // import { callTokenization, callGetLeadCreationApi } from "./api";
 import { callTokenization, callGetLeadCreationApi, callTokenLead, callGoalsHome } from "./api";
+import { anayticsForStepOne , anayticsForStepTwo} from "./analytics";
+import { ctaInteraction } from "../../../analytics/js/data-layer";
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -86,6 +88,8 @@ document.addEventListener('DOMContentLoaded', function () {
             //     if (index < 3) wrapper.classList.remove("visible");
             // });
 
+            //analytics for step one
+            anayticsForStepOne();
             
             document.querySelector('.second-screen-form').classList.remove('dsp-none');
             document.querySelector('.first-screen-form').classList.add('dsp-none');
@@ -225,6 +229,8 @@ document.addEventListener('DOMContentLoaded', function () {
                                 basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
                                 console.log(basicDetailsObj);
+                                var leadId = detailsObj.basicDetails.policyHolder.leadId;
+                                anayticsForStepTwo(leadId);
 
                                 let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
@@ -250,6 +256,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (backBtn) {
         backBtn.addEventListener("click", function (e) {
             e.preventDefault();
+            var ctaText = e.currentTarget.innerText.trim();
+            var ctaTitle = $('.term-form-title.second-screen-title').text().trim();
+            var componentName = "knowledge center";
+            ctaInteraction(ctaText,ctaTitle,componentName,'','');
 
             document.querySelector('.second-screen-form').classList.add('dsp-none');
             document.querySelector('.first-screen-form').classList.remove('dsp-none');

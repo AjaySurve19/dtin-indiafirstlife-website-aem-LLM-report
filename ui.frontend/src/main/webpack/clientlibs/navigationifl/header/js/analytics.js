@@ -29,6 +29,7 @@ try {
     var headerCardCta = document.querySelectorAll("header .hover-show-content .navbar-image-section .navbar-image__quest-div .quest-div__btns a");
     var searchCards = document.querySelectorAll(".search-search_wrapper .search_result_div-default .search_result_div-popular_image_div .popular_image_div-popular_image");
     var notificationRedirect = document.querySelectorAll("header .menu_sec .notificication_wrapper .notificication_wrapper-inner a");
+    localStorage.removeItem('askExpertPopupTrigger');
 
     if (logoImage) {
         logoImage.addEventListener('click', function () {
@@ -97,7 +98,10 @@ try {
     if (askExpertClick) {
         askExpertClick.addEventListener('click', function (event) {
             var ctaText = event.target.textContent.trim();
-            headerctaClick(ctaText, 'header', ' ');
+            if(!(localStorage.getItem('askExpertPopupTrigger') === 'true')) {
+                headerctaClick(ctaText, 'header', ' ');
+            }
+            localStorage.removeItem('askExpertPopupTrigger');
         });
     }
 
