@@ -7,7 +7,7 @@ try {
         topInsuranceCta.forEach(function(ele){
             ele.addEventListener('click', function(e){
                 // e.preventDefault();
-                // e.stopPropagation();
+                e.stopPropagation();
                 var planName = e.currentTarget.closest('.top-insurance-content').querySelector('.cmp-text').innerText.trim();
                 var planType = e.currentTarget.closest('.top-insurance-content').querySelectorAll('.cmp-text')[1].innerText.trim();
                 var componentName = $('.top-insurance-plan .cmp-title__text').text().trim();

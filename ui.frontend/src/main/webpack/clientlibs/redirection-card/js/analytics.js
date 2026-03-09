@@ -6,6 +6,7 @@ try{
     if(redirectionCardsCta.length > 0){
         redirectionCardsCta.forEach(function(ele){
             ele.addEventListener('click', function(e){
+                e.stopPropagation();
                
                 var ctaText = e.currentTarget.querySelector('.rc-card-text').innerText.trim();
                 var ctaTitle = $('.rc-title').text().trim();
