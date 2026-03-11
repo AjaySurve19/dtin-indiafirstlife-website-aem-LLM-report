@@ -174,6 +174,7 @@ const cliArray = [
   { name: 'loanAgainstPolicyData', module: 'loan-against-policy' },
   { name: 'otppopup', module: 'common' },
   { name: 'visualizeYourPlan', module: 'blogdetailscomponents' },
+  { name: 'blogRevamp', module: 'blogdetailscomponents' },
   { name: 'sitemap', module: 'sitemap' },
   { name: 'trackyourlife', module: 'trackapplication' },
   { name: 'trackapplicationstatus', module: 'trackapplication' },
@@ -197,6 +198,8 @@ const cliArray = [
   { name: 'employeelogin', module: 'common' },
   { name: 'taregetinvestigationpopup', module: 'customerService' },
   { name: 'equityPopup', module: 'customerService'},
+  { name: 'pwapopup', module: 'customerService'},
+  { name: 'popupbanner', module: 'customerService'},
 
   { name: 'hindicommon', module: 'hindi' },
   { name: 'gujraticommon', module: 'gujrati' },
@@ -229,6 +232,9 @@ const cliArray = [
   { name: 'termInsuranceForm', module: 'term-insurance-revamp'},
   { name: 'documentTable', module: 'term-insurance-revamp'},
   {name: 'newInsurance', module: 'term-insurance-revamp'},
+  {name: 'supportPageCommon', module: 'support-pages'},
+  {name: 'tabsWithImg', module: 'support-pages'},
+  {name: 'protectTermInsu', module: 'support-pages'},
   { name: 'policyContainer', module: 'gift-city'},
   { name: 'quizpopupmain', module: 'quizpopup' },
 
@@ -242,10 +248,19 @@ const cliArray = [
   { name: 'nomineeconversation', module: 'nomineeComponents' },  
   { name: 'nomineeinfo', module: 'nomineeComponents' },  
   { name: 'nomineeinfoslider', module: 'nomineeComponents' },  
+  { name: 'nomineeSearch', module: 'nomineeComponents' },  
   { name: 'nomineebanner', module: 'nomineeComponents' },  
   { name: 'nomineewealth', module: 'nomineeComponents' },  
-  { name: 'nomineecomponents', embed: ['ifliwebsite.nomineecommon','ifliwebsite.nomineeheader','ifliwebsite.nomineeblogbanner','ifliwebsite.nomineeallblogs','ifliwebsite.nomineenavigator','ifliwebsite.nomineevideoslider','ifliwebsite.nomineebigimage','ifliwebsite.nomineeconversation','ifliwebsite.nomineeinfo','ifliwebsite.nomineeinfoslider','ifliwebsite.nomineebanner','ifliwebsite.nomineewealth'], dependencies: ['iflwebsite.slick-old','iflwebsite.nominee-page-thirdparty','iflwebsite.aos']},  
+  { name: 'nomineecomponents', embed: ['ifliwebsite.nomineecommon','ifliwebsite.nomineeheader','ifliwebsite.nomineeblogbanner','ifliwebsite.nomineeallblogs','ifliwebsite.nomineenavigator','ifliwebsite.nomineevideoslider','ifliwebsite.nomineebigimage','ifliwebsite.nomineeconversation','ifliwebsite.nomineeinfo','ifliwebsite.nomineeinfoslider','ifliwebsite.nomineeSearch','ifliwebsite.nomineebanner','ifliwebsite.nomineewealth'], dependencies: ['iflwebsite.slick-old','iflwebsite.nominee-page-thirdparty','iflwebsite.aos']},  
+  { name: 'redirectioncards', module: 'redirectioncards' },  
 
+  { name: 'brandLaunchCommon' , module: 'brandLaunch'},
+  { name: 'brandLaunchForm' , module: 'brandLaunch'},
+  { name: 'brandLaunchSliderCard' , module: 'brandLaunch'},
+  { name: 'brandLaunchAnimation' , module: 'brandLaunch'},
+  { name: 'brandLaunchInfoCard' , module: 'brandLaunch'},
+  { name: 'brandLaunchBanner' , module: 'brandLaunch'},
+  { name: 'brandLaunchEntryPopup' , module: 'brandLaunch'},
 
 ]
 

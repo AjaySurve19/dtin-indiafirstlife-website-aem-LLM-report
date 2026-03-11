@@ -551,3 +551,744 @@
         margin-bottom: 32px;
     }
 }
+
+.website-blogs-rewamp{
+    .blogcontainer{
+        // padding: 60px 0 60px 0;
+        margin-top: 60px;
+        margin-bottom: 60px;
+        @include mobile{
+            margin-top: 24px;
+            margin-bottom: 24px;
+        }
+        .cmp-container > .aem-Grid {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-end;
+            align-items: unset;
+            @include mobile{
+                flex-direction: column;
+                padding: 0 16px;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .blogs-revamp-left-section{
+                max-width: 193px;
+                margin-right: 25px;
+                @include mobile{
+                    width: 75%;
+                    max-width: 100%;
+                    padding-bottom: 16px;
+                }
+                >.cmp-container{ 
+                    .text{ 
+                        .cmp-text{
+                            h1,h2,h3,h4,h5,h6,p{
+                                color: var(--Brand-Dark-Blue-True-Dark-Blue, #221F20);
+                                font-family: "Gotham Pro";
+                                font-weight: 500;
+                                line-height: 108%;
+                                font-size: rem(32px);
+
+                                @include mobile {
+                                    font-size: rem(24px);
+                                    line-height: 108%;
+                                }
+                            
+                            }
+                        }
+                    }
+                }
+
+            }
+            
+            .blogs-revamp-right-section{
+                width: 100%;
+                max-width: 100%; 
+                >.cmp-container{ 
+                    display: flex; 
+                    .text{ 
+                        .cmp-text{
+                            h1,h2,h3,h4,h5,h6,p{
+                                color: var(--Brand-Dark-Blue-True-Dark-Blue, #221F20);
+                                font-family: "Gotham Pro";
+                                font-weight: map-get($font-weights, regular);
+                                line-height: 25.6px;
+                                font-size: rem(16px);
+                                margin-bottom: 25px;
+
+                                @include mobile {
+                                    font-size: rem(14px);
+                                    line-height: 22.4px;
+                                }
+
+                            }
+                        }
+                    }
+                }
+            }
+
+            .newsletter-right-section{
+                max-width: 100%;
+                >.cmp-container{
+                    display: flex;
+                    .text{
+                        max-width: 737px;
+                        margin-right: 24px;
+                        @include mobile{
+                            width:100%;
+                            margin-right:unset;
+                        }
+                        .cmp-text{
+                            h2,h3{
+                                // font-size: 28px;
+                                @include mobile{
+                                    // font-size: 24px;
+                                }
+                            }
+                                .rewamp-table{
+                                    margin-bottom: 30px;
+                                    @include mobile{
+                                        margin-bottom: 20px;
+                                    }
+                                    table{
+                                       tbody{
+                                               display: flex;
+                                               gap: 10px;
+                                               padding: 40px 24px 60px 24px;
+                                               background: #EDF4FD;
+                                               border-radius: 16px;
+   
+                                               @include mobile{
+                                                       padding: 40px 16px;
+                                                       flex-direction: column;
+                                                       gap: 24px;
+                                               }
+   
+                                               tr{
+                                                   display: flex;
+                                                   flex-direction: column;
+                                                   width: 50%;
+                                                   @include mobile{
+                                                       width: 100%;
+                                                       gap: 24px;
+                                                   }
+                                                   td{
+                                                       padding-top: 24px;
+                                                       border-top: 1px solid #DEDCDD;
+                                                       margin-top: 24px;
+   
+                                                       @include mobile{
+                                                           margin-top: unset;
+                                                       }
+                                                       h4,h5{
+                                                               font-size: 24px;
+                                                               line-height: 108%;
+                                                               margin-bottom: 16px;
+                                                               color: #221F20;
+                                                               font-family: $gotham-pro;
+                                                               font-weight: 500;
+   
+                                                               @include mobile{
+                                                                   margin-bottom: 24px;
+                                                               }
+                                                       }
+                                                       p{
+                                                           color: #3B3939;
+                                                           font-size: 14px;
+                                                           line-height: 140%;
+                                                           letter-spacing: -0.2px;
+                                                           font-family: $gotham-pro;
+                                                           font-weight: 400;
+                                                           margin-bottom: unset;
+                                                       }
+                                                       h5{
+                                                           font-size: 20px;
+                                                           line-height: 115.9%;
+                                                           font-family: $gotham-pro;
+                                                           @include mobile{
+                                                               font-size: 14px;
+                                                               margin-bottom: 8px;
+                                                           }
+                                                       }
+                                                       &:first-child{
+                                                           margin-bottom: unset;
+                                                           padding-top: unset;
+                                                           border-top: 0px solid #DEDCDD;
+                                                           margin-top: unset;
+                                                       }
+                                                       
+                                                   }
+   
+   
+                                               }
+                                       }
+                                   }
+                                }
+
+                                h6{
+                                    font-size: 18px;
+                                    line-height: 24px;
+                                    font-weight: 500;
+                                    font-family: 'Gotham Pro';
+                                    border-left: 4px solid #221F20;
+                                    padding-left: 40px;
+                                    margin-bottom: 40px;
+
+                                    @include mobile{
+                                        padding-left: 24px;
+                                        font-size: 16px;
+                                        margin-bottom: 25px;
+                                    }
+                                }
+                                img{
+                                        width: 100%;
+                                        height: 320px;
+                                        object-fit: cover;
+                                        border-radius: 16px;
+
+                                        @include mobile{
+                                            -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png');
+                                            mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png");
+                                            -webkit-mask-repeat: no-repeat;
+                                            mask-repeat: no-repeat;
+                                            mask-size: 100% 100%;
+                                            height: 217px;
+                                        }
+                                }
+
+                                // ol{
+                                //     li{
+                                //             font-size: 28px;
+                                //             font-weight: 500;
+                                //     }
+                                // }
+                        }
+                    }
+                    
+                }
+            } 
+
+            .slider-container{
+                @media (min-width: 768px) {
+                    max-width: 193px;
+                }
+                >.cmp-container{
+                    @media (min-width: 768px) {
+                        position: sticky;
+                        top: 139px;
+                    }
+                        .text.drop-down-slider{
+                        // margin-right: 24px;
+                        .cmp-text{
+                            @include mobile{
+                                margin-bottom: 32px;
+                            }
+                            ul{
+                                @media (min-width: 768px) {
+                                    padding: unset;
+                                }
+                                @include mobile{
+                                        padding: 16px;
+                                        border: 1px solid #F4F3F4;
+                                        border-radius: 8px;
+                                        max-height: 257px;
+                                        overflow: auto;
+                                }
+                                li{
+                                    @media (min-width: 768px) {
+                                        list-style: none;
+                                        padding-bottom: 24px;
+                                        padding-left: 16px;
+                                        position: relative;
+                                        border-left: 1.5px solid #C8C6C7;
+                                    }
+                                    @include mobile{
+                                        padding-bottom: 4px;
+                                        border-bottom: 1px solid #DEDCDD;
+                                        margin-bottom: 16px;
+                                    }
+                                    &:last-child{
+                                        @media (min-width: 768px) {
+                                            padding-bottom: unset;
+                                        }
+                                        @include mobile{
+                                        padding-bottom: 0px;
+                                        border-bottom: 0px solid #DEDCDD;
+                                        margin-bottom: 0px;
+                                        }
+                                    }
+                                    // &::after{
+                                    //     content: '';
+                                    //     display: block;
+                                    //     width: 1.5px;
+                                    //     height: 100%;
+                                    //     background-color: #F26E10;
+                                    //     position: absolute;
+                                    //     top: 0;
+                                    //     left: 0;
+                                    // }
+                                    h2{
+                                        @media (min-width: 768px) {
+                                            font-size: 14px;
+                                            line-height: 115.99999999999999%;
+                                            margin-bottom: 12px;
+                                            color: #221F20;
+                                            font-weight: 500;
+                                            cursor: pointer;
+                                        }
+                                        @include mobile{
+                                            font-size: 16px;
+                                            margin-bottom: 12px;
+                                            line-height: 115.99999999999999%;
+                                            color: #221F20;
+                                            font-weight: 500;
+                                        }
+                                    &:last-child{
+                                        @include mobile{
+                                            // margin-bottom: unset;
+                                        }
+                                    }
+                                }
+                                    p{
+                                        @media (min-width: 768px) {
+                                            font-size: 14px;
+                                            margin-bottom: unset;
+                                            color: #898587;
+                                            line-height: 115.99999999999999%;
+                                            margin-bottom: 12px;
+                                            cursor: pointer;
+                                        }
+                                        @include mobile{
+                                            font-size: 16px;
+                                            color: #898587;
+                                            /* font-size: 14px; */
+                                            margin-bottom: unset;
+                                            color: #898587;
+                                            line-height: 115.99999999999999%;
+                                            margin-bottom: 12px;
+                                            cursor: pointer;
+                                        }
+                                            &:last-child{
+                                                @media (min-width: 768px) {
+                                                    margin-bottom: unset;
+                                                }
+                                                @include mobile{
+                                                    // margin-bottom: unset;
+                                                }
+                                            }
+                                    }
+                                }
+                                li.active{
+                                    @media (min-width: 768px) {
+                                        border-left: 1.5px solid #F26E10;
+                                        position: relative;
+                                    }
+                                    &::before{
+                                        @media (min-width: 768px) {
+                                            content: '';
+                                            display: block;
+                                            width: 8px;
+                                            height: 8px;
+                                            background-color: #F26E10;
+                                            position: absolute;
+                                            top: 0px;
+                                            left: -4px;
+                                            border-radius: 50%;
+                                        }
+                                    }
+                                }
+                                li.active + li:not(.active){
+                                    @media (min-width: 768px) {
+                                        position: relative;
+                                    }
+                                    &::before{
+                                        @media (min-width: 768px) {
+                                            content: '';
+                                            display: block;
+                                            width: 8px;
+                                            height: 8px;
+                                            background-color: #FFFFFF;
+                                            border:1px solid #F26E10;
+                                            position: absolute;
+                                            top: 0px;
+                                            left: -4px;
+                                            border-radius: 50%;
+                                        }
+                                    }
+                                }
+                            }
+                            .table-content{
+                                p{
+                                    @include mobile{
+                                        padding: 16px;
+                                        font-size: 16px;
+                                        line-height: 115.99999999999999%;
+                                        font-weight: 500;
+                                        border: 1px solid #F4F3F4;
+                                        box-shadow: 2px 4px 12px 0 #0000000F;
+                                        margin-bottom: 8px;
+                                        border-radius: 8px;
+                                        position: relative;
+                                        &::after{
+                                            content: url("/content/dam/ifliwebsite/blog/blogs-rewamp/right-icon.svg");
+                                            position: absolute;
+                                            top: 50%;
+                                            right: 11px;
+                                            transform: translateY(-50%);
+                                            height: 24px;
+                                            width: 24px;
+                                    }
+                                }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+            .newsletter-left-section{
+                order: 3;
+                max-width: 302px;
+                @include mobile{
+                    max-width: 100%;
+                    margin-top: 24px;
+                }
+                >.cmp-container{
+                    top: 130px;
+                    >.aem-Grid{
+                        display: flex;
+                        flex-direction: column;
+                        padding: 0;
+                        .category-form-wrapper .category-main-container{
+                            padding: 24px 16px;
+                            .term-form-title{
+                                font-size: 18px;
+                                @include mobile{
+                                    font-size: 16px;
+                                }
+                            }
+                            .term-insurance-form{
+                                    padding-top: 24px;
+                                    max-height: 413px;
+                                    overflow: auto;
+
+                                    &::-webkit-scrollbar{
+                                        display: none;
+                                    }
+
+                                    @include mobile{
+                                        overflow: unset;
+                                        max-height: unset;
+                                    }
+
+                                    .input-wrapper {
+                                        .input-div{
+                                            label{
+                                                font-size: 12px;
+                                            }
+                                            .term-insurance-form-input {
+                                                padding: 14px 12px;
+                                            }
+                                            .dropdown_container.term-campaign-dropdown .selectedText{
+                                                font-weight: 500;
+                                            }
+                                        } 
+
+                                    }
+                                    .proceed-btn{
+                                        margin-top: 32px;
+                                        width: 100%;
+                                        padding: 12px;
+                                        font-size: 14px;
+                                    }
+                                    .second-screen-form{
+                                        .input-wrapper{
+                                            flex-direction: column;
+                                        }
+                                    }
+                                    .form-btn{
+                                        display: flex;
+                                        gap: 16px;
+                                        margin-top: 11px;
+                                            justify-content: center;
+                                        .form-back-btn{
+                                            display: none;
+                                            padding: 12px;
+                                            color: #1C2945;
+                                            background: transparent;
+                                            border: 0.4px solid #757172;
+                                            line-height: 116%;
+                                            border-radius: 100px;
+                                            // width: 49%;
+                                            flex: 1;
+                                        }
+                                    }
+                                    .personalized-quote{
+                                        font-size: 14px;
+                                        padding: 12px;
+                                        width: 100%;
+                                        // width: 49%;
+                                        margin:unset;
+                                        flex: 1;
+                                    }
+                                    .checkbox-wrapper{
+                                     label .checkbox-label{
+                                        max-width: 86.5%;
+                                     }
+                                    }
+                            }
+                        }
+
+                        .blog-related-articles{
+                            margin-top: 40px;
+                            @include mobile{
+                                margin-top: 24px;
+                            }
+                            .bra-heading{
+                                h2{
+                                    font-size: 24px;
+                                    font-weight: 500;
+                                    line-height: 108%;
+                                    color: #221F20;
+                                    font-family: $gotham-pro;
+                                }
+                            }
+                            .bra-body-main{
+                                .bra-card{
+                                    padding: 24px 0;
+                                    border-bottom: 1px solid #C8C6C7;
+
+                                    &:last-child{
+                                        border-bottom: none;
+                                        padding-bottom: unset;
+                                    }
+                                    a{
+                                            display: flex;
+                                            gap: 12px;
+                                            .bra-card-head{
+                                                img{
+                                                    width: 126px;
+                                                    border-radius: 8px;
+                                                    height: 88px;
+                                                    object-fit: cover;
+                                                    @include mobile{
+                                                        height: 56px;
+                                                    }
+                                                }
+                                            }
+                                            .bra-card-body{
+                                                .bra-card-title{
+                                                        font-size: 14px;
+                                                        font-weight: 500;
+                                                        line-height: 108%;
+                                                        color: #221F20;
+                                                        margin-bottom: 8px;
+                                                }
+                                                .bra-views{
+                                                        line-height: 16px;
+                                                        color: #757172;
+                                                        font-size: 12px;
+                                                        font-weight: 400;
+
+                                                }
+                                            }
+                                    }
+                                }
+                            }
+                        }
+
+                    }
+                }
+                .blog-detail-quote{
+                    max-width: 100%;
+                }
+                .newsletter-info{
+                    display: none;
+                }
+            }
+
+        }
+    }
+
+    .blogs-revamp-expert{
+        font-family: $gotham-pro;
+
+        >.cmp-container {
+            background: #FFEFE4;
+            .teaser {
+                .cmp-teaser {
+                    display: flex;
+                    justify-content: space-between;
+                    flex-direction: row-reverse;
+                    align-items: center;
+
+                    @include mobile {
+                        flex-direction: column-reverse;
+                        gap: 20px;
+                    }
+
+                    .cmp-teaser__content {
+                        padding: 30px 0px;
+                        width: 60%;
+                       
+
+
+                        .cmp-teaser__pretitle {
+                            color: #221F20;
+                            font-weight: 400;
+                            font-size: 14px;
+                            line-height: 160%;
+                            letter-spacing: 0px;
+                            padding-bottom: 16px;
+                        }
+
+                        .cmp-teaser__description p {
+                            color: #221F20;
+                            font-size: 1rem;
+                            font-weight: 400;
+                            line-height: 160%;
+                            letter-spacing: 0px;
+                            padding-bottom: 16px;
+                            @include mobile{
+                                font-size: 14px;
+                            }
+                        }
+
+                        .cmp-teaser__title {
+                            color: #221F20;
+                            font-size: 2rem;
+                            font-weight: 500;
+                            line-height: 108%;
+                            padding-bottom: 16px;
+
+                            @include mobile {
+                                font-size: 20px;
+                                font-weight: 600;
+                            }
+                        }
+
+                        @include mobile {
+                            padding: 16px;
+                            width: unset;
+                            padding-bottom: 0;
+                        }
+
+
+                        .cmp-teaser__action-container {
+                            display: flex;
+                            gap: 16px;
+                            padding-top: 40px;
+
+                            @include mobile {
+                                padding-top: 16px;
+                                padding-bottom: 0px;
+                                flex-direction: column;
+                                align-items: center;
+                            }
+
+                            a:first-child {
+                                display: flex;
+                                // width: 100%;
+                                width: 260px;
+                                height: 48px;
+                                padding: 0px 24px;
+                                justify-content: center;
+                                align-items: center;
+                                border-radius: 100px;
+                                background: var(--brand-dark-blue-true-dark-blue, #19417A);
+                                color: var(--grays-white, #FFF);
+                                font-family: $gotham-pro;
+                                font-size: rem(16px);
+                                font-style: normal;
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 18px;
+
+                                @include mobile {
+                                    font-size: rem(14px);
+                                    line-height: 16px;
+                                    width: 343px;
+                                    height: 40px;
+                                }
+
+                            }
+
+                            a:last-child {
+                                display: flex;
+                                // width: 100%;
+                                width: 260px;
+                                height: 48px;
+                                padding: 0px 24px;
+                                justify-content: center;
+                                align-items: center;
+                                border-radius: 100px;
+                                border: 0.4px solid var(--grays-gray-600, #757172);
+                                color: var(--brand-dark-blue-dark-blue-1000, #1C2945);
+                                font-family: Gotham Pro;
+                                font-size: rem(16px);
+                                font-style: normal;
+                                font-weight: map-get($font-weights, medium);
+                                line-height: 18.56px;
+
+                                @include mobile {
+                                    font-size: rem(14px);
+                                    line-height: 16px;
+                                    width: 343px;
+                                    height: 40px;
+                                }
+                            }
+                        }
+                    }
+
+                    .cmp-teaser__image {
+                        // width: 50%;
+                        // padding: 40px 80px;
+
+                        @include mobile {
+                            width: unset;
+                            // padding: 16px;
+                        }
+                    }
+                }
+                &.teaser-with-picture-tag{
+                    .cmp-teaser__picture-wrap{
+                        width: 420px;
+                        @include mobile{
+                            width: auto;
+                        }
+                        .cmp-teaser__image{
+                            img{
+                                width: 100%;
+                            }
+                        }
+                    }
+                }
+
+                &.img-padding{
+                    .cmp-teaser {
+                        .cmp-teaser__image{
+                            padding: 90px 0px;
+                        }
+                    }
+
+                }
+                &.content-padding{
+                    .cmp-teaser {
+                        .cmp-teaser__content {
+                            padding: 90px 0px;
+                        }
+                    }
+                }
+            }
+            .blogs-revamp-expert{
+                padding-top: 40px;
+                padding-bottom: 40px;
+                @include mobile{
+                    padding-top: 24px;
+                    padding-bottom: 24px;
+                }
+            }
+        }
+    }
+}

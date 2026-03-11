@@ -1,17 +1,24 @@
-import { generateApplicationRequest, generateEmailMobileRequest } from "./biz";
+import { generateApplicationRequest, generateEmailMobileRequest, toGenerateOtpRequest } from "./biz";
+import { openOtpPopup } from "./trackyourlife";
+import { toUpdateOtpPopup } from "./render";
+import { toGenerateValidateOtpRequest } from "./biz";
 
 /* Token unclaim Amount API Call Start */
 export function callTokenizationGetEmailMobileApi() {
     return new Promise(function (resolve, reject) {
         // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
 
+        let apiUrl = apiConfig.tokenbasedapi;
+        var data = new FormData();
+        data.append("siteidentifier", "tokenizationGetCustomerDetails");
+
         if (document.querySelector('.iflloader-section') != "") {
             document.querySelector('.iflloader-section').style.display = "block";
 
         }
 
-        let apiUrl = "https://apig.indiafirstlife.com/getcustomerdetails/oauth/token/";
-        var data = "grant_type=client_credentials";
+        // let apiUrl = "https://apig.indiafirstlife.com/getcustomerdetails/oauth/token/";
+        // var data = "grant_type=client_credentials";
 
         var xhr = new XMLHttpRequest();
 
@@ -23,8 +30,8 @@ export function callTokenizationGetEmailMobileApi() {
         });
 
         xhr.open("POST", apiUrl);
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.setRequestHeader("Authorization", "Basic YzcwMWJmODExYWEyNDY5YjgzMTdlM2I0MDJkOWQ4MGQ6TldRMU5qUTNaamd0TTJJMU9TMDBOems0TFRnek9ETXRaamt3WWpGallXRmxabVE0");
+        // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        // xhr.setRequestHeader("Authorization", "Basic YzcwMWJmODExYWEyNDY5YjgzMTdlM2I0MDJkOWQ4MGQ6TldRMU5qUTNaamd0TTJJMU9TMDBOems0TFRnek9ETXRaamt3WWpGallXRmxabVE0");
 
         xhr.send(data);
     }).catch(function (error) {
@@ -33,18 +40,44 @@ export function callTokenizationGetEmailMobileApi() {
     });
 }
 
+// export function callTokenizationApplicationApi() {
+//     return new Promise(function (resolve, reject) {
+//         // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
+//         let apiUrl = "https://apig.indiafirstlife.com/getpolicydetail/oauth/token/";
+//         var data = "grant_type=client_credentials";
+
+//         var xhr = new XMLHttpRequest();
+
+//         if (document.querySelector('.iflloader-section') != "") {
+//             document.querySelector('.iflloader-section').style.display = "block";
+
+//         }
+
+//         xhr.addEventListener("readystatechange", function () {
+//             if (this.readyState === 4) {
+//                 var access_token = JSON.parse(this.responseText).access_token;
+//                 resolve(access_token);
+//             }
+//         });
+
+//         xhr.open("POST", apiUrl);
+//         xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+//         xhr.setRequestHeader("Authorization", "Basic YTJmYWJmMDY3NmI2NDdjZTg0MDg3NWQ4MTJkZTU5Mjc6TkdFd1ltVTNNRFF0WWpNek15MDBZek13TFRnMU9UWXRZV0U1WXpRMFpXVTFZbVJs");
+
+//         xhr.send(data);
+//     }).catch(function (error) {
+//         console.error('Error in callTokenizationGetCustomerDetails:', error);
+//         reject(error);
+//     });
+// }
+
 export function callTokenizationApplicationApi() {
     return new Promise(function (resolve, reject) {
-        // let apiUrl = apiConfig.tokenizationGetCustomerDetails;
-        let apiUrl = "https://apig.indiafirstlife.com/getpolicydetail/oauth/token/";
-        var data = "grant_type=client_credentials";
-
+        let apiUrl = apiConfig.tokenbasedapi;
+        // var data = "grant_type=client_credentials";
+        var data = new FormData();
+        data.append("siteidentifier", "tokenizationGetPolicyDetails");
         var xhr = new XMLHttpRequest();
-
-        if (document.querySelector('.iflloader-section') != "") {
-            document.querySelector('.iflloader-section').style.display = "block";
-
-        }
 
         xhr.addEventListener("readystatechange", function () {
             if (this.readyState === 4) {
@@ -54,13 +87,10 @@ export function callTokenizationApplicationApi() {
         });
 
         xhr.open("POST", apiUrl);
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.setRequestHeader("Authorization", "Basic YTJmYWJmMDY3NmI2NDdjZTg0MDg3NWQ4MTJkZTU5Mjc6TkdFd1ltVTNNRFF0WWpNek15MDBZek13TFRnMU9UWXRZV0U1WXpRMFpXVTFZbVJs");
-
         xhr.send(data);
     }).catch(function (error) {
-        console.error('Error in callTokenizationGetCustomerDetails:', error);
-        reject(error);
+            console.error('Error in callTokenizationGetCustomerDetails:', error);
+            reject(error);
     });
 }
 
@@ -82,7 +112,8 @@ export function callGetApplicationApi(access_token) {
             }
         }
 
-        let apiUrl = 'https://apig.indiafirstlife.com/getpolicydetail/';
+        // let apiUrl = 'https://apig.indiafirstlife.com/getpolicydetail/';
+        let apiUrl = apiConfig.getPolicyDetailsNDP;
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
@@ -117,12 +148,19 @@ export function callGetEmailMobileApi(access_token, identifier) {
             }
         }
 
-        let apiUrl = 'https://apig.indiafirstlife.com/getcustomerdetails/';
+        // let apiUrl = 'https://apig.indiafirstlife.com/getcustomerdetails/';
+        let apiUrl = apiConfig.getCustomerDetails;
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
                 var response = dataAes.decrypt(resp.responseJson.data);
                 response = JSON.parse(response);
+                /* if (document.querySelector('.iflloader-section') != "") {
+                    if (document.querySelector('.iflloader-section').style.display == 'block') {
+                        document.querySelector('.iflloader-section').style.display = "none";
+                        document.querySelector(".tracktab-section .apierror").innerHTML = "No data found for shared Details";
+                    }
+                } */
                 resolve(response);
             } else {
                 reject(resp.responseJson.errorMessage);
@@ -202,7 +240,8 @@ export function simplifyToken() {
 
         }
 
-        let apiUrl = "https://apig.indiafirstlife.com/getsimplifycfr/oauth/token/";
+        // let apiUrl = "https://apig.indiafirstlife.com/getsimplifycfr/oauth/token/";
+        let apiUrl = apiConfig.getsimplifycfrToken;
         var data = "grant_type=client_credentials";
 
         var xhr = new XMLHttpRequest();
@@ -255,7 +294,8 @@ export function simplifyCFR(access_token, applicationNumber) {
             }
         }
 
-        let apiUrl = 'https://apig.indiafirstlife.com/getsimplifycfr/';
+        // let apiUrl = 'https://apig.indiafirstlife.com/getsimplifycfr/';
+        let apiUrl = apiConfig.getsimplifycfr;
 
         callPostAPI(apiUrl, requestJson).then(function (resp) {
             if (resp.statusCode == 200 && !resp.responseJson.errorMessage) {
@@ -371,13 +411,13 @@ export function uploadOmniDocsFn(access_token, element) {
     inputElements.forEach(function(inputElement) {
         if (inputElement.previousElementSibling.previousElementSibling.classList.contains('active-state')) {
             let file = inputElement.files[0];
-    
+
             if (file) {
                 let reader = new FileReader();
-    
+
                 reader.onload = function () {
                     let base64file = reader.result.split(',')[1]; // Extract base64 data
-    
+
                     let applicationNumber = inputElement.getAttribute("data-policyno")
                     let docList = inputElement.getAttribute("data-filetype")
                     let omniJson = {
@@ -390,16 +430,16 @@ export function uploadOmniDocsFn(access_token, element) {
                         },
                         doc: base64file,
                     };
-    
+
                     let encryptReqjson = aes.encrypt(secretKey, JSON.stringify(omniJson));
-    
+
                     let requestJson = {
                         "requestJson": { "data": encryptReqjson },
                         "headerJson": {
                             "Authorization": "Bearer " + access_token
                         }
                     };
-    
+
                     let apiUrl = apiConfig.omiuploadDoc;
                     callPostAPI(apiUrl, requestJson).then(function (resp) {
                         console.log(resp);
@@ -419,13 +459,121 @@ export function uploadOmniDocsFn(access_token, element) {
                         console.error('Error uploading file:', error);
                     });
                 };
-    
+
                 reader.onerror = function (error) {
                     console.error('Error reading file:', error);
                 };
-    
+
                 reader.readAsDataURL(file); // Read file as data URL
             }
         }
     })
+}
+
+var otp_access_token;
+var customerPolicyData;
+var policyDetailsData;
+
+export function callOtpTokenApi(mobileNumber) {
+    return new Promise(function (resolve, reject) {
+        let apiUrl = apiConfig.tokenbasedapi;
+        // var data = "grant_type=client_credentials";
+        var data = new FormData();
+        data.append("siteidentifier", "api_darapi_tokengenerate");
+        var xhr = new XMLHttpRequest();
+
+        xhr.addEventListener("readystatechange", function () {
+            if (this.readyState === 4) {
+                if (this.status >= 200 && this.status < 300) {
+                    otp_access_token = JSON.parse(this.responseText).access_token;
+                    callGenerateOtpApi(otp_access_token, mobileNumber)
+                        .then(function (resp) {
+                            toUpdateOtpPopup(mobileNumber);
+                            if (document.querySelector('.iflloader-section') !== null) {
+                                document.querySelector('.iflloader-section').style.display = "none";
+                            }
+                            openOtpPopup();
+                            resolve(resp); // Resolve the promise here
+                        })
+                        .catch(function (err) {
+                            reject(err); // Reject the promise in case of an error
+                        });
+                } else {
+                    reject(new Error('Failed to call OTP Token API')); // Reject the promise with an error
+                }
+            }
+        });
+
+        xhr.open("POST", apiUrl);
+        // xhr.setRequestHeader("Authorization", "Basic MGM2ZGZlN2UwNjBiNDcxNWFkYzQxZjYyNGJiOWNjODE6WmpabU5UTTJaVFF0TXpNMU55MDBZelEzTFRnelpqUXRPR1l5TnprelltTmhZbVJt");
+        // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+        xhr.send(data);
+    });
+}
+
+function callGenerateOtpApi(otp_access_token, mobileNumber) {
+    return new Promise(function (resolve, reject) {
+        var requestData = toGenerateOtpRequest(mobileNumber);
+
+        var requestJson = {
+            "requestJson": requestData,
+            "headerJson": {
+                "Authorization": "Bearer " + otp_access_token,
+                /* "encryptedIsFalse": "true" */
+            }
+        };
+
+        let apiUrl = apiConfig.generateOtpApi;
+        let apiError = document.querySelector('.otp-validation .api-error');
+
+        callPostAPI(apiUrl, requestJson)
+            .then(function (resp) {
+                if (resp.statusCode == 200 && resp.responseJson.ESBOTP.ResponseStatus == 'SMS Successfully sent') {
+                    resolve(resp); /* Resolve the promise here */
+                } else {
+                    apiError.textContent = resp.responseJson.ESBOTP.ResponseStatus;
+                    apiError.style.display = 'block';
+                    reject(new Error("API request failed")); /* Reject the promise here */
+                }
+            })
+            .catch(function (err) {
+                console.error(err);
+                reject(err); /* Reject the promise in case of an error */
+            });
+    });
+}
+
+export function callValidateOtpApi() {
+    return new Promise(function (resolve, reject) {
+        var requestData = toGenerateValidateOtpRequest();
+
+        var requestJson = {
+            "requestJson": requestData,
+            "headerJson": {
+                "Authorization": "Bearer " + otp_access_token
+            }
+        };
+
+        let apiUrl = apiConfig.validateOtpApi;
+        let apiError = document.querySelector('.otp-validation .api-error');
+
+        callPostAPI(apiUrl, requestJson)
+            .then(function (resp) {
+                if (resp.statusCode == 200 && resp.responseJson.ESBOTP.ResponseStatus == 'OTP Validated Successfully') {
+                    resolve(resp); /* Resolve the promise here */
+                } else {
+                    apiError.textContent = resp.responseJson.ESBOTP.ResponseStatus;
+                    apiError.style.display = 'block';
+                    if (document.querySelector('.iflloader-section') !== null) {
+                        document.querySelector('.iflloader-section').style.display = "none";
+                    }
+                    reject(resp.responseJson.ESBOTP.ResponseStatus); /* Reject the promise here */
+                }
+            })
+            .catch(function (err) {
+                console.error(err);
+                reject(err); /*  Reject the promise in case of an error */
+            });
+    });
 }

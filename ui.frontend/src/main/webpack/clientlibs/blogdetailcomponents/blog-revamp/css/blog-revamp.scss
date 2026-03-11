@@ -1,0 +1,379 @@
+@import './../../../common/common-style/css/responsive';
+@import './../../../common/common-style/css/fonts';
+@import './../../../common/common-style/css/color';
+
+
+.top-insurance-plan {
+    font-family: $gotham-pro;
+
+    .title {
+        .cmp-title__text {
+            font-size: 32px;
+            font-weight: 700;
+            color: #221F20;
+            margin-bottom: 32px;
+            line-height: 108%;
+            @include mobile{
+                font-size: 24px;
+                margin-bottom: 24px;
+            }
+        }
+    }
+
+    .top-insurance-plan-container { 
+        >.cmp-container { 
+            display: flex; 
+            align-items: flex-start; 
+            justify-content: space-between; 
+            gap: 24px;
+
+            @include mobile{
+                flex-direction: column-reverse;
+            }
+
+            .top-insurane-flex {
+                width: 100%;
+                flex: 1;
+
+                .top-insurance-content {
+                    padding: 37px 0;
+                    border-bottom: 1px solid #DEDCDD;
+                    width: 100%;
+                    cursor: pointer;
+                    @include mobile{
+                        padding: 24px 0;
+                    }
+
+                    &:first-child {
+                        padding-top: unset;
+                    }
+
+                    >.cmp-container {
+                        display: flex;
+                        gap: 12px;
+                        width: 100%;
+                        flex-wrap: wrap;
+                        position: relative;
+
+                        @include mobile{
+                            gap: 8px;
+                        }
+
+                        .text {
+                            flex: 0 0 auto;
+                            @include mobile{
+                                max-width: 50%;
+                            }
+                            .cmp-text {
+                                p {
+                                    margin: 0;
+                                    background: #66A9E433;
+                                    color: #19417A;
+                                    font-size: 14px;
+                                    font-weight: 500;
+                                    padding: 6px 14px;
+                                    border-radius: 16px;
+                                    line-height: 1;
+                                    white-space: nowrap;
+                                    @include mobile{
+                                        font-size: 12px;
+                                    }
+                                }
+
+                                h1,
+                                h2,
+                                h3,
+                                h4,
+                                h5,
+                                h6 {
+                                    font-size: 24px;
+                                    font-weight: 600;
+                                    color: #260900;
+                                    margin: 0;
+                                    line-height: 108%;
+                                    @include mobile{
+                                        font-size: 16px;
+                                    }
+                                }
+                            }
+
+                            &.blue-background {
+                                margin-left: 16px;
+
+                                p {
+                                    background-color: #66A9E433;
+                                    color: #19417A;
+                                }
+                            }
+
+                            &.red-background {
+                                margin-left: 16px;
+
+                                p {
+                                    background-color: #ED1C241A;
+                                    color: #CC4242;
+                                }
+                            }
+
+                            &.yellow-background {
+                                margin-left: 16px;
+
+                                p {
+                                    background-color: #FEE5CB;
+                                    color: #F26522;
+                                }
+                            }
+                        }
+
+                        &::after {
+                            content: "+";
+                            margin-left: auto;
+                            font-size: 35px;
+                            font-weight: 400;
+                            color: #19417A;
+                            line-height: 1;
+                            position: absolute;
+                            right: 0;
+                        }
+
+                        .teaser {
+                            flex: 0 0 100%;
+                            max-height: 0;
+                            overflow: hidden;
+                            opacity: 0;
+                            transition: max-height .5s ease, opacity 0.5s ease;
+
+                            .cmp-teaser__image {
+                                display: none;
+                            }
+
+                            .cmp-teaser__content {
+                                width: 80%;
+
+                                @include mobile{
+                                    width: 100%;
+                                }
+
+                                .cmp-teaser__description {
+                                    display: block;
+                                    margin-top: 12px;
+
+                                    @include mobile{
+                                        margin-top: 8px;
+                                    }
+
+                                    p {
+                                        background: unset;
+                                        padding: 0;
+                                        font-size: 14px;
+                                        line-height: 1.6;
+                                        color: #221F20;
+                                        margin-bottom: 8px;
+                                        @include mobile{
+                                            font-size: 12px;
+                                        }
+                                    }
+
+                                    ul {
+                                        list-style: none;
+                                        padding: 0;
+                                        margin: 24px 0 0;
+                                        display: flex;
+                                        flex-wrap: wrap;
+                                        gap: 14px 14px;
+                                        // width: 70%;
+                                        @include mobile{
+                                            flex-direction: column;
+                                            margin: 12px 0 0;
+                                            gap: 8px 8px;
+                                        }
+
+                                        li {
+                                            position: relative;
+                                            padding-left: 28px;
+                                            font-size: 14px;
+                                            width: calc(50% - 10px);
+                                            color: #221F20;
+                                            margin-bottom: 6px;
+                                            line-height: 116%;
+                                            letter-spacing: -0.2px;
+                                            font-weight: 500;
+
+                                            @include mobile{
+                                                font-size: 12px;
+                                                width: 100%;
+                                            }
+
+                                            &::before {
+                                                content: "";
+                                                position: absolute;
+                                                left: 0;
+                                                top: 0;
+                                                width: 18px;
+                                                height: 18px;
+                                                background-image: url("/content/dam/ifliwebsite/blogs-revamp/tick-icon.png");
+                                                background-repeat: no-repeat;
+                                                background-size: contain;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                .cmp-teaser__action-container {
+                                    display: flex;
+                                    gap: 12px;
+                                    margin-top: 32px;
+                                    margin-bottom: 18px;
+                                    align-items: center;
+
+                                    @include mobile{
+                                        margin-top: 24px;
+                                        margin-bottom: 0;
+                                        gap: 16px;
+                                        justify-content: center;
+                                    }
+
+                                    .cmp-teaser__action-link {
+                                        padding: 15px 24px;
+                                        border-radius: 24px;
+                                        font-size: 16px;
+                                        font-weight: 500;
+                                        text-decoration: none;
+                                        transition: all 0.3s ease;
+                                        text-align: center;
+
+                                        @include mobile{
+                                            font-size: 14px;
+                                            width: 100%;
+                                        }
+
+                                        &:first-child {
+                                            background-color: #19417A;
+                                            color: #FFFFFF;
+
+                                        }
+
+                                        &:last-child {
+                                            background-color: #FFFFFF;
+                                            border: 1px solid #757172;
+                                            color: #1C2945;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    &.is-open {
+                        >.cmp-container::after {
+                            content: "✕";
+                            font-size: 22px;
+                            font-weight: 900;
+                        }
+
+                        .teaser {
+                            max-height: 2000px;
+                            opacity: 1;
+                        }
+                    }
+
+                    &:not(.is-open) {
+                        >.cmp-container{
+                            align-items: flex-start;
+
+                            @include mobile{
+                                &::after{
+                                    // top: 50%;
+                                    transform: translateY(-17%);
+                                }
+                            }
+                        }
+                        // >.cmp-container::after {
+                        //     right: -100px;
+                        // }
+
+                        // .cmp-teaser__description,
+                        // .cmp-teaser__action-container {
+                        //     display: none;
+                        // }
+                    }
+                }     
+            }
+            >.container.responsivegrid:last-child { 
+                flex: 0 0 480px; 
+                display: flex; 
+                justify-content: flex-end; 
+                @include mobile{
+                    flex: 0 0;
+                }
+
+                .image { 
+                    .cmp-image__image {
+                        // width: 100%;
+                        // height: auto;
+                        width: 628px;
+                        height: 728px;
+                        border-radius: 32px;
+                        object-fit: cover;
+                        @include mobile{
+                            width: 343px;
+                            height: 194px;
+                            border-radius: 16px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.newsletter-left-section{
+  
+    .get-quote-button{
+        display: none;
+        @include mobile{
+            display: block;
+            position: fixed;
+            z-index: 999;
+            width: fit-content !important;
+            right: 33px;
+            transform: translateY(-15px);
+            bottom: 160px;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            left: 0;
+            margin-left: 0;
+            bottom: 74px;
+            .teaser{
+                .cmp-teaser{
+                    display: flex;
+                    flex-direction: row-reverse;
+                    align-items: center;
+                    gap: 5px;
+                    width: 100%;
+                    height: 42px;
+                    padding: 0px 24px;
+                    border-radius: 100px;
+                    background: var(--brand-dark-blue-true-dark-blue, #19417A);
+                    .cmp-teaser__content{
+                        .cmp-teaser__action-container {
+                            a {
+                                color: var(--grays-white, #FFF);
+                                font-family: $gotham-pro;
+                                font-size: rem(14px);
+                                line-height: 16px;
+                                font-weight: map-get($font-weights, medium);
+                            }
+                        }
+                    } 
+                    .cmp-teaser__image{
+                        width: 18px;
+                        height: 18px;
+                    }
+                }
+            }
+        }
+    }
+    
+}
+
+

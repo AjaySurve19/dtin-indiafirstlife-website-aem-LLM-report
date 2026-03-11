@@ -147,6 +147,9 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 					stringBuffer.append("AND s.[cq:template]='/conf/ifliwebsite/settings/wcm/templates/podcast-detail-page'");
 				}else  if(identifier.trim().equals("videos")){
 					stringBuffer.append("SELECT * FROM  [dam:Asset] AS s WHERE ISDESCENDANTNODE([" + basepagepath.trim()+"])");
+				}else if(identifier.trim().equals("NomineeBlogs")){
+					stringBuffer.append("SELECT * FROM [cq:PageContent] AS s WHERE ISDESCENDANTNODE([" + basepagepath.trim()+"])");
+					stringBuffer.append("AND s.[cq:template]='/conf/ifliwebsite/settings/wcm/templates/nominee-central-blog-template'");
 				}
 			}
 			logger.info(" Inside Get all getListBlogDetails stringBuffer{}"+stringBuffer);
@@ -183,6 +186,8 @@ public class BlogDetailsModelImpl implements BlogDetailsModelService {
 				stringBuffer.append("order by s.[blog_date] desc");
 			} else if(identifier.trim().equalsIgnoreCase("podcast")) {
 				stringBuffer.append("order by s.[podcastdate] desc");
+			} else if(identifier.trim().equalsIgnoreCase("NomineeBlogs")) {
+				stringBuffer.append("order by s.[blog_date] desc");
 			}
 			logger.info(" Inside Get all getListBlogDetails Sort Query{}"+stringBuffer);
 			int queryLimit = 1;

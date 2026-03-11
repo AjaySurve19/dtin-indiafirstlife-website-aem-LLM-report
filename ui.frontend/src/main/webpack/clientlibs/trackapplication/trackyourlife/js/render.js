@@ -122,8 +122,19 @@ function generateApplicationHTML(data, policyStatus, ptsData, cfrDetailsData) {
         } else {
             html += ` <button class="track-now-btn"><span>Track Now</span</button>`
         }
-        html += `</div>
-                </li>
+        html += `</div>`
+        if($('.basba-redirect')){
+            const redirectEl = $('.basba-redirect');
+            const link = redirectEl.data('link') + '?application_no=' + data.applicationNumber;
+            const text = redirectEl.data('text');
+            html += ` <div class="track-btn-wrapper">
+                        <a href="${link}" class="basba-redirect-btn" style="background-color: unset; opacity: 0.5;">
+                            <span>${text}</span>
+                        </a>
+                    </div>`
+        }
+        html +=
+                `</li>
             </ul>
             ${!isMobile() ? ptsHTMLDesktop(ptsData, policyStatus, 'desktop', cfrDetailsData) : ''}
         </div>`;
@@ -413,6 +424,15 @@ function generateApplicationHTMLMobile(data, policyStatus, ptsData, cfrDetailsDa
         } else {
             html += `<button class="track-now-btn" style="background-color: unset"><span>Track Now</span></button>`
         }
+        if($('.basba-redirect')){
+            const redirectEl = $('.basba-redirect');
+            const link = redirectEl.data('link') + '?application_no=' + data.applicationNumber;
+            const text = redirectEl.data('text');
+
+            html += ` <a href="${link}" class="basba-redirect-btn" style="background-color: unset; opacity: 0.5;">
+                        <span>${text}</span>
+                    </a>`
+        }
         html += `</div>
     </div>`;
 
@@ -549,4 +569,37 @@ function onmiDocSubmit() {
             console.log('Please correct the errors before submitting.');
         }
     });
+}
+
+/*  Function for masking mobile number */
+
+function maskMobileNumberLastFour(mobileNumber) {
+    if (!mobileNumber || typeof mobileNumber !== 'string' || mobileNumber.length < 4) {
+        return mobileNumber; /* Return as is or handle invalid input */
+    }
+    const visibleDigits = mobileNumber.slice(-4);
+    const maskedPart = 'X'.repeat(mobileNumber.length - 4);
+    return maskedPart + visibleDigits;
+}
+
+export function toUpdateOtpPopup(MobileNo) {
+    var MobileNo = MobileNo;
+    var otpPopup = document.querySelector('.surrender-otp-popup .otp-mobile-number');
+    otpPopup.setAttribute('data-mobileno', MobileNo);
+
+    otpPopup.textContent = '+91 ' + maskMobileNumberLastFour(MobileNo);
+}
+
+export function showOtpErrorMessage(error) {
+    let apiError = document.querySelector('.otp-validation .api-error');
+    let otpInputs = document.querySelectorAll('.otp-validation input');
+    apiError.textContent = error;
+    apiError.style.display = 'block';
+    console.error('Error:', error);
+
+    if (otpInputs.length > 0) {
+        otpInputs.forEach(function (eachInput) {
+            eachInput.classList.add('error-active');
+        });
+    }
 }

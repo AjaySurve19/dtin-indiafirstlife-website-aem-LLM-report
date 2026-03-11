@@ -284,6 +284,13 @@
             object-fit: cover;
             border-radius: 16px 16px 0px 0px;
           }
+
+          .active-year{
+            display: none;
+          }
+          .right-side-image{
+            display: none;
+          }
         }
       }
     }
@@ -438,3 +445,210 @@
     }
   }
 }
+
+.awards-rewamp{
+  .awards_card_container{
+    >.cmp-container {
+          flex-wrap: wrap;
+          row-gap: 32px;
+          column-gap: 24px;
+          justify-content: center;
+          margin-top: 48px;
+          margin-bottom: 32px;
+          
+          @include mobile{
+            margin-top: 24px;
+            column-gap: 8px;
+            row-gap: 20px;
+            margin-bottom: 24px;
+          }
+          .teaser{
+                padding: 40px 62px 50px 62px;
+                background: #FFFAEC;
+                height: auto !important;
+                margin: unset;
+                border-radius: 16px;
+                position: relative;
+                width: 410px;
+                &::after{
+                  content: "";
+                  position: absolute;
+                  bottom: 0;
+                  left: 0;
+                  height: 12px;
+                  width: 100%;
+                  background-color: #00517F;
+                  border-radius: 0 0 16px 16px;
+                  
+                }
+
+                @include mobile{
+                  max-width: 167px;
+                  padding: 16px 8.5px 24px 8.5px;
+
+                  &::after{
+                    height: 8px;
+                  }
+                }
+                .cmp-teaser{
+                  gap: 12px;
+                  background: transparent;
+                  .cmp-teaser__content{
+                    gap: 12px;
+                    padding: unset;
+                    align-items: center;
+                    .cmp-teaser__title{
+                      font-weight: map-get($font-weights, medium);
+                      text-align: center;
+                      letter-spacing: -0.2px;
+                      line-height: 115.99999999999999%;
+                      font-size: 16px;
+
+                      @include mobile{
+                        font-size: 12px;
+                      }
+                    }
+                    .cmp-teaser__description{
+                      p{
+                        letter-spacing: -0.1px;
+                        line-height: 16px;
+                        font-size: 12px;
+                        text-align: center;
+                        font-weight: map-get($font-weights, regular);
+
+                      }
+                    }
+                  }
+                  .cmp-teaser__picture{
+                    height: unset;
+                    text-align: center;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    position: relative;
+                    img{
+                        // max-width: 148px;
+                        height: unset;
+                        width: 60px;
+                        &:first-of-type {
+                            margin-right: 13.5px;
+                            display: block;
+                        }
+                        
+                        &:nth-of-type(2) {
+                          transform: rotateY(180deg);
+                          margin-left: 13.5px;
+                          display: block;
+                        }
+                        .right-side-image{
+                          display: block;
+                        }
+
+                        @include mobile{
+                          // max-width: 84px;
+                          width: 35px;
+                          &:first-of-type {
+                              margin-right: 7px;
+                          }
+                          &:nth-of-type(2) {
+                            margin-left: 7px;
+                          }
+                        }
+                    }
+                    .active-year{
+                      display: block;
+                        position: absolute;
+                        top: 10px;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        font-weight: map-get($font-weights, medium);
+                        font-size: 24px;
+                        color: #9B8A58;
+                        line-height: 116%;
+
+                        @include mobile{
+                          top: 6px;
+                          font-size: 13.92px;
+                        }
+                    }
+                  }
+                }
+          }
+    }
+  }
+  .dropdown-component-wrapper{
+    >.cmp-container{
+      margin-bottom: unset;
+
+      .dropdownComponent{
+        .years_dropdown_section{
+          .year-dropdown{
+            max-width: 411px;
+             .dropdown_container{
+                max-width: 411px;
+                @include mobile{
+                  margin-bottom: 24px;
+                }
+             }
+          }
+        } 
+      } 
+    }
+  }
+  .button.load-more-btn{
+    display: flex;
+    justify-content: center;
+    .cmp-button{
+      background-color: transparent;
+      border: unset;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+        &::after{
+          background: url("/content/dam/ifliwebsite/icons/Arrow-dwon-Button.svg");
+          background-position: 50%;
+          background-repeat: no-repeat;
+          background-size: contain;
+          content: "";
+          display: inline-block;
+          height: 2pc;
+          width: 2pc;
+          transform: rotate(0deg);
+        }
+
+        @include mobile{
+          &::after{
+            height: 21px;
+            width: 21px;
+          }
+        }
+
+      .cmp-button__text{
+        text-align: center;
+        font-weight: map-get($font-weights, medium);
+        font-size: 20px;
+        font-family: $gotham-pro;
+        line-height: 115.99999999999999%;
+        display: flex;
+        gap: 10px;
+        color: #221F20;
+
+        @include mobile{
+          font-size: 16px;
+          
+        }
+      }
+    }
+  }
+  .button.load-more-btn.rotate{
+    .cmp-button{
+      &::after{
+        transform: rotate(180deg);
+      }
+    }
+  }
+  .button.hideLoadMoreBtn{
+    display: none;
+  }
+}
+

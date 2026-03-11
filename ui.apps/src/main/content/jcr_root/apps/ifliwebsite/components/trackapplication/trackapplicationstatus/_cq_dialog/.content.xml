@@ -143,6 +143,16 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Form title"
                         name="./hiddeninput"/>
+                    <basbaRedirect
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Basba Redirect URL"
+                        name="./basbaRedirect"/>
+                    <basbaBtnText
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Basba Button Text"
+                        name="./basbaBtnText"/>
                     <tabsmultifield
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Tabs Multifield "

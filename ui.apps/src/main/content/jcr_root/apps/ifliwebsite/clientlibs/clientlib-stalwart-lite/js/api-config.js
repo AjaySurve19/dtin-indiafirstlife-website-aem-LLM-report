@@ -56,6 +56,7 @@
             "getGroupCoiDetails": ocdObj['tyk_ndp_apiDomain'] + "/getgroupcoidetails/",
             "coiWebHooks": ocdObj['tyk_ndp_apiDomain'] + "/website_data/getFciWebhookDetails",
             "newsletterFormData": ocdObj['tyk_ndp_apiDomain'] + "/website_data/saveNewsLetterData",
+            "newsletterFormDataV2": ocdObj['tyk_ndp_apiDomain'] + "/website_data/getBulkEventData",
             "npsCsvUpload": "/content/ifliwebsite/in/npscsvservlet.json",
             "giftCityToken": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/oauth/token/",
             "giftCityGetOtp": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/getOTPForNRI",
@@ -67,6 +68,11 @@
             "etermleadCreateApi":ocdObj['tyk_ndp_apiDomain']+"/buyonlineoauth/service/createLead",
             "saveFeedbackForm": ocdObj['tyk_ndp_apiDomain'] + "/website_data/saveFeedbackForm",
             "sendQuizAttemptedQuestion": ocdObj['tyk_ndp_apiDomain'] + "/website_data/findQuizScore",
+            "hyperdataToken": ocdObj['tyk_ndp_apiDomain'] + "/hyperdata/oauth/token/",
+            "hyperdata": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/hyperData",
+            "tokenizationGetCustomerDetailsWrapper":ocdObj['tyk_ndp_apiDomain']+"/iflcpoauth/oauth/token/",
+            "getCustomerDetailsWrapper":ocdObj['tyk_ndp_apiDomain']+"/iflcpoauth/getcustomerdetails",
+            "adauthenticationWebsite": ocdObj['tyk_ndp_apiDomain'] + "/iflcpoauth/adauthenticationWebsite",
 
         }
         return {

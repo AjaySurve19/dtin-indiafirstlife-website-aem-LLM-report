@@ -63,6 +63,18 @@
                                 value="h6"/>
                         </items>
                     </titletype>
+                    <brand-launch
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./brandLaunch"
+                        text="Check for Brand Launch"
+                        value="{Boolean}true"/>
+                    <blogPageRevamp
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./blogPageRevamp"
+                        text="Check if it is a blog page and include podcast and videos also"
+                        value="{Boolean}true"/>
                     <blogtypeMultifield
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
