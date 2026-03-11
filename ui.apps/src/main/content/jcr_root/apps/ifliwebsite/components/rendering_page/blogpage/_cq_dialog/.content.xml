@@ -90,6 +90,12 @@
                                             allowBulkEdit="{Boolean}true"
                                             cq-msm-lockable="jcr:description"/>
                                     </description>
+                                    <blog-page-redirection
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                        fieldLabel="Enter Blog Right Form Redirection Link"
+                                        fieldDescription="Link of the page where blog form will redirect after submission"
+                                        name="./blogPageRedirection"/>
                                 </items>
                             </column>
                             <treasure

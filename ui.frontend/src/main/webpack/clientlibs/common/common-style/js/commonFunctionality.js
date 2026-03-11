@@ -6,6 +6,7 @@ $(document).ready(function () {
                 if (this.getAttribute('href') === '#ask-expertheader') {
                     e.preventDefault();
                     if($('.ask-expert-section').length > 0){
+                        localStorage.setItem('askExpertPopupTrigger', 'true');
                         $('.ask-expert-section').trigger('click');
                     }else{
                         const askExpertFormbg = document.querySelector('.askexpert-formbg');

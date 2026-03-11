@@ -1,6 +1,8 @@
 import { isFormValid } from "../../../navigationifl/header/js/validation";
 // import { callTokenization, callGetLeadCreationApi } from "./api";
 import { callTokenization, callGetLeadCreationApi, callTokenLead, callGoalsHome } from "./api";
+import { anayticsForStepOne , anayticsForStepTwo} from "./analytics";
+import { ctaInteraction } from "../../../analytics/js/data-layer";
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -15,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const proceedBtn = document.getElementById("proceed-btn");
     const quoteBtn = document.getElementById("personalized-quote");
+    const backBtn = document.getElementById("back-button");
      // Show only first 3 input-wrapper elements
     // allWrappers.forEach((wrapper, index) => {
     //     wrapper.classList.toggle("visible", index < 3);
@@ -85,6 +88,8 @@ document.addEventListener('DOMContentLoaded', function () {
             //     if (index < 3) wrapper.classList.remove("visible");
             // });
 
+            //analytics for step one
+            anayticsForStepOne();
             
             document.querySelector('.second-screen-form').classList.remove('dsp-none');
             document.querySelector('.first-screen-form').classList.add('dsp-none');
@@ -93,6 +98,9 @@ document.addEventListener('DOMContentLoaded', function () {
             document.querySelector('.term-form-title.first-screen-title').classList.add('dsp-none');
             proceedBtn.style.display = "none";
             quoteBtn.style.display = "block";
+            if(backBtn){
+                backBtn.style.display = "block";
+            }
             document.querySelector('.checkbox-wrapper').style.display = "block";
 
         }
@@ -221,6 +229,8 @@ document.addEventListener('DOMContentLoaded', function () {
                                 basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
                                 console.log(basicDetailsObj);
+                                var leadId = detailsObj.basicDetails.policyHolder.leadId;
+                                anayticsForStepTwo(leadId);
 
                                 let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
@@ -242,6 +252,28 @@ document.addEventListener('DOMContentLoaded', function () {
             })
         }
     });
+
+    if (backBtn) {
+        backBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            var ctaText = e.currentTarget.innerText.trim();
+            var ctaTitle = $('.term-form-title.second-screen-title').text().trim();
+            var componentName = "knowledge center";
+            ctaInteraction(ctaText,ctaTitle,componentName,'','');
+
+            document.querySelector('.second-screen-form').classList.add('dsp-none');
+            document.querySelector('.first-screen-form').classList.remove('dsp-none');
+
+            document.querySelector('.term-form-title.second-screen-title').classList.add('dsp-none');
+            document.querySelector('.term-form-title.first-screen-title').classList.remove('dsp-none');
+
+            proceedBtn.style.display = "block";
+            quoteBtn.style.display = "none";
+            backBtn.style.display = "none";
+
+            document.querySelector('.checkbox-wrapper').style.display = "none";
+        });
+    }
 
     const amountin = document.querySelector('#incomeip[data-validation="annualIncomeValidation"]');
 
