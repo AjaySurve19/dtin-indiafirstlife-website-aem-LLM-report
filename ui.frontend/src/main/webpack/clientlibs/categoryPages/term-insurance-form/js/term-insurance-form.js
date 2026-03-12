@@ -229,8 +229,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
                                 console.log(basicDetailsObj);
-                                var leadId = detailsObj.basicDetails.policyHolder.leadId;
-                                anayticsForStepTwo(leadId);
+                                anayticsForStepTwo(detailsObj);
 
                                 let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
