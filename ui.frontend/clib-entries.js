@@ -174,6 +174,7 @@ const blogdetailscomponent = {
   customblogbanner: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/customblogbanner/main.ts',
   newsletterinfo: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/newsletter-info/main.ts',
   blogquote: SOURCE_ROOT + '/clientlibs/blogdetailcomponents/blogdetailsquote/main.ts',
+  blogRevamp : SOURCE_ROOT + '/clientlibs/blogdetailcomponents/blog-revamp/main.ts',
 
 
 }
@@ -238,6 +239,7 @@ const nomineeComponents = {
   nomineeconversation: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-conversation/main.ts',
   nomineeinfo: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-info/main.ts',
   nomineeinfoslider: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-info-slider/main.ts',
+  nomineeSearch: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-search/main.ts',
   nomineebanner: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-banner/main.ts',
   nomineewealth: SOURCE_ROOT + '/clientlibs/nominee-page/nominee-wealth/main.ts',
 }

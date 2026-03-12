@@ -127,47 +127,160 @@
                     </sly>
                 </sly>
             </sly>
-            <!--/*If Blog Page */-->
-            <sly
-                data-sly-test="${pageProperties['cq:template'] =='/conf/ifliwebsite/settings/wcm/templates/blog---detail---learn'}">
-                <div class="klc-body-main">
-                    <div class="kldc-body kldc-body-slick active" id="tab${cardList.count}">
-                        <sly
-                            data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier='Blogs',
-                                                    tags=card.cat_type,count=(card.count ? card.count : '3'),
-                                                    basepagepath='/content/ifliwebsite/in/en/knowledge-center',
-                                                    specificpath='',pagepath='',pagetags=model.cqTags,blogpage='true',blogpagepath=currentPage.path}">
-                            <sly data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
-                                <div class="kldc-card">
-                                    <a href="${dataListitem.pageurl @ extension='html'}">
-                                            <div class="kldc-card-head">
-                                                <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
-                                                    alt="blog-one">
+            <!--/*If Blog Page with only blogs */-->
+
+            <sly data-sly-test="${!properties.blogPageRevamp}">
+                <sly
+                    data-sly-test="${pageProperties['cq:template'] =='/conf/ifliwebsite/settings/wcm/templates/blog---detail---learn'}">
+                    <div class="klc-body-main">
+                        <div class="kldc-body kldc-body-slick active" id="tab${cardList.count}">
+                            <sly
+                                data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier='Blogs',
+                                                        tags=card.cat_type,count=(card.count ? card.count : '3'),
+                                                        basepagepath='/content/ifliwebsite/in/en/knowledge-center',
+                                                        specificpath='',pagepath='',pagetags=model.cqTags,blogpage='true',blogpagepath=currentPage.path}">
+                                <sly data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
+                                    <div class="kldc-card">
+                                        <a href="${dataListitem.pageurl @ extension='html'}">
+                                                <div class="kldc-card-head">
+                                                    <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
+                                                        alt="blog-one">
+                                                </div>
+                                            <div class="kldc-card-body">
+                                                <div class="kldc-tagging">
+                                                    <sly data-sly-list.tags="${dataListitem.blogtags}">
+                                                        <p class="chip-text ${properties.brandLaunch ? 'orange-pill' : ''} ">${tags}</p>
+                                                    </sly>
+                                                </div>
+                                                <p class="kldc-card-title" itemprop="itemListElement"> ${dataListitem.podcasttitle
+                                                    ||
+                                                    dataListitem.blogtitle}</p>
+                                                <p class="views">${dataListitem.poddesc ||
+                                                    dataListitem.authorName}
+                                                    • ${dataListitem.podcastdate ||
+                                                    dataListitem.blog_date} 
+                                                    <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
+                                                <p class="kldc-card-desc" data-sly-test="${properties.brandLaunch}">${dataListitem.blog_desc ? dataListitem.blog_desc : ''}</p>
+                                                <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read
+                                            more</a> -->
                                             </div>
-                                        <div class="kldc-card-body">
-                                            <div class="kldc-tagging">
-                                                <sly data-sly-list.tags="${dataListitem.blogtags}">
-                                                    <p class="chip-text ${properties.brandLaunch ? 'orange-pill' : ''} ">${tags}</p>
+                                        </a>
+                                    </div>
+                                </sly>
+                            </sly>
+                        </div>
+                    </div>
+                </sly>
+            </sly>
+
+            <!--/*If Blog Page with blogs,podcast and videos */-->
+
+            <sly data-sly-test="${properties.blogPageRevamp}">
+                <sly
+                    data-sly-test="${pageProperties['cq:template'] =='/conf/ifliwebsite/settings/wcm/templates/blog---detail---learn'}">
+                    <div class="klc-body-main">
+                        <sly data-sly-list.item="${resource.children}">
+                            <sly data-sly-test="${item.name=='blogtypeMultifield'}">
+                                <sly data-sly-list.card="${item.children}">
+                                    <div class="kldc-body kldc-body-slick ${cardList.index == 0 ? 'active' : ''}" id="tab${cardList.count}">
+                                    <sly data-sly-test="${!card.checkbox}">
+                                        <sly data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(card.identifier ? card.identifier : ((card.blogtext=='Blogs' ? 'Blogs' : (card.blogtext=='Podcasts' ? 'podcast' : 'Blogs')))),
+                                    tags=card.cat_type,count=(card.count ? card.count : '3'),
+                                    basepagepath=(card.basepagepath ? card.basepagepath : ((card.blogtext=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center' : (card.blogtext=='Podcasts' ? '/content/ifliwebsite/in/en/knowledge-center/podcast' : '/content/ifliwebsite/in/en/knowledge-center')))),
+                                    specificpath=card.checkbox,pagepath='',pagetags='',blogpage='true',blogpagepath=''}">
+                                            <sly data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
+                                                <div class="kldc-card">
+                                                    <a href="${dataListitem.pageurl @ extension='html'}" >
+                                                        <sly data-sly-test="${card.identifier!='videos'}">
+                                                            <div class="kldc-card-head">
+                                                                <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
+                                                                    alt="blog-one">
+                                                            </div>
+                                                        </sly>
+                                                        <sly data-sly-test="${card.identifier=='videos'}">
+                                                            <div class="kldc-card-head" data-video-link="https://www.youtube.com/embed/${dataListitem.youtubeId}">
+                                                                <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
+                                                                    alt="blog-one">
+                                                            </div>
+                                                        </sly>
+                                                        <div class="kldc-card-body">
+                                                            <div class="kldc-tagging">
+                                                                <sly data-sly-list.tags="${dataListitem.blogtags}">
+                                                                    <p class="chip-text ${properties.brandLaunch ? 'orange-pill' : ''} ">${tags}</p>
+                                                                </sly>
+                                                            </div>
+                                                            <p class="kldc-card-title" itemprop="itemListElement"> ${dataListitem.podcasttitle ||
+                                                                dataListitem.blogtitle}</p>
+                                                            <p class="views">${dataListitem.poddesc ||
+                                                                dataListitem.authorName}
+                                                                • ${dataListitem.podcastdate || dataListitem.blog_date} 
+                                                                <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
+                                                            <p class="kldc-card-desc" data-sly-test="${properties.brandLaunch}">${dataListitem.blog_desc ? dataListitem.blog_desc : ''}</p>
+                                                            <!--/*<a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read more</a> */-->
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </sly>
+                                        </sly>
+                                    </sly>
+                                    <sly data-sly-test="${card.checkbox}">
+                                        <sly data-sly-list.item="${card.children}">
+                                            <sly data-sly-test="${item.name=='specificpath'}">
+                                                <sly data-sly-list.specificpath="${item.children}">
+                                                    <sly data-sly-use.precontents="${'com.ifli.website.core.models.GetAllBlogDetailsModel' @ identifier=(card.identifier ? card.identifier : ((card.blogtext=='Blogs' ? 'Blogs' : (card.blogtext=='Podcasts' ? 'podcast' : '')))),
+                                    tags=card.cat_type,count=(card.count ? card.count : '3'),
+                                    basepagepath=(card.basepagepath ? card.basepagepath : ((card.blogtext=='Blogs' ? '/content/ifliwebsite/in/en/knowledge-center' : (card.blogtext=='Podcasts' ? '/content/ifliwebsite/in/en/podcast' : '')))),
+                                    specificpath=card.checkbox,pagepath=specificpath.pagepath,pagetags='',blogpage='true',blogpagepath=''}">
+                                                        <sly
+                                                            data-sly-list.dataListitem="${precontents.getListBlogDetails['details']}">
+                                                            <div class="kldc-card">
+                                                                <a href="${dataListitem.pageurl @ extension='html'}" >
+                                                                    <sly data-sly-test="${card.identifier!='videos'}">
+                                                                        <div class="kldc-card-head">
+                                                                            <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
+                                                                                alt="blog-one">
+                                                                        </div>
+                                                                    </sly>
+                                                                    <sly data-sly-test="${card.identifier=='videos'}">
+                                                                        <div class="kldc-card-head" data-video-link="https://www.youtube.com/embed/${dataListitem.youtubeId}">
+                                                                            <img src="${dataListitem.podcastimage || dataListitem.featuredImage}"
+                                                                                alt="blog-one">
+                                                                        </div>
+                                                                    </sly>
+                                                                    <div class="kldc-card-body">
+                                                                        <div class="kldc-tagging">
+                                                                            <sly
+                                                                                data-sly-list.tags="${dataListitem.blogtags}">
+                                                                                <p class="chip-text ${properties.brandLaunch ? 'orange-pill' : ''} ">${tags}</p>
+                                                                            </sly>
+                                                                        </div>
+                                                                        <p class="kldc-card-title" itemprop="itemListElement">
+                                                                            ${dataListitem.podcasttitle
+                                                                            ||
+                                                                            dataListitem.blogtitle}</p>
+                                                                        <p class="views">${dataListitem.poddesc ||
+                                                                            dataListitem.authorName}
+                                                                            • ${dataListitem.podcastdate ||
+                                                                            dataListitem.blog_date} 
+                                                                            <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
+                                                                        <p class="kldc-card-desc" data-sly-test="${properties.brandLaunch}">${dataListitem.blog_desc ? dataListitem.blog_desc : ''}</p>
+                                                                        <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read
+                                                                    more</a> -->
+                                                                    </div>
+                                                                </a>
+                                                            </div>
+                                                        </sly>
+                                                    </sly>
                                                 </sly>
-                                            </div>
-                                            <p class="kldc-card-title" itemprop="itemListElement"> ${dataListitem.podcasttitle
-                                                ||
-                                                dataListitem.blogtitle}</p>
-                                            <p class="views">${dataListitem.poddesc ||
-                                                dataListitem.authorName}
-                                                • ${dataListitem.podcastdate ||
-                                                dataListitem.blog_date} 
-                                                <sly data-sly-test="${dataListitem.viewcount}"> • ${dataListitem.viewcount} Views</sly></p>
-                                            <p class="kldc-card-desc" data-sly-test="${properties.brandLaunch}">${dataListitem.blog_desc ? dataListitem.blog_desc : ''}</p>
-                                            <!-- <a href="${dataListitem.pageurl}" class="kldc-rdm-btn">Read
-                                        more</a> -->
-                                        </div>
-                                    </a>
+                                            </sly>
+                                        </sly>
+                                    </sly>
                                 </div>
+                                </sly>
                             </sly>
                         </sly>
                     </div>
-                </div>
+                </sly>
             </sly>
         </div>
         <div class="adp-view">

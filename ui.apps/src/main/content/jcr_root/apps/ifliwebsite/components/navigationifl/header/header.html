@@ -224,18 +224,18 @@
               <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
                 <a data-sly-repeat.notification="${headerLevelZeroNoti.children}" href="${notification.notiLink}"
                   target="${notification.notiTarget ? '_blank' : ''}"
-                  class="notificication_wrapper-notification_div${notification.activeNoti? ' active': ''}">
+                  class="notificication_wrapper-notification_div${notification.activeNoti? ' active': ''} ${notification.pwaEvent? ' pwa-popup': ''}">
 
                   <div class="notification_div-img">
-                    <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
-                    <sly data-sly-test="${notification.notiImage}">
+                    <img class="img-notif-grey" src="${notification.notiImage ? notification.notiImage : '/content/dam/ifliwebsite/header/notif-icon-grey.svg'}" alt="icon">
+                    <!-- <sly data-sly-test="${notification.notiImage}">
                     <img class="img-notif-blue dsp-none" src="${notification.notiImage}"
                       alt="icon">
-                    </sly>
-                    <sly data-sly-test="${!notification.notiImage}">
+                    </sly> -->
+                    <!-- <sly data-sly-test="${!notification.notiImage}">
                       <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
                         alt="icon">
-                      </sly>
+                      </sly> -->
                   </div>
                   <div class="notification_div-notif_content">
                     <p class="notif_content-heading">${notification.notiTitle}</p>
@@ -801,10 +801,12 @@
             <sly data-sly-list.headerLevelZeroNoti="${resource.children}">
               <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
                 <sly data-sly-list.notifications="${headerLevelZeroNoti.children}">
-                    ${notificationsList.count}
+                    <sly data-sly-test.notiCount="${notificationsList.count}">
+                  </sly>
                 </sly>
               </sly>
             </sly>
+            ${notiCount}
           </div>
         
 
@@ -814,11 +816,11 @@
               <sly data-sly-test="${headerLevelZeroNoti.name=='headerNotification'}">
                 <a data-sly-repeat.notification="${headerLevelZeroNoti.children}" href="${notification.notiLink}"
                   target="${notification.notiTarget ? '_blank' : ''}"
-                  class="notificication_wrapper-notification_div ${notification.activeNoti? ' active': ''}">
+                  class="notificication_wrapper-notification_div ${notification.activeNoti? ' active': ''} ${notification.pwaEvent? ' pwa-popup': ''}">
                   <div class="notification_div-img">
-                    <img class="img-notif-grey" src="/content/dam/ifliwebsite/header/notif-icon-grey.svg" alt="icon">
-                    <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
-                      alt="icon">
+                    <img class="img-notif-grey" src="${notification.notiImage ? notification.notiImage : '/content/dam/ifliwebsite/header/notif-icon-grey.svg'}" alt="icon">
+                    <!-- <img class="img-notif-blue dsp-none" src="/content/dam/ifliwebsite/header/notif-icon-blue.svg"
+                      alt="icon"> -->
                   </div>
                   <div class="notification_div-notif_content">
                     <p class="notif_content-heading">${notification.notiTitle}</p>

@@ -22,10 +22,12 @@
 
     .insu-kitab-teaser {
       display: none;
+
+    
     }
 
     .details-page-container {
-      padding: 16px 0px;
+      // padding: 16px 0px;
       width: 100%;
       display: flex;
       justify-content: flex-start;
@@ -173,6 +175,15 @@
 
         .text {
           .cmp-text {
+            margin-bottom: 24px;
+            &.clamped-text {
+              max-height: calc(1.6em * 4); /* fallback */
+              overflow: hidden;
+              display: -webkit-box;
+              -webkit-box-orient: vertical;
+              -webkit-line-clamp: 4;
+              margin-bottom: 24px;
+            }
             p {
               font-family: $gotham-pro;
               font-size: rem(16px);
@@ -187,6 +198,20 @@
                 letter-spacing: -0.2px;
               }
             }
+          }
+        }
+        .read-more-btn {
+          background: none;
+          border: none;
+          color: var(--Grays-White, #fff);
+          cursor: pointer;
+          margin-top: 8px;
+          font-size: 14px;
+          font-weight: 500;
+          padding: 0;
+
+          &:hover {
+            text-decoration: underline;
           }
         }
       }
@@ -206,6 +231,7 @@
       .accidl-img {
         width: 100%;
         border-radius: 24px;
+        width: fit-content;
 
         @include mobile {
           max-width: initial;
@@ -332,6 +358,7 @@
       @include mobile {
         display: block;
         padding-top: 16px;
+        padding-bottom: 16px;
       }
       .cmp-text{
         p{
@@ -468,6 +495,9 @@
       }
 
       .accidental-texts {
+        @include mobile{
+          margin-bottom: 24px;
+        }
         .text {
           .cmp-text p {
             color: var(--Grays-White, #fff);
@@ -481,7 +511,8 @@
     }
 
     .details-links {
-      border-bottom: 1px solid #ffefe4;
+      // border-bottom: 1px solid #ffefe4;
+      border-bottom: 1px solid #5571AF;
     }
 
     .accidental-picture {
@@ -491,6 +522,7 @@
       .accidl-img {
         max-width: 466px;
         height: 350px;
+        width: fit-content;
 
         @include mobile {
           max-width: 343px;
@@ -525,7 +557,6 @@
 .breadcrumb.page-breadcrumb.box-container.accidental-blue-dbbg {
   max-width: initial;
   // background: var(--Brand-Dark-Blue-True-Dark-Blue, #19417A);
-
   .cmp-breadcrumb {
     max-width: 1280px;
     margin: 0 auto;
@@ -609,7 +640,7 @@
 
 // background-orangebackground-css-start
 .accidental-container-orangebg {
-  background: var(--Brand-orange-Orange-500, #de6000);
+  background: #C64A00;
   .details-page-container {
     .accidental-texts {
       a {
@@ -617,6 +648,10 @@
         text-decoration: underline;
       }
     }
+  }
+  .faq-component.faq-component-rewamp > .cmp-container .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value p a{
+    color: #F4F3F4;
+    text-decoration: underline;
   }
 }
 
@@ -650,9 +685,13 @@
       @include mobile {
         display: block;
         padding-top: 16px;
+        padding-bottom: 16px;
       }
-      
-
+      > .cmp-teaser{
+        @include mobile {
+            display: flex;
+        }
+      } 
 
       // > .cmp-teaser {
       //   display: flex;
@@ -671,7 +710,7 @@
     }
 
     .accidental-details-container {
-      background: var(--Brand-orange-Orange-500, #de6000);
+      background: transparent;
       padding: 32px 0px;
       max-width: 674px;
 
@@ -694,7 +733,7 @@
             width: 84px;
 
             &::after {
-              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-down-img.svg");
+              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/blue-down-arrow.svg");
             }
 
             @include mobile {
@@ -709,7 +748,7 @@
 
             .dropdown_wrap {
               p {
-                color: #c64a00;
+                color: #19417A;
                 // font-family: "Devanagari MT";
                 font-size: rem(18px);
                 font-weight: map-get($font-weights, bold);
@@ -756,7 +795,7 @@
         .share-link {
           .share-link__button {
             &::before {
-              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-share-img.svg");
+              content: url("/content/dam/ifliwebsite/insurance-ki-kitab/blue-share.svg");
             }
 
             @include mobile {
@@ -781,9 +820,41 @@
 
       .accidental-texts {
         .text {
-          .cmp-text p {
-            color: var(--Grays-White, #fff);
+          .cmp-text{
+            margin-bottom: 24px;
+            p {
+              color: var(--Grays-White, #fff);
+              margin-bottom: 24px;
+              @include mobile{
+                margin-bottom: 16px;
+              }
+            }
           }
+          .clamped-text {
+            max-height: calc(1.6em * 4); /* fallback */
+            overflow: hidden;
+            margin-bottom: 24px;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 4;
+          }
+        }
+        .read-more-btn {
+          background: none;
+          border: none;
+          color: var(--Grays-White, #fff);
+          cursor: pointer;
+          margin-top: 8px;
+          font-size: 14px;
+          font-weight: 500;
+          padding: 0;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+        @include mobile{
+          margin-bottom: 24px;
         }
       }
 
@@ -803,6 +874,7 @@
       .accidl-img {
         max-width: 466px;
         height: 350px;
+        width: fit-content;
 
         @include mobile {
           max-width: 343px;
@@ -851,7 +923,7 @@
     }
 
     .cmp-breadcrumb__item-link span {
-      color: white;
+      color: #DEDCDD;
 
       &::after {
         content: url("/content/dam/ifliwebsite/icons/white-arrow-bd.svg");
@@ -919,3 +991,763 @@
 }
 
 // background-orangebackground-css-start
+
+.talk-to-advisory {
+    font-family: $gotham-pro;
+
+    >.cmp-container {
+        background: #FFEFE4;
+        border-radius: 16px;
+
+
+        .teaser {
+            .cmp-teaser {
+                display: flex;
+                justify-content: space-between;
+                flex-direction: row-reverse;
+                align-items: center;
+
+                @include mobile {
+                    flex-direction: column-reverse;
+                    gap: 20px;
+                }
+
+                .cmp-teaser__content {
+                    padding: 90px 13.1% 90px 0px;
+                    width: 60%;
+
+                    .cmp-teaser__pretitle {
+                        color: #221F20;
+                        font-weight: 400;
+                        font-size: 14px;
+                        line-height: 160%;
+                        letter-spacing: 0px;
+                        padding-bottom: 16px;
+                    }
+
+                    .cmp-teaser__description p {
+                        color: #221F20;
+                        font-size: 1rem;
+                        font-weight: 400;
+                        line-height: 160%;
+                        letter-spacing: 0px;
+                        padding-bottom: 16px;
+                    }
+
+                    .cmp-teaser__title {
+                        color: #221F20;
+                        font-size: 2rem;
+                        font-weight: 500;
+                        line-height: 108%;
+                        padding-bottom: 16px;
+
+                        @include mobile {
+                            font-size: 18px;
+                            font-weight: 600;
+                        }
+                    }
+
+                    @include mobile {
+                        padding: 16px;
+                        width: unset;
+                    }
+
+
+                    .cmp-teaser__action-container {
+                        display: flex;
+                        gap: 16px;
+                        padding-top: 40px;
+
+                        @include mobile {
+                            padding-top: 16px;
+                            padding-bottom: 16px;
+                            flex-direction: column;
+                            align-items: center;
+                        }
+
+                        a:first-child {
+                            display: flex;
+                            width: 100%;
+                            // width: 286px;
+                            height: 64px;
+                            padding: 0px 24px;
+                            justify-content: center;
+                            align-items: center;
+                            border-radius: 100px;
+                            background: var(--brand-dark-blue-true-dark-blue, #19417A);
+                            color: var(--grays-white, #FFF);
+                            font-family: $gotham-pro;
+                            font-size: rem(16px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18px;
+
+                            @include mobile {
+                                font-size: rem(14px);
+                                line-height: 16px;
+                                // width: 350px;
+                                height: 40px;
+                            }
+
+                        }
+
+                        a:last-child {
+                            display: flex;
+                            width: 100%;
+                            // width: 286px;
+                            height: 64px;
+                            padding: 0px 24px;
+                            justify-content: center;
+                            align-items: center;
+                            border-radius: 100px;
+                            border: 0.4px solid var(--grays-gray-600, #757172);
+                            color: var(--brand-dark-blue-dark-blue-1000, #1C2945);
+                            font-family: Gotham Pro;
+                            font-size: rem(16px);
+                            font-style: normal;
+                            font-weight: map-get($font-weights, medium);
+                            line-height: 18.56px;
+
+                            @include mobile {
+                                font-size: rem(14px);
+                                line-height: 16px;
+                                // width: 350px;
+                                height: 40px;
+                            }
+                        }
+                    }
+                }
+
+                .cmp-teaser__image {
+                    // width: 50%;
+                    padding: 40px 80px;
+
+                    @include mobile {
+                        width: unset;
+                        padding: 24px 16px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.accidental-container-bluebg{
+  .talk-to-advisory{
+    >.cmp-container {
+        background: #EDF4FD;
+    }
+  }
+}
+
+.related-topics{
+  background: #FFFFFF;
+  >.cmp-container{
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 0;
+    display: flex;
+    flex-wrap: wrap;
+
+    @media (max-width:1400px) {
+      padding: 0 16px;
+    }
+
+    @include mobile{
+        padding: 32px 12px;
+    }
+    .text{
+      width: 100%;
+      p{
+        font-size: 32px;
+        font-weight: 500;
+        margin-bottom: 38px;
+        color: #221F20;
+
+        @include mobile{
+          font-size: 20px;
+          margin-bottom: 20px;
+        }
+      }
+    }
+    .swiper-container-related-topics{
+          width: 100%;
+      >.cmp-container{
+          display: flex;
+          gap: 24px;
+          row-gap: 38px;
+          flex-wrap: wrap;
+
+          @include mobile{
+            gap: 8px;
+            row-gap: 16px;
+          }
+
+          .teaser.related-topics-cards{
+            width: 202px;
+            @include mobile{
+              max-width: 171px;
+              width: unset;
+              // width: 171px;
+            }
+            
+            // Initially hide cards beyond the initial count to prevent FOUC
+            &:nth-child(n+6) {
+              display: none ; // Hide 6th card and beyond on desktop initially
+            }
+            
+            @include mobile {
+              &:nth-child(n+5) {
+                display: none ; // Hide 5th card and beyond on mobile initially
+              }
+            }
+            
+            .cmp-teaser{
+                background: #FFEEEA;
+                border-radius: 20px;
+                padding: 20px 16px;
+                // max-width: 194px;
+                @include mobile{
+                  padding: 12px 16px;
+                  max-width: 100%;
+                  width: 171px;
+                }
+                
+                .cmp-teaser__link{
+                  display: flex;
+                  flex-direction: row-reverse;
+                  align-items: center;
+                  gap: 12px;
+                  justify-content: flex-end;
+                  
+                  @include mobile{
+                    gap: 16px;
+                  }
+                  
+                }
+
+
+                .cmp-teaser__content{
+                  max-width: 120px;
+                  .cmp-teaser__title{
+                      color: #C64A00;
+                      font-size: 14px;
+                      font-weight: 500;
+                      max-width: 104px;
+
+                      @include mobile{
+                        font-size: 12px;
+                      }
+                  }
+                }
+
+                .cmp-image__image{
+                  width: 54px;
+                  @include mobile{
+                    width: 35px;
+                  }
+                }
+              }
+          }
+          .teaser.view-more-btn{
+            margin-left: auto;
+
+            @include mobile{
+              width:100%;
+              margin-top: 16px;
+            }
+              .cmp-teaser{
+                background: transparent;
+                flex-direction: row;
+                display: flex;
+                gap: 9px;
+                height: 100%;
+                align-items: center;
+
+                @include mobile{
+                  justify-content: center;
+                  gap: 12px;
+                  align-items: center;
+                }
+
+                .cmp-teaser__action-link{
+                  font-size: 16px;
+                  font-weight: 500;
+                  color: #221F20;
+                }
+
+                .cmp-teaser__image{
+                  @include mobile{
+                    width: 24px;
+                    height: 24px;
+
+                    img{
+                          height: 24px;
+                          width: 24px;
+                    }
+                  }
+                }
+              }
+        }
+
+      }
+    }
+  
+  }
+}
+
+.accidental-container-bluebg{
+  .related-topics > .cmp-container .swiper-container-related-topics > .cmp-container .teaser.related-topics-cards .cmp-teaser{
+    background: #EDF4FD;
+    .cmp-teaser__content{
+      .cmp-teaser__title{
+            color: #00517F;
+      }
+    }
+
+  }
+  .faq-component.faq-component-rewamp > .cmp-container .cmp-tabs .cmp-tabs__tabpanel .contentfragmentlist .cmp-contentfragment .cmp-contentfragment__element--answer .cmp-contentfragment__element-value p a{
+    color: #F4F3F4;
+    text-decoration: underline;
+  }
+}
+
+.want-see-your-policy{
+    .cmp-container{
+      padding: 80px 0;
+      @include mobile{
+        padding-top: 56px;
+        padding-bottom: 28px; 
+      }
+      .teaser{
+        .cmp-teaser{
+              display: flex;
+              justify-content: space-between;
+              @include mobile{
+                flex-direction: column;
+                gap: 32px;
+              }
+              .cmp-teaser__content{
+                display: flex;
+                flex-direction: column;
+                max-width: 628px;
+
+                @include mobile{
+                    margin-bottom: 32px;
+                }
+                .cmp-teaser__title{
+                  font-size: 32px;
+                  font-weight: 500;
+                  color: #FFFFFF;
+                  margin-bottom: 24px;
+
+                  @include mobile{
+                    font-size: 20px;
+                     margin-bottom: 16px;
+                  }
+                }
+
+                .cmp-teaser__description{
+                  p{
+                        font-size: 14px;
+                        color: #ffff;
+                        font-weight: 400;
+                        margin-bottom: 32px;
+                  }
+                }
+
+                .cmp-teaser__action-container{
+                    a{
+                          padding: 14.5px 28px;
+                          background: #19417A;
+                          border-radius: 100px;
+                          color: #ffff;
+                          display: inline-block;
+
+                          @include mobile{
+                            font-size: 16px;
+                            width: 100%;
+                            text-align: center;
+                          }
+                    }
+                }
+              }
+
+              .cmp-teaser__image{
+                @include mobile{
+                  display: none
+                }
+                img{
+                  max-width: 582px;
+                }
+              }
+        }
+      }
+      .image{
+        img{
+          display: none;
+          @include mobile{
+            display: block;
+            width: 100%;
+            margin: 0 auto;
+            max-width: 343px;
+          }
+        }
+      }
+    }
+}
+.accidental-container-bluebg{
+  .want-see-your-policy .cmp-container .teaser .cmp-teaser .cmp-teaser__content .cmp-teaser__action-container a {
+    background: #F26522;
+  }
+}
+// background-orangebackground-css-end
+
+
+
+.popular-search{
+  .frequently-searched-main{
+    >.cmp-container{
+      padding: 40px 0;
+
+      @include mobile{
+        padding: 28px 0;
+      }
+      .box-container{
+        @include mobile{
+          padding: 0;
+        }
+      }
+      .teaser{
+        .cmp-teaser__content{
+          .cmp-teaser__pretitle{
+            color: #ffffff;
+          }
+        } 
+      } 
+      .fs-main{
+        >.cmp-container{
+              gap: 24px 14px;
+          .fs-links {
+                background: transparent;
+                border: 1px solid #F1F1F1;
+
+                .cmp-button__text{
+                  color: #FFFFFF;
+                }
+          }
+        } 
+      }
+      .fs-view-all-button{
+        .cmp-button{
+          .cmp-button__text {
+            color: #FFFFFF;
+
+            &::after{
+              content: url("/content/dam/ifliwebsite/accidental-benefits/orangeArrowButton.png");
+            }
+
+            @include mobile{
+             align-items: center;
+              color: #FFFFFF;
+              &::after{
+                content: "";
+                height: 24px;
+                width: 24px;
+                background: url("/content/dam/ifliwebsite/accidental-benefits/orangeArrowButton.png");
+                background-size: cover;
+              }
+            }
+          }
+          .cmp-button-less{
+            color: #FFFFFF;
+            &::after{
+              content: url("/content/dam/ifliwebsite/accidental-benefits/orangeArrowButton.png");
+              transform: rotate(180deg);
+            }
+
+            @include mobile{
+              align-items: center;
+              &::after{
+                content: "";
+                height: 24px;
+                width: 24px;
+                background: url("/content/dam/ifliwebsite/accidental-benefits/orangeArrowButton.png");
+                background-size: cover;
+              }
+            }
+          } 
+        }   
+      } 
+    }
+  }
+}
+
+.accidental-container-bluebg{
+  .popular-search{
+    .frequently-searched-main{
+      >.cmp-container{
+          .fs-view-all-button{
+               .cmp-button{
+          .cmp-button__text {
+
+            &::after{
+              content: url("/content/dam/ifliwebsite/accidental-benefits/down-arrow-blue-32x32.png");
+            }
+
+            @include mobile{
+              &::after{
+                content: "";
+                background: url("/content/dam/ifliwebsite/accidental-benefits/down-arrow-blue-32x32.png");
+                background-size: cover;
+              }
+            }
+          }
+          .cmp-button-less{
+            &::after{
+              content: url("/content/dam/ifliwebsite/accidental-benefits/down-arrow-blue-32x32.png");
+            }
+
+            @include mobile{
+              &::after{
+                content: "";
+                background: url("/content/dam/ifliwebsite/accidental-benefits/down-arrow-blue-32x32.png");
+                background-size: cover;
+              }
+            }
+          } 
+        }  
+          }
+      }
+    }
+  }
+}
+
+.news-letter-rewamp{
+  .newsletter-full-width{
+    padding-top: 40px;
+    padding-bottom: 80px;
+
+    @include mobile{
+        padding: 28px 16px;
+    }
+
+    .newsletter-main-container{
+      // background-color: #A1CBF1;
+      @include mobile{
+            padding: 24px 20px;
+            gap: 16px;
+      }
+    }
+    .newsletter-title{
+      h2{
+            font-size: 16px;
+            color: #221F20;
+            @include mobile{
+                text-align: left;
+                font-size: 14px;
+            }
+      }
+    }
+    .newsletter-form{
+      gap: 16px;
+      .newsletter-form-wrapper{
+        .input_wrapper{
+          height: 100%;
+          input{
+            height: 100%;
+            width: 275px;
+
+            &::-webkit-input-placeholder{
+              color: #221F20;
+            }
+          }
+        }
+        .newsletter-email{
+          border: 0.4px solid #9E9A9B;
+          @include mobile{
+            font-size: 12px;
+            color: #221F20;
+            padding: 18px 12px;
+          }
+        }
+      }
+      .newsletter-form{
+        @include mobile{
+          gap: 16px;
+        }
+      }
+      .newsletter-submit-button{
+        padding: 18px 36px;
+        @include mobile{
+          padding: 13px 55px;
+          max-width: fit-content;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
+
+.accidental-container-bluebg{
+  .news-letter-rewamp{
+    .newsletter-main-container{
+      background: #A1CBF1;
+    }
+  }
+}
+
+
+    .accidental-death-benefit-container.box-container .cmp-container .insu-kitab-teaser{
+      display: none;
+      @include mobile{
+        display: block;
+        padding: 16px 0px;
+      }
+      .cmp-teaser{
+        @include mobile{
+          display: flex;
+        }
+      }
+      @include mobile{
+        width: unset;
+      }
+    }
+
+
+.accidental-container-bluebg .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links{
+  border: unset;
+  border-bottom: 1px solid #849ad6;
+}
+
+
+.blogs-rewamp{
+  .knowledgecenter-main .kldc-card .kldc-card-head{
+    @include mobile{
+      height: 194px;
+    }
+    img{
+      object-fit: cover;
+      object-position: top;
+      -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png');
+      mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png");
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      mask-size: 100% 100%;
+  
+  
+      @include mobile {
+          -webkit-mask-image: url('/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png');
+          mask-image: url("/content/dam/ifliwebsite/mask-img/abt-cmp-mask3-flip.png");
+          -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+          mask-size: 100% 100%;
+          max-height: 100%;
+      }
+    }
+  }
+  
+}
+
+
+.accidental-death-benefit-container{
+  .accidl-img.play-btn{
+    position: relative;
+    &::before{
+    content: url("/content/dam/ifliwebsite/insurance-ki-kitaab/play-button.png");
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+  }
+
+  @include mobile{
+    &::before{
+      content: url("/content/dam/ifliwebsite/insurance-ki-kitaab/mobile-play-btn.png");
+    }
+  }
+}
+}
+
+.accidental-container-orangebg{
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container{
+    &::after{
+      content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-down-img.svg");
+    }
+
+    @include mobile{
+      &::after{
+        content: url("/content/dam/ifliwebsite/insurance-ki-kitab/arrow-down-icons.svg");
+      }
+    }
+    .dropdown_wrap p{
+       color: #c64a00;
+ 
+       @include mobile{
+         color: #fff;
+       }
+   }
+  }
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-orange-img{
+    display: block;
+    @include mobile{
+      display: none;
+    }
+  }
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link
+  {
+    .arrow-blue-img{
+      display: none;
+    }
+    .arrow-white-img{
+      display: none;
+
+      @include mobile{
+        display: block;
+      }
+    }
+  }
+
+   .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .share-link .share-link__button{
+    &::before{
+      content: url("/content/dam/ifliwebsite/insurance-ki-kitab/orange-share-img.svg");
+    }
+    @include mobile{
+      &::before{
+        content: url("/content/dam/ifliwebsite/insurance-ki-kitab/share_link_white.svg");
+      }
+    }
+  }
+
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .accidental-t .dropdown_container .dropdown_wrap p{
+    color: #c64a00;
+    @include mobile{
+      color: #fff;
+    }
+  }
+  
+}
+.accidental-container-bluebg{
+
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link .arrow-orange-img{
+    display: none;
+    @include mobile{
+      display: none;
+    }
+  }
+  .accidental-death-benefit-container.box-container.accidental-contian-orange-bg .cmp-container .accidental-details-container .details-links .Download-link
+  {
+    .arrow-blue-img{
+      display: block;
+    }
+    .arrow-white-img{
+      display: none;
+
+      @include mobile{
+        display: block;
+      }
+    }
+  }
+}

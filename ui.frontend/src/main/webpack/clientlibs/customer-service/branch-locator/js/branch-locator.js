@@ -74,6 +74,41 @@ document.addEventListener("DOMContentLoaded", function () {
     appendStateAndCity(stateVal, cityVal, url);
   });
   smsbookSlotButtonClickEvent();
+  var dropdownOptions = document.querySelectorAll(".branch-locator .dropdown-content");
+    if (dropdownOptions.length > 0) {
+      dropdownOptions.forEach(function (element) {
+        var selectedText = element;
+        element.addEventListener('click', function (event) {
+          var selectedDropdown = event.target.textContent;
+          selectedText.previousElementSibling.textContent = selectedDropdown;
+          try {
+            if (event.currentTarget.classList.contains("dropdown-content")) {
+              if (event.currentTarget.querySelector(".active")) {
+                event.currentTarget.querySelector(".active").classList.remove("active");
+              }
+              if (event.target.tagName == 'LI') {
+                event.target.classList.add("active");
+              }
+              else {
+                event.target.parentElement.classList.add("active");
+              }
+            }
+          } catch (error) {
+            console.log(error);
+          }
+
+          if (event.target.tagName == "A") {
+            event.target.parentNode.parentNode.classList.remove("dsp-block");
+            event.target.parentNode.parentNode.classList.add("dsp-none");
+          } else {
+
+            event.target.parentNode.classList.remove("dsp-block");
+            event.target.parentNode.classList.add("dsp-none");
+          }
+          event.target.closest(".dropdown_container").classList.remove("rotate_img");
+        });
+      });
+    }
 })
 
 function appendStateAndCity(stateVal, cityVal, url) {

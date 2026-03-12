@@ -81,6 +81,10 @@ function getLeadCreationApi(access_token, autherizedMesg) {
         leadSource = document.querySelector('.campaign-form').dataset.leadsource;
     }
 
+    let referenceValue = document.querySelector('.campaign-form .reference .selectedText')?.textContent.trim() || "";
+    if (referenceValue === "Select") {
+        referenceValue = null;
+    }
 
     console.log(educationvalue, Occupationvalue, autherizedMesg);
 
@@ -120,7 +124,7 @@ function getLeadCreationApi(access_token, autherizedMesg) {
         "utm_content": searchParams.get("utm_content") != null ? searchParams.get("utm_content") : "",
         "utm_medium": searchParams.get("utm_medium") != null ? searchParams.get("utm_medium") : "",
         "VisitorID": "",
-        "comments": `${"Education:-" + educationvalue},${"Income:-" + incomevalue}, ${"Occupation:-" + Occupationvalue}, ${autherizedMesg}`,
+        "comments": `${"Education:-" + educationvalue},${"Income:-" + incomevalue}, ${"Occupation:-" + Occupationvalue}, ${autherizedMesg}, ${"Reference:-" + referenceValue}`,
     }
 
 

@@ -430,7 +430,14 @@
                                                                                                     name="./notiTarget"
                                                                                                     text="Select if link is external?"
                                                                                                     uncheckedValue="false"
-                                                                                                    value="true"/>
+                                                                                                    value="true" />
+                                                                                                <pwa-event
+                                                                                                    jcr:primaryType="nt:unstructured"
+                                                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                    name="./pwaEvent"
+                                                                                                    text="Active PWA Event"
+                                                                                                    uncheckedValue="false"
+                                                                                                    value="true" />
                                                                                             </items>
                                                                                         </columns>
                                                                                     </items>

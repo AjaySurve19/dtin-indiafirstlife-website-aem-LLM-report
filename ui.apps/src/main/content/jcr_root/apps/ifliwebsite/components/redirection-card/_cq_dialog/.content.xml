@@ -16,6 +16,13 @@
                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                         fieldLabel="Enter Main Title"
                         name="./mainTitle"/>
+                    <card-target
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                        name="./blogRevamp"
+                        text="Check to show four cards in a row with white background (Blog page revamp)"
+                        uncheckedValue="false"
+                        value="true"/>
                     <card-multi
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"

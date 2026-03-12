@@ -902,15 +902,15 @@
             &.active {
                 background-color: #EDF4FD;
                 border-left: 2px solid #19417A;
-                padding-left: 14px;
+                // padding-left: 14px;
 
-                .img-notif-grey {
-                    display: none;
-                }
+                // .img-notif-grey {
+                //     display: none;
+                // }
 
-                .img-notif-blue {
-                    display: block;
-                }
+                // .img-notif-blue {
+                //     display: block;
+                // }
             }
 
             .notification_div-img {
@@ -956,6 +956,10 @@
                     letter-spacing: -0.1px;
                     margin-top: 8px;
                 }
+            }
+            &:hover{
+                background-color: #edf4fd;
+                border-left: 2px solid #19417a;
             }
         }
     }
@@ -1488,6 +1492,19 @@
     }
 
 
+}
+
+.dropdown_container,
+.dropdown_wrap,
+.dropdown-content,
+.dropdown-content li,
+.dropdown-content a,
+.selectedText {
+    -webkit-user-select: none; /* Chrome, Safari */
+    -moz-user-select: none;    /* Firefox */
+    -ms-user-select: none;     /* IE/Edge */
+    user-select: none;         /* Standard */
+    cursor: pointer;
 }
 
 .rotate_img {
