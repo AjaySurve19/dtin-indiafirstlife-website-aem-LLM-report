@@ -682,6 +682,7 @@
                         white-space: normal; // allow wrapping of words
                         overflow-wrap: break-word;
                         min-height: 68px;
+                        user-select: none;
 
                         @include tab {
                             font-size: 18px;

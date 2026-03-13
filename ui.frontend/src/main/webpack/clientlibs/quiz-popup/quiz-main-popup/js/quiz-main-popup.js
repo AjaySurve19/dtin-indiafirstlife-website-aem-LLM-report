@@ -184,6 +184,9 @@ if (failureFeedbackCloseIcon) {
 
 if (quizMainPopupCloseIcon) {
   quizMainPopupCloseIcon.addEventListener("click", (e) => {
+    if(e.currentTarget.classList.contains("quiz-main__close")){
+      sessionStorage.setItem('ifl:mainPopupDismissed',true);
+    }
     removeMainQuizPromptPopup();
   });
 }
@@ -191,6 +194,7 @@ if (quizMainPopupCloseIcon) {
 if (thankYouCloseIcon) {
   thankYouCloseIcon.addEventListener("click", (e) => {
     containerManagement(resultContainer);
+    $(".quiz-start .slider-container").slick('setPosition');
   });
 }
 
@@ -1185,6 +1189,7 @@ function feedbackFormApiSubmission() {
           console.log(res);
           var res = JSON.parse(aes.decrypt(secretKey, res.response)); // will write after api success
           quizformSubmit('','','','',"india in a minute popup",'');
+          formReset();
           containerManagement(thankYouContainer);
         })
         .catch(function (error) {
@@ -1200,6 +1205,46 @@ function feedbackFormApiSubmission() {
     .catch(function (error) {
       console.error(error);
     });
+}
+
+function formReset() {
+  $("form").each(function () {
+        this.reset();
+    });
+
+    // Reset dropdown text
+    $(".selectedText").text("Select");
+
+    // Uncheck all radios
+    $("input[type='radio']").prop("checked", false);
+
+    // Clear text inputs
+    $("input[type='text']").val("");
+
+    // Reset steps
+    $(".form-user-input-container").hide();
+    $(".form-user-input-container[data-steppershow='1']").show();
+
+    // Reset all circles
+    $(".progress-step-circles").each(function () {
+        $(this).removeClass("active completed");
+    });
+
+    // Reset all connecting lines
+    $(".progress-step-lines").each(function () {
+        $(this).removeClass("completed");
+    });
+
+    // Reset step texts
+    $(".progress-step__txt").each(function () {
+        $(this).removeClass("active completed");
+    });
+
+    $('.progress-step-circles[data-step-index="1"]').addClass("active");
+    $('.progress-step__txt[data-step-index="1"]').addClass("active");
+
+    hideExtraMcqWrappersAndNavigation();
+
 }
 
 //this is a pure api function to send the quiz question data to backend so just call this function dont change anything on it.
@@ -1228,12 +1273,17 @@ function quizQuestionDataApiSubmission() {
           resultOneWordDesc.innerText = res.header;
           resultDesc.innerText = res.subHeader;
           animateCalculator(scoreCount, highestScore);
-          containerManagement(resultContainer);
+          if(sessionStorage.getItem("ifl:mainPopupDismissed") == null || sessionStorage.getItem("ifl:mainPopupDismissed") == false){
+            containerManagement(fillingFormContainer);
+          }else{
+             containerManagement(resultContainer);
+          }
           updateQuizCountdownUI(0);
           quizReseter();
           scoreReseter();
           $(".quiz-start .slider-container").slick('setPosition');
           quizComplete('india in a minute popup',''); /* Analytics for result page  */
+          sessionStorage.setItem('ifl:mainPopupDismissed',true);
         })
         .catch(function (error) {
           console.log(error);
@@ -1456,5 +1506,17 @@ function animateCalculator(userScore, highestScore) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
- document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob').style.display="flex";
+  try {
+    let urlParams = new URLSearchParams(window.location.search);
+    if(sessionStorage.getItem("ifl:mainPopupDismissed") == null || sessionStorage.getItem("ifl:mainPopupDismissed") == false){
+      document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob")?.style.display = "block";
+      document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob')?.style.display="flex";
+    }
+    if(urlParams.get('iiam') == 'open')
+      {
+        letsGoRenderer();
+    }
+  } catch (error) {
+    console.error("session not found : ",error);
+  }
 });
