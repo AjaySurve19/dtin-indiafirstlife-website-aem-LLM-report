@@ -39,6 +39,11 @@
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                 fieldLabel="Enter Background Image URL"
                                                 name="./bgImg"/>
+                                            <bgImgMob
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fieldLabel="Enter Mobile Background Image URL"
+                                                name="./bgImgMob"/>
                                             <crossIconImg
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"

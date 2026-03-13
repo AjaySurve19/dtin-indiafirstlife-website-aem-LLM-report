@@ -2170,10 +2170,20 @@
             box-shadow:unset;
             bottom: 95px;
             right: 36px;
+
+            @include mobile{
+                width: 285px;
+                height: 104px;
+                flex-direction: row;
+                bottom: 81px;
+                // overflow: hidden;
+            }
             .quiz-img__wrapper{
                 position: relative;
                 width: 108px;
-                border-radius: 16px 16px 0;
+                // border-radius: 16px 16px 0;
+                border-radius: 16px;
+                overflow: hidden;
                 .quiz-img{
                     width: 80px;
                     margin: 16px 12px 16px 16px;
@@ -2182,23 +2192,45 @@
                     position: absolute;
                     width: 100%;
                     height: 100%;
+                    border-radius: 16px;
+                    @include mobile{
+                        display: none;
+                    }
                 }
+                    .quiz-bgImgMob{
+                        display: none;
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        @include mobile{
+                            display: block;
+                        }
+                    }
             }
 
             .quiz-mob-wrapper{
                 gap: 1px;
                 flex: 1;
-
+                @include mobile{
+                    flex-direction: column;
+                    padding: 16px 16px 16px 0;
+                }
                
                 .quiz-content__wrapper{
                     justify-content: center;
                     padding: 23px 0;
                     flex: 1;
+                    @include mobile{
+                        padding: unset;
+                        gap: unset;
+                        margin-bottom: 8px;
+                    }
                     .quiz-content__title{
                         margin: unset;
                         font-size: 14px;
                         line-height: 115.99999999999999%;
                         max-width: 161px;
+                        color: #19417A;
                     }
                     .quiz-content__desc{
                         display:none;
@@ -2210,9 +2242,20 @@
                 width: unset;
                 align-items: center;
                 margin-left: 8px;
+                @include mobile{
+                    padding: unset;
+                    margin: unset;
+                }
+                    
                 .right-side_container{
                     .quiz-content__button{
                         font-size: 14px;
+                        @include mobile{
+                            height: unset;
+                            line-height: 115.99999999999999%;
+                            padding: 8px 16px;
+                        }
+                            
                     }
                 }
             }
