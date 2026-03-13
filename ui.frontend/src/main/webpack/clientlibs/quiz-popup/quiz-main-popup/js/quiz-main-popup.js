@@ -1509,8 +1509,8 @@ document.addEventListener("DOMContentLoaded", function () {
   try {
     let urlParams = new URLSearchParams(window.location.search);
     if(sessionStorage.getItem("ifl:mainPopupDismissed") == null || sessionStorage.getItem("ifl:mainPopupDismissed") == false){
-      document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob")?.style.display = "block";
-      document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob')?.style.display="flex";
+      document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob") && (document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob").style.display = "block");
+      document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob') && (document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob').style.display="flex");
     }
     if(urlParams.get('iiam') == 'open')
       {
