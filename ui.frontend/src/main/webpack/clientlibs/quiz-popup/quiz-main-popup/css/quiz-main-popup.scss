@@ -2158,3 +2158,73 @@
     bottom: 0;
     z-index: 99;
 }
+
+.quiz-main-revamp{
+    &.quiz-main-popup{
+        .quiz-main{
+            padding: unset;
+            width: 399px;
+            height: 78px;
+            gap: 0px;
+            background: #F0EFD3;
+            box-shadow:unset;
+            bottom: 95px;
+            right: 36px;
+            .quiz-img__wrapper{
+                position: relative;
+                width: 108px;
+                border-radius: 16px 16px 0;
+                .quiz-img{
+                    width: 80px;
+                    margin: 16px 12px 16px 16px;
+                }
+                .quiz-bgImg{
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            .quiz-mob-wrapper{
+                gap: 1px;
+                flex: 1;
+
+               
+                .quiz-content__wrapper{
+                    justify-content: center;
+                    padding: 23px 0;
+                    flex: 1;
+                    .quiz-content__title{
+                        margin: unset;
+                        font-size: 14px;
+                        line-height: 115.99999999999999%;
+                        max-width: 161px;
+                    }
+                    .quiz-content__desc{
+                        display:none;
+                    }
+                }
+            }
+            .quiz-start-button__wrapper{
+                padding: 23px 16px 23px 0;
+                width: unset;
+                align-items: center;
+                margin-left: 8px;
+                .right-side_container{
+                    .quiz-content__button{
+                        font-size: 14px;
+                    }
+                }
+            }
+            .quiz-main-close__wrapper{
+                .quiz-main__close{
+                    width: 24px;
+                    height: 24px;
+                    top: -15px;
+                    position: absolute;
+                    right: -14px;
+                }
+            }
+        }
+    }
+}

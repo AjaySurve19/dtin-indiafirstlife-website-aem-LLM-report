@@ -1,8 +1,14 @@
 <div class="quiz-main quiz-main-mob" style="display: block;">
-    <div class="quiz-mob-wrapper">
-        <div class="quiz-img__wrapper">
+    <div data-sly-test="${properties.quizRevamp}" class="quiz-img__wrapper">
             <img src="${properties.logoImg ? properties.logoImg : '/content/dam/ifliwebsite/quiz-popup/main-quiz-logo.svg'}"
                 alt="quiz-image" class="quiz-img">
+            <img data-sly-test="${properties.bgImg}" src="${properties.bgImg}" alt="bgImg" class="quiz-bgImg">
+        </div>
+    <div class="quiz-mob-wrapper">
+        <div data-sly-test="${!properties.quizRevamp}" class="quiz-img__wrapper">
+            <img src="${properties.logoImg ? properties.logoImg : '/content/dam/ifliwebsite/quiz-popup/main-quiz-logo.svg'}"
+                alt="quiz-image" class="quiz-img">
+            <img data-sly-test="${properties.bgImg}" src="${properties.bgImg}" alt="bgImg" class="quiz-bgImg">
         </div>
         <div class="quiz-content__wrapper">
             <h3 class="quiz-content__title">${properties.maintitle1 ? properties.maintitle1 : 'Check
@@ -11,16 +17,21 @@
                 <p> ${properties.maindesc ? properties.maindesc : 'Test your knowledge with a small quiz'}</p>
             </div>
         </div>
-    </div>
-    <div class="quiz-start-button__wrapper">
-        <div class="right-side_container">
-            <a class="quiz-content__button">${properties.mainbtnText ? properties.mainbtnText : 'Let’s Go'}</a>
+        <div data-sly-test="${properties.quizRevamp}" data-zbc="${properties.quizRevamp}" class="quiz-start-button__wrapper">
+            <div class="right-side_container">
+                <a class="quiz-content__button">${properties.mainbtnText ? properties.mainbtnText : 'Let’s Go'}</a>
+            </div>
         </div>
-
     </div>
+    <div data-sly-test="${!properties.quizRevamp}" class="quiz-start-button__wrapper">
+    <div class="right-side_container">
+        <a class="quiz-content__button">${properties.mainbtnText ? properties.mainbtnText : 'Let’s Go'}</a>
+    </div>
+    </div>
+ 
     <div class="quiz-main-close__wrapper">
-        <img src="/content/dam/ifliwebsite/quiz-popup/main-quiz-cross.svg" alt="close-popup" srcset=""
-            class="quiz-main__close">
+        <img src="${properties.crossIconImg ? properties.crossIconImg : '/content/dam/ifliwebsite/quiz-popup/main-quiz-cross.svg'}" alt="close-popup"
+            class="quiz-main__close">   
     </div>
 </div>
 

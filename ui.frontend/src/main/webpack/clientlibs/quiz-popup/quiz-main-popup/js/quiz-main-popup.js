@@ -1455,6 +1455,6 @@ function animateCalculator(userScore, highestScore) {
   scoreText.innerText = userScore;
 }
 
-// document.addEventListener("DOMContentLoaded", function () {
-//   containerManagement(resultContainer);
-// });
+document.addEventListener("DOMContentLoaded", function () {
+ document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob').style.display="flex";
+});
