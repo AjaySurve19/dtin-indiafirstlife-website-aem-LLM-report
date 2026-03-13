@@ -260,6 +260,7 @@ function resumeTheQuizGame() {
 if (knowMore) {
   knowMore.addEventListener("click", function (event) {
     containerManagement(fillingFormContainer);
+    backBtnFormFilling.style.display = "flex";
   });
 }
 if (letsGo) {
