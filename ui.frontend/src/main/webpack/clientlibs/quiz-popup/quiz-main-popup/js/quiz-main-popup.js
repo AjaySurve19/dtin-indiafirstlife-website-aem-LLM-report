@@ -128,6 +128,8 @@ const feedbackInputField = document.querySelectorAll(
   '.quiz-start .filling-form-container .mcq-main__wrapper input[type="text"]'
 );
 
+const skipButtonWrapper = document.querySelector(".skip-btn-wrapper");
+
 //timer sesssions variables
 let countdownInterval = null; // to store the interval ID
 let countdownValue = 4; // starting countdown number (4 seconds)
@@ -229,6 +231,7 @@ if (yesImSureExitForm) {
 if (goBackToTheForm) {
   goBackToTheForm.addEventListener("click", (e) => {
     containerManagement(fillingFormContainer);
+    backBtnFormFilling.style.display = "flex";
   });
 }
 
@@ -261,6 +264,9 @@ if (knowMore) {
   knowMore.addEventListener("click", function (event) {
     containerManagement(fillingFormContainer);
     backBtnFormFilling.style.display = "flex";
+    skipButtonWrapper.style.display = "none";
+    closeBtnFormFilling.style.display = "flex";
+    // skipBtnProgressBarAnimamtion();
   });
 }
 if (letsGo) {
@@ -1276,8 +1282,13 @@ function quizQuestionDataApiSubmission() {
           animateCalculator(scoreCount, highestScore);
           if(sessionStorage.getItem("ifl:mainPopupDismissed") == null || sessionStorage.getItem("ifl:mainPopupDismissed") == false){
             containerManagement(fillingFormContainer);
+            skipButtonWrapper.style.display = "flex";
+            closeBtnFormFilling.style.display = "none";
+            skipBtnProgressBarAnimamtion();
           }else{
              containerManagement(resultContainer);
+            skipButtonWrapper.style.display = "none";
+            closeBtnFormFilling.style.display = "flex";
           }
           updateQuizCountdownUI(0);
           quizReseter();
@@ -1521,3 +1532,49 @@ document.addEventListener("DOMContentLoaded", function () {
     console.error("session not found : ",error);
   }
 });
+
+
+
+//SKip button progress bar aniamtion
+
+function skipBtnProgressBarAnimamtion(){
+  
+  const disabledSkipBtn = document.querySelector(".skip-btn-wrapper.disabled");
+  
+  let duration = 30000; // 30 sec
+  let interval = 100;
+  let totalSteps = duration / interval;
+  let step = 0;
+  
+  setTimeout(startProgress,1000);
+  
+  function startProgress(){
+  
+      let timer = setInterval(()=>{
+  
+          step++;
+          let percent = (step/totalSteps)*100;
+  
+          disabledSkipBtn.style.backgroundSize = percent + "% 100%";
+  
+          if(step >= totalSteps){
+              clearInterval(timer);
+              disabledSkipBtn?.classList.remove("disabled");
+          }
+  
+      },interval);
+  
+  }
+}
+
+if (skipButtonWrapper) {
+  skipButtonWrapper.addEventListener("click", () => {
+    if (skipButtonWrapper.classList.contains("disabled")) {
+      return;
+    }
+
+    containerManagement(resultContainer);
+    $(".quiz-start .slider-container").slick('setPosition');
+    fillingFormContainer.style.display = "none";
+  });
+}

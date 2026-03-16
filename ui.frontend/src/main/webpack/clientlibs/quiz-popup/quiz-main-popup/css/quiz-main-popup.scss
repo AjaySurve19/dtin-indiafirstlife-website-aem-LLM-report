@@ -2142,6 +2142,63 @@
         }
     }
 
+    .skip-btn-wrapper{
+        position: absolute;
+        top: 16px;
+        right: 23px;
+        display: flex;
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: #FFFFFF;
+        cursor: pointer;
+        border: 1px solid #B3B0B1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap:4px;
+
+
+        .skip-text{
+            font-size: 14px;
+            line-height: 140%;
+            letter-spacing: -.2px;
+
+            //active state
+            color: #19417A;
+            font-weight: 500;
+        }
+        .skip-icon{
+            display: flex;
+             .active-icon{
+                display: flex;
+            }
+            .inactive-icon{
+                display: none;
+            }
+        }
+    }
+
+    .skip-btn-wrapper.disabled{
+        background: #DEDCDD;
+        background:
+        linear-gradient(#FFFFFF,#FFFFFF) left/0% 100% no-repeat,
+        #DEDCDD;
+        transition: background-size 0.1s linear;
+
+        .skip-text{
+           font-weight: 400;
+           color: #757172;
+        }
+        .skip-icon{
+            .active-icon{
+                display: none;
+            }
+            .inactive-icon{
+                display: flex;
+            }
+        }
+    }
+
     .close-icon__wrapper {
         .quiz-close {}
     }
