@@ -1538,33 +1538,17 @@ document.addEventListener("DOMContentLoaded", function () {
 //SKip button progress bar aniamtion
 
 function skipBtnProgressBarAnimamtion(){
-  
-  const disabledSkipBtn = document.querySelector(".skip-btn-wrapper.disabled");
-  
-  let duration = 30000; // 30 sec
-  let interval = 100;
-  let totalSteps = duration / interval;
-  let step = 0;
-  
-  setTimeout(startProgress,1000);
-  
-  function startProgress(){
-  
-      let timer = setInterval(()=>{
-  
-          step++;
-          let percent = (step/totalSteps)*100;
-  
-          disabledSkipBtn.style.backgroundSize = percent + "% 100%";
-  
-          if(step >= totalSteps){
-              clearInterval(timer);
-              disabledSkipBtn?.classList.remove("disabled");
-          }
-  
-      },interval);
-  
-  }
+
+  const skipBtn = document.querySelector(".skip-btn-wrapper");
+
+  // start animation
+  skipBtn.classList.add("start-progress");
+
+  // enable button after 30s
+  setTimeout(()=>{
+      skipBtn.classList.remove("disabled");
+  },30000);
+
 }
 
 if (skipButtonWrapper) {

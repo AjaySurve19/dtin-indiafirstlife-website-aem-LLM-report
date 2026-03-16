@@ -2180,10 +2180,10 @@
 
     .skip-btn-wrapper.disabled{
         background: #DEDCDD;
-        background:
-        linear-gradient(#FFFFFF,#FFFFFF) left/0% 100% no-repeat,
-        #DEDCDD;
-        transition: background-size 0.1s linear;
+        // background:
+        // linear-gradient(#FFFFFF,#FFFFFF) left/0% 100% no-repeat,
+        // #DEDCDD;
+        // transition: background-size 0.1s linear;
 
         .skip-text{
            font-weight: 400;
@@ -2195,6 +2195,22 @@
             }
             .inactive-icon{
                 display: flex;
+            }
+        }
+    }
+
+    .skip-btn-wrapper.disabled.start-progress{
+        background: 
+        linear-gradient(#FFFFFF, #FFFFFF) left/0% 100% no-repeat,
+        #DEDCDD;
+        animation: skipProgress 30s linear forwards;
+
+        @keyframes skipProgress {
+            from {
+            background-size: 0% 100%;
+            }
+            to {
+            background-size: 100% 100%;
             }
         }
     }
