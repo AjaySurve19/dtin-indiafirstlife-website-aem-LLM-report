@@ -1547,7 +1547,7 @@ function skipBtnProgressBarAnimamtion(){
   // enable button after 30s
   setTimeout(()=>{
       skipBtn.classList.remove("disabled");
-  },30000);
+  },60000);
 
 }
 
