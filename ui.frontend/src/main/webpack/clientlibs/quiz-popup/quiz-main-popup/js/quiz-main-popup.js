@@ -159,6 +159,8 @@ let rightScoreCount = quizContainer.querySelector(
 var rawData = null;
 let quizJsonData = null;
 
+const hasScrolledMap = new WeakMap();
+
 /*
  ██████ ██      ██  ██████ ██   ██     ██      ██ ███████ ████████ ███████ ███    ██ ███████ ██████  ███████ 
 ██      ██      ██ ██      ██  ██      ██      ██ ██         ██    ██      ████   ██ ██      ██   ██ ██      
@@ -638,6 +640,9 @@ function hideExtraMcqWrappersAndNavigation() {
     ) {
       nextSibling.style.display = "none";
     }
+    if(resetInputScrollSet){
+      resetInputScrollSet();
+    }
   });
 }
 
@@ -1038,19 +1043,21 @@ feedbackradioButtons.forEach((radio) => {
 
 // this function is the event listener of the inputfield
 feedbackInputField.forEach((inputField) => {
-  inputField.addEventListener("focusout", () => {
-    console.log(`Entered value in feedback input: ${inputField.value}`);
+  hasScrolledMap.set(inputField, false);
 
+  inputField.addEventListener("input", () => {
     const currentMcqWrapper = inputField.closest(".mcq-main__wrapper");
-    const errorTxt = currentMcqWrapper.querySelector(".error-txt");
-    if (errorTxt) {
-      if (errorTxt.classList.contains("dsp-block")) {
-        errorTxt.classList.remove("dsp-block");
-      }
-    }
-
     if (!currentMcqWrapper) return;
 
+    let hasScrolled = hasScrolledMap.get(inputField);
+
+    // remove error text
+    const errorTxt = currentMcqWrapper.querySelector(".error-txt");
+    if (errorTxt) {
+      errorTxt.classList.remove("dsp-block");
+    }
+
+    // find next mcq wrapper
     let nextMcqWrapper = currentMcqWrapper.nextElementSibling;
 
     while (
@@ -1060,17 +1067,26 @@ feedbackInputField.forEach((inputField) => {
       nextMcqWrapper = nextMcqWrapper.nextElementSibling;
     }
 
-    if (nextMcqWrapper) {
+    // ✅ CASE 1: next MCQ exists
+    if (nextMcqWrapper && !hasScrolled && inputField.value.length > 0) {
       nextMcqWrapper.style.display = "block";
-      const errorTxt = nextMcqWrapper.querySelector(".error-txt");
-      if (errorTxt) {
-        if (errorTxt.classList.contains("dsp-block")) {
-          errorTxt.classList.remove("dsp-block");
-        }
+
+      const nextError = nextMcqWrapper.querySelector(".error-txt");
+      if (nextError) {
+        nextError.classList.remove("dsp-block");
       }
-      // Scroll to it smoothly
-      nextMcqWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
+
+      requestAnimationFrame(() => {
+        nextMcqWrapper.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+
+      hasScrolledMap.set(inputField, true);
+    } 
+    // ✅ CASE 2: show navigation buttons
+    else {
       const parentWrapper = currentMcqWrapper.closest(
         ".radio-btn-questions__wrapper"
       );
@@ -1085,14 +1101,33 @@ feedbackInputField.forEach((inputField) => {
           nextNavWrapper = nextNavWrapper.nextElementSibling;
         }
 
-        if (nextNavWrapper) {
+        if (
+          nextNavWrapper &&
+          !hasScrolledMap.get(inputField) &&
+          inputField.value.length > 0
+        ) {
           nextNavWrapper.style.display = "flex";
-          nextNavWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+
+          requestAnimationFrame(() => {
+            nextNavWrapper.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          });
+
+          hasScrolledMap.set(inputField, true);
         }
       }
     }
   });
 });
+
+function resetInputScrollSet() {
+  feedbackInputField.forEach((inputField) => {
+    hasScrolledMap.set(inputField, false);
+  });
+}
+
 
 /*this function is the master validator of every stepper pages call this and this function will automatically 
 detect which page is that and automatically validate what it needs to */
