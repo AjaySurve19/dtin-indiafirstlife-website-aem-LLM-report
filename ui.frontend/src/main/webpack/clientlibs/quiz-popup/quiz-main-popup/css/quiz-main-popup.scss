@@ -17,7 +17,7 @@
         position: fixed;
         bottom: 13%;
         right: 11px;
-        z-index: 16;
+        z-index: 15;
 
         @include mobile {
             width: 91.75%;
@@ -1487,6 +1487,7 @@
                 @include mobile {
                     gap: 24px;
                     margin-bottom: 36px;
+                    margin-bottom: 15px;
                 }
 
                 .form-headline-title__txt {
@@ -2250,7 +2251,7 @@
                 height: 104px;
                 flex-direction: row;
                 bottom: 105px;
-                left:42%;
+                left:41%;
                 // overflow: hidden;
             }
             .quiz-img__wrapper{
