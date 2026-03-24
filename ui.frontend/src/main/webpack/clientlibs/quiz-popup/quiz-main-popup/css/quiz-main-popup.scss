@@ -1450,7 +1450,7 @@
         // overflow: unset;
 
         @include mobile {
-            padding: 41px 17px 47px;
+            padding: 65px 17px 47px;
         }
 
         .form-main__container {
@@ -1487,7 +1487,7 @@
                 @include mobile {
                     gap: 24px;
                     margin-bottom: 36px;
-                    margin-top: 15px;
+                    /*margin-top: 15px;*/
                 }
 
                 .form-headline-title__txt {

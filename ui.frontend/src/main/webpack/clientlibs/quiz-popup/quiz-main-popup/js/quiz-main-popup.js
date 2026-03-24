@@ -1559,7 +1559,7 @@ document.addEventListener("DOMContentLoaded", function () {
       document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob") && (document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob").style.display = "block");
       document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob') && (document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob').style.display="flex");
     }
-    if(urlParams.get('india-in-a-minute'))
+    if(urlParams.has('india-in-a-minute'))
       {
         letsGoRenderer();
     }
