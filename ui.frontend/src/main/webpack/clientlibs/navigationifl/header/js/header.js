@@ -1055,9 +1055,13 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Function to close all FAQs
-  function closeAllFaqs() {
+  function closeAllFaqs(excludeItem) {
     const allFaqItems = document.querySelectorAll('.level-two-faq-item');
     allFaqItems.forEach(function(item) {
+      if (item === excludeItem) {
+        return;
+      }
+
       const itemData = item.querySelector('.level-two-faq-data');
       const itemCloseIcon = item.querySelector('.close');
       const itemOpenIcon = item.querySelector('.open');
@@ -1109,24 +1113,7 @@ document.addEventListener('DOMContentLoaded', function () {
           const isCurrentlyOpen = !faqData.classList.contains('dsp-none');
           
           // Close all other FAQs
-          const allFaqItems = document.querySelectorAll('.level-two-faq-item');
-          allFaqItems.forEach(function(item) {
-            if (item !== faqItem) {
-              const itemData = item.querySelector('.level-two-faq-data');
-              const itemCloseIcon = item.querySelector('.close');
-              const itemOpenIcon = item.querySelector('.open');
-              
-              if (itemData) {
-                itemData.classList.add('dsp-none');
-              }
-              if (itemCloseIcon) {
-                itemCloseIcon.classList.add('dsp-none');
-              }
-              if (itemOpenIcon) {
-                itemOpenIcon.classList.remove('dsp-none');
-              }
-            }
-          });
+          closeAllFaqs(faqItem);
           
           // Toggle the FAQ data visibility
           if (faqData && closeIcon && openIcon) {
@@ -1503,4 +1490,5 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
   });
+
 });

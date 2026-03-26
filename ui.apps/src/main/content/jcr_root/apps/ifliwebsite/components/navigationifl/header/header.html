@@ -523,7 +523,7 @@
       <sly data-sly-list.hoverDiv="${hoverItems.children}">
         <sly data-sly-test.hoverDivId="${'{0}_{1}-drop' @ format =[hoverItems.name, hoverDivList.count]}">
           <div data-sly-test="${hoverDiv.children}" class="hover-show-content" id="${hoverDivId}" data-nav-checked="${hoverDiv.enableNavChecked ? 'true' : 'false'}">
-            <div class="hover-navbar box-container" style="display: none;">
+            <div class="hover-navbar box-container">
               <div class="navbar-link-section">
                 <div class="nav-first">
                   <sly data-sly-list.hoverNavItems="${hoverDiv.children}">
@@ -623,7 +623,7 @@
                 </div>
               </div>
             </div>
-            <div class="desktop-open-state-header" style="display: flex;">
+            <div class="desktop-open-state-header">
               <div class="desktop-header-section-one">
                 <ul>
                   <sly data-sly-list.hoverNavItemsSec1="${hoverDiv.children}">
@@ -700,10 +700,10 @@
                                       </sly>
                                     </ul>
                                     <div class="btn-list" data-sly-test="${hoverNavContentSec3.calcPremiumText || hoverNavContentSec3.knowMoreText}">
-                                      <button class="btn" data-sly-test="${hoverNavContentSec3.calcPremiumText}">
+                                      <button class="btn" data-sly-test="${hoverNavContentSec3.calcPremiumText}" aria-label="${hoverNavContentSec3.calcPremiumText}">
                                         <a href="${hoverNavContentSec3.calcPremiumLink}" target="${hoverNavContentSec3.calcPremiumTarget ? '_blank' : ''}">${hoverNavContentSec3.calcPremiumText}</a>
                                       </button>
-                                      <button class="btn know-more" data-sly-test="${hoverNavContentSec3.knowMoreText}">
+                                      <button class="btn know-more" data-sly-test="${hoverNavContentSec3.knowMoreText}" aria-label="${hoverNavContentSec3.knowMoreText}">
                                         <a href="${hoverNavContentSec3.knowMoreLink}" target="${hoverNavContentSec3.knowMoreTarget ? '_blank' : ''}">${hoverNavContentSec3.knowMoreText}</a>
                                       </button>
                                     </div>
@@ -733,10 +733,10 @@
                                         </sly>
                                       </sly>
                                       <div class="btn-list" data-sly-test="${hoverNavContentSec3.calcPremiumText || hoverNavContentSec3.knowMoreText}">
-                                        <button class="btn" data-sly-test="${hoverNavContentSec3.calcPremiumText}">
+                                        <button class="btn" data-sly-test="${hoverNavContentSec3.calcPremiumText}" aria-label="${hoverNavContentSec3.calcPremiumText}">
                                           <a href="${hoverNavContentSec3.calcPremiumLink}" target="${hoverNavContentSec3.calcPremiumTarget ? '_blank' : ''}">${hoverNavContentSec3.calcPremiumText}</a>
                                         </button>
-                                        <button class="btn know-more" data-sly-test="${hoverNavContentSec3.knowMoreText}">
+                                        <button class="btn know-more" data-sly-test="${hoverNavContentSec3.knowMoreText}" aria-label="${hoverNavContentSec3.knowMoreText}">
                                           <a href="${hoverNavContentSec3.knowMoreLink}" target="${hoverNavContentSec3.knowMoreTarget ? '_blank' : ''}">${hoverNavContentSec3.knowMoreText}</a>
                                         </button>
                                       </div>
@@ -932,7 +932,7 @@
         <img src="/content/dam/ifliwebsite/header/menu.svg" class="menu-image" width="24" height="24" alt="menu">
       </div>
       <div class="mobile_menu_container dsp-none">
-        <div class="mobile_menu-main-screen" style="display: none;">
+        <div class="mobile_menu-main-screen">
           <div class="mobile_menu-heading_div">
             <span>Menu</span>
             <div class="heading_div-close mobile-menu-close-evt"><img
@@ -1522,7 +1522,7 @@
             <a href="${searchCard.searchCardLink}" target="${searchCard.searchCardTarget ? '_blank' : ''}" data-analytics-searchCardCount = "${searchCardList.count}"
               class="popular_image_div-popular_image">
               <img src="${searchCard.searchCardImage}" alt="image">
-              <span data-sly-test="${searchCard.hideSearchCardTitle}" style="display: none;">${searchCard.searchCardTitle}</span>
+              <span data-sly-test="${searchCard.hideSearchCardTitle}">${searchCard.searchCardTitle}</span>
               <span data-sly-test="${!searchCard.hideSearchCardTitle}">${searchCard.searchCardTitle}</span>
             </a>
           </div>

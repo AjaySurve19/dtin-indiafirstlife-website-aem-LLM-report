@@ -1180,6 +1180,10 @@
                         left: 21px;
                         bottom: 13px;
                     }
+
+                    &:first-of-type{
+                        display: none;
+                    }
                 }
             }
         }
@@ -2273,6 +2277,10 @@
             max-width: 294px;
         }
     }
+    .hover-navbar.box-container{
+        display: none;
+    }
+
 }
 
 //new open state UI for mobile header
@@ -2517,6 +2525,13 @@
         .level-two-menu-list{
             display: block;
             // height: calc(100vh - 120px);
+        }
+    }
+
+    .mobile_menu-main-screen{
+        display: none;
+        @include mobile{
+            display: none;
         }
     }
 }
