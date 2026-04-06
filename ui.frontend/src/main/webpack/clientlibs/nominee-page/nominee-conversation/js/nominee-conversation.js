@@ -1,4 +1,5 @@
-document.addEventListener("DOMContentLoaded", function () {
+
+function initializeNomineeConversation() {
     const sections = document.querySelectorAll("section");
     const navLinks = document.querySelectorAll(".nav-link");
     
@@ -49,4 +50,5 @@ document.addEventListener("DOMContentLoaded", function () {
           }
        });
     });
- });
+}
+document.addEventListener("DOMContentLoaded", initializeNomineeConversation);

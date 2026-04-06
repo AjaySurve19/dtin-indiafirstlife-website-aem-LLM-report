@@ -825,7 +825,6 @@ function requestGenerate(data, identifer) {
                     "communicationCode": "0",
                     "attachementRequired": "YES",
                     "isPdfRequired": true,
-                    "requestId": "", 
                     "data": {
                     "memberAge": data.getGroupCoiResponse.data[0]?.memberAge,
                     "sumassuredJointBorrower": data.getGroupCoiResponse.data[0]?.sumassuredJointBorrower,
