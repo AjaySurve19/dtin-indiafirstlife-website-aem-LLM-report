@@ -14,7 +14,7 @@ try {
         });
     }
 } catch (error) {
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Quiz Main Popup Buttons Analytics End
@@ -33,7 +33,7 @@ try {
         });
     }
 } catch (error) {
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Quiz Start Buttons Analytics End
@@ -56,7 +56,7 @@ try{
         });
     }
 }catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Result popup Buttons Analytics End
@@ -79,7 +79,7 @@ try{
         });
     }
 }catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // result Yellow card Buttons Analytics End
@@ -102,7 +102,7 @@ try{
         });
     }
 }catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // confirm exit Buttons Analytics End

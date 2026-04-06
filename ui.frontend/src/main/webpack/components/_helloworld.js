@@ -28,13 +28,6 @@
             var model = config.element.querySelectorAll(selectors.message);
             model = model.length == 1 ? model[0].textContent : null;
 
-            if (console && console.log) {
-                console.log(
-                    "HelloWorld component JavaScript example",
-                    "\nText property:\n", property,
-                    "\nModel message:\n", model
-                );
-            }
         }
 
         if (config && config.element) {

@@ -10,7 +10,7 @@ try{
         internalSearch(searchTerm,componentName,"");
     });
 } catch(error){
-    console.log('Element not found', erro);
+    console.error('Element not found', error);
 }
 
 // Sitemap Search Button analytics END
@@ -28,7 +28,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', erro);
+    console.error('Element not found', error);
 }
 
 // Sitemap Quicklink Cards analytics END
@@ -46,7 +46,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', erro);
+    console.error('Element not found', error);
 }
 
 // Sitemap Menu Tabs analytics END
