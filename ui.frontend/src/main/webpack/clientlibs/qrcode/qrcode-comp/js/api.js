@@ -24,7 +24,6 @@ export function ifscCodeToken() {
 
 export function ifscCodeDetails(access_token, ifscCodeValue) {
     return new Promise(function (resolve, reject) {
-        console.log('ifscCodeValue', ifscCodeValue);
         $('.apiError').text('');
 
 
@@ -74,7 +73,6 @@ export function ifscCodeDetails(access_token, ifscCodeValue) {
 
 export function qrBranchFn(branchCodeDetails) {
     return new Promise(function (resolve, reject) {
-        console.log('branchCode', branchCodeDetails);
         $('.apiError').text('');
 
         const requestData = JSON.stringify({

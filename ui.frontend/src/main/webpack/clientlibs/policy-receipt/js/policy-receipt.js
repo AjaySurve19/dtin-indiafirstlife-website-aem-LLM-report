@@ -26,9 +26,6 @@ export function renderReceipt(data) {
     });
 
     // Step 2: Extract required info
-    console.log("Latest Payment Date:", latestPayment.paymentDate);
-    console.log("Amount:", latestPayment.amount);
-
 
     if (data.hasOwnProperty('getPolicyDetailsResponse')) {
         if (data.getPolicyDetailsResponse.hasOwnProperty('policyDetails') && Array.isArray(data.getPolicyDetailsResponse.policyDetails)) {
@@ -46,12 +43,7 @@ export function renderReceipt(data) {
                 $('#premiumDate').parent().addClass('dsp-none')
             }
             $('#premiumDate').text(formatDateToCustomFormat(policyDetailsObj?.lastPremiumPaidDate))
-        } else {
-            console.log('Data not recevied')
         }
-    } else {
-        console.log('no data found');
-
     }
 }
 
