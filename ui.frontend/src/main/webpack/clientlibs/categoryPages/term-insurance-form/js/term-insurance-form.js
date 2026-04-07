@@ -36,7 +36,6 @@ document.addEventListener('DOMContentLoaded', function () {
         dropdownValidation();
 
         $('.dropdown_container.term-campaign-dropdown:visible').each(function () {
-            console.log(this.classList.contains('error-active'))
             if (this.classList.contains('error-active')) {
                 formvalidation = false;
             }
@@ -138,7 +137,6 @@ document.addEventListener('DOMContentLoaded', function () {
         dropdownValidation();
 
         $('.dropdown_container.term-campaign-dropdown:visible').each(function () {
-            console.log(this.classList.contains('error-active'))
             if (this.classList.contains('error-active')) {
                 formvalidation = false;
             }
@@ -193,7 +191,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             callTokenization().then(function (access_token) {
                 callGetLeadCreationApi(access_token).then(function (res) {
-                    console.log(res);
                     // var res = JSON.parse(aes.decrypt(secretKey,res.response));  // will write after api success
 
                     var elememt = "";
@@ -214,7 +211,6 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                         callTokenLead().then(function (access_token) {
                             callGoalsHome(access_token, res).then(function (res) {
-                                console.log(res);
 
                                 let detailsObj = aes.decrypt(secretKey, res.response);
                                 detailsObj = JSON.parse(detailsObj);
@@ -228,7 +224,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
                                 basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                                console.log(basicDetailsObj);
                                 anayticsForStepTwo(detailsObj);
 
                                 let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
@@ -243,7 +238,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                     form[0].reset();
                 }).catch(function (error) {
-                    console.log(error);
+                    console.error(error);
                 })
 
             }).catch(function (error) {

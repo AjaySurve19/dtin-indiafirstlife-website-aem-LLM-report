@@ -46,7 +46,7 @@ if (dropdownOptions.length > 0) {
           }
         }
       } catch (error) {
-        console.log(error);
+        console.error(error);
       }
 
       if (event.target.tagName == "A") {

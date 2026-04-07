@@ -53,7 +53,7 @@ try{
     }
    
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //customer Service Right CTA Analytics End
@@ -72,7 +72,7 @@ try{
     }
    
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Banner Blue Box CTA Analytics End

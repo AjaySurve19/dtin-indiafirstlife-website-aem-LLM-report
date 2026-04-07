@@ -411,10 +411,8 @@ export function tokenPolicyDetails(policyNumber) {
         if (this.readyState === 4) {
             var token = JSON.parse(this.responseText).access_token;
             policyDetailsApi(token, policyNumber).then(function (resp) {
-                console.log(resp);
                 policyDetailsData = resp;
                 localStorage.setItem('policyDetailsData',JSON.stringify(policyDetailsData))
-                console.log(policyDetailsData);
                 websitetoken();
             })
         }

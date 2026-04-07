@@ -13,7 +13,7 @@ try{
             bannerInteraction(bannerText,bannerTitle,bannerPosition,componentName,productId);
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Register Claim Banner Continue Button Analytics End
@@ -34,7 +34,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Contact Us CTA Analytics End

@@ -15,7 +15,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 /* Nominee banner share analytics end */
@@ -37,7 +37,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 /* Nominee banner Cta analytics end */

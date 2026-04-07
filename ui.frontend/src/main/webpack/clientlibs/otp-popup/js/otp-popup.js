@@ -24,7 +24,7 @@ function sendOtpButtonClickEvent() {
       if(formvaldation){
         callTokenizationGetCustomerDetails()
           .then(function(resp) {
-              console.log('Tokenization and customer details retrieval successful');
+              // console.log('Tokenization and customer details retrieval successful');
           })
           .catch(function(error) {
               console.error('Error:', error);

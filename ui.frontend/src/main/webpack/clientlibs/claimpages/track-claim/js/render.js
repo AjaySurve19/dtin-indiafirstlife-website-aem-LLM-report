@@ -182,13 +182,13 @@ export function renderClaimDetails(response) {
                         } else {
                             // cfrClosureDate is not empty, compare with current date
                             let closureDate = new Date(cfrClosureDate); // Convert cfrClosureDate to Date object
-                            if (closureDate > currentDate) {
+                            /*if (closureDate > currentDate) {
                                 console.log('cfrClosureDate is in the future compared to current date');
                             } else if (closureDate < currentDate) {
                                 console.log('cfrClosureDate is in the past compared to current date');
                             } else {
                                 console.log('cfrClosureDate is the same as current date');
-                            }
+                            }*/
 
                         }
                     }
@@ -241,13 +241,13 @@ export function renderClaimDetails(response) {
                             } else {
                                 // cfrClosureDate is not empty, compare with current date
                                 let closureDate = new Date(cfrClosureDate); // Convert cfrClosureDate to Date object
-                                if (closureDate > currentDate) {
+                                /*if (closureDate > currentDate) {
                                     console.log('cfrClosureDate is in the future compared to current date');
                                 } else if (closureDate < currentDate) {
                                     console.log('cfrClosureDate is in the past compared to current date');
                                 } else {
                                     console.log('cfrClosureDate is the same as current date');
-                                }
+                                }*/
 
                             }
                         }

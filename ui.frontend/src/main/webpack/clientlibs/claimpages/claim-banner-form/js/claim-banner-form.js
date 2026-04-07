@@ -308,9 +308,6 @@ $(document).ready(function () {
 
             // Remove the click event handler
             $li.off('click');
-        } else {
-            // Handle click logic for non-disabled items here
-            console.log('Clicked on non-disabled item:', $li.text().trim());
         }
     }
 

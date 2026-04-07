@@ -130,7 +130,7 @@ function startDictation() {
             // searchRedirect(e.results[0][0].transcript+"&voicesearch=true");
             //   document.getElementById('labnol').submit();
             // getData();
-            console.log('e: ', e);
+            console.error('e: ', e);
         };
         recognition.onerror = function (e) {
             $(".search_input_div-speak_evt").prev().removeClass("pulse-ring");

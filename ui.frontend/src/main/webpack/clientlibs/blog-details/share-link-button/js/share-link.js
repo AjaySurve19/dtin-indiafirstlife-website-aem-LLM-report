@@ -181,6 +181,4 @@ if (window.matchMedia("(max-width: 768px)").matches) {
       console.error("Error during sharing:", err);  // Fixed typo and added error detail
     }
   });
-  } else {
-    console.log("Not match the size");
   }

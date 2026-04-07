@@ -19,5 +19,5 @@ import copyup from 'copyfiles';
 if ('REPORTS_PATH' in process.env){
     const config = {};
     config.up = 1;
-    copyup(['./reports/**/*', process.env.REPORTS_PATH], config,  function (err) { console.log(err); });
+    copyup(['./reports/**/*', process.env.REPORTS_PATH], config,  function (err) { console.error(err); });
 }

@@ -57,7 +57,7 @@ export function isFormValid(form) {
             form.removeClass("validForm");
             return false;
         } catch (error) {
-            console.log(error);
+            console.error(error);
         }
     }
 }
@@ -902,7 +902,7 @@ export function isOtpFormValid(form) {
             form.removeClass("validForm");
             return false;
         } catch (error) {
-            console.log(error);
+            console.error(error);
         }
     }
 }

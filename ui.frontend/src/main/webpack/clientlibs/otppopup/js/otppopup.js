@@ -258,7 +258,6 @@ export function resetTimer() {
 // Function to update the timer display
 function updateTimerDisplay(timerDisplay, timeLeft) {
   timerDisplay.textContent = timeLeft;
-  console.log(timerInterval);
 }
 
 // Function to show an element

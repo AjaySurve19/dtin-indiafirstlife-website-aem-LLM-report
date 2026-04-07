@@ -197,7 +197,6 @@ function submitbtnfunctionality() {
       }
 
       if (formValidation) {
-        console.log("form is valid");
         if (formValidation) {
           if (
             document.querySelector(".iflloader-section") != "" &&

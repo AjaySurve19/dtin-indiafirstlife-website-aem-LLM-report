@@ -69,7 +69,6 @@ chidPlanSections.forEach((section) => {
                             callTokenization().then(function (access_token) {
                                 callGetLeadCreationApi(access_token).then(function (res) {
                                     // var res = JSON.parse(aes.decrypt(secretKey,res.response));
-                                    console.log(res);
 
                                     var elememt = "";
                                     if (e.currentTarget != null) {
@@ -79,7 +78,6 @@ chidPlanSections.forEach((section) => {
                                     }
 
                                     if (elememt.hasAttribute("data-sucess-redirect") && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
-                                        console.log(res);
                                         planCreatedAnalytics(e, res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
                                         closeallpopup();
                                         let redirectionLink = elememt.getAttribute("data-sucess-redirect");
@@ -88,8 +86,7 @@ chidPlanSections.forEach((section) => {
                                                 closeallpopup();
                                                 let popupParentEle = elememt.parentElement.parentElement;
                                                 callGoalsHome(access_token, res, popupParentEle).then(function (res) {
-                                                    console.log(res);
-
+=
                                                     let detailsObj = aes.decrypt(secretKey, res.response);
                                                     detailsObj = JSON.parse(detailsObj);
 
@@ -102,7 +99,6 @@ chidPlanSections.forEach((section) => {
 
                                                     basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                                                    console.log(basicDetailsObj);
 
                                                     let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
@@ -124,7 +120,6 @@ chidPlanSections.forEach((section) => {
                                                     closeallpopup();
                                                     var popupParentEle = elememt.parentElement.parentElement;
                                                     callGoalsHome(access_token, res, popupParentEle).then(function (res) {
-                                                        console.log(res);
 
                                                         let detailsObj = aes.decrypt(secretKey, res.response);
                                                         detailsObj = JSON.parse(detailsObj);
@@ -138,7 +133,6 @@ chidPlanSections.forEach((section) => {
 
                                                         basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                                                        console.log(basicDetailsObj);
 
                                                         let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
@@ -159,7 +153,7 @@ chidPlanSections.forEach((section) => {
                                         })
                                     }
                                 }).catch(function (error) {
-                                    console.log(error);
+                                    console.error(error);
                                 })
 
                             }).catch(function (error) {
@@ -266,7 +260,6 @@ chidPlanSections.forEach((section) => {
 
                         callGetLeadCreationApi(access_token).then(function (res) {
                             // var res = JSON.parse(aes.decrypt(secretKey,res.response));
-                            console.log(res);
 
                             var elememt = "";
                             if (e.currentTarget != null) {
@@ -276,7 +269,6 @@ chidPlanSections.forEach((section) => {
                             }
 
                             if (elememt.hasAttribute("data-sucess-redirect") && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
-                                console.log(res);
                                 planCreatedAnalytics(e, res.Message.split(" ").pop(), redirectionLink);
                                 let redirectionLink = elememt.getAttribute("data-sucess-redirect");
                                 if (redirectionLink != "" && redirectionLink !== undefined && redirectionLink != null && redirectionLink != "null") {
@@ -284,7 +276,6 @@ chidPlanSections.forEach((section) => {
                                         closeallpopup();
                                         let popupParentEle = elememt.parentElement.parentElement;
                                         callGoalsHome(access_token, res, popupParentEle).then(function (res) {
-                                            console.log(res);
 
                                             let detailsObj = aes.decrypt(secretKey, res.response);
                                             detailsObj = JSON.parse(detailsObj);
@@ -298,7 +289,6 @@ chidPlanSections.forEach((section) => {
 
                                             basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                                            console.log(basicDetailsObj);
 
                                             let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
@@ -319,7 +309,6 @@ chidPlanSections.forEach((section) => {
                                             closeallpopup();
                                             let popupParentEle = elememt.parentElement.parentElement;
                                             callGoalsHome(access_token, res, popupParentEle).then(function (res) {
-                                                console.log(res);
 
                                                 let detailsObj = aes.decrypt(secretKey, res.response);
                                                 detailsObj = JSON.parse(detailsObj);
@@ -333,7 +322,6 @@ chidPlanSections.forEach((section) => {
 
                                                 basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                                                console.log(basicDetailsObj);
 
                                                 let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
@@ -354,7 +342,7 @@ chidPlanSections.forEach((section) => {
                                 })
                             }
                         }).catch(function (error) {
-                            console.log(error);
+                            console.error(error);
                         })
 
                     }).catch(function (error) {
@@ -435,7 +423,6 @@ chidPlanSections.forEach((section) => {
                     callTokenization().then(function (access_token) {
                         callGetLeadCreationApi(access_token).then(function (res) {
                             // var res = JSON.parse(aes.decrypt(secretKey,res.response));
-                            console.log(res);
                             // if (localStorage.hasOwnProperty('cookieObj')) {
                             //     localStorage.removeItem('cookieObj')
                             // }
@@ -454,7 +441,6 @@ chidPlanSections.forEach((section) => {
                                         closeallpopup();
                                         let popupParentEle = elememt.parentElement.parentElement;
                                         callGoalsHome(access_token, res, popupParentEle).then(function (res) {
-                                            console.log(res);
 
                                             let detailsObj = aes.decrypt(secretKey, res.response);
                                             detailsObj = JSON.parse(detailsObj);
@@ -468,7 +454,6 @@ chidPlanSections.forEach((section) => {
 
                                             basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                                            console.log(basicDetailsObj);
 
                                             let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
@@ -489,7 +474,7 @@ chidPlanSections.forEach((section) => {
                                             closeallpopup();
                                             let popupParentEle = elememt.parentElement.parentElement;
                                             callGoalsHome(access_token, res, popupParentEle).then(function (res) {
-                                                console.log(res);
+                                                console.error(res);
 
                                                 let detailsObj = aes.decrypt(secretKey, res.response);
                                                 detailsObj = JSON.parse(detailsObj);
@@ -503,7 +488,7 @@ chidPlanSections.forEach((section) => {
 
                                                 basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                                                console.log(basicDetailsObj);
+                                                console.error(basicDetailsObj);
 
                                                 let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
@@ -524,7 +509,7 @@ chidPlanSections.forEach((section) => {
                                 })
                             }
                         }).catch(function (error) {
-                            console.log(error);
+                            console.error(error);
                         })
 
                     }).catch(function (error) {
@@ -590,7 +575,6 @@ chidPlanSections.forEach((section) => {
 
                 callGetLeadCreationApi(access_token).then(function (res) {
                     // var res = JSON.parse(aes.decrypt(secretKey,res.response));
-                    console.log(res);
                     // cookieObj = {};
                     // if (localStorage.hasOwnProperty('cookieObj')) {
                     //     localStorage.removeItem('cookieObj')
@@ -603,7 +587,6 @@ chidPlanSections.forEach((section) => {
                     }
 
                     if (elememt.hasAttribute("data-sucess-redirect") && elememt.getAttribute("data-sucess-redirect") != "null" && elememt.getAttribute("data-sucess-redirect") != "") {
-                        console.log(res);
                         planCreatedAnalytics(e, res.Message.split(" ").pop(), elememt.getAttribute("data-sucess-redirect"));
                         closeallpopup();
                         let redirectionLink = elememt.getAttribute("data-sucess-redirect");
@@ -613,7 +596,7 @@ chidPlanSections.forEach((section) => {
                                 closeallpopup();
                                 let popupParentEle = elememt.parentElement.parentElement;
                                 callGoalsHome(access_token, res, popupParentEle).then(function (res) {
-                                    console.log(res);
+                                    console.error(res);
 
                                     let detailsObj = aes.decrypt(secretKey, res.response);
                                     detailsObj = JSON.parse(detailsObj);
@@ -627,7 +610,7 @@ chidPlanSections.forEach((section) => {
 
                                     basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                                    console.log(basicDetailsObj);
+                                    console.error(basicDetailsObj);
 
                                     let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
@@ -652,7 +635,6 @@ chidPlanSections.forEach((section) => {
                                     closeallpopup();
                                     let popupParentEle = elememt.parentElement.parentElement;
                                     callGoalsHome(access_token, res, popupParentEle).then(function (res) {
-                                        console.log(res);
 
                                         let detailsObj = aes.decrypt(secretKey, res.response);
                                         detailsObj = JSON.parse(detailsObj);
@@ -666,7 +648,6 @@ chidPlanSections.forEach((section) => {
 
                                         basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                                        console.log(basicDetailsObj);
 
                                         let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
@@ -681,7 +662,7 @@ chidPlanSections.forEach((section) => {
                         })
                     }
                 }).catch(function (error) {
-                    console.log(error);
+                    console.error(error);
                 })
 
             }).catch(function (error) {
@@ -935,7 +916,6 @@ chidPlanSections.forEach((section) => {
             dropdownValidation();
 
             $('.dropdown_container.goals:visible').each(function () {
-                console.log(this.classList.contains('error-active'))
                 if (this.classList.contains('error-active')) {
                     formValidation = false;
                 }

@@ -358,7 +358,6 @@ export function resetDatepicker() {
       let bookTime = $(this).attr('placeholder');
       if (formattedDate <= currenttimestamp) {
         if (addClassToTimeSlots(bookTime, formattedDate.toDateString())) {
-          // console.log(`${bookTime} has expired.`);
           $(this).addClass('expired-time');
           $(this).removeClass('select');
           $(this).prop('disabled', true);
@@ -369,7 +368,6 @@ export function resetDatepicker() {
             }
           }
         } else {
-          // console.log(`${bookTime} is within the current hour.`);
           $(this).removeClass('expired-time');
           $(this).prop('disabled', false);
           // jQuery code to set inner HTML of error-txt class
@@ -481,7 +479,6 @@ function airDateInit() {
   // Event listener for date selection
   datePicker.on('selectDate', function (date, data) {
     var formattedDate = formatDate(date);
-    console.log(`----${formattedDate}`);
     inputField.value = formattedDate;
     // hideError(); // Hide error message when a valid date is selected
     datePicker.hide();
@@ -560,7 +557,6 @@ function airDatePickerFn(element) {
         let bookTime = $(this).attr('placeholder');
         if (formattedDate.date <= currenttimestamp) {
           if (addClassToTimeSlots(bookTime, formattedDate.date.toDateString())) {
-            // console.log(`${bookTime} has expired.`);
             $(this).addClass('expired-time');
             $(this).removeClass('select');
             $(this).prop('disabled', true);
@@ -573,7 +569,6 @@ function airDatePickerFn(element) {
               $('#book-now-btn').css('opacity', '0.5');
             }
           } else {
-            // console.log(`${bookTime} is within the current hour.`);
             $(this).removeClass('expired-time');
             $(this).prop('disabled', false);
           }

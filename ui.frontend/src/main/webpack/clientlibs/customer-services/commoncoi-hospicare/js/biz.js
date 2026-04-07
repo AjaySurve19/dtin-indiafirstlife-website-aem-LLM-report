@@ -13,7 +13,6 @@ export function generateSurrenderFormRequest(queryReq) {
         dropdownObj[text] = $(this).attr('data-value');
     });
 
-    console.log('dropdownObj',dropdownObj);
 
 
     let productName = dropdownObj[$('#productName:visible').find('.selectedText').text().toLowerCase().trim()];

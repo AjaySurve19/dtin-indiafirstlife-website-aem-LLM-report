@@ -6,7 +6,6 @@ $(document).ready(function () {
     const currentUrl = window.location.href;
     const searchParams = new URLSearchParams(new URL(currentUrl).search);
     const resultValue = getSanitizedQueryParam('result');
-    console.log(resultValue);
     if (resultValue != "" && resultValue != undefined) {
         $('.search-result-text').text(resultValue);
         searchResultFn(resultValue);
@@ -21,7 +20,6 @@ function searchResultFn(inputValue) {
             .then(function (res) {
                 let resultData = res?.searchResult || [];
 
-                console.log(res);
                 if (resultData.length > 0) {
                     /* renderTabsSearch(resultData); */
                     renderContent(resultData)

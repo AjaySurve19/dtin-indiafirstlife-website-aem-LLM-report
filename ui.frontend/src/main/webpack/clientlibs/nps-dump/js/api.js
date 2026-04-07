@@ -38,7 +38,6 @@ export function npsUploadApi(npscsv) {
             if (xhr.status === 200) {
                 const response = JSON.parse(xhr.responseText);
                 if (!response.errorMessage) {
-                    console.log(response);
                     if(document.querySelector(".main-form-wrapper .success-message").classList.contains("dsp-none")){
                         document.querySelector(".main-form-wrapper .success-message").innerText = response.response.trim();
                         document.querySelector(".main-form-wrapper .success-message").classList.remove("dsp-none");

@@ -217,7 +217,6 @@ function submitButtonClickEvent() {
                             }
                             if (res.hasOwnProperty("clientDetailsResponse")) {
                                 if (res.clientDetailsResponse.length > 0) {
-                                    console.log(res);
                                     if(res.clientDetailsResponse.length > 1){
                                         $('.multiple-policy-container').css('display', 'flex');
                                         $('.left_side_wrapper').css('display', 'none');
@@ -243,7 +242,7 @@ function submitButtonClickEvent() {
                                 document.querySelector(".quick_pay_wapper .apierror").innerHTML = res.message;
                             }
                         }).catch(function (error) {
-                            console.log(error);
+                            console.error(error);
                         })
                     })
                     .catch(function (error) {
@@ -367,7 +366,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // quick pay banner cta click analytics end

@@ -42,7 +42,6 @@ $(document).ready(function () {
         dropdownValidation();
 
         $('.dropdown_container.hyper-personalization:visible').each(function () {
-            console.log(this.classList.contains('error-active'))
             if (this.classList.contains('error-active')) {
                 formvalidation = false;
             }
@@ -51,7 +50,6 @@ $(document).ready(function () {
         if (formvalidation) {
             callHyperTokenization().then(function (access_token) {
                 callHyperDataApi(access_token).then(function (res) {
-                    console.log(res);
                     $('.hyper-personalization-popup.popup-thankyou').css('display', 'block');
                     document.body.style.overflow = 'hidden';
                     $('.hyper-personalization-cont .selectedText').each(function () {
