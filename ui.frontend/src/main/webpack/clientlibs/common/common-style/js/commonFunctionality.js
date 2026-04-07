@@ -52,4 +52,15 @@ $(document).ready(function () {
             });
         });
     }
+
+    removeAskAnExpertParam();
+
+   function removeAskAnExpertParam() {
+    const url = new URL(window.location.href);
+        if (url.searchParams.has('askAnExpert')) {
+            url.searchParams.delete('askAnExpert');
+            window.history.replaceState({}, '', url);
+            $('.ask-expert-section').trigger('click');
+        }
+    }
 });
