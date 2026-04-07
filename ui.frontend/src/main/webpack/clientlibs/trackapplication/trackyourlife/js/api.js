@@ -453,12 +453,12 @@ export function uploadOmniDocsFn(access_token, element) {
                             $('.apiError.error-txt').text(inputElement.getAttribute("data-filetype") + " " + Omni_Response.Omni_Response.Omni_Response)
                         }
                     }).catch(function (error) {
-                        console.error('Error uploading file:', error);
+                        /* Do nothing */
                     });
                 };
 
                 reader.onerror = function (error) {
-                    console.error('Error reading file:', error);
+                    /* Do nothing */
                 };
 
                 reader.readAsDataURL(file); // Read file as data URL

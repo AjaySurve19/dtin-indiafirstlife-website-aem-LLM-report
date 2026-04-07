@@ -103,7 +103,7 @@ export function qrBranchFn(branchCodeDetails) {
                     }
                 } else {
                     $('.apiError').text('Something went wrong');
-                    console.error('Request failed with status:', xhr.status);
+                    // console.error('Request failed with status:', xhr.status);
                     reject(new Error(`Request failed with status: ${xhr.status}`)); // Reject if the request failed
                 }
             }

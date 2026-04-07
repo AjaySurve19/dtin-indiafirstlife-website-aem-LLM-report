@@ -86,7 +86,7 @@ chidPlanSections.forEach((section) => {
                                                 closeallpopup();
                                                 let popupParentEle = elememt.parentElement.parentElement;
                                                 callGoalsHome(access_token, res, popupParentEle).then(function (res) {
-=
+
                                                     let detailsObj = aes.decrypt(secretKey, res.response);
                                                     detailsObj = JSON.parse(detailsObj);
 
@@ -104,10 +104,10 @@ chidPlanSections.forEach((section) => {
 
                                                     location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
                                                 }).catch(function (error) {
-                                                    console.error(error);
+                                                    /* Do nothing */
                                                 })
                                             }).catch(function (error) {
-                                                console.error(error);
+                                                /* Do nothing */
                                             })
                                         }
 
@@ -138,10 +138,10 @@ chidPlanSections.forEach((section) => {
 
                                                         location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
                                                     }).catch(function (error) {
-                                                        console.error(error);
+                                                        /* Do nothing */
                                                     })
                                                 }).catch(function (error) {
-                                                    console.error(error);
+                                                    /* Do nothing */
                                                 })
                                                 // if (inputEle.getAttribute('data-productkeyyes') == "radiance" || inputEle.getAttribute('data-productkeyno') == "radiance") {
                                                 // } else {
@@ -153,11 +153,11 @@ chidPlanSections.forEach((section) => {
                                         })
                                     }
                                 }).catch(function (error) {
-                                    console.error(error);
+                                    /* Do nothing */
                                 })
 
                             }).catch(function (error) {
-                                console.error(error);
+                                /* Do nothing */
                             })
                         }
 
@@ -474,8 +474,6 @@ chidPlanSections.forEach((section) => {
                                             closeallpopup();
                                             let popupParentEle = elememt.parentElement.parentElement;
                                             callGoalsHome(access_token, res, popupParentEle).then(function (res) {
-                                                console.error(res);
-
                                                 let detailsObj = aes.decrypt(secretKey, res.response);
                                                 detailsObj = JSON.parse(detailsObj);
 
@@ -488,16 +486,14 @@ chidPlanSections.forEach((section) => {
 
                                                 basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                                                console.error(basicDetailsObj);
-
                                                 let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
                                                 location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
                                             }).catch(function (error) {
-                                                console.error(error);
+                                                /* Do nothing */
                                             })
                                         }).catch(function (error) {
-                                            console.error(error);
+                                            /* Do nothing */
                                         })
                                         // if (inputEle.getAttribute('data-productkeyyes') == "radiance" || inputEle.getAttribute('data-productkeyno') == "radiance") {
                                         // } else {
@@ -596,7 +592,7 @@ chidPlanSections.forEach((section) => {
                                 closeallpopup();
                                 let popupParentEle = elememt.parentElement.parentElement;
                                 callGoalsHome(access_token, res, popupParentEle).then(function (res) {
-                                    console.error(res);
+                                    // console.error(res);
 
                                     let detailsObj = aes.decrypt(secretKey, res.response);
                                     detailsObj = JSON.parse(detailsObj);
@@ -610,7 +606,7 @@ chidPlanSections.forEach((section) => {
 
                                     basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                                    console.error(basicDetailsObj);
+                                    // console.error(basicDetailsObj);
 
                                     let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
@@ -653,10 +649,10 @@ chidPlanSections.forEach((section) => {
 
                                         location.href = redirectionLink + (redirectionLink.includes("?") ? "&" : "?") + "details=" + encryptBasicDetailsObj;
                                     }).catch(function (error) {
-                                        console.error(error);
+                                        /* Do nothing */
                                     })
                                 }).catch(function (error) {
-                                    console.error(error);
+                                    /* Do nothing */
                                 })
                             }
                         })

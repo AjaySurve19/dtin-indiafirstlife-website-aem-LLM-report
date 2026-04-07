@@ -74,7 +74,7 @@ if (dropdownOptions.length > 0) {
           }
         }
       } catch (error) {
-        console.error(error);
+        /* Do nothing */
       }
 
       if (event.target.tagName == "A") {

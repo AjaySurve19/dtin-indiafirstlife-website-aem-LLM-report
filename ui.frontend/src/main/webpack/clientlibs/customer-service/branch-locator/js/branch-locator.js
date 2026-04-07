@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", function () {
               }
             }
           } catch (error) {
-            console.error(error);
+            /* Do nothing */
           }
 
           if (event.target.tagName == "A") {

@@ -49,7 +49,7 @@ export function npsUploadApi(npscsv) {
                     }
                     resolve(response); // Resolve with response data
                 } else {
-                    console.error("Error in response:", response.errorMessage);
+                    // console.error("Error in response:", response.errorMessage);
                     if (document.querySelector('.iflloader-section') != "") {
                         if (document.querySelector('.iflloader-section').style.display == 'block') {
                             document.querySelector('.iflloader-section').style.display = "none";
@@ -58,7 +58,7 @@ export function npsUploadApi(npscsv) {
                     reject(response); // Reject with error message
                 }
             } else {
-                console.error("Request failed with status:", xhr.status);
+                // console.error("Request failed with status:", xhr.status);
                 if (document.querySelector('.iflloader-section') != "") {
                     if (document.querySelector('.iflloader-section').style.display == 'block') {
                         document.querySelector('.iflloader-section').style.display = "none";

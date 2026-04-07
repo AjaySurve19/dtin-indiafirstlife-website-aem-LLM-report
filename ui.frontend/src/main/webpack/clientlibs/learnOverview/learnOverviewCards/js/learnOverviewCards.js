@@ -42,7 +42,7 @@ function viewMore() {
                     showMoreCard(self, visibleCount);
 
                 }).catch(function (error) {
-                    console.error(error);
+                    /* Do nothing */
                 });
             }
             showMoreCard(self, visibleCount);
