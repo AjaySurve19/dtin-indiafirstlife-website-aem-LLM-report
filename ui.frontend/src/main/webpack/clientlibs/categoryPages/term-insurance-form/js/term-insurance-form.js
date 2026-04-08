@@ -4,7 +4,49 @@ import { callTokenization, callGetLeadCreationApi, callTokenLead, callGoalsHome 
 import { anayticsForStepOne , anayticsForStepTwo} from "./analytics";
 import { ctaInteraction } from "../../../analytics/js/data-layer";
 
+const syncScrollbarSpacing = () => {
+    const containers = document.querySelectorAll('.category-main-container');
+    containers.forEach((container) => {
+        const form = container.querySelector('.term-insurance-form');
+        if (!form) return;
+
+        const styles = window.getComputedStyle(form);
+        const canScroll = styles.overflowY !== 'hidden' && styles.overflowY !== 'unset';
+        const hasVisibleScrollbar = canScroll && form.scrollHeight > form.clientHeight + 1;
+
+        container.classList.toggle('has-visible-scrollbar', hasVisibleScrollbar);
+        form.classList.toggle('has-visible-scrollbar', hasVisibleScrollbar);
+    });
+};
+
+const scheduleScrollbarSync = () => {
+    window.requestAnimationFrame(syncScrollbarSpacing);
+    window.setTimeout(syncScrollbarSpacing, 0);
+    window.setTimeout(syncScrollbarSpacing, 120);
+};
+
+const initScrollbarObservers = () => {
+    const forms = document.querySelectorAll('.term-insurance-form');
+
+    forms.forEach((form) => {
+        const observer = new MutationObserver(() => {
+            scheduleScrollbarSync();
+        });
+
+        observer.observe(form, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class', 'style']
+        });
+
+        ['click', 'input', 'change', 'keyup', 'transitionend'].forEach((eventName) => {
+            form.addEventListener(eventName, scheduleScrollbarSync);
+        });
+    });
+};
 document.addEventListener('DOMContentLoaded', function () {
+
 
     dobCalenderInitialization();
     crossIconFunctionalityEvents();
@@ -18,6 +60,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const proceedBtn = document.getElementById("proceed-btn");
     const quoteBtn = document.getElementById("personalized-quote");
     const backBtn = document.getElementById("back-button");
+
+    initScrollbarObservers();
+    scheduleScrollbarSync();
+    window.addEventListener('resize', scheduleScrollbarSync);
      // Show only first 3 input-wrapper elements
     // allWrappers.forEach((wrapper, index) => {
     //     wrapper.classList.toggle("visible", index < 3);
@@ -101,6 +147,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 backBtn.style.display = "block";
             }
             document.querySelector('.checkbox-wrapper').style.display = "block";
+
+            scheduleScrollbarSync();
+
+            // scheduleScrollbarSync();
 
         }
 
