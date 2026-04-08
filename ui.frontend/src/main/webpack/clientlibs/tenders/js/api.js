@@ -39,10 +39,9 @@ export function yearsFn(selectedValues) {
                 // Update the product name dropdown
                 updateProductNameDropdown();
             }
-            console.log(bonusData)
         })
         .catch(function (e) {
-            console.log(e);
+            console.error(e);
         });
 }
 
@@ -174,7 +173,6 @@ function updateTable(bonuses) {
     tableBody.innerHTML = '';
     bonuses.sort((a, b) => new Date(b.finalSubmissionDate) - new Date(a.finalSubmissionDate));
     bonuses.forEach(function (tenderData) {
-        console.log(bonuses)
         let tenderHTML = `
           <article class="cmp-contentfragment cmp-contentfragment--tender-2" data-cmp-contentfragment-model="ifliwebsite/models/tenders">
             <h3 class="cmp-contentfragment__title"></h3>
@@ -272,7 +270,6 @@ function renderTable(bonus) {
 
         // Update the table with the sorted filtered data
         updateTable(filteredData);
-        console.log(filteredData);
 
     } else {
         // Hide the tender info section if no data is available

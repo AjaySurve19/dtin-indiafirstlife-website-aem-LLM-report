@@ -24,7 +24,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //blogs-revamp-expert-talk CTA Analytics Start
@@ -41,5 +41,5 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }

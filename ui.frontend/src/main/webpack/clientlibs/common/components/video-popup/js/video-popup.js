@@ -43,6 +43,6 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
         document.getElementById('close-popup').onclick = closePopup;
     } catch (error) {
-        console.log(error);
+        console.error(error);
     }
 });

@@ -48,12 +48,11 @@ function employeeLoginFormValidation() {
                 document.querySelector('.iflloader-section').style.display = "block";
 
             }
-            console.log(`VALID FORM!!!`);
             loginToken().then(function (access_token) {
                 loginapi(access_token);
             });
         }
-        else console.log(`INVALIDDDDDD!`)
+       
     })
 
 }

@@ -16,7 +16,7 @@ try{
             });
     });
 }catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 // Ask Expert Gender Buttons Analytics End
 
@@ -33,7 +33,7 @@ try{
         });
     });
 }catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 // Ask Expert Textfields Analytics End
 
@@ -55,6 +55,6 @@ try{
         });
     });
 }catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 // Ask Expert Submit Buttons Analytics End

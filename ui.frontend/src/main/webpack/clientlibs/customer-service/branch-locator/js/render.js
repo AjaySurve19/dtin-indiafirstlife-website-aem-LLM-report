@@ -247,8 +247,6 @@ document.querySelector(".branch-locator .locateme").addEventListener("click", fu
 
             locatecards(currentLat, currentLng);
         });
-    } else {
-        console.log("Geolocation is not supported by this browser.");
     }
 })
 

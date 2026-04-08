@@ -76,7 +76,6 @@ function getLeadCreationApi(access_token, autherizedMesg) {
     var currentUrl = window.location.href;
     var searchParams = new URLSearchParams(new URL(currentUrl).search);
 
-    console.log(educationvalue, Occupationvalue ,autherizedMesg);
   
     var requestData = {
         "source": searchParams.get("lead_source")!=null ? searchParams.get("lead_source") :"Gift_city",

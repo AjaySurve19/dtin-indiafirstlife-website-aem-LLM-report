@@ -61,7 +61,6 @@ function newsletterApiCall(access_token,useremail) {
                 // Decrypt and parse the response data
                 /* var responseData = resp.responseJson.response;
                 responseData = JSON.parse(aes.decrypt(secretKey,responseData)); */
-                console.log(resp);
                 $('.newsletter-form-wrapper .input_wrapper .right-icon-place').hide();
                 $('#newsletter-thankyou-popup .popup-thankyou').css('display', 'block');
                 $(".newsletter-main-container .newsletter-form #nwsltrEmail").val("");

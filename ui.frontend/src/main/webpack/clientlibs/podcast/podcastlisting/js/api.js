@@ -11,7 +11,7 @@ export function callPodcastSearchAPI(searchInputValue) {
             localStorage.setItem('podcastData', JSON.stringify(getResponseData));
             podcastCardsHtmlTemplate(getResponseData, searchInputValue);
         }).catch(function (error) {
-            console.log(error);
+            console.error(error);
         })
     }
 

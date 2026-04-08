@@ -24,7 +24,6 @@ export function ifscCodeToken() {
 
 export function ifscCodeDetails(access_token, ifscCodeValue) {
     return new Promise(function (resolve, reject) {
-        console.log('ifscCodeValue', ifscCodeValue);
         $('.apiError').text('');
 
 
@@ -74,7 +73,6 @@ export function ifscCodeDetails(access_token, ifscCodeValue) {
 
 export function qrBranchFn(branchCodeDetails) {
     return new Promise(function (resolve, reject) {
-        console.log('branchCode', branchCodeDetails);
         $('.apiError').text('');
 
         const requestData = JSON.stringify({
@@ -105,7 +103,7 @@ export function qrBranchFn(branchCodeDetails) {
                     }
                 } else {
                     $('.apiError').text('Something went wrong');
-                    console.error('Request failed with status:', xhr.status);
+                    // console.error('Request failed with status:', xhr.status);
                     reject(new Error(`Request failed with status: ${xhr.status}`)); // Reject if the request failed
                 }
             }

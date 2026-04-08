@@ -10,9 +10,7 @@ $(document).ready(function () {
     const productType = urlParams.get('param1');
     const filterType = urlParams.get('param2');
     const applicationNumber = urlParams.get('param3');
-    console.log('param1', productType);
-    console.log('param2', filterType);
-    console.log('param3', applicationNumber);
+
 
     let queryReq = {
         "productType": productType,
@@ -37,7 +35,6 @@ $(document).ready(function () {
                 $('.input_wrapper').find('input').val('');
                 $('.input_wrapper').find('.right-icon-place').css('display', 'none')
             } else {
-                console.log('Error');
                 if (document.querySelector('.iflloader-section') != "") {
                     document.querySelector('.iflloader-section').style.display = "none";
 
@@ -189,7 +186,6 @@ $(document).ready(function () {
                     $('.input_wrapper').find('input').val('');
                     $('.input_wrapper').find('.right-icon-place').css('display', 'none')
                 } else {
-                    console.log('Error');
                     if (document.querySelector('.iflloader-section') != "") {
                         document.querySelector('.iflloader-section').style.display = "none";
 

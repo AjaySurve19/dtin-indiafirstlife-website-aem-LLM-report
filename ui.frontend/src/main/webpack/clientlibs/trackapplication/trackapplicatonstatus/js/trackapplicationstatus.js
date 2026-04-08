@@ -22,7 +22,6 @@ document.addEventListener('DOMContentLoaded', function () {
             .get(); // Convert the jQuery object to a plain array
 
         let policyNo = $(this).parent().find('.upload-documents-section').attr('data-policyno');
-        // console.log(docName); // Output the array of names
         renderDocumentGroups(documentList, omniDocValues, policyNo);
         fileupload();
         inputFileValidation();
