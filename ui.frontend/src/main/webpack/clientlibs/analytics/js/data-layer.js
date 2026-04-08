@@ -1853,3 +1853,42 @@ export function playvideoInitiate(videoName,componentName,productId){
     })
 }
 
+//category and support page form buttons 
+
+export function generatequotestepOne(planName,dob,gender,resident,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"generatequotestepOne",
+        "data":{
+            "planName":planName,
+            "dob":dob,
+            "gender":gender,
+            "resident":resident,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
+export function generatequotestepTwo(planName,mobileNo,emailId,pinCode,occupation,annualIncome,optingforlimitedPeriod,leadId,leadSource,componentName,productId){
+    window.adobeDataLayer.push({
+        "event":"generatequotestepTwo",
+        "data":{
+            "planName":planName,            
+            "mobileNo":mobileNo,
+            "emailId":emailId,
+            "pinCode":pinCode,
+            "occupation":occupation,
+            "annualIncome":annualIncome,
+            "optingforlimitedPeriod":optingforlimitedPeriod,
+            "leadId":leadId,
+            "leadSource":leadSource,
+            "componentName":componentName  
+        },
+        "product":{
+            "productId":productId
+        }
+    })
+}
+
