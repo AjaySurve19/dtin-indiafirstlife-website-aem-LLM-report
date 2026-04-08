@@ -15,7 +15,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Download Claim Banner Dropdown Analytics End
@@ -35,7 +35,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Download Claim Banner InputField Analytics End

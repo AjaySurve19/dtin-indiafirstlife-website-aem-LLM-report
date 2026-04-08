@@ -74,7 +74,7 @@ if (dropdownOptions.length > 0) {
           }
         }
       } catch (error) {
-        console.log(error);
+        /* Do nothing */
       }
 
       if (event.target.tagName == "A") {
@@ -97,7 +97,6 @@ document.addEventListener('click', function (event) {
   }
 
   if ($(event.target).hasClass("notif_img_evt") || $(event.target).parents().hasClass("notificication_wrapper-evt")) {
-    console.log('');
   } else {
     $('.notificication_wrapper-evt').addClass('dsp-none');
     if ($('.notificication_wrapper-notification_div.active').length > 0) {
@@ -107,7 +106,6 @@ document.addEventListener('click', function (event) {
 
   if ($(event.target).hasClass("header-search-open-evt") || $(event.target).parents().hasClass("search-search_wrapper_evt")) {
     // document.body.style.overflow = "hidden";
-    console.log('');
   } else {
     clearSearchResult();
   }
@@ -115,7 +113,6 @@ document.addEventListener('click', function (event) {
 
 document.addEventListener('click', function (e) {
   if (e.target && e.target.classList.contains('avaamo__icon')) {
-    console.log(e);
     var headerSearchElement = document.querySelector('.header-search-open-evt');
     var navbarOverlayElement = document.getElementById('navbar-overlay-evt');
     if (headerSearchElement?.classList.contains('search-active')) {
@@ -761,7 +758,6 @@ function startDictation() {
       // searchRedirect(e.results[0][0].transcript+"&voicesearch=true");
       //   document.getElementById('labnol').submit();
       // getData();
-      console.log('e: ', e);
     };
     recognition.onerror = function (e) {
       $(".search_input_div-speak_evt").prev().removeClass("pulse-ring");

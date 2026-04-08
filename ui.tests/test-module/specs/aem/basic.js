@@ -19,9 +19,6 @@ describe('AEM Basic', () => {
 
     // AEM Login
 
-    console.log(aem.author.base_url);
-
-
     beforeEach(async () => {
         await browser.AEMForceLogout();
         await browser.url(aem.author.base_url);

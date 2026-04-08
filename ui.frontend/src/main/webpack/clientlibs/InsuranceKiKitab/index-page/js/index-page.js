@@ -13,7 +13,7 @@ try{
         });
     })
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Index Page Language Dropdown analytics END
@@ -29,7 +29,7 @@ try{
         downloadDocument(documentTitle,'','',componentName,productId);
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Index Page Document Download analytics END
@@ -50,7 +50,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Index Page Redirections analytics END

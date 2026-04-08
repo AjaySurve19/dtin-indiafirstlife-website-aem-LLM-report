@@ -76,15 +76,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 try {
                     const accessToken = await ifscCodeToken();
                     const res = await ifscCodeDetails(accessToken, upperCaseValue);
-                    console.log(res.data[0]);
 
                     const branchCodeDetails = res.data[0];
                     qrBranchFn(branchCodeDetails);
                 } catch (error) {
                     console.error('An error occurred:', error);
                 }
-            } else {
-                console.log('IFSC code value not valid');
             }
         });
     }
@@ -162,7 +159,6 @@ function submitbtnfunctionality() {
     //         })
 
     //         if (formValidation) {
-    //             console.log("form is valid");
     //             var ifLoaderSection = document.querySelector(".iflloader-section");
 
     //             if (ifLoaderSection) {
@@ -172,7 +168,6 @@ function submitbtnfunctionality() {
     //             // API CALL WILL BE HERE
     //             let formEle = document.querySelector('.qrcode-form');
     //             lmsLeadCreation(formEle).then(function (res) {
-    //                 // console.log(res);
     //                 if (document.querySelector('.iflloader-section') != "") {
     //                     document.querySelector('.iflloader-section').style.display = "none";
     //                 }
@@ -213,7 +208,6 @@ function submitbtnfunctionality() {
             });
 
             if (formValidation) {
-                console.log("form is valid");
                 var ifLoaderSection = document.querySelector(".iflloader-section");
 
                 if (ifLoaderSection) {

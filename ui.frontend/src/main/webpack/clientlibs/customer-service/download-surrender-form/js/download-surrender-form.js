@@ -43,7 +43,7 @@ function sendOtpButtonClickEvent() {
           'download surrender form', '');
         callTokenizationGetCustomerDetails()
           .then(function (resp) {
-            console.log('Tokenization and customer details retrieval successful');
+            // console.log('Tokenization and customer details retrieval successful');
           })
           .catch(function (error) {
             console.error('Error:', error);
@@ -483,7 +483,6 @@ export function resetTimer() {
 // Function to update the timer display
 function updateTimerDisplay(timerDisplay, timeLeft) {
   timerDisplay.textContent = timeLeft;
-  console.log(timerInterval);
 }
 
 // Function to show an element

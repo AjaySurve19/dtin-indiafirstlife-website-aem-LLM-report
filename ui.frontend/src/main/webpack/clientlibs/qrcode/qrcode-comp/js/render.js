@@ -1,5 +1,4 @@
 export function renderDropdown(qrBranchJson, branchCodeDetails) {
-    // console.log(qrBranchJson);
 
     let dropdownEle = document.querySelector('.qrcode-form .staffDropdown .dropdown-content');
     dropdownEle.innerHTML = ""

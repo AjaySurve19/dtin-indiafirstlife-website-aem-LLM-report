@@ -39,7 +39,5 @@ function slickInit() {
         infinite: false
       });
     });
-  } else {
-    console.log("Desktop View!!");
-  }
+  } 
 }

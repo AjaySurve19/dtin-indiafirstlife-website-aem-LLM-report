@@ -75,7 +75,6 @@ class OnboardingDialogHandler {
         this.browser.options.beforeCommand.push( async function() {
             let isDisplayed =  await $('coral-overlay[class*="onboarding"]').isDisplayedInViewport();
             if( isDisplayed) {
-                console.log('User Onboarding Dialog is present, closing it.');
                 await browser.keys('Escape');
                 await $('coral-overlay[class*="onboarding"]').waitForDisplayed({reverse: true});
             }

@@ -44,7 +44,7 @@ function trackclaim(response) {
     var xhr = new XMLHttpRequest();
     xhr.addEventListener("readystatechange", function () {
         if (this.readyState === 4) {
-            console.log(this.responseText);
+            console.error(this.responseText);
             var resp = JSON.parse(this.responseText)
             resp = JSON.parse(dataAes.decrypt(resp.data))
             if (resp.hasOwnProperty("getTrackClaimData")) {
@@ -141,12 +141,12 @@ export function uploadomnidocs(access_token, element) {
                         let fileName = inputElement.getAttribute("data-filetype").replaceAll(' ', '_');
                         submitFn(responseObj, inputfieldsubmitted, element, fileName);
                     }).catch(function (error) {
-                        console.error('Error uploading file:', error);
+                        /* Do nothing */
                     });
                 };
 
                 reader.onerror = function (error) {
-                    console.error('Error reading file:', error);
+                    /* Do nothing */
                 };
 
                 reader.readAsDataURL(file); // Read file as data URL
@@ -179,12 +179,8 @@ function submitFn(responseObj, inputfieldsubmitted, element, fileName) {
                 } else {
                     successDiv.textContent = "document Not sent"; // Set the text content to the decrypted message
                 }
-            } else {
-                console.log('Document Not Uploaded');
-            }
-        } else {
-            console.log('Failed');
-        }
+            } 
+        } 
         if (responseObj.responseJson.header.statusCode == 200 && responseObj.responseJson.header.responseMessage.toLowerCase() == "success") {
             element.currentTarget.parentElement.previousSibling.querySelectorAll(".input_wrapper input")[0].parentNode.parentNode.parentNode.parentNode.appendChild(successDiv);
         }
