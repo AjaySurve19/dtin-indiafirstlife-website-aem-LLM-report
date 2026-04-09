@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', function () {
             const fieldName = $(event.target).closest('li').data('value'); // Change 'closet' to 'closest'
             const componentName = "download claim form";
             const productId = "";
-            console.log(fieldName, componentName, productId);
     
             inputfieldInteraction(fieldName, componentName, productId);
         });

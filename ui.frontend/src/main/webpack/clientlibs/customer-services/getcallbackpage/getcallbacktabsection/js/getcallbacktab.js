@@ -323,7 +323,6 @@ function newUserCallBackClick() {
     if (callBackButton) {
         callBackButton.addEventListener('click', function (event) {
             var form = $(event.target).closest('.getcallback-tab-section');
-            console.log(form);
 
             var formValidation = isFormValid(form);
             if (formValidation) {
@@ -334,7 +333,6 @@ function newUserCallBackClick() {
                 }
                 callTokenizationApiIFLI();
             } else {
-                console.log("Form is not valid");
                 form.find(".email-gender-wrapper input").each(function () {
                     if (this.classList.contains("dsp-none") && this.classList.contains("error-active")) {
                         this.classList.remove("error-active")

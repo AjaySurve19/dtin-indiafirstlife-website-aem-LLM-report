@@ -12,17 +12,17 @@ export function anayticsForStepOne(){
     generatequotestepOne(planName,dob,gender,resident,componentName,productId);
 }
 
-export function anayticsForStepTwo(leadId){
+export function anayticsForStepTwo(detailsObj){
     var planName = $('.term-insurance-banner-left .radiance-smart-invest-plan-teser .cmp-teaser__description h1').text().trim() 
                     ? $('.term-insurance-banner-left .radiance-smart-invest-plan-teser .cmp-teaser__description h1').text().trim()
                     : $('.prod-detail-leftupper .cmp-teaser__description h1').text().trim(); 
-    var mobileNo = $('#mobileNo').val(); 
-    var emailId = $('#email').val();
-    var pinCode = $('#pincode').val();
-    var occupation = $('.term-campaign-dropdown.occupation .selectedText').text().trim();
-    var annualIncome = $('#incomeip').val();
+    var mobileNo = detailsObj.basicDetails.policyHolder.mobileNumber; 
+    var emailId = detailsObj.basicDetails.policyHolder.emailId;
+    var pinCode = detailsObj.basicDetails.policyHolder.pincode;
+    var occupation = detailsObj.basicDetails.policyHolder.occupation;
+    var annualIncome = detailsObj.basicDetails.policyHolder.annualIncome;
     var optingforlimitedPeriod = $('.term-campaign-dropdown.iflemployee li.active').text().trim();
-    var leadId = leadId;
+    var leadId = detailsObj.basicDetails.policyHolder.leadId;
     var leadSource = $('input[name="leadSource"]').val(); 
     var componentName = "category page form"; 
     var productId = $('input[name="productId"]').val(); 
@@ -43,7 +43,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //desc anchor tag
@@ -60,7 +60,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 try{
@@ -76,7 +76,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 try {
@@ -94,5 +94,5 @@ try {
         });
     }
 } catch (error) {
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }

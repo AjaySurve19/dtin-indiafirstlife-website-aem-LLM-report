@@ -4,7 +4,49 @@ import { callTokenization, callGetLeadCreationApi, callTokenLead, callGoalsHome 
 import { anayticsForStepOne , anayticsForStepTwo} from "./analytics";
 import { ctaInteraction } from "../../../analytics/js/data-layer";
 
+const syncScrollbarSpacing = () => {
+    const containers = document.querySelectorAll('.category-main-container');
+    containers.forEach((container) => {
+        const form = container.querySelector('.term-insurance-form');
+        if (!form) return;
+
+        const styles = window.getComputedStyle(form);
+        const canScroll = styles.overflowY !== 'hidden' && styles.overflowY !== 'unset';
+        const hasVisibleScrollbar = canScroll && form.scrollHeight > form.clientHeight + 1;
+
+        container.classList.toggle('has-visible-scrollbar', hasVisibleScrollbar);
+        form.classList.toggle('has-visible-scrollbar', hasVisibleScrollbar);
+    });
+};
+
+const scheduleScrollbarSync = () => {
+    window.requestAnimationFrame(syncScrollbarSpacing);
+    window.setTimeout(syncScrollbarSpacing, 0);
+    window.setTimeout(syncScrollbarSpacing, 120);
+};
+
+const initScrollbarObservers = () => {
+    const forms = document.querySelectorAll('.term-insurance-form');
+
+    forms.forEach((form) => {
+        const observer = new MutationObserver(() => {
+            scheduleScrollbarSync();
+        });
+
+        observer.observe(form, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class', 'style']
+        });
+
+        ['click', 'input', 'change', 'keyup', 'transitionend'].forEach((eventName) => {
+            form.addEventListener(eventName, scheduleScrollbarSync);
+        });
+    });
+};
 document.addEventListener('DOMContentLoaded', function () {
+
 
     dobCalenderInitialization();
     crossIconFunctionalityEvents();
@@ -18,6 +60,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const proceedBtn = document.getElementById("proceed-btn");
     const quoteBtn = document.getElementById("personalized-quote");
     const backBtn = document.getElementById("back-button");
+
+    initScrollbarObservers();
+    scheduleScrollbarSync();
+    window.addEventListener('resize', scheduleScrollbarSync);
      // Show only first 3 input-wrapper elements
     // allWrappers.forEach((wrapper, index) => {
     //     wrapper.classList.toggle("visible", index < 3);
@@ -36,7 +82,6 @@ document.addEventListener('DOMContentLoaded', function () {
         dropdownValidation();
 
         $('.dropdown_container.term-campaign-dropdown:visible').each(function () {
-            console.log(this.classList.contains('error-active'))
             if (this.classList.contains('error-active')) {
                 formvalidation = false;
             }
@@ -103,6 +148,10 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             document.querySelector('.checkbox-wrapper').style.display = "block";
 
+            scheduleScrollbarSync();
+
+            // scheduleScrollbarSync();
+
         }
 
     });
@@ -138,7 +187,6 @@ document.addEventListener('DOMContentLoaded', function () {
         dropdownValidation();
 
         $('.dropdown_container.term-campaign-dropdown:visible').each(function () {
-            console.log(this.classList.contains('error-active'))
             if (this.classList.contains('error-active')) {
                 formvalidation = false;
             }
@@ -193,7 +241,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             callTokenization().then(function (access_token) {
                 callGetLeadCreationApi(access_token).then(function (res) {
-                    console.log(res);
                     // var res = JSON.parse(aes.decrypt(secretKey,res.response));  // will write after api success
 
                     var elememt = "";
@@ -214,7 +261,6 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                         callTokenLead().then(function (access_token) {
                             callGoalsHome(access_token, res).then(function (res) {
-                                console.log(res);
 
                                 let detailsObj = aes.decrypt(secretKey, res.response);
                                 detailsObj = JSON.parse(detailsObj);
@@ -228,9 +274,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                                 basicDetailsObj = generateBasicPayload(detailsObj, productKey, productId, productName, planCode)
 
-                                console.log(basicDetailsObj);
-                                var leadId = detailsObj.basicDetails.policyHolder.leadId;
-                                anayticsForStepTwo(leadId);
+                                anayticsForStepTwo(detailsObj);
 
                                 let encryptBasicDetailsObj = aes.encrypt(secretKey, JSON.stringify(basicDetailsObj));
 
@@ -244,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                     form[0].reset();
                 }).catch(function (error) {
-                    console.log(error);
+                    console.error(error);
                 })
 
             }).catch(function (error) {

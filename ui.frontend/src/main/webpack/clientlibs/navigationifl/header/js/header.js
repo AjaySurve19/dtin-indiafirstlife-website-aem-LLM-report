@@ -74,7 +74,7 @@ if (dropdownOptions.length > 0) {
           }
         }
       } catch (error) {
-        console.log(error);
+        /* Do nothing */
       }
 
       if (event.target.tagName == "A") {
@@ -97,7 +97,6 @@ document.addEventListener('click', function (event) {
   }
 
   if ($(event.target).hasClass("notif_img_evt") || $(event.target).parents().hasClass("notificication_wrapper-evt")) {
-    console.log('');
   } else {
     $('.notificication_wrapper-evt').addClass('dsp-none');
     if ($('.notificication_wrapper-notification_div.active').length > 0) {
@@ -107,7 +106,6 @@ document.addEventListener('click', function (event) {
 
   if ($(event.target).hasClass("header-search-open-evt") || $(event.target).parents().hasClass("search-search_wrapper_evt")) {
     // document.body.style.overflow = "hidden";
-    console.log('');
   } else {
     clearSearchResult();
   }
@@ -115,7 +113,6 @@ document.addEventListener('click', function (event) {
 
 document.addEventListener('click', function (e) {
   if (e.target && e.target.classList.contains('avaamo__icon')) {
-    console.log(e);
     var headerSearchElement = document.querySelector('.header-search-open-evt');
     var navbarOverlayElement = document.getElementById('navbar-overlay-evt');
     if (headerSearchElement?.classList.contains('search-active')) {
@@ -229,6 +226,22 @@ document.addEventListener("DOMContentLoaded", function () {
         navbarOverlay.classList.remove('dsp-none');
         document.querySelector("body").style.overflow = "hidden";
         resetlognoti()
+
+        // Calculate left position and apply margin-left only if data-apply-margin is true
+        const shouldApplyMargin = item.getAttribute('data-apply-margin') === 'true';
+        
+        if (shouldApplyMargin) {
+          const itemRect = item.closest('li').getBoundingClientRect();
+          const leftValue = itemRect.left;
+          
+          if (content) {
+            const desktopOpenState = content.querySelector('.desktop-open-state-header');
+            if (desktopOpenState) {
+              desktopOpenState.style.marginLeft = leftValue + 'px';
+              desktopOpenState.classList.add("open-state-variation");
+            }
+          }
+        }
 
         if ($('.desktopHumburger').hasClass("hidden")) {
           desktopHamburger.classList.remove("turnImg");
@@ -358,6 +371,7 @@ document.addEventListener("DOMContentLoaded", function () {
         desktopHumburgerContent.classList.remove("hidden");
         navbarOverlay.classList.add('dsp-none');
         document.querySelector('body').style.overflow = "auto";
+        document.documentElement.style.overflow = "auto";
         resetHam();
       } else {
         desktopHamburger.classList.add("turnImg");
@@ -365,6 +379,7 @@ document.addEventListener("DOMContentLoaded", function () {
         desktopHumburgerContent.classList.add("hidden");
         navbarOverlay.classList.remove('dsp-none');
         document.querySelector('body').style.overflow = "hidden";
+        document.documentElement.style.overflow = "hidden";
         const contents = document.querySelectorAll('.hover-show-content');
         let showClassFound = false;
   
@@ -743,7 +758,6 @@ function startDictation() {
       // searchRedirect(e.results[0][0].transcript+"&voicesearch=true");
       //   document.getElementById('labnol').submit();
       // getData();
-      console.log('e: ', e);
     };
     recognition.onerror = function (e) {
       $(".search_input_div-speak_evt").prev().removeClass("pulse-ring");
@@ -981,3 +995,496 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
+// Add 'level-two' class to mobile-menu-container when clicking next-arrow in level-one-menu-list
+document.addEventListener('DOMContentLoaded', function () {
+  const nextArrows = document.querySelectorAll('.level-one-menu-list li .next-arrow');
+  const mobileMenuContainer = document.querySelector('.mobile-menu-container');
+
+  if (nextArrows.length > 0 && mobileMenuContainer) {
+    nextArrows.forEach(function (arrow) {
+      arrow.addEventListener('click', function (event) {
+        mobileMenuContainer.classList.add('level-two');
+        
+        // Get text from closest .level-one-menu-list-item and set it to .next-level-menu .title
+        const menuItem = event.target.closest('li').querySelector('.level-one-menu-list-item');
+        const nextLevelTitle = document.querySelector('.next-level-menu .title');
+        
+        if (menuItem && nextLevelTitle) {
+          nextLevelTitle.innerText = menuItem.textContent;
+        }
+
+        // Get closest li id and show/hide matching .level-two-faq
+        const closestLi = event.target.closest('li');
+        const liId = closestLi ? closestLi.getAttribute('id') : null;
+        const allLevelTwoFaqs = document.querySelectorAll('.level-two-menu-list .level-two-faq');
+
+        if (liId && allLevelTwoFaqs.length > 0) {
+          allLevelTwoFaqs.forEach(function (faq) {
+            if (faq.getAttribute('id') === liId) {
+              faq.style.display = ''; // Show matching FAQ
+            } else {
+              faq.style.display = 'none'; // Hide non-matching FAQs
+            }
+          });
+        }
+      });
+    });
+  }
+
+  // Close button - add dsp-none class to mobile_menu_container
+  const closeBtns = document.querySelectorAll('.close-btn-mob');
+  const mobileMenuContainerParent = document.querySelector('.mobile_menu_container');
+
+  if (closeBtns.length > 0 && mobileMenuContainerParent) {
+    closeBtns.forEach(function(closeBtn) {
+      closeBtn.addEventListener('click', function (event) {
+        mobileMenuContainerParent.classList.add('dsp-none');
+        document.body.style.overflow = 'visible';
+        closeAllFaqs();
+        
+        // If close button is inside next-level-menu, also remove level-two class
+        if (closeBtn.closest('.next-level-menu') && mobileMenuContainer) {
+          mobileMenuContainer.classList.remove('level-two');
+        }
+      });
+    });
+  }
+
+  // Function to close all FAQs
+  function closeAllFaqs(excludeItem) {
+    const allFaqItems = document.querySelectorAll('.level-two-faq-item');
+    allFaqItems.forEach(function(item) {
+      if (item === excludeItem) {
+        return;
+      }
+
+      const itemData = item.querySelector('.level-two-faq-data');
+      const itemCloseIcon = item.querySelector('.close');
+      const itemOpenIcon = item.querySelector('.open');
+      
+      if (itemData) {
+        itemData.classList.add('dsp-none');
+      }
+      if (itemCloseIcon) {
+        itemCloseIcon.classList.add('dsp-none');
+      }
+      if (itemOpenIcon) {
+        itemOpenIcon.classList.remove('dsp-none');
+      }
+    });
+  }
+
+  // Back button - remove level-two class from mobile-menu-container
+  const backBtn = document.querySelector('.back-btn');
+
+  if (backBtn && mobileMenuContainer) {
+    backBtn.addEventListener('click', function (event) {
+      mobileMenuContainer.classList.remove('level-two');
+      closeAllFaqs();
+    });
+  }
+
+  // FAQ accordion functionality
+  const faqTitles = document.querySelectorAll('.level-two-faq-title');
+
+  if (faqTitles.length > 0) {
+    faqTitles.forEach(function (title) {
+      // Add click event to title container
+      title.addEventListener('click', function (event) {
+        // If clicking on an anchor tag, allow navigation without toggling FAQ
+        if (event.target.tagName === 'A' || event.target.closest('a')) {
+          return;
+        }
+        
+        // Find the parent faq-item
+        const faqItem = event.currentTarget.closest('.level-two-faq-item');
+        
+        if (faqItem) {
+          // Find the data list and icons within this FAQ item
+          const faqData = faqItem.querySelector('.level-two-faq-data');
+          const closeIcon = faqItem.querySelector('.close');
+          const openIcon = faqItem.querySelector('.open');
+          
+          // Check if current FAQ is already open
+          const isCurrentlyOpen = !faqData.classList.contains('dsp-none');
+          
+          // Close all other FAQs
+          closeAllFaqs(faqItem);
+          
+          // Toggle the FAQ data visibility
+          if (faqData && closeIcon && openIcon) {
+            if (isCurrentlyOpen) {
+              // Hide the FAQ data if it was already open
+              faqData.classList.add('dsp-none');
+              closeIcon.classList.add('dsp-none');
+              openIcon.classList.remove('dsp-none');
+            } else {
+              // Show the FAQ data
+              faqData.classList.remove('dsp-none');
+              closeIcon.classList.remove('dsp-none');
+              openIcon.classList.add('dsp-none');
+            }
+          }
+        }
+      });
+    });
+  }
+
+  // Desktop header section navigation - Work with each section independently
+  const desktopOpenStateHeaders = document.querySelectorAll('.desktop-open-state-header');
+  
+  desktopOpenStateHeaders.forEach(function(header) {
+    const sectionOneItems = header.querySelectorAll('.desktop-header-section-one li');
+    const sectionTwoUls = header.querySelectorAll('.desktop-header-section-two ul');
+    
+    // Check if section one has only one li, if so hide it and style section two
+    const sectionOne = header.querySelector('.desktop-header-section-one');
+    const sectionTwo = header.querySelector('.desktop-header-section-two');
+    
+    if (sectionOneItems.length === 1 && sectionOne && sectionTwo) {
+      sectionOne.style.display = 'none';
+      sectionTwo.style.borderRadius = '0 0px 20px 20px';
+    }
+    
+    // Function to handle show more functionality
+    function handleShowMore(ul) {
+      // Check if parent hover-show-content has data-nav-checked="true"
+      const hoverShowContent = header.closest('.hover-show-content');
+      const isNavChecked = hoverShowContent && hoverShowContent.getAttribute('data-nav-checked') === 'true';
+      
+      // If nav-checked is true, skip more-items logic and show all items
+      if (isNavChecked) {
+        const allItems = ul.querySelectorAll('li:not(.more-items)');
+        allItems.forEach(function(item) {
+          item.style.display = '';
+          item.classList.remove('hidden-item');
+        });
+        // Remove any existing more-items element
+        const existingMoreItem = ul.querySelector('.more-items');
+        if (existingMoreItem) {
+          existingMoreItem.remove();
+        }
+        return; // Exit function early
+      }
+      
+      const allItems = ul.querySelectorAll('li:not(.more-items)');
+      const maxVisibleItems = 5;
+      
+      // Remove any existing more-items element
+      const existingMoreItem = ul.querySelector('.more-items');
+      if (existingMoreItem) {
+        existingMoreItem.remove();
+      }
+      
+      if (allItems.length > maxVisibleItems) {
+        const remainingCount = allItems.length - maxVisibleItems;
+        
+        // Only show more-items if there are 2 or more items remaining
+        if (remainingCount > 1) {
+          // Hide items after the 5th
+          allItems.forEach(function(item, index) {
+            if (index >= maxVisibleItems) {
+              item.style.display = 'none';
+              item.classList.add('hidden-item');
+            } else {
+              item.style.display = '';
+              item.classList.remove('hidden-item');
+            }
+          });
+          
+          // Create and append the more-items element
+          const moreItem = document.createElement('div');
+          moreItem.className = 'more-items';
+          moreItem.textContent = '+' + remainingCount + ' more';
+          moreItem.style.cursor = 'pointer';
+          
+          // Add click handler to show all items
+          moreItem.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            allItems.forEach(function(item) {
+              item.style.display = '';
+              item.classList.remove('hidden-item');
+            });
+            moreItem.remove();
+          });
+          
+          ul.appendChild(moreItem);
+        } else {
+          // If only 1 item remaining, just show all items
+          allItems.forEach(function(item) {
+            item.style.display = '';
+            item.classList.remove('hidden-item');
+          });
+        }
+      } else {
+        // Show all items if less than or equal to 5
+        allItems.forEach(function(item) {
+          item.style.display = '';
+          item.classList.remove('hidden-item');
+        });
+      }
+    }
+    
+    // Set initial display state based on active class
+    if (sectionOneItems.length > 0 && sectionTwoUls.length > 0) {
+      sectionOneItems.forEach(function (li) {
+        if (li.classList.contains('active')) {
+          const activeId = li.getAttribute('id');
+
+           // Check if this active nav item should hide section three initially
+          const hideSectionThree = li.getAttribute('data-hide-section-three') === 'true';
+          const sectionThree = header.querySelector('.desktop-header-section-three');
+          const hoverShowContent = header.closest('.hover-show-content');
+          const isLeveloneOneDrop = hoverShowContent && hoverShowContent.getAttribute('id') === 'levelone_1-drop';
+
+          if (sectionThree) {
+            if (hideSectionThree) {
+              sectionThree.style.display = 'none';
+              if (isLeveloneOneDrop) {
+                // header.style.marginLeft = '8.5%';
+                hoverShowContent.classList.add("adjust-hover-content");
+              }
+            } else {
+              sectionThree.style.display = '';
+              // header.style.marginLeft = '';
+              hoverShowContent.classList.remove("adjust-hover-content");
+
+            }
+          }
+
+          sectionTwoUls.forEach(function (ul) {
+            if (ul.getAttribute('id') === activeId) {
+              ul.style.display = '';
+              handleShowMore(ul);
+            } else {
+              ul.style.display = 'none';
+            }
+          });
+        }
+      });
+      
+      // Add hover event listeners scoped to this header section
+      sectionOneItems.forEach(function (item) {
+        item.addEventListener('mouseenter', function (event) {
+          event.preventDefault();
+          
+          // Remove active class from all li elements in THIS section only
+          sectionOneItems.forEach(function (li) {
+            li.classList.remove('active');
+          });
+          
+          // Add active class to hovered li
+          event.currentTarget.classList.add('active');
+          
+          // Get the id from the hovered li
+          const liId = event.currentTarget.getAttribute('id');
+
+              // Check if this nav item should hide section three
+          const hideSectionThree = event.currentTarget.getAttribute('data-hide-section-three') === 'true';
+          const sectionThree = header.querySelector('.desktop-header-section-three');
+          const hoverShowContent = header.closest('.hover-show-content');
+          const isLeveloneOneDrop = hoverShowContent && hoverShowContent.getAttribute('id') === 'levelone_1-drop';
+
+          if (sectionThree) {
+            if (hideSectionThree) {
+              sectionThree.style.display = 'none';
+              if (isLeveloneOneDrop) {
+                // header.style.marginLeft = '8.5%';
+                hoverShowContent.classList.add("adjust-hover-content");
+              }
+            } else {
+              sectionThree.style.display = '';
+              // header.style.marginLeft = '';
+              hoverShowContent.classList.remove("adjust-hover-content");
+
+            }
+          }
+          
+          if (liId) {
+            // Only affect ul elements in THIS section
+            sectionTwoUls.forEach(function (ul) {
+              if (ul.getAttribute('id') === liId) {
+                // Show matching ul
+                ul.style.display = '';
+                handleShowMore(ul);
+                
+                // Remove active-item from all section two items first
+                const allSectionTwoItems = header.querySelectorAll('.desktop-header-section-two li:not(.more-items)');
+                allSectionTwoItems.forEach(function(item) {
+                  item.classList.remove('active-item');
+                });
+                
+                // Only process section-two li if section-one doesn't hide section-three
+                if (!hideSectionThree) {
+                  // Get first li of this ul
+                  const firstLiInUl = ul.querySelector('li:not(.more-items)');
+                  
+                  // Check if first li has data-hide-section-three="true"
+                  const firstLiHidesSection = firstLiInUl && firstLiInUl.getAttribute('data-hide-section-three') === 'true';
+                  
+                  const sectionThree = header.querySelector('.desktop-header-section-three');
+                  const hoverShowContent = header.closest('.hover-show-content');
+                  
+                  // If first li hides section-three, hide it and add adjust class
+                  if (firstLiHidesSection && sectionThree) {
+                    sectionThree.style.display = 'none';
+                    if (hoverShowContent) {
+                      hoverShowContent.classList.add("adjust-hover-content");
+                    }
+                  } else if (firstLiInUl && sectionThree) {
+                    // Only add active-item and show section-three if first li doesn't hide section
+                    firstLiInUl.classList.add('active-item');
+                    sectionThree.style.display = '';
+                    if (hoverShowContent) {
+                      hoverShowContent.classList.remove("adjust-hover-content");
+                    }
+                    
+                    // Show corresponding section-three-container
+                    const firstLiId = firstLiInUl.getAttribute('data-plan-id');
+                    const sectionThreeContainers = header.querySelectorAll('.desktop-header-section-three .section-three-container, .desktop-header-section-three .section-three-container-new');
+                    
+                    if (firstLiId && sectionThreeContainers.length > 0) {
+                      sectionThreeContainers.forEach(function (container) {
+                        if (container.getAttribute('data-plan-id') === firstLiId) {
+                          container.style.display = '';
+                        } else {
+                          container.style.display = 'none';
+                        }
+                      });
+                    }
+                  }
+                }
+              } else {
+                // Hide non-matching uls
+                ul.style.display = 'none';
+              }
+            });
+          }
+        });
+      });
+      
+      // Handle section three show/hide on hover of section two li items
+      const sectionThreeContainers = header.querySelectorAll('.desktop-header-section-three .section-three-container, .desktop-header-section-three .section-three-container-new');
+      const sectionTwoItems = header.querySelectorAll('.desktop-header-section-two li');
+      const sectionTwoContainer = header.querySelector('.desktop-header-section-two');
+      
+      if (sectionTwoItems.length > 0) {
+        // Set active-item class on first li of first visible ul in section two
+        const firstVisibleUl = header.querySelector('.desktop-header-section-two ul[style*="display: block"], .desktop-header-section-two ul:not([style*="display: none"])');
+        var firstLi = null;
+        
+        if (firstVisibleUl) {
+          firstLi = firstVisibleUl.querySelector('li');
+        }
+        
+        // If no visible ul found, get first ul
+        if (!firstLi) {
+          const firstUl = header.querySelector('.desktop-header-section-two ul');
+          if (firstUl) {
+            firstLi = firstUl.querySelector('li');
+          }
+        }
+        
+        if (firstLi) {
+          firstLi.classList.add('active-item');
+          
+          // Show section-three-container matching the first li's data-plan-id
+          const firstLiId = firstLi.getAttribute('data-plan-id');
+          if (firstLiId) {
+            sectionThreeContainers.forEach(function (container) {
+              if (container.getAttribute('data-plan-id') === firstLiId) {
+                container.style.display = '';
+              } else {
+                container.style.display = 'none';
+              }
+            });
+          }
+        }
+
+
+        
+        sectionTwoItems.forEach(function (liItem) {
+          liItem.addEventListener('mouseenter', function () {
+            // Remove active-item from all li items
+            sectionTwoItems.forEach(function (item) {
+              item.classList.remove('active-item');
+            });
+            
+            const sectionThree = header.querySelector('.desktop-header-section-three');
+            const hoverShowContent = header.closest('.hover-show-content');
+            
+            // Check if this item hides section-three
+            if(this.getAttribute('data-hide-section-three') === 'true'){
+                // Don't add active-item class
+                // Hide section-three
+                if (sectionThree) {
+                  sectionThree.style.display = 'none';
+                }
+                if (hoverShowContent) {
+                  hoverShowContent.classList.add("adjust-hover-content");
+                }
+            } else {
+                // Add active-item class to hovered item only if it doesn't hide section-three
+                this.classList.add('active-item');
+                
+                const itemId = this.getAttribute('data-plan-id');
+                
+                if (itemId) {
+                  sectionThreeContainers.forEach(function (container) {
+                    if (container.getAttribute('data-plan-id') === itemId) {
+                      container.style.display = '';
+                    } else {
+                      container.style.display = 'none';
+                    }
+                  });
+                }
+                
+                if (sectionThree && sectionThreeContainers.length > 0) {
+                  sectionThree.style.display = '';
+                }
+                if (hoverShowContent) {
+                  hoverShowContent.classList.remove("adjust-hover-content");
+                }
+            }
+          });
+        });
+        
+        // When mouse leaves section two area, restore first li active state
+        if (sectionTwoContainer) {
+          sectionTwoContainer.addEventListener('mouseleave', function (e) {
+            // Check if mouse is moving to section three
+            const sectionThree = header.querySelector('.desktop-header-section-three');
+            if (sectionThree && sectionThree.contains(e.relatedTarget)) {
+              // Don't restore if moving to section three
+              return;
+            }
+            
+            // Remove active-item from all
+            sectionTwoItems.forEach(function (item) {
+              item.classList.remove('active-item');
+            });
+            
+            // Add active-item back to first li
+            if (firstLi) {
+              firstLi.classList.add('active-item');
+              
+              const firstLiId = firstLi.getAttribute('data-plan-id');
+              if (firstLiId) {
+                sectionThreeContainers.forEach(function (container) {
+                  if (container.getAttribute('data-plan-id') === firstLiId) {
+                    container.style.display = '';
+                  } else {
+                    container.style.display = 'none';
+                  }
+                });
+              }
+            }
+          });
+        }
+      }
+    }
+  });
+
+});

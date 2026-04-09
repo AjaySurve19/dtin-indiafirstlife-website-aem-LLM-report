@@ -59,7 +59,7 @@ export function generateUnclaimAmountRequest() {
     }
 
     // Log the resulting object for debugging or further use
-    console.log(unclaimAmountJson);
+    
 
     /* encrypt request body */
     var unclaimAmountRequest = aes.encrypt(secretKey, JSON.stringify(unclaimAmountJson));

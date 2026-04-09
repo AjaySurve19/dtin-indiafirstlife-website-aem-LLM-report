@@ -57,7 +57,7 @@ function awardscard(year) {
         awardsresponse=response
         renderAwards(year)
     }).catch(function (e) {
-        console.log(e)
+        console.error(e)
     })
 }
 

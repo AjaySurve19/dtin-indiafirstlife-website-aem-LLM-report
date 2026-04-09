@@ -13,7 +13,7 @@ try{
         ctaInteraction(ctaText,ctaTitle,componentName,productId);
     })
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Learn Overview Banner Search input analytics END
@@ -34,7 +34,7 @@ try{
         })
     })
 } catch(error){
-    console.log('Element not found', error)
+    console.error('Element not found', error)
 }
 
 // Learn Overview Banner Search button analytics END

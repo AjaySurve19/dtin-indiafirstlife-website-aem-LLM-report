@@ -16,7 +16,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Podcast play Button CTA Analytics End
@@ -36,7 +36,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Podcast Previous Episode Analytics EndpodcastClick

@@ -14,7 +14,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Contact Us CTA Analytics End

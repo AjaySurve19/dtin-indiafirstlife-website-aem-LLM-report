@@ -30,9 +30,7 @@ export function renderBlogsData(cardObj, searchInputVal, identifier, visibleCoun
 
         // Process card objects only once per sectionWrapper
         processCardObjects(cardObj, searchInputVal, identifier, $(`[data-identifier=${identifier}] .apiData`), tagValue, visibleCount);
-    } else {
-        console.log(`No .cards_wrapper element with data-id found in section`);
-    }
+    } 
 }
 
 function createClonedWrapper(sectionWrapper) {

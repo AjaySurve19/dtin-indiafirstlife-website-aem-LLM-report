@@ -178,7 +178,6 @@ function categoryDropdownClick() {
     dropdownOptions.forEach(function (element) {
       element.addEventListener('click', function (event) {
         let dataSetVar = { ...event.target.closest('li').dataset }
-        // console.log(dataSetVar);
         var selectedDropdown = dataSetVar.category;
 
         /* clear inputs */
@@ -263,7 +262,6 @@ function loginButtonClickEvent() {
         $('.validation-error').text('')
         formvaldation = true;
         // Proceed with form submission or other logic
-        console.log('Form is valid');
       }
 
       if (formvaldation) {

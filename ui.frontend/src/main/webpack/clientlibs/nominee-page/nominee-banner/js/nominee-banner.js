@@ -15,7 +15,6 @@ if (width <= 768) {
     return "Desktop";
   }
 }
-console.log(`Device Type Screen Size: ${getDeviceTypeByScreenSize()}`);
  
 function getDeviceType() {
   const userAgent = navigator.userAgent;
@@ -27,7 +26,6 @@ if (/Mobi|Android/i.test(userAgent)) {
     return "Desktop";
   }
 }
-console.log(`Device Type: ${getDeviceType()}`);
  
 let deviceType = getDeviceType();
  
