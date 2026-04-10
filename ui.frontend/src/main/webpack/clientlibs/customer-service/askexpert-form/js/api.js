@@ -1,6 +1,10 @@
 import { generateLeadCreation,genertaeOnlinelead} from "./biz";
 
 export function callTokenizationCreateCaseApi(clientData, identifer) {
+    if (window.__bookNowApiInFlight) {
+        return;
+    }
+    window.__bookNowApiInFlight = true;
     let apiUrl = apiConfig.tokenbasedapi;
     var data = new FormData();
     data.append("siteidentifier", "api_sf_tokenization");
@@ -49,6 +53,7 @@ export function callTokenizationCreateCaseApi(clientData, identifer) {
                     askexpertpopup.style.display = "none";
                    
                 }
+                window.__bookNowApiInFlight = false;
 
 
 
@@ -56,6 +61,7 @@ export function callTokenizationCreateCaseApi(clientData, identifer) {
                 console.error(error);
                 const thankYouPopup = document.querySelector('.popup-thankyou');
                 thankYouPopup.style.display = 'none';
+                window.__bookNowApiInFlight = false;
             })
         }
     });

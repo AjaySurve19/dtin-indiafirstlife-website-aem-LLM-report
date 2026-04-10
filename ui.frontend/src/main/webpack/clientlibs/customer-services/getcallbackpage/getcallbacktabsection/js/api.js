@@ -7,6 +7,10 @@ import { bookaCallButton } from "../js/analytics";
 /* Tocken API Call Start */
 
 export function callTokenizationApiIFLI(bookCallData) {
+    if (window.__bookNowApiInFlight) {
+        return;
+    }
+    window.__bookNowApiInFlight = true;
     let apiUrl = apiConfig.tokenbasedapi;
    // var data = "grant_type=client_credentials";
    var data = new FormData();
@@ -76,7 +80,9 @@ function getLeadCreationApi(access_token , bookCallData) {
                 apiError.style.display = 'block';
             }
         }
+        window.__bookNowApiInFlight = false;
     }).catch(function (err) {
         console.error(err);
+        window.__bookNowApiInFlight = false;
     });
 }

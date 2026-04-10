@@ -94,6 +94,10 @@ export function callTokenizationCreateCaseApi(bookCallData) {
     let apiUrl = apiConfig.tokenbasedapi;
     var data = new FormData();
     data.append("siteidentifier", "api_sf_tokenization");
+        if (window.__bookNowApiInFlight) {
+            return;
+        }
+        window.__bookNowApiInFlight = true;
     var xhr = new XMLHttpRequest();
 
     xhr.addEventListener("readystatechange", function () {
@@ -156,7 +160,9 @@ function callCreateCaseApi(access_token, bookCallData) {
                 apiError.style.display = 'block';
             }
         }
+            window.__bookNowApiInFlight = false;
     }).catch(function (err) {
         console.error(err);
+            window.__bookNowApiInFlight = false;
     });
 }
