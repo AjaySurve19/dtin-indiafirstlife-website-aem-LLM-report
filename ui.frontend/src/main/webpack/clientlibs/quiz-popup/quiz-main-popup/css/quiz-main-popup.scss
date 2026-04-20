@@ -7,7 +7,6 @@
         width: 357.261px;
         height: 162px;
         flex-shrink: 0;
-        // background-image: url("/content/dam/ifliwebsite/quiz-popup/main-quiz-bg.png");
         background: linear-gradient(216deg, #E5E6E6 6.06%, #ADDEE5 113.18%);
         border-radius: 16px;
         box-shadow: 0px 0px 5px 0px #78D1D1;
@@ -21,7 +20,6 @@
 
         @include mobile {
             width: 91.75%;
-            // min-width: 343px;
             max-width: 420px;
             height: 193px;
             padding: 20px 16px;
@@ -184,7 +182,6 @@
         position: absolute;
         display: flex;
         width: 1057px;
-        // max-height: 700px;
         padding: 56px 20px 56px 40px;
         flex-direction: column;
         align-items: center;
@@ -233,16 +230,13 @@
             }
 
             &::-webkit-scrollbar-thumb {
-                // background-color: #19417A;
                 background: $twilight;
                 border: none;
-                // z-index: 3;
                 padding: 0;
             }
 
             ::-webkit-scrollbar-track {
                 border: none;
-                // z-index: 3; 
                 padding: 0;
             }
         }
@@ -546,14 +540,12 @@
                         justify-content: center;
                         align-items: center;
                         width: 56px;
-                        // height: 49px;
                         background: conic-gradient(red 0%, transparent 0);
                         aspect-ratio: 1;
                         border-radius: 50%;
 
                         @include tab {
                             width: 54px;
-                            // height: 40px;
                         }
 
                         .timer-tick-tock {
@@ -658,9 +650,6 @@
                 gap: 28px;
                 display: flex;
                 flex-direction: column;
-                // overflow-y: auto;
-                // max-height: 277px;
-                // padding-bottom: 30px;
 
                 @include tab {
                     overflow-y: auto;
@@ -679,7 +668,7 @@
                         font-weight: 600;
                         line-height: 34px;
                         text-align: center;
-                        white-space: normal; // allow wrapping of words
+                        white-space: normal; 
                         overflow-wrap: break-word;
                         min-height: 68px;
                         user-select: none;
@@ -720,9 +709,6 @@
                             text-align: center;
                             cursor: pointer;
                             user-select: none;
-
-                            // opacity: 0;
-                            // pointer-events: none; // prevent clicks while hidden
                             @include tab {
                                 font-size: 16px;
                                 line-height: 18px;
@@ -736,9 +722,6 @@
                                 color: #E5F4F8;
                             }
 
-                            &[data-answer="correct"] {
-                                // color: #b0fbb0;
-                            }
 
                         }
                     }
@@ -762,7 +745,6 @@
 
         .result-info-container {
             display: flex;
-            // justify-content: space-between;
             margin-top: 24px;
             gap: 20px;
 
@@ -871,7 +853,6 @@
                     width: 100%;
                 }
 
-                // gap:8px;
                 .top-10__wrapper {
                     position: relative;
                     display: inline-block;
@@ -919,7 +900,6 @@
                         display: flex;
                         flex-direction: column;
                         gap: 16px;
-                        // margin-top: 20px;
                     }
 
                     .score-proper-info-desc,
@@ -1015,8 +995,6 @@
 
             .slider-container {
                 width: 100%;
-                /* display: flex;
-                justify-content: center; */
 
                 .banner__wrapper {
                     padding: 30px 37px;
@@ -1024,7 +1002,6 @@
                     background: #F17D2A;
                     height: 146px;
                     display: flex;
-                    /* max-width: 860px; */
                     justify-content: space-between;
 
                     @include mobile {
@@ -1114,7 +1091,6 @@
 
                         .know-more__btn {
                             display: flex;
-                            // width: 283px;
                             height: 56px;
                             padding: 0px 22px;
                             justify-content: center;
@@ -1183,9 +1159,7 @@
                     }
 
                     .slick-track {
-                        // display: flex;
                         display: inline-flex;
-                        // padding: 32px 0 0 0;
 
                         @include mobile {
                             padding-bottom: 16px;
@@ -1201,8 +1175,6 @@
                             @include mobile {
                                 margin: 0 4px;
                                 width: 100%;
-                                // max-width: 226px;
-                                // min-height: 378px;
                             }
                         }
                     }
@@ -1447,7 +1419,6 @@
 
 
     .filling-form-container {
-        // overflow: unset;
 
         @include mobile {
             padding: 65px 17px 47px;
@@ -1458,8 +1429,7 @@
             justify-content: center;
 
             max-height: 634px;
-            // overflow: auto;
-            // scroll-behavior: smooth;
+           
 
             @include mobile {
                 margin-top: 15px;
@@ -1612,10 +1582,8 @@
                                 position: relative;
 
                                 .progress-count {
-                                    // background-color: #55D768;
                                     display: none;
-                                    // border-color: #55D768;
-                                    // color:#55D768;
+                                    
                                 }
 
                                 .right-tick {
@@ -1770,12 +1738,6 @@
 
                                     .dropdown_wrap {
 
-                                        // .selectedText {
-                                        //     color: #898587;
-                                        //     font-size: 12px;
-                                        //     line-height: 14px;
-                                        //     font-weight: 400;
-                                        // }
                                         ul {
                                             max-height: 130px;
                                             overflow-y: scroll;
@@ -1917,7 +1879,6 @@
 
                                 .radio-option {
                                     position: relative;
-                                    // max-width: 233px;
                                     width: 47%;
 
                                     @include mobile {
@@ -1931,13 +1892,10 @@
                                         height: 0;
 
                                         &:checked+.radio-label {
-                                            // background-color: #eff6ff;
-                                            // border-color: #3b82f6;
+                                            
 
                                             .radio-custom {
-                                                // border-color: #3b82f6;
-                                                // background-color: white;
-                                                // background-color: #1B427A;
+                                                
 
                                                 &::after {
                                                     background-color: #1B427A;
@@ -1950,33 +1908,18 @@
                                             }
                                         }
 
-                                        // &:focus+.radio-label {
-                                        //     outline: 2px solid #3b82f6;
-                                        //     outline-offset: 2px;
-                                        // }
+                                       
                                     }
 
                                     .radio-label {
                                         display: flex;
                                         align-items: center;
                                         gap: 7px;
-                                        // padding: 16px 17px 8px 17px;
                                         border-radius: 12px;
                                         cursor: pointer;
                                         transition: all 0.2s ease;
                                         border: 2px solid transparent;
-                                        // background-color: #f8fafc;
-
-                                        // &:hover {
-                                        //     background-color: #f1f5f9;
-                                        //     transform: translateY(-1px);
-                                        //     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-
-                                        //     .radio-custom {
-                                        //         border-color: #60a5fa;
-                                        //         box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-                                        //     }
-                                        // }
+                                        
 
                                         &:active {
                                             transform: translateY(0);
@@ -1985,13 +1928,11 @@
                                         .radio-custom {
                                             width: 20px;
                                             height: 20px;
-                                            // border: 2px solid #cbd5e1;
                                             border-radius: 50%;
                                             position: relative;
                                             flex-shrink: 0;
                                             transition: all 0.2s ease;
                                             margin-top: 2px;
-                                            // background-color: #DEDCDD;
                                             border: 2px solid #9E9A9B;
 
                                             &::after {
@@ -2003,7 +1944,6 @@
                                                 width: 11.5px;
                                                 height: 11.5px;
                                                 border-radius: 50%;
-                                                // background-color: #9E9A9B;
                                                 transition: transform 0.2s ease;
                                                 transform: translate(-50%, -50%) scale(1);
                                             }
@@ -2146,7 +2086,6 @@
         position: absolute;
         top: 16px;
         right: 23px;
-        display: flex;
         padding: 4px 12px;
         border-radius: 20px;
         background: #FFFFFF;
@@ -2163,7 +2102,6 @@
             line-height: 140%;
             letter-spacing: -.2px;
 
-            //active state
             color: #19417A;
             font-weight: 500;
         }
@@ -2180,10 +2118,6 @@
 
     .skip-btn-wrapper.disabled{
         background: #DEDCDD;
-        // background:
-        // linear-gradient(#FFFFFF,#FFFFFF) left/0% 100% no-repeat,
-        // #DEDCDD;
-        // transition: background-size 0.1s linear;
 
         .skip-text{
            font-weight: 400;
@@ -2251,12 +2185,10 @@
                 flex-direction: row;
                 bottom: 105px;
                 left:41%;
-                // overflow: hidden;
             }
             .quiz-img__wrapper{
                 position: relative;
                 width: 108px;
-                // border-radius: 16px 16px 0;
                 border-radius: 16px;
                 overflow: hidden;
                 .quiz-img{

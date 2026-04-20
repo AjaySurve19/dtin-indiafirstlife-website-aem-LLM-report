@@ -268,7 +268,6 @@ if (knowMore) {
     backBtnFormFilling.style.display = "flex";
     skipButtonWrapper.style.display = "none";
     closeBtnFormFilling.style.display = "flex";
-    // skipBtnProgressBarAnimamtion();
   });
 }
 if (letsGo) {
@@ -396,7 +395,6 @@ function letsGoRenderer(event) {
 function containerManagement(containerToShow = "closeAllPopups") {
   // List all containers
   var containers = [
-    // quizStartPopupContainer,
     participationPromptContainer,
     countdownContainer,
     quizContainer,
@@ -1008,7 +1006,6 @@ feedbackradioButtons.forEach((radio) => {
 });
 
 // this function is the event listener of the inputfield
-// this function is the event listener of the inputfield
 feedbackInputField.forEach((inputField) => {
   hasScrolledMap.set(inputField, false);
 
@@ -1025,82 +1022,83 @@ feedbackInputField.forEach((inputField) => {
   handleNavigation(currentMcqWrapper, inputField);
   });
 
-  // 🔹 Get current wrapper
-  function getCurrentWrapper(inputField) {
-    return inputField.closest(".mcq-main__wrapper");
-  }
-
-  // 🔹 Remove error text
-  function clearError(wrapper) {
-    const errorTxt = wrapper.querySelector(".error-txt");
-    if (errorTxt) errorTxt.classList.remove("dsp-block");
-  }
-
-  // 🔹 Check if we should proceed
-  function shouldProceed(inputField) {
-    return inputField.value.length > 0 && !hasScrolledMap.get(inputField);
-  }
-
-  // 🔹 Find next sibling with class
-  function findNextSiblingByClass(element, className) {
-    let next = element.nextElementSibling;
-
-    while (next && !next.classList.contains(className)) {
-      next = next.nextElementSibling;
-    }
-
-    return next;
-  }
-
-  // 🔹 Handle next MCQ
-  function handleNextMcq(currentWrapper, inputField) {
-    const nextMcqWrapper = findNextSiblingByClass(
-      currentWrapper,
-      "mcq-main__wrapper"
-    );
-
-    if (!nextMcqWrapper) return false;
-
-    nextMcqWrapper.style.display = "block";
-
-    const nextError = nextMcqWrapper.querySelector(".error-txt");
-    if (nextError) nextError.classList.remove("dsp-block");
-
-    scrollToElement(nextMcqWrapper);
-    hasScrolledMap.set(inputField, true);
-
-    return true;
-  }
-
-  // 🔹 Handle navigation buttons
-  function handleNavigation(currentWrapper, inputField) {
-    const parentWrapper = currentWrapper.closest(
-      ".radio-btn-questions__wrapper"
-    );
-    if (!parentWrapper) return;
-
-    const nextNavWrapper = findNextSiblingByClass(
-      parentWrapper,
-      "navigation-btn__wrapper"
-    );
-
-    if (!nextNavWrapper) return;
-
-    nextNavWrapper.style.display = "flex";
-    scrollToElement(nextNavWrapper);
-    hasScrolledMap.set(inputField, true);
-  }
-
-  // 🔹 Scroll helper
-  function scrollToElement(element) {
-    requestAnimationFrame(() => {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    });
-  }
 });
+
+// 🔹 Get current wrapper
+function getCurrentWrapper(inputField) {
+  return inputField.closest(".mcq-main__wrapper");
+}
+
+// 🔹 Remove error text
+function clearError(wrapper) {
+  const errorTxt = wrapper.querySelector(".error-txt");
+  if (errorTxt) errorTxt.classList.remove("dsp-block");
+}
+
+// 🔹 Check if we should proceed
+function shouldProceed(inputField) {
+  return inputField.value.length > 0 && !hasScrolledMap.get(inputField);
+}
+
+// 🔹 Find next sibling with class
+function findNextSiblingByClass(element, className) {
+  let next = element.nextElementSibling;
+
+  while (next && !next.classList.contains(className)) {
+    next = next.nextElementSibling;
+  }
+
+  return next;
+}
+
+// 🔹 Handle next MCQ
+function handleNextMcq(currentWrapper, inputField) {
+  const nextMcqWrapper = findNextSiblingByClass(
+    currentWrapper,
+    "mcq-main__wrapper"
+  );
+
+  if (!nextMcqWrapper) return false;
+
+  nextMcqWrapper.style.display = "block";
+
+  const nextError = nextMcqWrapper.querySelector(".error-txt");
+  if (nextError) nextError.classList.remove("dsp-block");
+
+  scrollToElement(nextMcqWrapper);
+  hasScrolledMap.set(inputField, true);
+
+  return true;
+}
+
+// 🔹 Handle navigation buttons
+function handleNavigation(currentWrapper, inputField) {
+  const parentWrapper = currentWrapper.closest(
+    ".radio-btn-questions__wrapper"
+  );
+  if (!parentWrapper) return;
+
+  const nextNavWrapper = findNextSiblingByClass(
+    parentWrapper,
+    "navigation-btn__wrapper"
+  );
+
+  if (!nextNavWrapper) return;
+
+  nextNavWrapper.style.display = "flex";
+  scrollToElement(nextNavWrapper);
+  hasScrolledMap.set(inputField, true);
+}
+
+// 🔹 Scroll helper
+function scrollToElement(element) {
+  requestAnimationFrame(() => {
+    element.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+}
 
 function resetInputScrollSet() {
   feedbackInputField.forEach((inputField) => {
