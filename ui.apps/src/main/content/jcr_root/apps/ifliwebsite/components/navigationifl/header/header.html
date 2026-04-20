@@ -1488,7 +1488,7 @@
     <img class="search_input_div-icon" src="/content/dam/ifliwebsite/header/search.svg" alt="search">
     <input type="text"
       placeholder="${properties.searchPlaceholder ? properties.searchPlaceholder : 'What are you looking for?'}"
-      name="header-search" id="header-search-evt" autocomplete="false">
+      name="header-search" id="header-search-evt" autocomplete="on">
     <div class="search_input_div-speak">
       <div></div> <!--/* pulse animation div */-->
       <img class="search_input_div-speak_evt" src="/content/dam/ifliwebsite/header/mic.svg" alt="mic">
@@ -1539,7 +1539,7 @@
     </div>
     <div class="search_result_div-no_results dsp-none">
       <p class="no_results-heading">${properties.noResultTitle ? properties.noResultTitle : 'No results for' @context='html'}<span class="searchword"></span></p>
-      <p class="no_results-description">${properties.noResultDesc ? properties.noResultTitle : 'Check that your search
+      <p class="no_results-description">${properties.noResultDesc ? properties.noResultDesc : 'Check that your search
         query has been entered correctly or try another search.'}</p>
     </div>
   </div>
