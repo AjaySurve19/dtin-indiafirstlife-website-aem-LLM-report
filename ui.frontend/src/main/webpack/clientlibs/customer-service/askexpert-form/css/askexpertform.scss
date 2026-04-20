@@ -12,8 +12,6 @@
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.5);
-    /* Semi-transparent background */
-    /* display: flex; */
     justify-content: center;
     align-items: center;
     z-index: 16;
@@ -28,7 +26,6 @@
         /* max-width: 486px; */
         max-width: 520px;
         width: 100%;
-        /* padding: 32px 24px; */
         padding: 28px;
         @include mobile {
             padding: 16px 24px 24px 24px;
@@ -66,9 +63,6 @@
             align-items: center;
             justify-content: space-between;
             margin-bottom: 16px;
-            /* @include mobile{
-                margin-bottom: 8px;
-            } */
 
             .mesg-para-wrapper {
                 display: flex;
@@ -127,9 +121,6 @@
                 flex-direction: column;
                 position: relative;
 
-               /*  @include mobile {
-                    margin-bottom: 8px;
-                } */
 
                 .name-label {
                     color: var(--Grays-Black, #221F20);
@@ -203,13 +194,6 @@
             flex-direction: column;
             gap: 8px;
             margin-bottom: 16px;
-            
-           /*  @include mobile {
-                width: 100%;
-                margin-bottom: 8px;
-            } */
-
-
 
             label {
                 color: var(--Grays-Black, #221F20);
@@ -383,10 +367,6 @@
             flex-direction: column;
             gap: 8px;
             margin-bottom: 16px;
-            /* @include mobile{
-                margin-bottom: 8px;
-            } */
-
             .input_label {
                 font-family: $gotham-pro;
                 font-weight: map-get($font-weights, regular);
@@ -402,11 +382,8 @@
                 padding: 12px 14px;
                 border-radius: 8px;
                 border: 0.6px solid #DEDCDD;
-                /* width: 193px; */
                 right: 0;
                 left: auto;
-                /* padding: 8px 0; */
-                /* border: none; */
                 .dropdown-content{
                     height: 100px;
                     overflow-y: scroll;
@@ -415,7 +392,6 @@
                 li {
                     padding: unset;
 
-                    /* padding: 12px 16px; */
                     a {
                         color: $Aubergine;
                         font-family: $gotham-pro;
@@ -426,7 +402,6 @@
                         width: 100%;
                         display: block;
                         padding: 12px 16px;
-                        /* padding: 17px 36px; */
 
                     }
                 }
