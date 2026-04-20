@@ -30,7 +30,6 @@ document.addEventListener('DOMContentLoaded', function () {
             e.clientY >= top &&
             e.clientY <= top + h
         ) {
-            console.log('clicked');
             event.currentTarget.querySelector('#caldate-timeSlot').datePicker.show();
         }
     });
@@ -283,7 +282,6 @@ function bookSlotButtonClickEvent() {
                     var mobilevalue = document.querySelector(".brand-launch-form #mobileinput").value;
                     var gendervalue = document.querySelector('.gender-box-main-container .radio.active .r-value').textContent.trim();
                     bookCallButtonHeader(e.currentTarget.innerText.trim(), mobilevalue, gendervalue);
-                    console.log(namevalue, mobilevalue, gendervalue);
 
                     let clientData = {
 

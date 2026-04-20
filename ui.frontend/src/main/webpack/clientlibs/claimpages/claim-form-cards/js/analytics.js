@@ -18,7 +18,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Download Claim Tab Analytics End
@@ -37,7 +37,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Download Claim Dropdown Analytics End
@@ -57,7 +57,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Download Claim Search Bar Analytics End
@@ -77,7 +77,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Download Claim Search Button Analytics End
@@ -98,7 +98,7 @@ export function cardAnalyticsCall(){
             });
         });
     } catch(error){
-        console.log('Element not found', error);
+        console.error('Element not found', error);
     }
 }
 

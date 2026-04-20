@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", function () {
               }
             }
           } catch (error) {
-            console.log(error);
+            /* Do nothing */
           }
 
           if (event.target.tagName == "A") {
@@ -353,7 +353,6 @@ export function smsgenderSelectionEvent() {
 
       // Retrieve the selected gender
       const selectedGender = this.textContent.trim().toLowerCase();
-      console.log('Selected gender:', selectedGender);
       // Add your logic here, like updating a form field or performing other actions
     });
   });

@@ -222,11 +222,12 @@
                         mask-size: 100% 100%;
                         mask-repeat: no-repeat;
                         width: 100%;
-                        height: auto;
+                        height: 365px;
                         border-radius: unset;
                         object-position: -49px;
                         @include mobile{
                             object-position: -21px;
+                            height: 200px;
                         }
                     }
                 }

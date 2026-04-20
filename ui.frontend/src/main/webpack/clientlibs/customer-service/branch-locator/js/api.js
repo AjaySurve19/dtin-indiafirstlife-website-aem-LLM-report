@@ -45,7 +45,7 @@ export function branchapi() {
     rendercards(response);
     initMap(response);
   }).catch(function (e) {
-    console.log(e)
+    console.error(e)
   })
 }
 
@@ -122,8 +122,6 @@ function getLeadCreationApi(access_token, userrequest) {
 
     if (resp.statusCode == 200 && resp.responseJson.IsSuccess == true) {
       webSiteTokenApi(userrequest);
-    } else {
-      console.log("Error")
     }
   }).catch(function (err) {
     console.error(err);

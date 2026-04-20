@@ -333,7 +333,6 @@ if (resultCloseIcon) {
 }
 
 function playNowButtonRenderer() {
-  console.log("Start button inside participation prompt clicked!");
   containerManagement(countdownContainer);
   const countdownWrapper = document.querySelector(".countdown-wrapper");
 
@@ -357,14 +356,11 @@ function playNowButtonRenderer() {
         countdownTime.textContent = "3";
 
         //the main logic is here
-        // console.log("The below is the JSON data we are looking for");
-        console.log(quizJsonData);
         //the below will get the data according to the preferences given to some category
         const preferenceQuizData =
           takeRandomQuestionsBasedOnPreferences(quizJsonData);
         insertAllQuestionsAndOptionsIntoDOM(preferenceQuizData);
 
-        console.log("Quiz has been started");
         containerManagement(quizContainer);
       }
     }, 1000);
@@ -458,8 +454,6 @@ const tabs = container.querySelectorAll(".tab.gender-tab");
 
 tabs.forEach((tab) => {
   tab.addEventListener("click", () => {
-    console.log("inside the function tab");
-    console.log(tab);
     // Remove 'active' class from all tabs
     tabs.forEach((t) => t.classList.remove("selected"));
     // Add 'active' class to the clicked tab
@@ -559,8 +553,6 @@ document.querySelectorAll("[data-step-index]").forEach((el) => {
     */
 
     const stepperPageActiveNumber = whichStepperPageIsActive();
-    console.log(clickedIndex);
-    console.log(stepperPageActiveNumber);
     if (stepperPageActiveNumber > clickedIndex) {
       //this block means user want to go in previous page
       updateStep(clickedIndex);
@@ -568,9 +560,6 @@ document.querySelectorAll("[data-step-index]").forEach((el) => {
       //this block means user wants to in next page
       //this is where we have to validate that the current page is filled or not properly
       masterValidater(clickedIndex);
-    } else {
-      //this block means user is clicking on the same page where he is
-      console.log("user is clicking on the same page");
     }
   });
 });
@@ -599,8 +588,6 @@ function updateStep(targetIndex) {
       elementToShow.style.display = "none";
       if (index < targetIndex) {
         el.classList.add("completed");
-        console.log(targetIndex);
-        console.log(index);
         if (
           el.nextElementSibling &&
           el.nextElementSibling.classList.contains("progress-step-lines")
@@ -699,7 +686,6 @@ function insertAllQuestionsAndOptionsIntoDOM(quizSelectedData) {
 
   quizSessionStart();
   renderQuestionsIntoQuestionsWrapper(questionsToThrow);
-  console.log(questionsToThrow);
 }
 
 //option click functionality click answer functionality
@@ -709,14 +695,9 @@ function handleAnswerClick(event) {
 
   // Check if the button has data-answer="correct" and store that in correctAnswer as well
   if (selectedBtn.getAttribute("data-answer") === "correct") {
-    console.log(
-      "right answer and the answer you selected was ",
-      selectedBtn.text
-    );
     scoreCount++;
     scoreUpdater();
   }
-  console.log("this is the scoreCount ", scoreCount);
 
   const { question, correctAnswer } = quizQuestionCollection(selectedBtn);
   const attemptedQuestion = {
@@ -825,7 +806,6 @@ function takeRandomQuestionsBasedOnPreferences(quizJsonData) {
 }
 
 function quizSessionStart() {
-  // console.log("the quiz session is started");
   clearInterval(quizCountDownInterval);
   quizCountDownValue = 60;
   totalTime = quizCountDownValue;
@@ -839,14 +819,12 @@ function quizSessionStart() {
 }
 
 function startCountdown() {
-  // console.log("the quiz countdown thing is started");
   quizCountDownInterval = setInterval(() => {
     quizCountDownValue--;
 
     const rotateBy = ((totalTime - quizCountDownValue) / totalTime) * 360;
     quizCountDownUpdaterWrapper.style.background = `conic-gradient(red ${rotateBy}deg, transparent 0deg)`;
 
-    // console.log("TICK TOK, timer is still running");
     if (quizCountDownValue <= 0) {
       //quiz timer is finished here so we will reset the timer and take the user to the RESULT container
       finishedQuizCountdown();
@@ -861,16 +839,10 @@ function finishedQuizCountdown() {
   //create the quiz object which will be contain all the question that the user has attempted and also send the same data as well
   quizCountDownInterval = null;
   quizSessionActive = false; // Quiz session ended
-  console.log(
-    "the quiz is finished and the quiz question is this ",
-    quizAttemptedQuestions
-  );
   quizQuestionDataApiSubmission();
 }
 
 function pauseQuizCountdown() {
-  console.log("the quiz has been PAUSED");
-
   if (quizCountDownInterval !== null) {
     clearInterval(quizCountDownInterval);
     quizCountDownInterval = null;
@@ -880,7 +852,6 @@ function pauseQuizCountdown() {
 }
 
 function resumeQuizCountdown() {
-  console.log("the quiz session has been RESUMED");
   if (quizIsPaused && quizCountDownValue > 0) {
     quizIsPaused = false;
     startCountdown();
@@ -890,7 +861,6 @@ function resumeQuizCountdown() {
 
 //this function will not only reset the countdown but also reset all the values of quiz which is required in order to run this program
 function resetCountdown() {
-  console.log("the quiz IS BEING KILLED HERE");
   clearInterval(quizCountDownInterval);
   quizSessionActive = false;
   quizCountDownInterval = null;
@@ -915,9 +885,6 @@ function renderQuestionsIntoQuestionsWrapper(questionsToThrow) {
   const answerButtons = mcQuizContainer.querySelectorAll(".answer_btn");
   // Safety check
   if (questionsToThrow.length === 0) {
-    console.log(
-      "no more questions to show buddy, You are Genius. give your number we will HIRE YOU."
-    );
     questionWrapper.textContent = "";
     answerButtons.forEach((button) => {
       button.style.display = "none";
@@ -981,7 +948,6 @@ function scoreReseter() {
 // this function is the click event listener of the radio buttons
 feedbackradioButtons.forEach((radio) => {
   radio.addEventListener("click", () => {
-    console.log(`Clicked a radio button baby: ${radio.value}`);
 
     // Step 1: Find the current .mcq-main__wrapper (the ancestor of this radio button)
     const currentMcqWrapper = radio.closest(".mcq-main__wrapper");
@@ -1137,8 +1103,6 @@ function masterValidater(clickedIndex) {
     ".form-user-input-container"
   );
 
-  console.log(stepperPages);
-  console.log("the above are the stepper pages...");
   let activePageStepIndex = null;
   stepperPages.forEach((page) => {
     // Check if inline style is set to display: block
@@ -1156,12 +1120,6 @@ function masterValidater(clickedIndex) {
 }
 
 function validateRadioQuestions(activePageStepIndex, clickedIndex = null) {
-  console.log(
-    "validate radio question function is running ",
-    activePageStepIndex,
-    " clickindex is ",
-    clickedIndex
-  );
   let container = document.querySelector(
     `.form-user-input-container[data-stepperShow="${activePageStepIndex}"]`
   );
@@ -1205,12 +1163,8 @@ function validateRadioQuestions(activePageStepIndex, clickedIndex = null) {
   });
 
   if (allAnswered) {
-    console.log("All questions are answered.");
     if (clickedIndex == null && activePageStepIndex == "3") {
       //this block means that the user has clicked the submit button
-      console.log(
-        "we are on 3rd page and we will call the sumbit api buddy chirag"
-      );
       //before calling the api we will make the data object to sent in api
       //call api here itself
       feedbackFormApiSubmission();
@@ -1228,7 +1182,6 @@ function feedbackFormApiSubmission() {
       sendFeedbackFormApi(access_token)
         .then(function (res) {
           //if it reaches this block that means the api send us a success response
-          console.log(res);
           var res = JSON.parse(aes.decrypt(secretKey, res.response)); // will write after api success
           quizformSubmit('','','','',"india in a minute popup",'');
           formReset();
@@ -1241,7 +1194,7 @@ function feedbackFormApiSubmission() {
             { once: true }
           );
           containerManagement(failureFeedbackContainer);
-          console.log(error);
+          console.error(error);
         });
     })
     .catch(function (error) {
@@ -1296,9 +1249,7 @@ function quizQuestionDataApiSubmission() {
       sendQuizResult(access_token)
         .then(function (res) {
           //if it reaches this block that means the api send us a success response
-          console.log(res);
           var res = JSON.parse(aes.decrypt(secretKey, res.response)); // will write after api success
-          console.log("the api has been send this the data of api ", res);
           let resultHeader = resultContainer.querySelectorAll(
             ".top-10__wrapper .floating-top-10__text"
           );
@@ -1333,7 +1284,7 @@ function quizQuestionDataApiSubmission() {
           sessionStorage.setItem('ifl:mainPopupDismissed',true);
         })
         .catch(function (error) {
-          console.log(error);
+          console.error(error);
         });
     })
     .catch(function (error) {
@@ -1345,14 +1296,11 @@ function firstPageFormValidator(clickedIndex) {
   //write the validation code here
 
   var form = $(".basic-details-form-fill-up__wrapper");
-  console.log("the below is the form chirag");
-  console.log(form);
   var formValidation = isFormValid(form);
 
   dropdownValidation();
 
   $(".dropdown_container.campaign-dropdown:visible").each(function () {
-    console.log(this.classList.contains("error-active"));
     if (this.classList.contains("error-active")) {
       formValidation = false;
     }
@@ -1402,8 +1350,6 @@ export function gatherFeedbackDataInObject() {
     ...basicDetails,
     quiz: bothAnswersTwoAndThreeCombined,
   };
-  console.log("the below data is the formcomplete data");
-  console.log(formWholeData);
 
   //call the api here and then send the formCompleteData there
 
@@ -1524,10 +1470,6 @@ function animateScore(percentageToIncreaseInGraph) {
   const progressArc = document.getElementById("progress-arc");
   const scoreDisplay = document.getElementById("score-number");
   const fullLength = 282.6; // Stroke length of arc (precalculated)
-  console.log(
-    "the percentageToIncreaseInGraph in this function is ",
-    percentageToIncreaseInGraph
-  );
   let current = 0;
 
   function step() {

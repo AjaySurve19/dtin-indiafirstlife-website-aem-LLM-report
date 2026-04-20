@@ -442,9 +442,7 @@ export function uploadOmniDocsFn(access_token, element) {
 
                     let apiUrl = apiConfig.omiuploadDoc;
                     callPostAPI(apiUrl, requestJson).then(function (resp) {
-                        console.log(resp);
                         let Omni_Response = JSON.parse(aes.decrypt(secretKey, resp.responseJson.response));
-                        console.log(Omni_Response);
                         if (resp.responseJson.header.statusCode == "200" && resp.responseJson.header.responseMessage.toLowerCase() == "success" && !Omni_Response.Omni_Response.Omni_Response.includes("failed")) {
                             allDocSubmitted = true;
                             $('.uploaddocuments .upload-section').removeClass("center-upload");
@@ -453,15 +451,14 @@ export function uploadOmniDocsFn(access_token, element) {
                             $('.upload-btn:visible').text('uploaded');
                         } else {
                             $('.apiError.error-txt').text(inputElement.getAttribute("data-filetype") + " " + Omni_Response.Omni_Response.Omni_Response)
-                            console.log('Omi doc upload falied');
                         }
                     }).catch(function (error) {
-                        console.error('Error uploading file:', error);
+                        /* Do nothing */
                     });
                 };
 
                 reader.onerror = function (error) {
-                    console.error('Error reading file:', error);
+                    /* Do nothing */
                 };
 
                 reader.readAsDataURL(file); // Read file as data URL

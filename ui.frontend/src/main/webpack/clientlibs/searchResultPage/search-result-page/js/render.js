@@ -117,8 +117,6 @@ function generateProductsHTML(data) {
         paragraphs.push(match[1]);
     }
 
-    // console.log("List Items:", paragraphs);
-
 
     let productBuyNowUrlAndCtaText = data.productBuyNowUrlAndCtaText;
     let productDetailPageUrl = data.porductDetailPageUrl;

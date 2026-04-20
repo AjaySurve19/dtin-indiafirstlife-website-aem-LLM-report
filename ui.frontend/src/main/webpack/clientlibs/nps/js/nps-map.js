@@ -185,7 +185,6 @@ function npsGraphQLCall() {
         variables: variables
     };
     callgraphqlAPI(requestBodyState).then(function (response) {
-        console.log(response);
         changeSlides(response.data.npsCommentsModelList.items);
     })
     }
@@ -205,7 +204,6 @@ function npsGraphQLCall() {
 `}
     var sortedResp = {};
     callgraphqlAPI(requestBody).then(function (response) {
-        console.log(response);
         renderSlides(response.data.npsCommentsModelList.items.slice(0,20));
         sortedResp = groupRatingsByState(response);
 
@@ -16897,7 +16895,7 @@ function npsGraphQLCall() {
         });
         
     }).catch(function (e) {
-        console.log(e);
+        console.error(e);
     });
 }
 

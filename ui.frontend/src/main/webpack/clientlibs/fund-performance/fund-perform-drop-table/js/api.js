@@ -342,7 +342,7 @@ export function bonus(selectedValues) {
       bonusData = response.data.bonusDeclaredList.items;
       renderTable(); // Now trigger rendering
     })
-    .catch(console.log);
+    .catch(console.error);
 }
 
 // Render table with filters

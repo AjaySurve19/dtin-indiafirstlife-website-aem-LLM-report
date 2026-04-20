@@ -16,7 +16,7 @@ export function callClaimCenterPdfAPI(seacrchClick){
                 var getResponseData = response.responseJson.entities;
                 ClaimFormHtmlTemplate(getResponseData, seacrchClick);
             }).catch(function (error) {
-                console.log(error);
+                console.error(error);
             })
         }
     } else { 
@@ -30,7 +30,7 @@ export function callClaimCenterPdfAPI(seacrchClick){
                 var getResponseData = response.responseJson.entities;
                 ClaimFormHtmlTemplate(getResponseData, seacrchClick);
             }).catch(function (error) {
-                console.log(error);
+                console.error(error);
             })
         }
     }
