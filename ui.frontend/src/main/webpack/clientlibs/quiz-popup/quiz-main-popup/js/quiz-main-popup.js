@@ -1008,84 +1008,98 @@ feedbackradioButtons.forEach((radio) => {
 });
 
 // this function is the event listener of the inputfield
+// this function is the event listener of the inputfield
 feedbackInputField.forEach((inputField) => {
   hasScrolledMap.set(inputField, false);
 
   inputField.addEventListener("input", () => {
-    const currentMcqWrapper = inputField.closest(".mcq-main__wrapper");
-    if (!currentMcqWrapper) return;
+  const currentMcqWrapper = getCurrentWrapper(inputField);
+  if (!currentMcqWrapper) return;
 
-    let hasScrolled = hasScrolledMap.get(inputField);
+  clearError(currentMcqWrapper);
 
-    // remove error text
-    const errorTxt = currentMcqWrapper.querySelector(".error-txt");
-    if (errorTxt) {
-      errorTxt.classList.remove("dsp-block");
-    }
+  if (!shouldProceed(inputField)) return;
 
-    // find next mcq wrapper
-    let nextMcqWrapper = currentMcqWrapper.nextElementSibling;
+  if (handleNextMcq(currentMcqWrapper, inputField)) return;
 
-    while (
-      nextMcqWrapper &&
-      !nextMcqWrapper.classList.contains("mcq-main__wrapper")
-    ) {
-      nextMcqWrapper = nextMcqWrapper.nextElementSibling;
-    }
-
-    // ✅ CASE 1: next MCQ exists
-    if (nextMcqWrapper && !hasScrolled && inputField.value.length > 0) {
-      nextMcqWrapper.style.display = "block";
-
-      const nextError = nextMcqWrapper.querySelector(".error-txt");
-      if (nextError) {
-        nextError.classList.remove("dsp-block");
-      }
-
-      requestAnimationFrame(() => {
-        nextMcqWrapper.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      });
-
-      hasScrolledMap.set(inputField, true);
-    } 
-    // ✅ CASE 2: show navigation buttons
-    else {
-      const parentWrapper = currentMcqWrapper.closest(
-        ".radio-btn-questions__wrapper"
-      );
-
-      if (parentWrapper) {
-        let nextNavWrapper = parentWrapper.nextElementSibling;
-
-        while (
-          nextNavWrapper &&
-          !nextNavWrapper.classList.contains("navigation-btn__wrapper")
-        ) {
-          nextNavWrapper = nextNavWrapper.nextElementSibling;
-        }
-
-        if (
-          nextNavWrapper &&
-          !hasScrolledMap.get(inputField) &&
-          inputField.value.length > 0
-        ) {
-          nextNavWrapper.style.display = "flex";
-
-          requestAnimationFrame(() => {
-            nextNavWrapper.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
-          });
-
-          hasScrolledMap.set(inputField, true);
-        }
-      }
-    }
+  handleNavigation(currentMcqWrapper, inputField);
   });
+
+  // 🔹 Get current wrapper
+  function getCurrentWrapper(inputField) {
+    return inputField.closest(".mcq-main__wrapper");
+  }
+
+  // 🔹 Remove error text
+  function clearError(wrapper) {
+    const errorTxt = wrapper.querySelector(".error-txt");
+    if (errorTxt) errorTxt.classList.remove("dsp-block");
+  }
+
+  // 🔹 Check if we should proceed
+  function shouldProceed(inputField) {
+    return inputField.value.length > 0 && !hasScrolledMap.get(inputField);
+  }
+
+  // 🔹 Find next sibling with class
+  function findNextSiblingByClass(element, className) {
+    let next = element.nextElementSibling;
+
+    while (next && !next.classList.contains(className)) {
+      next = next.nextElementSibling;
+    }
+
+    return next;
+  }
+
+  // 🔹 Handle next MCQ
+  function handleNextMcq(currentWrapper, inputField) {
+    const nextMcqWrapper = findNextSiblingByClass(
+      currentWrapper,
+      "mcq-main__wrapper"
+    );
+
+    if (!nextMcqWrapper) return false;
+
+    nextMcqWrapper.style.display = "block";
+
+    const nextError = nextMcqWrapper.querySelector(".error-txt");
+    if (nextError) nextError.classList.remove("dsp-block");
+
+    scrollToElement(nextMcqWrapper);
+    hasScrolledMap.set(inputField, true);
+
+    return true;
+  }
+
+  // 🔹 Handle navigation buttons
+  function handleNavigation(currentWrapper, inputField) {
+    const parentWrapper = currentWrapper.closest(
+      ".radio-btn-questions__wrapper"
+    );
+    if (!parentWrapper) return;
+
+    const nextNavWrapper = findNextSiblingByClass(
+      parentWrapper,
+      "navigation-btn__wrapper"
+    );
+
+    if (!nextNavWrapper) return;
+
+    nextNavWrapper.style.display = "flex";
+    scrollToElement(nextNavWrapper);
+    hasScrolledMap.set(inputField, true);
+  }
+
+  // 🔹 Scroll helper
+  function scrollToElement(element) {
+    requestAnimationFrame(() => {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  }
 });
 
 function resetInputScrollSet() {
@@ -1266,7 +1280,7 @@ function quizQuestionDataApiSubmission() {
           resultOneWordDesc.innerText = res.header;
           resultDesc.innerText = res.subHeader;
           animateCalculator(scoreCount, highestScore);
-          if(sessionStorage.getItem("ifl:mainPopupDismissed") == null || sessionStorage.getItem("ifl:mainPopupDismissed") == false){
+          if(sessionStorage.getItem("ifl:mainPopupDismissed") !== "true"){
             containerManagement(fillingFormContainer);
             skipButtonWrapper.style.display = "flex";
             closeBtnFormFilling.style.display = "none";
@@ -1496,8 +1510,8 @@ function animateCalculator(userScore, highestScore) {
 
 document.addEventListener("DOMContentLoaded", function () {
   try {
-    let urlParams = new URLSearchParams(window.location.search);
-    if(sessionStorage.getItem("ifl:mainPopupDismissed") == null || sessionStorage.getItem("ifl:mainPopupDismissed") == false){
+    let urlParams = new URLSearchParams(globalThis.location.search);
+    if(sessionStorage.getItem("ifl:mainPopupDismissed") !== "true"){
       document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob") && (document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob").style.display = "block");
       document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob') && (document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob').style.display="flex");
     }
