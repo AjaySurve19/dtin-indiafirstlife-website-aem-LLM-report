@@ -23,7 +23,6 @@
     .askexpert-form {
         border-radius: 16px;
         background: var(--Grays-White, #FFF);
-        /* max-width: 486px; */
         max-width: 520px;
         width: 100%;
         padding: 28px;
@@ -323,7 +322,6 @@
             margin-bottom: 16px;
             display: flex;
             flex-direction: column;
-            /* gap: 8px; */
             position: relative;
 
             .message-label {
