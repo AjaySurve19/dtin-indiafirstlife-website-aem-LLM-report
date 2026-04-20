@@ -820,7 +820,7 @@ function emailaddressValidation(event) {
     //
     if (currentValue !== "") {
 
-        let pattern = /^[\w-\.]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}$/g;
+        let pattern = /^[\w-.]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}$/g;
 
         if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");
@@ -850,8 +850,7 @@ function emailaddressValidationNew(event) {
     //
     if (currentValue !== "") {
 
-        let pattern = /^[\w-\.]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}$/g;
-
+        let pattern = /^[\w-.]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}$/g;
         if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");
             $(currentElement).find(".error-txt").text("Please enter valid e-mail id");
