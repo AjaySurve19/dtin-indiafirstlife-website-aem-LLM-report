@@ -820,7 +820,7 @@ function emailaddressValidation(event) {
     //
     if (currentValue !== "") {
 
-        var pattern = /^[\w-\.]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}$/g;
+        let pattern = /^[\w-\.]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}$/g;
 
         if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");
@@ -850,7 +850,7 @@ function emailaddressValidationNew(event) {
     //
     if (currentValue !== "") {
 
-        var pattern = /^[\w-\.]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}$/g;
+        let pattern = /^[\w-\.]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}$/g;
 
         if (!pattern.test(currentValue)) {
             $(currentElement).find(".error-txt").addClass("d-block");
