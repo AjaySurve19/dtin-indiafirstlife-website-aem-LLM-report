@@ -291,6 +291,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const headerHeight = 139;
         let sliderStartOffset = null;
         let hasSetAbsolutePosition = false; // Track if we've set absolute position
+        let persistedActiveLi = null;
 
         // Map source H2 text -> slider LI
         const map = new Map();
@@ -298,6 +299,10 @@ document.addEventListener("DOMContentLoaded", function () {
             const li = sliderH2.closest("li");
             map.set(sliderH2.textContent.trim(), li);
         });
+
+        if (sliderItems.length > 0) {
+            persistedActiveLi = sliderItems[0].closest("li");
+        }
 
         function translateUlIfNeeded(activeLi) {
             const ul = document.querySelector(".text.drop-down-slider .cmp-text ul");
@@ -340,6 +345,8 @@ document.addEventListener("DOMContentLoaded", function () {
             const activeLiTop = activeLi.offsetTop;
             const activeLiHeight = activeLi.offsetHeight;
             const activeLiBottom = activeLiTop + activeLiHeight;
+            const listItems = Array.from(ul.querySelectorAll(":scope > li"));
+            const activeIndex = listItems.indexOf(activeLi);
 
             // Maximum offset (when showing bottom items)
             const maxOffset = ulHeight - availableHeight;
@@ -347,9 +354,15 @@ document.addEventListener("DOMContentLoaded", function () {
             let topValue = 0;
 
             if (!isContentFullyScrolled) {
-                // Content not fully scrolled - position to show active item
-                // Calculate how much to offset to keep active item visible
-                const targetOffset = activeLiBottom - availableHeight;
+                // Keep active and next two items visible (if available).
+                let targetOffset = activeLiBottom - availableHeight;
+
+                if (activeIndex > -1 && listItems.length) {
+                    const lookAheadIndex = Math.min(activeIndex + 2, listItems.length - 1);
+                    const lookAheadLi = listItems[lookAheadIndex];
+                    const lookAheadBottom = lookAheadLi.offsetTop + lookAheadLi.offsetHeight;
+                    targetOffset = lookAheadBottom - availableHeight;
+                }
                 
                 if (targetOffset > 0) {
                     topValue = -Math.min(targetOffset, maxOffset);
@@ -484,13 +497,19 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             }
 
-            // If no heading has reached container top, activate first one
+            // If no heading is detected (e.g. long table block), keep previous active item.
+            if (!lastActiveLi && persistedActiveLi) {
+                lastActiveLi = persistedActiveLi;
+            }
+
+            // First-time fallback
             if (!lastActiveLi && sliderItems.length > 0) {
                 lastActiveLi = sliderItems[0].closest("li");
                 lastActiveLi.classList.add("active");
             }
 
             if (lastActiveLi) {
+                persistedActiveLi = lastActiveLi;
                 translateUlIfNeeded(lastActiveLi);
             }
         }

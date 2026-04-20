@@ -28,7 +28,6 @@ function genderSelectionEvent(container) {
 
             // Retrieve the selected gender
             const selectedGender = this.textContent.trim().toLowerCase();
-            console.log('Selected gender:', selectedGender);
             // Add your logic here, like updating a form field or performing other actions
         });
     });
@@ -173,7 +172,6 @@ function bookSlotButtonClickEvent() {
                 var mobilevalue = document.querySelector("#mobileinput").value;
                 var gendervalue = document.querySelector('.gender-opt .gender .selected p').textContent;
                 bookCallButtonHeader(e.currentTarget.innerText.trim(), mobilevalue, gendervalue);
-                console.log(namevalue, mobilevalue, gendervalue)
 
                 let clientData = {
 
@@ -283,7 +281,6 @@ function updateTimeSlots(inputValue) {
             let bookTime = $(this).attr('placeholder');
             if (formattedDate <= currenttimestamp) {
                 if (addClassToTimeSlots(bookTime, formattedDate.toDateString())) {
-                    // console.log(`${bookTime} has expired.`);
                     $(this).addClass('expired-time');
                     $(this).removeClass('select');
                     $(this).prop('disabled', true);
@@ -294,7 +291,6 @@ function updateTimeSlots(inputValue) {
                         }
                     }
                 } else {
-                    // console.log(`${bookTime} is within the current hour.`);
                     $(this).removeClass('expired-time');
                     $(this).prop('disabled', false);
                     // jQuery code to set inner HTML of error-txt class

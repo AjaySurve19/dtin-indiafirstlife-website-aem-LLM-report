@@ -112,12 +112,9 @@ if (window.matchMedia("(max-width: 768px)").matches) {
         btn.addEventListener("click", async () => {
             try {
                 await navigator.share(shareData);
-                console.log("Share successful");
             } catch (err) {
-                console.log("Error during sharing:", err);  // Fixed typo and added error detail
+                console.error("Error during sharing:", err);  // Fixed typo and added error detail
             }
         });
     }
-} else {
-    console.log("Not match the size");
 }

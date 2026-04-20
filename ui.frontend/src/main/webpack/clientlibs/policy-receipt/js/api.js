@@ -54,7 +54,6 @@ function callPolicyApi(access_token, resultValue) {
                 document.querySelector('.iflloader-section').style.display = "none";
             }
             renderReceipt(resp)
-            // console.log(resp);
 
         }
     }).catch(function (err) {

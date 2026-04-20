@@ -17,7 +17,6 @@ try {
 
     function getDomainFromUrl(url) {
         const parsedUrl = new URL(url);
-        console.log(parsedUrl);
         return parsedUrl.hostname;
     }
 

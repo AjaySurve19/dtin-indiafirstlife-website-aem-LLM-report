@@ -29,8 +29,6 @@ export function renderMyApplication(applicationObj, identifier) {
             callGetPolicyStatusApi(applicationReqObj),
             callGetPtsDataApi(applicationNumber),
         ]).then(function (responses) {
-            console.log(responses);
-
             $('.res-message').remove();
 
             let policyStatus = responses[0]?.ESB_PolicyStatus_Resp?.Status;
@@ -58,7 +56,6 @@ export function renderMyApplication(applicationObj, identifier) {
                         console.error('Error:', error);
                     });
             } else {
-                console.log("Policy Status is not Work in progress");
                 if (isMobile()) {
                     $('.policyappli-status-mob .policy-wrap').append(generateApplicationHTMLMobile(policyDetailEle, policyStatus, ptsData, index, ''));
                     $('.track-yourlife-section').addClass('dsp-none');
@@ -341,7 +338,6 @@ function ptsHTMLDesktop(data, policyStatus, identifier, cfrDetailsData) {
             }
 
             index++; // Increment index for each valid key
-            console.log(value, 'value');
 
         }
 
@@ -477,7 +473,6 @@ async function simplifyFn(applicationNumber) {
 
     const accessTokenSimplify = await simplifyToken();
     const responseSimplify = await simplifyCFR(accessTokenSimplify, applicationNumber);
-    console.log(responseSimplify);
 
     let responseCFRData = [];
 
@@ -486,7 +481,6 @@ async function simplifyFn(applicationNumber) {
             let cfrCode = responseSimplify?.data[i].cfrCode
             let cfrStatus = responseSimplify?.data[i].cfrStatus
             let documentsRequired = responseSimplify?.data[i].documentsRequired
-            // console.log('cfrStatus', cfrStatus);
             let accessTokenCFR;
             let responseCFR;
             if (cfrStatus == "L" || cfrStatus == "M" || cfrStatus == "O" || cfrStatus == "P") {
@@ -556,17 +550,13 @@ function onmiDocSubmit() {
             try {
                 // Get the access token once
                 let access_token = await uploadOmniDocsTokenFn();
-                console.log('Access Token:', access_token);
 
                 // Upload all files using the retrieved token
                 await uploadOmniDocsFn(access_token, event);
 
-                console.log('All files uploaded successfully');
             } catch (error) {
                 console.error('Error during upload process:', error);
             }
-        } else {
-            console.log('Please correct the errors before submitting.');
         }
     });
 }

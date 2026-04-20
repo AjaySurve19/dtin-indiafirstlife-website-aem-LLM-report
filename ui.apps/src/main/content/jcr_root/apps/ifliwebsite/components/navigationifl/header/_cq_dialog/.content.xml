@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
-    xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
     jcr:primaryType="nt:unstructured"
     jcr:title="Header"
-    sling:resourceType="cq/gui/components/authoring/dialog">
+    sling:resourceType="cq/gui/components/authoring/dialog"
+    extraClientlibs="[cq.authoring.dialog.all]"
+    mode="L">
     <content
         jcr:primaryType="nt:unstructured"
         sling:resourceType="granite/ui/components/coral/foundation/container">
         <items jcr:primaryType="nt:unstructured">
             <tabs
                 jcr:primaryType="nt:unstructured"
-                sling:resourceType="granite/ui/components/coral/foundation/tabs">
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                maximized="{Boolean}true">
                 <items jcr:primaryType="nt:unstructured">
                     <level-zero
                         jcr:primaryType="nt:unstructured"
@@ -20,7 +22,7 @@
                         <items jcr:primaryType="nt:unstructured">
                             <columns
                                 jcr:primaryType="nt:unstructured"
-                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
                                 margin="{Boolean}true">
                                 <items jcr:primaryType="nt:unstructured">
                                     <column
@@ -39,32 +41,30 @@
                                                         <items jcr:primaryType="nt:unstructured">
                                                             <columns
                                                                 jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/container"
                                                                 margin="{Boolean}true">
-                                                                <items
-                                                                    jcr:primaryType="nt:unstructured">
+                                                                <items jcr:primaryType="nt:unstructured">
                                                                     <column
                                                                         jcr:primaryType="nt:unstructured"
                                                                         sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                        <items
-                                                                            jcr:primaryType="nt:unstructured">
+                                                                        <items jcr:primaryType="nt:unstructured">
                                                                             <logodesktop
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                 fieldLabel="Logo Desktop"
                                                                                 name="./logoDesktop"
-                                                                                rootPath="/content/dam/ifliwebsite/" />
+                                                                                rootPath="/content/dam/ifliwebsite/"/>
                                                                             <logoMobile
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                 fieldLabel="Logo Mobile"
                                                                                 name="./logoMobile"
-                                                                                rootPath="/content/dam/ifliwebsite/" />
+                                                                                rootPath="/content/dam/ifliwebsite/"/>
                                                                             <logolink
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                 fieldLabel="Link for Logo"
-                                                                                name="./logolink" />
+                                                                                name="./logolink"/>
                                                                         </items>
                                                                     </column>
                                                                 </items>
@@ -79,34 +79,31 @@
                                                         <items jcr:primaryType="nt:unstructured">
                                                             <columns
                                                                 jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/container"
                                                                 margin="{Boolean}true">
-                                                                <items
-                                                                    jcr:primaryType="nt:unstructured">
+                                                                <items jcr:primaryType="nt:unstructured">
                                                                     <column
                                                                         jcr:primaryType="nt:unstructured"
                                                                         sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                        <items
-                                                                            jcr:primaryType="nt:unstructured">
+                                                                        <items jcr:primaryType="nt:unstructured">
                                                                             <hideSearch
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                 name="./disableSearch"
                                                                                 text="Hide Search Icon"
                                                                                 uncheckedValue="false"
-                                                                                value="true" />
+                                                                                value="true"/>
                                                                             <nav-card-group
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/well"
                                                                                 FieldLabel="Search CTA Section">
-                                                                                <items
-                                                                                    jcr:primaryType="nt:unstructured">
+                                                                                <items jcr:primaryType="nt:unstructured">
                                                                                     <search-cta-title
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                         fieldLabel="Search CTA Heading"
                                                                                         name="./searchCtaHeading"
-                                                                                        rootPath="/content/dam/ifliwebsite/" />
+                                                                                        rootPath="/content/dam/ifliwebsite/"/>
                                                                                     <search-cta
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -116,30 +113,28 @@
                                                                                             jcr:primaryType="nt:unstructured"
                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
                                                                                             name="./searchCta">
-                                                                                            <items
-                                                                                                jcr:primaryType="nt:unstructured">
+                                                                                            <items jcr:primaryType="nt:unstructured">
                                                                                                 <columns
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                                    <items
-                                                                                                        jcr:primaryType="nt:unstructured">
+                                                                                                    <items jcr:primaryType="nt:unstructured">
                                                                                                         <search-cta-title
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                             fieldLabel="TItle"
-                                                                                                            name="./searchCTAText" />
+                                                                                                            name="./searchCTAText"/>
                                                                                                         <search-cta-redirect
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                             fieldLabel="Link"
-                                                                                                            name="./searchCTALink" />
+                                                                                                            name="./searchCTALink"/>
                                                                                                         <search-cta-link
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                                             name="./SearchCTATarget"
                                                                                                             text="Select if link is external?"
                                                                                                             uncheckedValue="false"
-                                                                                                            value="true" />
+                                                                                                            value="true"/>
                                                                                                     </items>
                                                                                                 </columns>
                                                                                             </items>
@@ -156,30 +151,28 @@
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
                                                                                     name="./searchTyping">
-                                                                                    <items
-                                                                                        jcr:primaryType="nt:unstructured">
+                                                                                    <items jcr:primaryType="nt:unstructured">
                                                                                         <columns
                                                                                             jcr:primaryType="nt:unstructured"
                                                                                             sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                            <items
-                                                                                                jcr:primaryType="nt:unstructured">
+                                                                                            <items jcr:primaryType="nt:unstructured">
                                                                                                 <search-typing-title
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                     fieldLabel="TItle"
-                                                                                                    name="./searchTypingText" />
+                                                                                                    name="./searchTypingText"/>
                                                                                                 <search-typing-redirect
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                     fieldLabel="Link"
-                                                                                                    name="./searchTypingLink" />
+                                                                                                    name="./searchTypingLink"/>
                                                                                                 <search-typing-link
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                                     name="./searchTypingTarget"
                                                                                                     text="Select if link is external?"
                                                                                                     uncheckedValue="false"
-                                                                                                    value="true" />
+                                                                                                    value="true"/>
                                                                                             </items>
                                                                                         </columns>
                                                                                     </items>
@@ -194,43 +187,41 @@
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
                                                                                     name="./searchCard">
-                                                                                    <items
-                                                                                        jcr:primaryType="nt:unstructured">
+                                                                                    <items jcr:primaryType="nt:unstructured">
                                                                                         <columns
                                                                                             jcr:primaryType="nt:unstructured"
                                                                                             sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                            <items
-                                                                                                jcr:primaryType="nt:unstructured">
+                                                                                            <items jcr:primaryType="nt:unstructured">
                                                                                                 <search-card-title
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                     fieldLabel="TItle"
-                                                                                                    name="./searchCardTitle" />
+                                                                                                    name="./searchCardTitle"/>
                                                                                                 <search-card-title-hide
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                                     name="./hideSearchCardTitle"
                                                                                                     text="Check to Hide Title?"
                                                                                                     uncheckedValue="false"
-                                                                                                    value="true" />
+                                                                                                    value="true"/>
                                                                                                 <search-card-image
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                     fieldLabel="Image"
                                                                                                     name="./searchCardImage"
-                                                                                                    rootPath="/content/dam/ifliwebsite/" />
+                                                                                                    rootPath="/content/dam/ifliwebsite/"/>
                                                                                                 <search-card-redirect
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                     fieldLabel="Link"
-                                                                                                    name="./searchCardLink" />
+                                                                                                    name="./searchCardLink"/>
                                                                                                 <search-card-link
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                                     name="./searchCardTarget"
                                                                                                     text="Select if link is external?"
                                                                                                     uncheckedValue="false"
-                                                                                                    value="true" />
+                                                                                                    value="true"/>
                                                                                             </items>
                                                                                         </columns>
                                                                                     </items>
@@ -247,103 +238,97 @@
                                                                                     removeSingleParagraphContainer="true">
                                                                                     <format
                                                                                         jcr:primaryType="nt:unstructured"
-                                                                                        features="*" />
+                                                                                        features="*"/>
                                                                                     <justify
                                                                                         jcr:primaryType="nt:unstructured"
-                                                                                        features="*" />
+                                                                                        features="*"/>
                                                                                     <lists
                                                                                         jcr:primaryType="nt:unstructured"
-                                                                                        features="*" />
+                                                                                        features="*"/>
                                                                                     <paraformat
                                                                                         jcr:primaryType="nt:unstructured"
-                                                                                        features="*" />
+                                                                                        features="*"/>
                                                                                     <links
                                                                                         jcr:primaryType="nt:unstructured"
-                                                                                        features="*" />
+                                                                                        features="*"/>
                                                                                     <image
                                                                                         jcr:primaryType="nt:unstructured"
-                                                                                        features="*" />
+                                                                                        features="*"/>
                                                                                     <findreplace
                                                                                         jcr:primaryType="nt:unstructured"
-                                                                                        features="*" />
+                                                                                        features="*"/>
                                                                                     <subsuperscript
                                                                                         jcr:primaryType="nt:unstructured"
-                                                                                        features="*" />
+                                                                                        features="*"/>
                                                                                     <spellcheck
                                                                                         jcr:primaryType="nt:unstructured"
-                                                                                        features="*" />
+                                                                                        features="*"/>
                                                                                     <misctools
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         features="*">
-                                                                                        <specialCharsConfig
-                                                                                            jcr:primaryType="nt:unstructured">
-                                                                                            <chars
-                                                                                                jcr:primaryType="nt:unstructured">
+                                                                                        <specialCharsConfig jcr:primaryType="nt:unstructured">
+                                                                                            <chars jcr:primaryType="nt:unstructured">
                                                                                                 <copyright
                                                                                                     jcr:primaryType="nt:unstructured"
-                                                                                                    entity="©" />
+                                                                                                    entity="©"/>
                                                                                                 <trademark
                                                                                                     jcr:primaryType="nt:unstructured"
-                                                                                                    entity="™" />
+                                                                                                    entity="™"/>
                                                                                                 <registered
                                                                                                     jcr:primaryType="nt:unstructured"
-                                                                                                    entity="®" />
+                                                                                                    entity="®"/>
                                                                                                 <emDash
                                                                                                     jcr:primaryType="nt:unstructured"
-                                                                                                    entity="—" />
+                                                                                                    entity="—"/>
                                                                                                 <pound
                                                                                                     jcr:primaryType="nt:unstructured"
-                                                                                                    entity="£" />
+                                                                                                    entity="£"/>
                                                                                                 <nbsp
                                                                                                     jcr:primaryType="nt:unstructured"
-                                                                                                    entity=" " />
+                                                                                                    entity=" "/>
                                                                                             </chars>
                                                                                         </specialCharsConfig>
                                                                                     </misctools>
                                                                                     <styles
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         features="*">
-                                                                                        <styles
-                                                                                            jcr:primaryType="nt:unstructured">
+                                                                                        <styles jcr:primaryType="nt:unstructured">
                                                                                             <plainSpan
                                                                                                 jcr:primaryType="nt:unstructured"
                                                                                                 cssName="defaultSpan"
-                                                                                                text="Default (add span tag)" />
+                                                                                                text="Default (add span tag)"/>
                                                                                             <lead
                                                                                                 jcr:primaryType="nt:unstructured"
                                                                                                 cssName="lead"
-                                                                                                text="Lead" />
+                                                                                                text="Lead"/>
                                                                                         </styles>
                                                                                     </styles>
                                                                                     <table
                                                                                         jcr:primaryType="nt:unstructured"
-                                                                                        features="*" />
+                                                                                        features="*"/>
                                                                                 </rtePlugins>
-                                                                                <uiSettings
-                                                                                    jcr:primaryType="nt:unstructured">
-                                                                                    <cui
-                                                                                        jcr:primaryType="nt:unstructured">
+                                                                                <uiSettings jcr:primaryType="nt:unstructured">
+                                                                                    <cui jcr:primaryType="nt:unstructured">
                                                                                         <inline
                                                                                             jcr:primaryType="nt:unstructured"
                                                                                             toolbar="[format#bold,format#italic,format#underline,#justify,#lists,subsuperscript#subscript,subsuperscript#superscript,links#modifylink,links#unlink,links#anchor,#image,findreplace#find,findreplace#replace,spellcheck#checktext,misctools#specialchars,misctools#sourceedit,#styles,#paraformat,table#table]">
-                                                                                            <popovers
-                                                                                                jcr:primaryType="nt:unstructured">
+                                                                                            <popovers jcr:primaryType="nt:unstructured">
                                                                                                 <justify
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     items="[justify#justifyleft,justify#justifycenter,justify#justifyright]"
-                                                                                                    ref="justify" />
+                                                                                                    ref="justify"/>
                                                                                                 <lists
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     items="[lists#unordered,lists#ordered,lists#outdent,lists#indent]"
-                                                                                                    ref="lists" />
+                                                                                                    ref="lists"/>
                                                                                                 <paraformat
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     items="paraformat:getFormats:paraformat-pulldown"
-                                                                                                    ref="paraformat" />
+                                                                                                    ref="paraformat"/>
                                                                                                 <styles
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     items="styles:getStyles:styles-pulldown"
-                                                                                                    ref="styles" />
+                                                                                                    ref="styles"/>
                                                                                             </popovers>
                                                                                         </inline>
                                                                                     </cui>
@@ -353,7 +338,7 @@
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                 fieldLabel="No Result Desciption"
-                                                                                name="./noResultDesc" />
+                                                                                name="./noResultDesc"/>
                                                                         </items>
                                                                     </column>
                                                                 </items>
@@ -368,28 +353,25 @@
                                                         <items jcr:primaryType="nt:unstructured">
                                                             <columns
                                                                 jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/container"
                                                                 margin="{Boolean}true">
-                                                                <items
-                                                                    jcr:primaryType="nt:unstructured">
+                                                                <items jcr:primaryType="nt:unstructured">
                                                                     <column
                                                                         jcr:primaryType="nt:unstructured"
                                                                         sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                        <items
-                                                                            jcr:primaryType="nt:unstructured">
+                                                                        <items jcr:primaryType="nt:unstructured">
                                                                             <hideNotification
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                 name="./disableNoti"
                                                                                 text="Hide Notification Icon"
                                                                                 uncheckedValue="false"
-                                                                                value="true" />
-
+                                                                                value="true"/>
                                                                             <notification-icon
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                 fieldLabel="Notification Icon"
-                                                                                name="./notificationicon" />
+                                                                                name="./notificationicon"/>
                                                                             <multifield_tab_noti
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -399,51 +381,49 @@
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
                                                                                     name="./headerNotification">
-                                                                                    <items
-                                                                                        jcr:primaryType="nt:unstructured">
+                                                                                    <items jcr:primaryType="nt:unstructured">
                                                                                         <columns
                                                                                             jcr:primaryType="nt:unstructured"
                                                                                             sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                            <items
-                                                                                                jcr:primaryType="nt:unstructured">
+                                                                                            <items jcr:primaryType="nt:unstructured">
                                                                                                 <active-notification
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                                     name="./activeNoti"
                                                                                                     text="Active Notification"
                                                                                                     uncheckedValue="false"
-                                                                                                    value="true" />
+                                                                                                    value="true"/>
                                                                                                 <notification-title
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                     fieldLabel="Notification TItle"
-                                                                                                    name="./notiTitle" />
+                                                                                                    name="./notiTitle"/>
                                                                                                 <notification-date
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                     fieldLabel="Notification Date"
-                                                                                                    name="./notiDate" />
+                                                                                                    name="./notiDate"/>
                                                                                                 <notification-image
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                     fieldLabel="Notification image"
-                                                                                                    rootPath="/content/dam/ifliwebsite/"
-                                                                                                    name="./notiImage" />
+                                                                                                    name="./notiImage"
+                                                                                                    rootPath="/content/dam/ifliwebsite/"/>
                                                                                                 <notification-time
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                     fieldLabel="Notification TIme"
-                                                                                                    name="./notiTime" />
+                                                                                                    name="./notiTime"/>
                                                                                                 <notification-desc
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                     fieldLabel="Notification Description"
-                                                                                                    name="./notiDesc" />
+                                                                                                    name="./notiDesc"/>
                                                                                                 <notification-redirect
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                     fieldLabel="Notification Redirection Link"
-                                                                                                    name="./notiLink" />
+                                                                                                    name="./notiLink"/>
                                                                                                 <external-link
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
@@ -472,54 +452,93 @@
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
                                                                                     name="./levelZeroCTA">
-                                                                                    <items
-                                                                                        jcr:primaryType="nt:unstructured">
+                                                                                    <items jcr:primaryType="nt:unstructured">
                                                                                         <columns
                                                                                             jcr:primaryType="nt:unstructured"
                                                                                             sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                            <items
-                                                                                                jcr:primaryType="nt:unstructured">
+                                                                                            <items jcr:primaryType="nt:unstructured">
                                                                                                 <header-lvlzero-cta-text
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                     fieldLabel="Header Level Zero CTA Text"
-                                                                                                    name="./lvlZeroCTAText" />
+                                                                                                    name="./lvlZeroCTAText"/>
                                                                                                 <header-lvlzero-cta-link
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                     fieldLabel="Header Level Zero CTA Link"
-                                                                                                    name="./lvlZeroCTALink" />
+                                                                                                    name="./lvlZeroCTALink"/>
                                                                                                 <new-tab
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                                     name="./headerCtaNewTab"
                                                                                                     text="Select if link is external?"
                                                                                                     uncheckedValue="false"
-                                                                                                    value="true" />
+                                                                                                    value="true"/>
                                                                                                 <bg-color
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/select"
                                                                                                     fieldLabel="Select Background Color"
                                                                                                     name="./bgColor"
                                                                                                     ordered="{Boolean}true">
-                                                                                                    <items
-                                                                                                        jcr:primaryType="nt:unstructured">
+                                                                                                    <items jcr:primaryType="nt:unstructured">
                                                                                                         <white
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             selected="{Boolean}true"
                                                                                                             text="White"
-                                                                                                            value="white-btn" />
+                                                                                                            value="white-btn"/>
                                                                                                         <orange
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             text="Orange"
-                                                                                                            value="orange-btn" />
+                                                                                                            value="orange-btn"/>
                                                                                                     </items>
                                                                                                 </bg-color>
+
                                                                                             </items>
                                                                                         </columns>
                                                                                     </items>
                                                                                 </field>
                                                                             </multifield_tab_search>
+                                                                             <mobile_cta
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/well"
+                                                                                FieldLabel="Mobile CTA">
+                                                                                <items jcr:primaryType="nt:unstructured">
+                                                                                   <mobile-cta-text
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Mobile CTA Text"
+                                                                                        name="./mobileCtaText"/>
+                                                                                    <mobile-cta-href
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                        fieldLabel="Mobile CTA Link"
+                                                                                        name="./mobileCtaHref"/>
+                                                                                    <mobile-cta-target
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                        name="./mobileCtaTarget"
+                                                                                        text="Select if link is external?"
+                                                                                        uncheckedValue="false"
+                                                                                        value="true"/>
+                                                                                    <mobile-cta2-text
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Mobile CTA 2 Text"
+                                                                                        name="./mobileCta2Text"/>
+                                                                                    <mobile-cta2-href
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                        fieldLabel="Mobile CTA 2 Link"
+                                                                                        name="./mobileCta2Href"/>
+                                                                                    <mobile-cta2-target
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                        name="./mobileCta2Target"
+                                                                                        text="Select if link is external?"
+                                                                                        uncheckedValue="false"
+                                                                                        value="true"/> 
+                                                                                </items>
+                                                                            </mobile_cta>
                                                                         </items>
                                                                     </column>
                                                                 </items>
@@ -534,20 +553,18 @@
                                                         <items jcr:primaryType="nt:unstructured">
                                                             <columns
                                                                 jcr:primaryType="nt:unstructured"
-                                                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                                                sling:resourceType="granite/ui/components/coral/foundation/container"
                                                                 margin="{Boolean}true">
-                                                                <items
-                                                                    jcr:primaryType="nt:unstructured">
+                                                                <items jcr:primaryType="nt:unstructured">
                                                                     <column
                                                                         jcr:primaryType="nt:unstructured"
                                                                         sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                        <items
-                                                                            jcr:primaryType="nt:unstructured">
+                                                                        <items jcr:primaryType="nt:unstructured">
                                                                             <activeLang
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                 fieldLabel="Active Language"
-                                                                                name="./activeLang" />
+                                                                                name="./activeLang"/>
                                                                             <multifield_tab
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -557,35 +574,33 @@
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
                                                                                     name="./lang">
-                                                                                    <items
-                                                                                        jcr:primaryType="nt:unstructured">
+                                                                                    <items jcr:primaryType="nt:unstructured">
                                                                                         <columns
                                                                                             jcr:primaryType="nt:unstructured"
                                                                                             sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                            <items
-                                                                                                jcr:primaryType="nt:unstructured">
+                                                                                            <items jcr:primaryType="nt:unstructured">
                                                                                                 <langname
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                     fieldLabel="Language Name"
-                                                                                                    name="./langname" />
+                                                                                                    name="./langname"/>
                                                                                                 <langattr
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                     fieldLabel="Language data attribute"
-                                                                                                    name="./langattr" />
+                                                                                                    name="./langattr"/>
                                                                                                 <tabs_link
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                     fieldLabel="Language Redirection Link"
-                                                                                                    name="./langLink" />
+                                                                                                    name="./langLink"/>
                                                                                                 <lang-target
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                                     name="./langTarget"
                                                                                                     text="Select if link is external?"
                                                                                                     uncheckedValue="false"
-                                                                                                    value="true" />
+                                                                                                    value="true"/>
                                                                                             </items>
                                                                                         </columns>
                                                                                     </items>
@@ -595,7 +610,7 @@
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                 fieldLabel="Active Login Text"
-                                                                                name="./loginActive" />
+                                                                                name="./loginActive"/>
                                                                             <login
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -605,35 +620,33 @@
                                                                                     jcr:primaryType="nt:unstructured"
                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
                                                                                     name="./loginSection">
-                                                                                    <items
-                                                                                        jcr:primaryType="nt:unstructured">
+                                                                                    <items jcr:primaryType="nt:unstructured">
                                                                                         <columns
                                                                                             jcr:primaryType="nt:unstructured"
                                                                                             sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                            <items
-                                                                                                jcr:primaryType="nt:unstructured">
+                                                                                            <items jcr:primaryType="nt:unstructured">
                                                                                                 <loginname
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                     fieldLabel="Login Heading"
-                                                                                                    name="./loginName" />
+                                                                                                    name="./loginName"/>
                                                                                                 <loginicon
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                     fieldLabel="Login Icon"
-                                                                                                    name="./loginIcon" />
+                                                                                                    name="./loginIcon"/>
                                                                                                 <loginlink
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                     fieldLabel="Login Redirection Link"
-                                                                                                    name="./loginLink" />
+                                                                                                    name="./loginLink"/>
                                                                                                 <lang-target
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                                     name="./langTarget"
                                                                                                     text="Select if link is external?"
                                                                                                     uncheckedValue="false"
-                                                                                                    value="true" />
+                                                                                                    value="true"/>
                                                                                                 <login-accordian
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -643,35 +656,33 @@
                                                                                                         jcr:primaryType="nt:unstructured"
                                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
                                                                                                         name="./loginAccordin">
-                                                                                                        <items
-                                                                                                            jcr:primaryType="nt:unstructured">
+                                                                                                        <items jcr:primaryType="nt:unstructured">
                                                                                                             <columns
                                                                                                                 jcr:primaryType="nt:unstructured"
                                                                                                                 sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                                                <items
-                                                                                                                    jcr:primaryType="nt:unstructured">
+                                                                                                                <items jcr:primaryType="nt:unstructured">
                                                                                                                     <loginname
                                                                                                                         jcr:primaryType="nt:unstructured"
                                                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                                         fieldLabel="Login Heading"
-                                                                                                                        name="./loginName" />
+                                                                                                                        name="./loginName"/>
                                                                                                                     <loginicon
                                                                                                                         jcr:primaryType="nt:unstructured"
                                                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                                         fieldLabel="Login Icon"
-                                                                                                                        name="./loginIcon" />
+                                                                                                                        name="./loginIcon"/>
                                                                                                                     <loginlink
                                                                                                                         jcr:primaryType="nt:unstructured"
                                                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                                         fieldLabel="Login Redirection Link"
-                                                                                                                        name="./loginLink" />
+                                                                                                                        name="./loginLink"/>
                                                                                                                     <lang-target
                                                                                                                         jcr:primaryType="nt:unstructured"
                                                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                                                         name="./langTarget"
                                                                                                                         text="Select if link is external?"
                                                                                                                         uncheckedValue="false"
-                                                                                                                        value="true" />
+                                                                                                                        value="true"/>
                                                                                                                 </items>
                                                                                                             </columns>
                                                                                                         </items>
@@ -694,8 +705,7 @@
                                                         name="./hideicons"
                                                         text="Select if you want only logo and search"
                                                         uncheckedValue="false"
-                                                        value="true" />
-
+                                                        value="true"/>
                                                 </items>
                                             </lvlzero-sections>
                                         </items>
@@ -704,6 +714,219 @@
                             </columns>
                         </items>
                     </level-zero>
+                    <ham-menu
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Hamburger menu"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                margin="{Boolean}true">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <activeLang
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Hamburger Menu title"
+                                                name="./hamTitle"/>
+                                            <ham-level-1
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                composite="{Boolean}true"
+                                                fieldLabel="Hamburger Level 1">
+                                                <field
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                    name="./hamLvl1">
+                                                    <items jcr:primaryType="nt:unstructured">
+                                                        <columns
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                            <items jcr:primaryType="nt:unstructured">
+                                                                <loginname
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Text"
+                                                                    name="./hamText"/>
+                                                                <loginlink
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                    fieldLabel="Link"
+                                                                    name="./hamLink"/>
+                                                                <lang-target
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                    name="./hamTarget"
+                                                                    text="Select if link is external?"
+                                                                    uncheckedValue="false"
+                                                                    value="true"/>
+                                                                <ham-accordian
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                    composite="{Boolean}true"
+                                                                    fieldLabel="Hamburger Accordian">
+                                                                    <field
+                                                                        jcr:primaryType="nt:unstructured"
+                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                        name="./hamLvl2">
+                                                                        <items jcr:primaryType="nt:unstructured">
+                                                                            <columns
+                                                                                jcr:primaryType="nt:unstructured"
+                                                                                sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                                                <items jcr:primaryType="nt:unstructured">
+                                                                                    <loginname
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                        fieldLabel="Text"
+                                                                                        name="./hamText"/>
+                                                                                    <loginlink
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                        fieldLabel="Link"
+                                                                                        name="./hamLink"/>
+                                                                                    <lang-target
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                        name="./hamTarget"
+                                                                                        text="Select if link is external?"
+                                                                                        uncheckedValue="false"
+                                                                                        value="true"/>
+                                                                                </items>
+                                                                            </columns>
+                                                                        </items>
+                                                                    </field>
+                                                                </ham-accordian>
+                                                            </items>
+                                                        </columns>
+                                                    </items>
+                                                </field>
+                                            </ham-level-1>
+                                            <nav-card-group
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/well">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <ham-card-image
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                        fieldLabel="Hamburger Card Image"
+                                                        name="./hamCardImage"/>
+                                                    <ham-card-title
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                        fieldLabel="Hamburger Card Title"
+                                                        name="./hamCardTitle"/>
+                                                    <blue-cta
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                        fieldLabel="Blue Cta"
+                                                        name="./hamblueCtaTitle"/>
+                                                    <blue-cta-link
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                        fieldLabel="Blue Cta Link"
+                                                        name="./hamblueCtaLink"/>
+                                                    <external-blue-link
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                        name="./hamblueCtaTarget"
+                                                        text="Select if link is external?"
+                                                        uncheckedValue="false"
+                                                        value="true"/>
+                                                    <orange-cta
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                        fieldLabel="orange Cta"
+                                                        name="./hamorangeCtaTitle"/>
+                                                    <orange-cta-link
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                        fieldLabel="orange Cta Link"
+                                                        name="./hamorangeCtaLink"/>
+                                                    <external-orange-link
+                                                        jcr:primaryType="nt:unstructured"
+                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                        name="./hamorangeCtaTarget"
+                                                        text="Select if link is external?"
+                                                        uncheckedValue="false"
+                                                        value="true"/>
+                                                </items>
+                                            </nav-card-group>
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </ham-menu>
+                    <searchPath
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Search Paths Authoring"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                margin="{Boolean}true">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <resultPagePath
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                fieldLabel="Author Search Page Path"
+                                                name="./resultPagePath"/>
+                                            <searchMultifield
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                composite="{Boolean}true"
+                                                fieldLabel="Search Paths Authoring Multifield">
+                                                <field
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                    name="./searchPaths">
+                                                    <items jcr:primaryType="nt:unstructured">
+                                                        <columns
+                                                            jcr:primaryType="nt:unstructured"
+                                                            sling:resourceType="granite/ui/components/coral/foundation/container">
+                                                            <items jcr:primaryType="nt:unstructured">
+                                                                <resultCount
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                    fieldLabel="Author search result count"
+                                                                    name="./resultCount"/>
+                                                                <pageRootPaths
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                    fieldLabel="Author Page Root Path"
+                                                                    name="./pageRootPaths"/>
+                                                                <pdfRootPaths
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                    fieldLabel="Author PDF Root Path"
+                                                                    name="./pdfRootPaths"/>
+                                                                <cfRootPaths
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                    fieldLabel="Author CF Root Path"
+                                                                    name="./cfRootPaths"/>
+                                                            </items>
+                                                        </columns>
+                                                    </items>
+                                                </field>
+                                            </searchMultifield>
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </searchPath>
                     <leveltwo
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Level One"
@@ -712,7 +935,7 @@
                         <items jcr:primaryType="nt:unstructured">
                             <columns
                                 jcr:primaryType="nt:unstructured"
-                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
                                 margin="{Boolean}true">
                                 <items jcr:primaryType="nt:unstructured">
                                     <column
@@ -737,7 +960,7 @@
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                     fieldLabel="Level One Name/Heading"
-                                                                    name="./levelname" />
+                                                                    name="./levelname"/>
                                                                 <checkbox
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
@@ -745,12 +968,26 @@
                                                                     name="./checkbox"
                                                                     text="Select if link is external?"
                                                                     uncheckedValue="false"
-                                                                    value="true" />
+                                                                    value="true"/>
                                                                 <level_link
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                     fieldLabel="Level One Redirection Link"
-                                                                    name="./level_link" />
+                                                                    name="./level_link"/>
+                                                                <enableNavChecked
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                    name="./enableNavChecked"
+                                                                    text="Enable Navigation Checked Attribute"
+                                                                    uncheckedValue="false"
+                                                                    value="true"/>
+                                                                <applyMarginLeft
+                                                                    jcr:primaryType="nt:unstructured"
+                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                    name="./applyMarginLeft"
+                                                                    text="Apply Dynamic Margin Left on Click"
+                                                                    uncheckedValue="false"
+                                                                    value="true"/>
                                                                 <hover-nav-multifield
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -760,67 +997,64 @@
                                                                         jcr:primaryType="nt:unstructured"
                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
                                                                         name="./hoverNavItems">
-                                                                        <items
-                                                                            jcr:primaryType="nt:unstructured">
+                                                                        <items jcr:primaryType="nt:unstructured">
                                                                             <columns
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                <items
-                                                                                    jcr:primaryType="nt:unstructured">
+                                                                                <items jcr:primaryType="nt:unstructured">
                                                                                     <hover-nav-title
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                         fieldLabel="Hover Nav item Title"
-                                                                                        name="./hoverNavItemsTitle" />
+                                                                                        name="./hoverNavItemsTitle"/>
                                                                                     <titletype
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/select"
                                                                                         fieldLabel="Title(Label) Type / Size"
                                                                                         name="./titletype">
-                                                                                        <items
-                                                                                            jcr:primaryType="nt:unstructured">
+                                                                                        <items jcr:primaryType="nt:unstructured">
                                                                                             <def
                                                                                                 jcr:primaryType="nt:unstructured"
                                                                                                 text="(default)"
-                                                                                                value="\0" />
+                                                                                                value="\0"/>
                                                                                             <h1
                                                                                                 jcr:primaryType="nt:unstructured"
                                                                                                 text="H1"
-                                                                                                value="h1" />
+                                                                                                value="h1"/>
                                                                                             <h2
                                                                                                 jcr:primaryType="nt:unstructured"
                                                                                                 text="H2"
-                                                                                                value="h2" />
+                                                                                                value="h2"/>
                                                                                             <h3
                                                                                                 jcr:primaryType="nt:unstructured"
                                                                                                 text="H3"
-                                                                                                value="h3" />
+                                                                                                value="h3"/>
                                                                                             <h4
                                                                                                 jcr:primaryType="nt:unstructured"
                                                                                                 text="H4"
-                                                                                                value="h4" />
+                                                                                                value="h4"/>
                                                                                             <h5
                                                                                                 jcr:primaryType="nt:unstructured"
                                                                                                 text="H5"
-                                                                                                value="h5" />
+                                                                                                value="h5"/>
                                                                                             <h6
                                                                                                 jcr:primaryType="nt:unstructured"
                                                                                                 text="H6"
-                                                                                                value="h6" />
+                                                                                                value="h6"/>
                                                                                         </items>
                                                                                     </titletype>
                                                                                     <hover-nav-title-link
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                         fieldLabel="Hover Nav item Title Link"
-                                                                                        name="./hoverNavItemsTitleLink" />
+                                                                                        name="./hoverNavItemsTitleLink"/>
                                                                                     <external-title-link
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                         name="./titleItemsLinkTarget"
                                                                                         text="Select if link is external?"
                                                                                         uncheckedValue="false"
-                                                                                        value="true" />
+                                                                                        value="true"/>
                                                                                     <hover-nav-tag-text
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
@@ -828,7 +1062,14 @@
                                                                                         name="./hoverNavtitleItemsTag"
                                                                                         text="Has 'New' Tag"
                                                                                         uncheckedValue="false"
-                                                                                        value="true" />
+                                                                                        value="true"/>
+                                                                                     <hide-section-three-for-item
+                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                        name="./hideItemSectionThree"
+                                                                                        text="Hide Section Three for this Navigation Item"
+                                                                                        uncheckedValue="false"
+                                                                                        value="true"/>
                                                                                     <hover-nav-content
                                                                                         jcr:primaryType="nt:unstructured"
                                                                                         sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
@@ -838,30 +1079,28 @@
                                                                                             jcr:primaryType="nt:unstructured"
                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
                                                                                             name="./hoverNavContent">
-                                                                                            <items
-                                                                                                jcr:primaryType="nt:unstructured">
+                                                                                            <items jcr:primaryType="nt:unstructured">
                                                                                                 <columns
                                                                                                     jcr:primaryType="nt:unstructured"
                                                                                                     sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                                    <items
-                                                                                                        jcr:primaryType="nt:unstructured">
+                                                                                                    <items jcr:primaryType="nt:unstructured">
                                                                                                         <hover-nav-content
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                             fieldLabel="Hover Nav item Title"
-                                                                                                            name="./hoverNavContentTitle" />
+                                                                                                            name="./hoverNavContentTitle"/>
                                                                                                         <hover-nav-content-link
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                             fieldLabel="Hover Nav item Title Link"
-                                                                                                            name="./hoverNavContentTitleLink" />
+                                                                                                            name="./hoverNavContentTitleLink"/>
                                                                                                         <external-content-link
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                                             name="./titleLinkTarget"
                                                                                                             text="Select if link is external?"
                                                                                                             uncheckedValue="false"
-                                                                                                            value="true" />
+                                                                                                            value="true"/>
                                                                                                         <hover-nav-content-tag
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
@@ -869,24 +1108,161 @@
                                                                                                             name="./hoverNavtitleTag"
                                                                                                             text="Has 'New' Tag"
                                                                                                             uncheckedValue="false"
-                                                                                                            value="true" />
+                                                                                                            value="true"/>
+
+                                                                                                        <hide-section-three-for-inner-item
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                            name="./hideSectionThreeForInnerItem"
+                                                                                                            text="Hide Section Three for this Inner Navigation Item"
+                                                                                                            uncheckedValue="false"
+                                                                                                            value="true"/>
+                                                                                                        <tag-text-rewamp
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                            fieldLabel="Rewamp Nav Item Tag Text"
+                                                                                                            name="./rewampTagText"/>
+                                                                                                        <retirement-tag
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                            name="./retirementTag"
+                                                                                                            text="Retirement Tag"
+                                                                                                            uncheckedValue="false"
+                                                                                                            value="true"/>
+                                                                                                        <need-orange-cta
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                            name="./needOrangeCta"
+                                                                                                            text="Need Orange CTA"
+                                                                                                            uncheckedValue="false"
+                                                                                                            value="true"/>
                                                                                                         <hover-nav-tag-txt
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                                                             fieldLabel="Nav Item Tag Text"
-                                                                                                            name="./hoverNavItemsTagText" />
+                                                                                                            name="./hoverNavItemsTagText"/>
                                                                                                         <hover-nav-view-more
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                                                             name="./hoverNavViewMore"
                                                                                                             text="Check If it is view more button"
                                                                                                             uncheckedValue="false"
-                                                                                                            value="true" />
+                                                                                                            value="true"/>
                                                                                                         <new-tag-image
                                                                                                             jcr:primaryType="nt:unstructured"
                                                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                                                             fieldLabel="New Tag Image"
-                                                                                                            name="./newTagImage" />
+                                                                                                            name="./newTagImage"/>
+
+                                                                                                        <new-variation-section-three
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                            name="./newVariationSectionThree"
+                                                                                                            text="Select to show new variation for section three"
+                                                                                                            uncheckedValue="false"
+                                                                                                            value="true"/>
+                                                                                                        <section-three-card-image
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                                            fieldLabel="Section Three Card Image / New variation Image"
+                                                                                                            name="./sectionThreeCardImage"/>
+                                                                                                        <section-three-card-title
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                            fieldLabel="Section Three Card Title"
+                                                                                                            name="./sectionThreeCardTitle"/>
+                                                                                                        <section-three-premium-list
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                                                                                            composite="{Boolean}true"
+                                                                                                            fieldLabel="Premium List Items">
+                                                                                                            <field
+                                                                                                                jcr:primaryType="nt:unstructured"
+                                                                                                                sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                                                                                                                name="./sectionThreePremiumList">
+                                                                                                                <items jcr:primaryType="nt:unstructured">
+                                                                                                                    <premium-text
+                                                                                                                        jcr:primaryType="nt:unstructured"
+                                                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                                        fieldLabel="Premium Item Text"
+                                                                                                                        name="./premiumText"/>
+                                                                                                                    
+                                                                                                                </items>
+                                                                                                            </field>
+                                                                                                        </section-three-premium-list>
+                                                                                                        <calc-premium-text
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                            fieldLabel="Calculate Premium Button Text"
+                                                                                                            name="./calcPremiumText"/>
+                                                                                                        <calc-premium-link
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                                            fieldLabel="Calculate Premium Link"
+                                                                                                            name="./calcPremiumLink"/>
+                                                                                                        <calc-premium-target
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                            name="./calcPremiumTarget"
+                                                                                                            text="Select if link is external?"
+                                                                                                            uncheckedValue="false"
+                                                                                                            value="true"/>
+                                                                                                        <know-more-text
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                            fieldLabel="Know More Button Text"
+                                                                                                            name="./knowMoreText"/>
+                                                                                                        <know-more-link
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                                            fieldLabel="Know More Link"
+                                                                                                            name="./knowMoreLink"/>
+                                                                                                        <know-more-target
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                            name="./knowMoreTarget"
+                                                                                                            text="Select if link is external?"
+                                                                                                            uncheckedValue="false"
+                                                                                                            value="true"/>
+                                                                                                        <download-label
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                            fieldLabel="Download Label"
+                                                                                                            name="./downloadLabel"/>
+                                                                                                        <brochure-text
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                            fieldLabel="Brochure Link Text"
+                                                                                                            name="./brochureText"/>
+                                                                                                        <brochure-link
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                                            fieldLabel="Brochure Link"
+                                                                                                            name="./brochureLink"/>
+                                                                                                        <brochure-target
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                            name="./brochureTarget"
+                                                                                                            text="Select if link is external?"
+                                                                                                            uncheckedValue="false"
+                                                                                                            value="true"/>
+                                                                                                        <onepager-text
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                                                                            fieldLabel="One Pager Link Text"
+                                                                                                            name="./onePagerText"/>
+                                                                                                        <onepager-link
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
+                                                                                                            fieldLabel="One Pager Link"
+                                                                                                            name="./onePagerLink"/>
+                                                                                                        <onepager-target
+                                                                                                            jcr:primaryType="nt:unstructured"
+                                                                                                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                                                                            name="./onePagerTarget"
+                                                                                                            text="Select if link is external?"
+                                                                                                            uncheckedValue="false"
+                                                                                                            value="true"/>
                                                                                                     </items>
                                                                                                 </columns>
                                                                                             </items>
@@ -900,52 +1276,51 @@
                                                                 <nav-card-group
                                                                     jcr:primaryType="nt:unstructured"
                                                                     sling:resourceType="granite/ui/components/coral/foundation/well">
-                                                                    <items
-                                                                        jcr:primaryType="nt:unstructured">
+                                                                    <items jcr:primaryType="nt:unstructured">
                                                                         <hover-nav-card-image
                                                                             jcr:primaryType="nt:unstructured"
                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                             fieldLabel="Hover Nav Card Image"
-                                                                            name="./hoverNavCardImage" />
+                                                                            name="./hoverNavCardImage"/>
                                                                         <hover-nav-card-title
                                                                             jcr:primaryType="nt:unstructured"
                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                             fieldLabel="Hover Nav Card Title"
-                                                                            name="./hoverNavCardTitle" />
+                                                                            name="./hoverNavCardTitle"/>
                                                                         <blue-cta
                                                                             jcr:primaryType="nt:unstructured"
                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                             fieldLabel="Blue Cta"
-                                                                            name="./blueCtaTitle" />
+                                                                            name="./blueCtaTitle"/>
                                                                         <blue-cta-link
                                                                             jcr:primaryType="nt:unstructured"
                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                             fieldLabel="Blue Cta Link"
-                                                                            name="./blueCtaLink" />
+                                                                            name="./blueCtaLink"/>
                                                                         <external-blue-link
                                                                             jcr:primaryType="nt:unstructured"
                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                             name="./blueCtaTarget"
                                                                             text="Select if link is external?"
                                                                             uncheckedValue="false"
-                                                                            value="true" />
+                                                                            value="true"/>
                                                                         <orange-cta
                                                                             jcr:primaryType="nt:unstructured"
                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                                             fieldLabel="orange Cta"
-                                                                            name="./orangeCtaTitle" />
+                                                                            name="./orangeCtaTitle"/>
                                                                         <orange-cta-link
                                                                             jcr:primaryType="nt:unstructured"
                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                                             fieldLabel="orange Cta Link"
-                                                                            name="./orangeCtaLink" />
+                                                                            name="./orangeCtaLink"/>
                                                                         <external-orange-link
                                                                             jcr:primaryType="nt:unstructured"
                                                                             sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
                                                                             name="./orangeCtaTarget"
                                                                             text="Select if link is external?"
                                                                             uncheckedValue="false"
-                                                                            value="true" />
+                                                                            value="true"/>
                                                                     </items>
                                                                 </nav-card-group>
                                                             </items>
@@ -957,12 +1332,12 @@
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                                 fieldLabel="Right Cta"
-                                                name="./rightCtaTitle" />
+                                                name="./rightCtaTitle"/>
                                             <right-cta-link
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
                                                 fieldLabel="Right Cta Link"
-                                                name="./rightCtaLink" />
+                                                name="./rightCtaLink"/>
                                             <external-right-link
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
@@ -983,221 +1358,6 @@
                             </columns>
                         </items>
                     </leveltwo>
-                    <ham-menu
-                        jcr:primaryType="nt:unstructured"
-                        jcr:title="Hamburger menu"
-                        sling:resourceType="granite/ui/components/coral/foundation/container"
-                        margin="{Boolean}true">
-                        <items jcr:primaryType="nt:unstructured">
-                            <columns
-                                jcr:primaryType="nt:unstructured"
-                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
-                                margin="{Boolean}true">
-                                <items jcr:primaryType="nt:unstructured">
-                                    <column
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/container">
-                                        <items jcr:primaryType="nt:unstructured">
-                                            <activeLang
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="Hamburger Menu title"
-                                                name="./hamTitle" />
-                                            <ham-level-1
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
-                                                composite="{Boolean}true"
-                                                fieldLabel="Hamburger Level 1">
-                                                <field
-                                                    jcr:primaryType="nt:unstructured"
-                                                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                                                    name="./hamLvl1">
-                                                    <items jcr:primaryType="nt:unstructured">
-                                                        <columns
-                                                            jcr:primaryType="nt:unstructured"
-                                                            sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                            <items jcr:primaryType="nt:unstructured">
-                                                                <loginname
-                                                                    jcr:primaryType="nt:unstructured"
-                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                    fieldLabel="Text"
-                                                                    name="./hamText" />
-                                                                <loginlink
-                                                                    jcr:primaryType="nt:unstructured"
-                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                                    fieldLabel="Link"
-                                                                    name="./hamLink" />
-                                                                <lang-target
-                                                                    jcr:primaryType="nt:unstructured"
-                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
-                                                                    name="./hamTarget"
-                                                                    text="Select if link is external?"
-                                                                    uncheckedValue="false"
-                                                                    value="true" />
-                                                                <ham-accordian
-                                                                    jcr:primaryType="nt:unstructured"
-                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
-                                                                    composite="{Boolean}true"
-                                                                    fieldLabel="Hamburger Accordian">
-                                                                    <field
-                                                                        jcr:primaryType="nt:unstructured"
-                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                                                                        name="./hamLvl2">
-                                                                        <items
-                                                                            jcr:primaryType="nt:unstructured">
-                                                                            <columns
-                                                                                jcr:primaryType="nt:unstructured"
-                                                                                sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                                                <items
-                                                                                    jcr:primaryType="nt:unstructured">
-                                                                                    <loginname
-                                                                                        jcr:primaryType="nt:unstructured"
-                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                                        fieldLabel="Text"
-                                                                                        name="./hamText" />
-                                                                                    <loginlink
-                                                                                        jcr:primaryType="nt:unstructured"
-                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                                                        fieldLabel="Link"
-                                                                                        name="./hamLink" />
-                                                                                    <lang-target
-                                                                                        jcr:primaryType="nt:unstructured"
-                                                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
-                                                                                        name="./hamTarget"
-                                                                                        text="Select if link is external?"
-                                                                                        uncheckedValue="false"
-                                                                                        value="true" />
-                                                                                </items>
-                                                                            </columns>
-                                                                        </items>
-                                                                    </field>
-                                                                </ham-accordian>
-                                                            </items>
-                                                        </columns>
-                                                    </items>
-                                                </field>
-                                            </ham-level-1>
-                                            <nav-card-group
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/well">
-                                                <items jcr:primaryType="nt:unstructured">
-                                                    <ham-card-image
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                        fieldLabel="Hamburger Card Image"
-                                                        name="./hamCardImage" />
-                                                    <ham-card-title
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Hamburger Card Title"
-                                                        name="./hamCardTitle" />
-                                                    <blue-cta
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="Blue Cta"
-                                                        name="./hamblueCtaTitle" />
-                                                    <blue-cta-link
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                        fieldLabel="Blue Cta Link"
-                                                        name="./hamblueCtaLink" />
-                                                    <external-blue-link
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
-                                                        name="./hamblueCtaTarget"
-                                                        text="Select if link is external?"
-                                                        uncheckedValue="false"
-                                                        value="true" />
-                                                    <orange-cta
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                        fieldLabel="orange Cta"
-                                                        name="./hamorangeCtaTitle" />
-                                                    <orange-cta-link
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                        fieldLabel="orange Cta Link"
-                                                        name="./hamorangeCtaLink" />
-                                                    <external-orange-link
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
-                                                        name="./hamorangeCtaTarget"
-                                                        text="Select if link is external?"
-                                                        uncheckedValue="false"
-                                                        value="true" />
-                                                </items>
-                                            </nav-card-group>
-                                        </items>
-                                    </column>
-                                </items>
-                            </columns>
-                        </items>
-                    </ham-menu>
-                    <searchPath
-                        jcr:primaryType="nt:unstructured"
-                        jcr:title="Search Paths Authoring"
-                        sling:resourceType="granite/ui/components/coral/foundation/container"
-                        margin="{Boolean}true">
-                        <items jcr:primaryType="nt:unstructured">
-                            <columns
-                                jcr:primaryType="nt:unstructured"
-                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
-                                margin="{Boolean}true">
-                                <items jcr:primaryType="nt:unstructured">
-                                    <column
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/container">
-                                        <items jcr:primaryType="nt:unstructured">
-                                            <resultPagePath
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                fieldLabel="Author Search Page Path"
-                                                name="./resultPagePath" />
-                                            <searchMultifield
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
-                                                composite="{Boolean}true"
-                                                fieldLabel="Search Paths Authoring Multifield">
-                                                <field
-                                                    jcr:primaryType="nt:unstructured"
-                                                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
-                                                    name="./searchPaths">
-                                                    <items jcr:primaryType="nt:unstructured">
-                                                        <columns
-                                                            jcr:primaryType="nt:unstructured"
-                                                            sling:resourceType="granite/ui/components/coral/foundation/container">
-                                                            <items jcr:primaryType="nt:unstructured">
-                                                                <resultCount
-                                                                    jcr:primaryType="nt:unstructured"
-                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                                    fieldLabel="Author search result count"
-                                                                    name="./resultCount" />
-                                                                <pageRootPaths
-                                                                    jcr:primaryType="nt:unstructured"
-                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                                    fieldLabel="Author Page Root Path"
-                                                                    name="./pageRootPaths" />
-                                                                <pdfRootPaths
-                                                                    jcr:primaryType="nt:unstructured"
-                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                                    fieldLabel="Author PDF Root Path"
-                                                                    name="./pdfRootPaths" />
-                                                                <cfRootPaths
-                                                                    jcr:primaryType="nt:unstructured"
-                                                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathbrowser"
-                                                                    fieldLabel="Author CF Root Path"
-                                                                    name="./cfRootPaths" />
-                                                            </items>
-                                                        </columns>
-                                                    </items>
-                                                </field>
-                                            </searchMultifield>
-                                        </items>
-                                    </column>
-                                </items>
-                            </columns>
-                        </items>
-                    </searchPath>
                 </items>
             </tabs>
         </items>
