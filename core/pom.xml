@@ -152,7 +152,7 @@ Bundle-DocURL:
          <dependency>
             <groupId>com.adobe.acs</groupId>
             <artifactId>acs-aem-commons-bundle</artifactId>
-            <version>6.0.10</version>
+            <version>6.16.0</version>
             <scope>provided</scope>
         </dependency>
 
