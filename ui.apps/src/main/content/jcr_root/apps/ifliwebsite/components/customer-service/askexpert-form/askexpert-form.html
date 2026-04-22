@@ -22,13 +22,23 @@
                 <span class="error-txt"></span>
 
             </div>
-            <div class="name-wrapper">
-                <label for="" class="name-label">${properties.mobilelabel}</label>
-                <input type="text" placeholder="${properties.mobileplaceholder}" class="name-input" id="mobileinput" data-validation="${properties.mobilevalidation}" maxlength="${properties.mobilemax}">
-                <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
-                    class="right-icon-place">
-                <span class="error-txt"></span>
+            <div class="mobile-email-wrapper">
+                <div class="name-wrapper">
+                    <label for="" class="name-label">${properties.mobilelabel}</label>
+                    <input type="text" placeholder="${properties.mobileplaceholder}" class="name-input" id="mobileinput" data-validation="${properties.mobilevalidation}" maxlength="${properties.mobilemax}">
+                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
+                        class="right-icon-place">
+                    <span class="error-txt"></span>
 
+                </div>
+                <div class="name-wrapper">
+                    <label for="" class="name-label">${properties.emaillabel}</label>
+                    <input type="text" placeholder="${properties.emailplaceholder}" class="name-input" id="email" data-validation="${properties.emailvalidation}" maxlength="${properties.emailmax}">
+                    <img src="/content/dam/ifliwebsite/icons/right-icon-placeholder.svg" alt="right-icon-placeholder"
+                        class="right-icon-place">
+                    <span class="error-txt"></span>
+
+                </div>
             </div>
             <div class="gender-opt">
                 <label for="gender" data-key="gender">${properties.genderlabel}</label>
@@ -36,11 +46,11 @@
                     <sly data-sly-list.variable="${resource.listChildren}">
                         <sly data-sly-test="${variable.name == 'gendermulti'}">
                             <sly data-sly-list.variableone="${variable.children}">
-                                <div data-class="cs-mobTab-" class="${variableone.gendercheck ? 'selected' : ''}">
-                                    <img class="grey-img" src="${variableone.greycolor}" alt="male">
-                                    <!--Grey Image -->
-                                    <img class="white-img" src="${variableone.whitecolor}"
-                                        alt="male"><!--White  Image -->
+                                <div data-class="cs-mobTab-" class="${variableone.gendercheck ? 'selected' : ''}" data-request-key="${variableone.reqKey ? variableone.reqKey : ''}">
+                                    <img data-sly-test="${variableone.greycolor}" class="grey-img" src="${variableone.greycolor}" alt="male">
+                                    <!--/* Grey Image */-->
+                                    <img data-sly-test="${variableone.whitecolor}" class="white-img" src="${variableone.whitecolor}"
+                                        alt="male"><!--/* White  Image */-->
                                     <p>${variableone.gendertext}</p>
                                 </div>
                             </sly>
@@ -48,21 +58,34 @@
                     </sly>
 
 
-                    <!-- <div data-class="cs-mobTab-" class="">
-                            <img class="grey-img" src="/content/dam/ifliwebsite/icons/female-gery.svg" alt="male">  
-                            <img class="white-img" src="/content/dam/ifliwebsite/icons/female-white.svg" alt="male">
-                            <p>Female</p>
-                        </div>
-                    
-                        <div data-class="cs-mobTab-" class="">
-                            <img class="grey-img" src="/content/dam/ifliwebsite/icons/other-grey.svg" alt="male">  
-                            <img class="white-img" src="/content/dam/ifliwebsite/icons/transgender-white.svg" alt="male">
-                            <p>Other</p>
-                        </div> -->
-
                 </div>
             </div>
-
+            <sly data-sly-list.dropKeyMulti="${resource.children}">
+                <sly data-sly-test="${dropKeyMulti.name == 'reqDropMulti'}">
+                    <div class="request-type_wrapper" data-sly-repeat.dropKey="${dropKeyMulti.children}" data-req-key="${dropKey.dropKeyVal}">
+                        <label for="searchInput" class="input_label" data-sly-test="${dropKey.rqtypeDropdownLabel}">${dropKey.rqtypeDropdownLabel}</label>
+                        <div class="dropdown_container" id="reqtypedropdown">
+                            <div class="dropdown_wrap">
+                                <p class="selectedText">${dropKey.rqtypeDropdowndefault}</p>
+                                <ul class="dropdown-content req-type dsp-none" data-sly-list.requestmulti="${dropKey.children}">
+                                    <sly data-sly-test="${requestmulti.name == 'reqTypeMulti'}">
+                                        <sly data-sly-list.requestelem="${requestmulti.children}">
+                                            <li data-value="${requestelem.rqtypeDropdownVal}" class="${requestelemList.count == 1 ? 'active' : ''} ">
+                                                <a>${requestelem.rqtypeDropdown}</a>
+                                            </li>
+                                        </sly>
+                                    </sly>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </sly>
+            </sly>
+            <div class="message-wrapper" data-sly-test="${properties.usermessageLabel || properties.usermessagePlaceholder}">
+                <label for="usermessage" class="message-label">${properties.usermessageLabel}</label>
+                <textarea type="text" placeholder="${properties.usermessagePlaceholder ? properties.usermessagePlaceholder : ''}" class="message-input" id="usermessage" maxlength="500"></textarea>
+                <span class="error-txt"></span>
+            </div>
             <div class="bookcall-timeslot-wrapper">
                 <button class="bookslot-btn"> ${properties.booknowbtn}</button>
                 <button class="timeslot-btn"> ${properties.timeslotbtn}</button>
