@@ -1278,15 +1278,15 @@ function quizQuestionDataApiSubmission() {
           resultOneWordDesc.innerText = res.header;
           resultDesc.innerText = res.subHeader;
           animateCalculator(scoreCount, highestScore);
-          if(sessionStorage.getItem("ifl:mainPopupDismissed") !== "true"){
+          if (sessionStorage.getItem("ifl:mainPopupDismissed") === "true") {
+            containerManagement(resultContainer);
+            skipButtonWrapper.style.display = "none";
+            closeBtnFormFilling.style.display = "flex";
+          } else {
             containerManagement(fillingFormContainer);
             skipButtonWrapper.style.display = "flex";
             closeBtnFormFilling.style.display = "none";
             skipBtnProgressBarAnimamtion();
-          }else{
-             containerManagement(resultContainer);
-            skipButtonWrapper.style.display = "none";
-            closeBtnFormFilling.style.display = "flex";
           }
           updateQuizCountdownUI(0);
           quizReseter();
@@ -1509,7 +1509,8 @@ function animateCalculator(userScore, highestScore) {
 document.addEventListener("DOMContentLoaded", function () {
   try {
     let urlParams = new URLSearchParams(globalThis.location.search);
-    if(sessionStorage.getItem("ifl:mainPopupDismissed") !== "true"){
+    if (sessionStorage.getItem("ifl:mainPopupDismissed") === "true") {
+    } else {
       document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob") && (document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob").style.display = "block");
       document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob') && (document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob').style.display="flex");
     }
