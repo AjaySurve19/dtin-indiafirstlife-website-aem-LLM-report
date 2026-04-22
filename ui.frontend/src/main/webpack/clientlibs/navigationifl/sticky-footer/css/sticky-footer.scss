@@ -14,11 +14,39 @@
         left: 0;
         z-index: 15;
     }
+    .ask-expert-animated_wrapper{
+        padding: 8px;
+        justify-content: center;
+        background: #19417A;
+        border-radius: 8px 8px 0px 0px;
+        margin-bottom: -1px;
+        display: none;
+        @include mobile{
+            display: flex;
+        }
+        span{
+            font-family: $gotham-pro;
+            font-weight: map-get($font-weights, regular );
+            font-size: rem(14px);
+            line-height: 115.99999999999999%;
+            letter-spacing: -0.2px;
+            text-align: center;
+            text-decoration: underline;
+            text-decoration-thickness: 0%;
+            color: #FFFFFF;
+        }
+    }
 
     .sticky-footer {
         background-color: #FFF;
         position: relative;
         z-index: 15;
+        &.bg-ask-expert{
+            background-color: #19417A;
+            .sticky-footer-wrapper{
+                border: none;
+            }
+        }
     }
 
     .sticky-footer-wrapper {
