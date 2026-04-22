@@ -1,4 +1,4 @@
-<!-- Desktop Header Start -->
+<!--/* Desktop Header Start */-->
 <!--/* <header class="header_desktop header_container">
   <div class="top_header_wrapper box-container">
     <div class="header-logo">
@@ -102,9 +102,9 @@
     </div>
   </div>
 </header> */-->
-<!-- Desktop Header End -->
+<!--/* Desktop Header End */-->
 
-<!-- Mobile Header Start -->
+<!--/* Mobile Header Start */-->
 <!--/* <header class="header_mobile header_container">
 
   <div class="menu_sec box-container">
@@ -177,9 +177,9 @@
   </div>
 
 </header> */-->
-<!-- Mobile Header End -->
+<!--/* Mobile Header End */-->
 
-<!--Static HTML -->
+<!--/*Static HTML */-->
 
 <header class="header_desktop header_container">
   <div class="search_paths">
@@ -377,7 +377,7 @@
       </div>
     </div>
 
-    <!-- desktop click humburger start -->
+    <!--/* desktop click humburger start */-->
     <div class="desktopHumburger">
       <div class="deskHumbMenu">
         <p>${properties.hamTitle}</p>
@@ -475,10 +475,10 @@
         </ul> */-->
       </div>
     </div>
-    <!-- desktop click humburger end -->
+    <!--/* desktop click humburger end */-->
 
   </div>
-  <!-- header ul li  -->
+  <!--/* header ul li  */-->
   <div class="${!properties.hideicons ? 'sub_header_container' : 'borderbtm' }  " >
     <div class="sub_header_wrapper box-container  ">
       <div class="navigation">
@@ -508,16 +508,22 @@
         </sly>
       </div>
       <div data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink }" class="ask-expert-section" id="ask-expertheader">
-        <a href="${properties.rightCtaLink}" target="${properties.rightCtaTarget ? '_blank' : ''}">
-          <p>${properties.rightCtaTitle}</p>
-          <img src="/content/dam/ifliwebsite/header/light-blue-arrow-btn.svg" class="blue-arrow" width="24px"
-            height="24px" alt="blue arrow">
-        </a>
-
+        <sly data-sly-test="${!properties.animatedButton}">
+          <a href="${properties.rightCtaLink}" target="${properties.rightCtaTarget ? '_blank' : ''}">
+            <p>${properties.rightCtaTitle}</p>
+            <img src="/content/dam/ifliwebsite/header/light-blue-arrow-btn.svg" class="blue-arrow" width="24px"
+              height="24px" alt="blue arrow">
+          </a>
+        </sly>
+        <div data-sly-test="${properties.animatedButton}" class="ask-expert-animated_wrapper">
+          <a href="${properties.rightCtaLink}" target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-animated">
+            <span>${properties.rightCtaTitle}</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
-  <!-- hover start navbar -->
+  <!--/* hover start navbar */-->
   <sly data-sly-list.hoverItems="${resource.children}">
     <sly data-sly-test="${hoverItems.name =='levelone'}">
       <sly data-sly-list.hoverDiv="${hoverItems.children}">
@@ -581,7 +587,7 @@
                       <li><a href="#">Life insurance</a></li>
                       <li><a href="#">NRI Life Insurance Plans</a></li>
                     </ul>
-                  </div> -->
+                  </div> */-->
                 </div>
                 <!--/* <div class="nav-second">
                   <div class="nav-list">
@@ -759,11 +765,11 @@
       </sly>
     </sly>
   </sly>
-  <!-- hover end navbar  -->
+  <!--/* hover end navbar  */-->
   <div class="navbar-overlay dsp-none" id="navbar-overlay-evt"></div>
 </header>
 
-<!-- mobile start header  -->
+<!--/* mobile start header  */-->
 <header class="header_mobile header_container">
 
   <div class="menu_sec box-container">
@@ -1343,11 +1349,13 @@
                 </div>
               </div>
             </div>
-            <a data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink }" href="${properties.rightCtaLink}"
-              target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-div ask-expert-section"  >
-              <span>${properties.rightCtaTitle}</span>
-              <img src="/content/dam/ifliwebsite/header/Arrow-Button-dark.svg" alt="arrow">
-            </a>
+            <sly data-sly-test="${!properties.animatedButton}">
+              <a data-sly-test="${properties.rightCtaTitle || properties.rightCtaLink }" href="${properties.rightCtaLink}"
+                target="${properties.rightCtaTarget ? '_blank' : ''}" class="ask-expert-div ask-expert-section"  >
+                <span>${properties.rightCtaTitle}</span>
+                <img src="/content/dam/ifliwebsite/header/Arrow-Button-dark.svg" alt="arrow">
+              </a>
+            </sly>
             <div class="navbar-image-section">
               <img src="${properties.hamCardImage}" alt="drop-header-img">
               <div class="navbar-image__quest-div">
@@ -1472,17 +1480,17 @@
   </div>
 
 </header>
-<!-- Mobile Header End -->
+<!--/* Mobile Header End */-->
 
-<!-- Search Popup -->
+<!--/* Search Popup */-->
 <div class="search-search_wrapper dsp-none search-search_wrapper_evt">
   <div class="search_wrapper-search_input_div">
     <img class="search_input_div-icon" src="/content/dam/ifliwebsite/header/search.svg" alt="search">
     <input type="text"
       placeholder="${properties.searchPlaceholder ? properties.searchPlaceholder : 'What are you looking for?'}"
-      name="header-search" id="header-search-evt" autocomplete="false">
+      name="header-search" id="header-search-evt" autocomplete="on">
     <div class="search_input_div-speak">
-      <div></div> <!-- pulse animation div -->
+      <div></div> <!--/* pulse animation div */-->
       <img class="search_input_div-speak_evt" src="/content/dam/ifliwebsite/header/mic.svg" alt="mic">
     </div>
     <img class="search_input_div-close search_input_div-close_evt"
@@ -1531,7 +1539,7 @@
     </div>
     <div class="search_result_div-no_results dsp-none">
       <p class="no_results-heading">${properties.noResultTitle ? properties.noResultTitle : 'No results for' @context='html'}<span class="searchword"></span></p>
-      <p class="no_results-description">${properties.noResultDesc ? properties.noResultTitle : 'Check that your search
+      <p class="no_results-description">${properties.noResultDesc ? properties.noResultDesc : 'Check that your search
         query has been entered correctly or try another search.'}</p>
     </div>
   </div>

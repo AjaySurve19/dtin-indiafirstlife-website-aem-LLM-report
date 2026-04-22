@@ -1,4 +1,9 @@
 $(document).ready(function () {
+    askExpertPopupTrigger();
+    removeAskAnExpertParam();
+});
+
+function askExpertPopupTrigger(){
     if ($('.ask-Expert-Popup-Trigger .cmp-teaser__action-container').length > 0) {
         const actionLinks = document.querySelectorAll('.ask-Expert-Popup-Trigger .cmp-teaser__action-container .cmp-teaser__action-link');
         actionLinks.forEach(link => {
@@ -52,4 +57,13 @@ $(document).ready(function () {
             });
         });
     }
-});
+}
+
+function removeAskAnExpertParam() {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('askAnExpert')) {
+        url.searchParams.delete('askAnExpert');
+        window.history.replaceState({}, '', url);
+        $('.ask-expert-section').trigger('click');
+    }
+}
