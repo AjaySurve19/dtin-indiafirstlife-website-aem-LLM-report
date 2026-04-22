@@ -80,7 +80,6 @@ $(document).ready(function () {
                     $('.input_wrapper').find('input').val('');
                     $('.input_wrapper').find('.right-icon-place').css('display','none');
                 } else {
-                    console.log('Error');
                     if (document.querySelector('.iflloader-section') != "") {
                         document.querySelector('.iflloader-section').style.display = "none";
 

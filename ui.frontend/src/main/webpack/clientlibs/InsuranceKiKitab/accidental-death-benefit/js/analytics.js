@@ -13,7 +13,7 @@ try{
         });
     })
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Revision Page Language Dropdown analytics END
@@ -31,7 +31,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Revision Page Document Download analytics END
@@ -50,7 +50,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //Related Topics Card Analytics 
@@ -68,7 +68,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //See your policy
@@ -86,7 +86,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Talk To Advisory 
@@ -104,5 +104,5 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }

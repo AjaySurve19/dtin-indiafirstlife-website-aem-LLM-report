@@ -36,16 +36,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 let policyNo = userData.POLICYNUMBER;
                 setTimeout(function () {
                     giftCityPolicyDetailsApi(access_token, email, policyNo).then(function (resp) {
-                        console.log(resp);
                         renderPolicyDetailsHtml(resp,index);
                         $(".greetings-section #greetings-name").text(resp.TranxResponse['Proposer'][0]['Policy Holder Name']);
                     });
                 }, 2000*index);
             });
         });
-    }
-    else {
-        console.log("No data found");
     }
 });
 

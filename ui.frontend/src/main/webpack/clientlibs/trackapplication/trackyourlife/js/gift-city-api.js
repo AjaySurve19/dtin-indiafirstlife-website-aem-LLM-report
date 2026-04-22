@@ -85,7 +85,7 @@ export function giftCityGetOtp(access_token,email,policyNumber) {
                 } else {
                     /* apiError.textContent = resp.responseJson.ESBOTP.ResponseStatus;
                     apiError.style.display = 'block'; */
-                    console.error(decResp?.message);
+                    // console.error(decResp?.message);
                     $(".gift-city #giftform .apierror").text(decResp?.message);
                     if (document.querySelector('.iflloader-section') != "") {
                         document.querySelector('.iflloader-section').style.display = "none";

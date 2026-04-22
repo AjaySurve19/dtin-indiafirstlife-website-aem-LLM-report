@@ -279,7 +279,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     //find inputs that are not hidden
     var visibleInput = mainparent.find(".email-bdate-btn-wrapper .input_wrapper .policy-email:not(.dsp-none)");
-    console.log(visibleInput)
 
     var formvaldation = isFormValid(form);
     if (formvaldation) {

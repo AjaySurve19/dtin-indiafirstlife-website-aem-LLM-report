@@ -154,13 +154,10 @@ if (window.matchMedia("(max-width: 768px)").matches) {
     let insuranceBlogs = document.querySelector('.accidental-details-container .accidental-tittle .heading .cmp-text p')?.textContent.trim();
   
     if (location.href.includes("knowledge-center")) {
-      // console.log(podcastsText);
       return podcastsText;
     } else if (location.href.includes("insurance-ki-kitaab")) {
-      // console.log(insuranceBlogs);
       return insuranceBlogs;
     } else {
-      // console.log(indiasFirstBlogs);
       return indiasFirstBlogs;
     }
   }
@@ -180,11 +177,8 @@ if (window.matchMedia("(max-width: 768px)").matches) {
   btn.addEventListener("click", async () => {
     try {
       await navigator.share(shareData);
-      console.log("Share successful");
     } catch (err) {
-      console.log("Error during sharing:", err);  // Fixed typo and added error detail
+      console.error("Error during sharing:", err);  // Fixed typo and added error detail
     }
   });
-} else {
-  console.log("Not match the size");
-}
+  }

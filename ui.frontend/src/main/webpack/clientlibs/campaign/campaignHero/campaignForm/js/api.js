@@ -86,7 +86,6 @@ function getLeadCreationApi(access_token, autherizedMesg) {
         referenceValue = null;
     }
 
-    console.log(educationvalue, Occupationvalue, autherizedMesg);
 
     var requestData = {
         "source": leadSource,

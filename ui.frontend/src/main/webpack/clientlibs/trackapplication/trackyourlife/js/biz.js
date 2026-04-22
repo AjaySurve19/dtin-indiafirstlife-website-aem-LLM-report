@@ -9,7 +9,6 @@ export function generateApplicationRequest() {
 
     if (applicationNumber != "" && applicationNumber != undefined) {
         applicationInputVal = applicationNumber;
-        console.log(applicationNumber);
     }
 
     let applicationReqObj = {
@@ -32,7 +31,6 @@ export function generateEmailMobileRequest(identifier) {
     let emailMobileReqObj;
     let dobInputVal = $('.date-ip:visible').val();
     let formatedDate = formatDate(dobInputVal);
-    console.log(formatedDate);
     let mobileNumber = $('.appNo-wrap input:visible').val();
     let EmailId = $('.appNo-wrap input:visible').val();
 
