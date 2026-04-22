@@ -1506,8 +1506,8 @@ function animateCalculator(userScore, highestScore) {
   scoreText.innerText = userScore;
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-  try {
+function setupQuizPopupFromUrlAndSession(){
+   try {
     let urlParams = new URLSearchParams(globalThis.location.search);
     const isMainPopupDismissed =
       sessionStorage.getItem("ifl:mainPopupDismissed") === "true";
@@ -1523,6 +1523,10 @@ document.addEventListener("DOMContentLoaded", function () {
   } catch (error) {
     console.error("session not found : ",error);
   }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+ setupQuizPopupFromUrlAndSession();
 });
 
 
