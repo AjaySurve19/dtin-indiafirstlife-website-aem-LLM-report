@@ -128,6 +128,8 @@ const feedbackInputField = document.querySelectorAll(
   '.quiz-start .filling-form-container .mcq-main__wrapper input[type="text"]'
 );
 
+const skipButtonWrapper = document.querySelector(".skip-btn-wrapper");
+
 //timer sesssions variables
 let countdownInterval = null; // to store the interval ID
 let countdownValue = 4; // starting countdown number (4 seconds)
@@ -157,6 +159,8 @@ let rightScoreCount = quizContainer.querySelector(
 var rawData = null;
 let quizJsonData = null;
 
+const hasScrolledMap = new WeakMap();
+
 /*
  ██████ ██      ██  ██████ ██   ██     ██      ██ ███████ ████████ ███████ ███    ██ ███████ ██████  ███████ 
 ██      ██      ██ ██      ██  ██      ██      ██ ██         ██    ██      ████   ██ ██      ██   ██ ██      
@@ -184,6 +188,9 @@ if (failureFeedbackCloseIcon) {
 
 if (quizMainPopupCloseIcon) {
   quizMainPopupCloseIcon.addEventListener("click", (e) => {
+    if(e.currentTarget.classList.contains("quiz-main__close")){
+      sessionStorage.setItem('ifl:mainPopupDismissed',true);
+    }
     removeMainQuizPromptPopup();
   });
 }
@@ -191,6 +198,7 @@ if (quizMainPopupCloseIcon) {
 if (thankYouCloseIcon) {
   thankYouCloseIcon.addEventListener("click", (e) => {
     containerManagement(resultContainer);
+    $(".quiz-start .slider-container").slick('setPosition');
   });
 }
 
@@ -225,6 +233,7 @@ if (yesImSureExitForm) {
 if (goBackToTheForm) {
   goBackToTheForm.addEventListener("click", (e) => {
     containerManagement(fillingFormContainer);
+    backBtnFormFilling.style.display = "flex";
   });
 }
 
@@ -256,6 +265,9 @@ function resumeTheQuizGame() {
 if (knowMore) {
   knowMore.addEventListener("click", function (event) {
     containerManagement(fillingFormContainer);
+    backBtnFormFilling.style.display = "flex";
+    skipButtonWrapper.style.display = "none";
+    closeBtnFormFilling.style.display = "flex";
   });
 }
 if (letsGo) {
@@ -383,7 +395,6 @@ function letsGoRenderer(event) {
 function containerManagement(containerToShow = "closeAllPopups") {
   // List all containers
   var containers = [
-    // quizStartPopupContainer,
     participationPromptContainer,
     countdownContainer,
     quizContainer,
@@ -613,6 +624,9 @@ function hideExtraMcqWrappersAndNavigation() {
       nextSibling.classList.contains("navigation-btn__wrapper")
     ) {
       nextSibling.style.display = "none";
+    }
+    if(resetInputScrollSet){
+      resetInputScrollSet();
     }
   });
 }
@@ -993,60 +1007,105 @@ feedbackradioButtons.forEach((radio) => {
 
 // this function is the event listener of the inputfield
 feedbackInputField.forEach((inputField) => {
-  inputField.addEventListener("focusout", () => {
+  hasScrolledMap.set(inputField, false);
 
-    const currentMcqWrapper = inputField.closest(".mcq-main__wrapper");
-    const errorTxt = currentMcqWrapper.querySelector(".error-txt");
-    if (errorTxt) {
-      if (errorTxt.classList.contains("dsp-block")) {
-        errorTxt.classList.remove("dsp-block");
-      }
-    }
+  inputField.addEventListener("input", () => {
+  const currentMcqWrapper = getCurrentWrapper(inputField);
+  if (!currentMcqWrapper) return;
 
-    if (!currentMcqWrapper) return;
+  clearError(currentMcqWrapper);
 
-    let nextMcqWrapper = currentMcqWrapper.nextElementSibling;
+  if (!shouldProceed(inputField)) return;
 
-    while (
-      nextMcqWrapper &&
-      !nextMcqWrapper.classList.contains("mcq-main__wrapper")
-    ) {
-      nextMcqWrapper = nextMcqWrapper.nextElementSibling;
-    }
+  if (handleNextMcq(currentMcqWrapper, inputField)) return;
 
-    if (nextMcqWrapper) {
-      nextMcqWrapper.style.display = "block";
-      const errorTxt = nextMcqWrapper.querySelector(".error-txt");
-      if (errorTxt) {
-        if (errorTxt.classList.contains("dsp-block")) {
-          errorTxt.classList.remove("dsp-block");
-        }
-      }
-      // Scroll to it smoothly
-      nextMcqWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      const parentWrapper = currentMcqWrapper.closest(
-        ".radio-btn-questions__wrapper"
-      );
-
-      if (parentWrapper) {
-        let nextNavWrapper = parentWrapper.nextElementSibling;
-
-        while (
-          nextNavWrapper &&
-          !nextNavWrapper.classList.contains("navigation-btn__wrapper")
-        ) {
-          nextNavWrapper = nextNavWrapper.nextElementSibling;
-        }
-
-        if (nextNavWrapper) {
-          nextNavWrapper.style.display = "flex";
-          nextNavWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }
-    }
+  handleNavigation(currentMcqWrapper, inputField);
   });
+
 });
+
+// 🔹 Get current wrapper
+function getCurrentWrapper(inputField) {
+  return inputField.closest(".mcq-main__wrapper");
+}
+
+// 🔹 Remove error text
+function clearError(wrapper) {
+  const errorTxt = wrapper.querySelector(".error-txt");
+  if (errorTxt) errorTxt.classList.remove("dsp-block");
+}
+
+// 🔹 Check if we should proceed
+function shouldProceed(inputField) {
+  return inputField.value.length > 0 && !hasScrolledMap.get(inputField);
+}
+
+// 🔹 Find next sibling with class
+function findNextSiblingByClass(element, className) {
+  let next = element.nextElementSibling;
+
+  while (next && !next.classList.contains(className)) {
+    next = next.nextElementSibling;
+  }
+
+  return next;
+}
+
+// 🔹 Handle next MCQ
+function handleNextMcq(currentWrapper, inputField) {
+  const nextMcqWrapper = findNextSiblingByClass(
+    currentWrapper,
+    "mcq-main__wrapper"
+  );
+
+  if (!nextMcqWrapper) return false;
+
+  nextMcqWrapper.style.display = "block";
+
+  const nextError = nextMcqWrapper.querySelector(".error-txt");
+  if (nextError) nextError.classList.remove("dsp-block");
+
+  scrollToElement(nextMcqWrapper);
+  hasScrolledMap.set(inputField, true);
+
+  return true;
+}
+
+// 🔹 Handle navigation buttons
+function handleNavigation(currentWrapper, inputField) {
+  const parentWrapper = currentWrapper.closest(
+    ".radio-btn-questions__wrapper"
+  );
+  if (!parentWrapper) return;
+
+  const nextNavWrapper = findNextSiblingByClass(
+    parentWrapper,
+    "navigation-btn__wrapper"
+  );
+
+  if (!nextNavWrapper) return;
+
+  nextNavWrapper.style.display = "flex";
+  scrollToElement(nextNavWrapper);
+  hasScrolledMap.set(inputField, true);
+}
+
+// 🔹 Scroll helper
+function scrollToElement(element) {
+  requestAnimationFrame(() => {
+    element.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+}
+
+function resetInputScrollSet() {
+  feedbackInputField.forEach((inputField) => {
+    hasScrolledMap.set(inputField, false);
+  });
+}
+
 
 /*this function is the master validator of every stepper pages call this and this function will automatically 
 detect which page is that and automatically validate what it needs to */
@@ -1137,6 +1196,7 @@ function feedbackFormApiSubmission() {
           //if it reaches this block that means the api send us a success response
           var res = JSON.parse(aes.decrypt(secretKey, res.response)); // will write after api success
           quizformSubmit('','','','',"india in a minute popup",'');
+          formReset();
           containerManagement(thankYouContainer);
         })
         .catch(function (error) {
@@ -1152,6 +1212,46 @@ function feedbackFormApiSubmission() {
     .catch(function (error) {
       console.error(error);
     });
+}
+
+function formReset() {
+  $("form").each(function () {
+        this.reset();
+    });
+
+    // Reset dropdown text
+    $(".selectedText").text("Select");
+
+    // Uncheck all radios
+    $("input[type='radio']").prop("checked", false);
+
+    // Clear text inputs
+    $("input[type='text']").val("");
+
+    // Reset steps
+    $(".form-user-input-container").hide();
+    $(".form-user-input-container[data-steppershow='1']").show();
+
+    // Reset all circles
+    $(".progress-step-circles").each(function () {
+        $(this).removeClass("active completed");
+    });
+
+    // Reset all connecting lines
+    $(".progress-step-lines").each(function () {
+        $(this).removeClass("completed");
+    });
+
+    // Reset step texts
+    $(".progress-step__txt").each(function () {
+        $(this).removeClass("active completed");
+    });
+
+    $('.progress-step-circles[data-step-index="1"]').addClass("active");
+    $('.progress-step__txt[data-step-index="1"]').addClass("active");
+
+    hideExtraMcqWrappersAndNavigation();
+
 }
 
 //this is a pure api function to send the quiz question data to backend so just call this function dont change anything on it.
@@ -1178,12 +1278,22 @@ function quizQuestionDataApiSubmission() {
           resultOneWordDesc.innerText = res.header;
           resultDesc.innerText = res.subHeader;
           animateCalculator(scoreCount, highestScore);
-          containerManagement(resultContainer);
+          if (sessionStorage.getItem("ifl:mainPopupDismissed") === "true") {
+            containerManagement(resultContainer);
+            skipButtonWrapper.style.display = "none";
+            closeBtnFormFilling.style.display = "flex";
+          } else {
+            containerManagement(fillingFormContainer);
+            skipButtonWrapper.style.display = "flex";
+            closeBtnFormFilling.style.display = "none";
+            skipBtnProgressBarAnimamtion();
+          }
           updateQuizCountdownUI(0);
           quizReseter();
           scoreReseter();
           $(".quiz-start .slider-container").slick('setPosition');
           quizComplete('india in a minute popup',''); /* Analytics for result page  */
+          sessionStorage.setItem('ifl:mainPopupDismissed',true);
         })
         .catch(function (error) {
           console.error(error);
@@ -1396,6 +1506,55 @@ function animateCalculator(userScore, highestScore) {
   scoreText.innerText = userScore;
 }
 
-// document.addEventListener("DOMContentLoaded", function () {
-//   containerManagement(resultContainer);
-// });
+function setupQuizPopupFromUrlAndSession(){
+   try {
+    let urlParams = new URLSearchParams(globalThis.location.search);
+    const isMainPopupDismissed =
+      sessionStorage.getItem("ifl:mainPopupDismissed") === "true";
+
+    if (isMainPopupDismissed === false) {
+      document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob") && (document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob").style.display = "block");
+      document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob') && (document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob').style.display="flex");
+    }
+    if(urlParams.has('india-in-a-minute'))
+      {
+        letsGoRenderer();
+    }
+  } catch (error) {
+    console.error("session not found : ",error);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+ setupQuizPopupFromUrlAndSession();
+});
+
+
+
+//SKip button progress bar aniamtion
+
+function skipBtnProgressBarAnimamtion(){
+
+  const skipBtn = document.querySelector(".skip-btn-wrapper");
+
+  // start animation
+  skipBtn.classList.add("start-progress");
+
+  // enable button after 30s
+  setTimeout(()=>{
+      skipBtn.classList.remove("disabled");
+  },30000);
+
+}
+
+if (skipButtonWrapper) {
+  skipButtonWrapper.addEventListener("click", () => {
+    if (skipButtonWrapper.classList.contains("disabled")) {
+      return;
+    }
+
+    containerManagement(resultContainer);
+    $(".quiz-start .slider-container").slick('setPosition');
+    fillingFormContainer.style.display = "none";
+  });
+}
