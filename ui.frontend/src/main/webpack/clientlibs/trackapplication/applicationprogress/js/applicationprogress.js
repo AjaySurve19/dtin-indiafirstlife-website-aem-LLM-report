@@ -141,10 +141,6 @@ $(".login-btn").click(function (event) {
     var form = $(this).parent();
     var formValidation = isFormValid(form);
 
-    if (formValidation) {
-        console.log("logged IN")
-
-    }
 });
 
 

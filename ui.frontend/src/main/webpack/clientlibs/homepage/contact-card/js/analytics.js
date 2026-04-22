@@ -15,7 +15,7 @@ try{
         });
     });
     }catch(e){
-    console.log(e);
+    console.error(e);
 }
 
 //Branch Locator Locate Me Button Analytics End

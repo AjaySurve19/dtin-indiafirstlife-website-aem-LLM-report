@@ -11,7 +11,6 @@ function callcountapi(){
     }
     let apiUrl = apiConfig.viewCount;
     callPostAPI(apiUrl, requestJson).then(function (resp) {
-        //console.log(resp)
         if (resp.responseJson.result.hasOwnProperty('count')) {
             var views = resp.responseJson.result.count;
             if (document.querySelectorAll(".podcast-info .info-list").length > 0) {

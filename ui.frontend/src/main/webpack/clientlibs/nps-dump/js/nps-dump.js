@@ -18,7 +18,6 @@ csvInput.addEventListener("change", function (e) {
 		e.currentTarget.disabled = false;
 		csvCrossIcon.classList?.remove("dsp-none");
 		csvInputFile = e.target.files[0];
-		console.log("File : ", csvInputFile);
 
 		// Enable the submit button if a file is selected
 		if (csvInputFile) {

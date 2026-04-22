@@ -62,13 +62,11 @@ export function getAllCardDetails(cardObj, inputValue, identifier, visibleCount)
             // Also push the post to the "All" tag array
             filteredBlogPostsByTag['all'].push(post);
         });
-        console.log(filteredBlogPostsByTag);
         renderBlogsData(filteredBlogPostsByTag, inputValue, identifier, visibleCount);
     }
 
     if (identifier === 'podcast' || identifier === 'videos') {
         renderBlogsData(cardObj, inputValue, identifier, visibleCount);
-        console.log(cardObj);
     }
 
 }

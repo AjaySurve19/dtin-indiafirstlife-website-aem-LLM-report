@@ -38,7 +38,6 @@ export function npsUploadApi(npscsv) {
             if (xhr.status === 200) {
                 const response = JSON.parse(xhr.responseText);
                 if (!response.errorMessage) {
-                    console.log(response);
                     if(document.querySelector(".main-form-wrapper .success-message").classList.contains("dsp-none")){
                         document.querySelector(".main-form-wrapper .success-message").innerText = response.response.trim();
                         document.querySelector(".main-form-wrapper .success-message").classList.remove("dsp-none");
@@ -50,7 +49,7 @@ export function npsUploadApi(npscsv) {
                     }
                     resolve(response); // Resolve with response data
                 } else {
-                    console.error("Error in response:", response.errorMessage);
+                    // console.error("Error in response:", response.errorMessage);
                     if (document.querySelector('.iflloader-section') != "") {
                         if (document.querySelector('.iflloader-section').style.display == 'block') {
                             document.querySelector('.iflloader-section').style.display = "none";
@@ -59,7 +58,7 @@ export function npsUploadApi(npscsv) {
                     reject(response); // Reject with error message
                 }
             } else {
-                console.error("Request failed with status:", xhr.status);
+                // console.error("Request failed with status:", xhr.status);
                 if (document.querySelector('.iflloader-section') != "") {
                     if (document.querySelector('.iflloader-section').style.display == 'block') {
                         document.querySelector('.iflloader-section').style.display = "none";

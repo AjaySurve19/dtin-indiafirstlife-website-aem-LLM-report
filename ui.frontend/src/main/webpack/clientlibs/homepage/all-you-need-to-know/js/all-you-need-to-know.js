@@ -39,7 +39,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Save original content and set initial state for all elements
     contentContainers.forEach(function(container, index) {
-        console.log(container);
         var content = container.innerHTML;
         container.setAttribute('data-original-content', content);
         toggleContentAtIndex(index);

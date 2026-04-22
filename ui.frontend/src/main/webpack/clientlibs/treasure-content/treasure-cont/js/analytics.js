@@ -14,7 +14,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Treasure Filter analytics END
@@ -32,7 +32,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Treasure Cta analytics END
@@ -50,7 +50,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Treasure Blog Cards analytics END
@@ -68,7 +68,7 @@ try{
         });
     });
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 // Favorite Topic Cards analytics END

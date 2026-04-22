@@ -58,7 +58,6 @@
 // });
 
 function initializeSlick(slickContainer) {
-    console.log("Initializing slick for:", slickContainer);
     $(slickContainer).slick({
         slidesToShow: 4,
         slidesToScroll: 1,
