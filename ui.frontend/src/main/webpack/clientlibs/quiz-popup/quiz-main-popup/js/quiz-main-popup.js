@@ -1509,8 +1509,10 @@ function animateCalculator(userScore, highestScore) {
 document.addEventListener("DOMContentLoaded", function () {
   try {
     let urlParams = new URLSearchParams(globalThis.location.search);
-    if (sessionStorage.getItem("ifl:mainPopupDismissed") === "true") {
-    } else {
+    const isMainPopupDismissed =
+      sessionStorage.getItem("ifl:mainPopupDismissed") === "true";
+
+    if (isMainPopupDismissed === false) {
       document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob") && (document.querySelector(".quiz-main-popup .quiz-main.quiz-main-mob").style.display = "block");
       document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob') && (document.querySelector('.quiz-main-popup.quiz-main-revamp .quiz-main.quiz-main-mob').style.display="flex");
     }
