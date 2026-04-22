@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   bookTimePopupEvent();
   branchLocatorBookCallClick();
   airDateInit();
+  crossIconFunctionalityEvents();
 });
 
 // function genderSelectionEvent() {
@@ -647,8 +648,4 @@ function crossIconFunctionalityEvents() {
     }
   });
 }
-
-document.addEventListener('DOMContentLoaded', function () {
-  crossIconFunctionalityEvents();
-});
 

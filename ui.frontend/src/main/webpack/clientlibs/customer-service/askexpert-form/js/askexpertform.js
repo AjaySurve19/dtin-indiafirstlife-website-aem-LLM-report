@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
     bookSlotButtonClickEvent();
     bookNowButtonClickEvent();
     CrossFormIcon();
+    requestTypeSelection();
 });
 
 
@@ -336,3 +337,14 @@ thankyoupopclosedesk.forEach(button => {
     button.addEventListener('click', resetGenderHeader);
 });
 
+function requestTypeSelection(){
+    let reqSelector=document.querySelectorAll(".askexpert-form .gender-opt [data-request-key]");
+    $(`.askexpert-formsection [data-req-key]`).css("display","none");
+    $(`.askexpert-formsection [data-req-key =${document.querySelector(".askexpert-form .gender-opt [data-request-key].selected").dataset.requestKey}]`).css("display","");
+    reqSelector.forEach(function (elem) {
+        elem.addEventListener("click",function(event){
+            $(`.askexpert-formsection [data-req-key]`).css("display","none");
+            $(`.askexpert-formsection [data-req-key =${event.currentTarget.dataset.requestKey}]`).css("display","");
+        });
+    });
+}

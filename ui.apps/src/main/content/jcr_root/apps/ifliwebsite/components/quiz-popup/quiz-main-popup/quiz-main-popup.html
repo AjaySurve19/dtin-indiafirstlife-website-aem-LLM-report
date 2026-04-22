@@ -1,8 +1,15 @@
-<div class="quiz-main quiz-main-mob" style="display: block;">
-    <div class="quiz-mob-wrapper">
-        <div class="quiz-img__wrapper">
+<div class="quiz-main quiz-main-mob">
+    <div data-sly-test="${properties.quizRevamp}" class="quiz-img__wrapper">
             <img src="${properties.logoImg ? properties.logoImg : '/content/dam/ifliwebsite/quiz-popup/main-quiz-logo.svg'}"
                 alt="quiz-image" class="quiz-img">
+            <img data-sly-test="${properties.bgImg}" src="${properties.bgImg}" alt="bgImg" class="quiz-bgImg">
+            <img data-sly-test="${properties.bgImgMob}" src="${properties.bgImgMob}" alt="bgImgMob" class="quiz-bgImgMob">
+        </div>
+    <div class="quiz-mob-wrapper">
+        <div data-sly-test="${!properties.quizRevamp}" class="quiz-img__wrapper">
+            <img src="${properties.logoImg ? properties.logoImg : '/content/dam/ifliwebsite/quiz-popup/main-quiz-logo.svg'}"
+                alt="quiz-logo" class="quiz-img">
+            <img data-sly-test="${properties.bgImg}" src="${properties.bgImg}" alt="bgImg" class="quiz-bgImg">
         </div>
         <div class="quiz-content__wrapper">
             <h3 class="quiz-content__title">${properties.maintitle1 ? properties.maintitle1 : 'Check
@@ -11,16 +18,21 @@
                 <p> ${properties.maindesc ? properties.maindesc : 'Test your knowledge with a small quiz'}</p>
             </div>
         </div>
-    </div>
-    <div class="quiz-start-button__wrapper">
-        <div class="right-side_container">
-            <a class="quiz-content__button">${properties.mainbtnText ? properties.mainbtnText : 'Let’s Go'}</a>
+        <div data-sly-test="${properties.quizRevamp}" data-zbc="${properties.quizRevamp}" class="quiz-start-button__wrapper">
+            <div class="right-side_container">
+                <a class="quiz-content__button">${properties.mainbtnText ? properties.mainbtnText : 'Let’s Go'}</a>
+            </div>
         </div>
-
     </div>
+    <div data-sly-test="${!properties.quizRevamp}" class="quiz-start-button__wrapper">
+    <div class="right-side_container">
+        <a class="quiz-content__button">${properties.mainbtnText ? properties.mainbtnText : 'Let’s Go'}</a>
+    </div>
+    </div>
+ 
     <div class="quiz-main-close__wrapper">
-        <img src="/content/dam/ifliwebsite/quiz-popup/main-quiz-cross.svg" alt="close-popup" srcset=""
-            class="quiz-main__close">
+        <img src="${properties.crossIconImg ? properties.crossIconImg : '/content/dam/ifliwebsite/quiz-popup/main-quiz-cross.svg'}" alt="close-popup"
+            class="quiz-main__close">   
     </div>
 </div>
 
@@ -616,8 +628,25 @@
             <img class="quiz-close quiz-main__close" src="/content/dam/ifliwebsite/quiz-popup/main-quiz-cross.svg"
                 alt="cross-icon">
         </div>
+        <div class="skip-btn-wrapper disabled">
+                <span class="skip-text">Skip to score</span>
+                <div class="skip-icon">
+                    <div class="active-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.6665 3.33337V12.6667" stroke="#19417A" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3.3335 2.66663L10.0002 7.99996L3.3335 13.3333V2.66663Z" stroke="#19417A" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="inactive-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.667 3.33337V12.6667" stroke="#757172" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3.33301 2.66663L9.99967 7.99996L3.33301 13.3333V2.66663Z" stroke="#757172" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+        </div>
     </div>
-    <div class="quiz-internal-backdrop-for-confirmation" style="display: none;"></div>
+    <div class="quiz-internal-backdrop-for-confirmation"></div>
 </div>
 
-<div class="quiz-backdrop" style="display: none;"></div>
+<div class="quiz-backdrop"></div>

@@ -796,6 +796,7 @@
                 .custom-image-with-picture{
                     .cmp-image__picture{
                         img{
+                            border-radius: 16px;
                             @include mobile{
                                 max-width: 344px;
                                 max-height: 251px;

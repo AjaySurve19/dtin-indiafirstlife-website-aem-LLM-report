@@ -96,6 +96,7 @@
                 max-width: 589px;
                 @include mobile{
                     max-width: 342px;
+                    margin-left: 0;
                 }
             }
         }

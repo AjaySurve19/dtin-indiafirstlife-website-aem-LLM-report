@@ -4,6 +4,10 @@ import { closeBookTimePopup } from "../../../customer-service/popup/js/popup";
 /* Tocken API Call Start */
 
 export function callTokenizationApiLeadCreation(bookCallData) {
+    if (globalThis.__bookNowApiInFlight) {
+        return;
+    }
+    globalThis.__bookNowApiInFlight = true;
     let apiUrl = apiConfig.tokenbasedapi;
     // var data = "grant_type=client_credentials";
 
@@ -67,7 +71,9 @@ function callLeadCreationApi(access_token , bookCallData) {
             }
             closeBookTimePopup();
         }
+        globalThis.__bookNowApiInFlight = false;
     }).catch(function (err) {
         console.error(err);
+        globalThis.__bookNowApiInFlight = false;
     });
 }
