@@ -13,6 +13,6 @@ import { pageintialization } from '../../../analytics/js/data-layer';
             pageintialization(pageName, pageType, siteSection, siteSubSection,productId,loginStatus,userId);
         });
     } catch (err) {
-        console.log(err)
+        console.error(err)
     }
 //});

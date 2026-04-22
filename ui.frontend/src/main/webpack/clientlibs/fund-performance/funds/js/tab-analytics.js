@@ -12,7 +12,7 @@ try {
         })
     })
 } catch (error) {
-    console.log("element not found", error);
+    console.error("element not found", error);
 }
 
 

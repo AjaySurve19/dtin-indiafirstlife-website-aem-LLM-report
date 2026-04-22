@@ -6,13 +6,11 @@ $(document).ready(function () {
 
   function initAnimation() {
     if (animationInitialized) {
-      console.log('Animation already initialized, skipping...');
       return;
     }
     
     // Kill any existing ScrollTriggers to prevent duplicates
     ScrollTrigger.getAll().forEach(trigger => {
-      console.log('Killing existing trigger:', trigger);
       trigger.kill();
     });
     
@@ -26,17 +24,8 @@ $(document).ready(function () {
     const feather = document.querySelector('.feather-element');
 
     if (!section || !text1 || !text2 || !pillContainer || !feather || pills.length === 0) {
-      console.error('Required elements not found');
       return;
     }
-
-    console.log('Initializing animation with:', {
-      pills: pills.length,
-      text1: !!text1,
-      text2: !!text2,
-      pillContainer: !!pillContainer,
-      feather: !!feather
-    });
 
     // Set initial states - all elements start hidden
     gsap.set(text1, { 
@@ -89,8 +78,6 @@ $(document).ready(function () {
       }
     });
     
-    console.log('ScrollTrigger created with end distance:', scrollDistance);
-
     // Phase 1: First text animates in from bottom (left side) - 0.8 second
     masterTL.to(text1, {
       opacity: 1,
@@ -230,7 +217,6 @@ $(document).ready(function () {
       ease: "power2.in"
     }, "-=0.5");
 
-    console.log('Section 1 Timeline duration:', masterTL.duration());
   }
 
   function initSection2Animation() {
@@ -239,11 +225,8 @@ $(document).ready(function () {
     const animatedText = document.querySelector('.animated-text');
 
     if (!section2 || !featherNew || !animatedText) {
-      console.error('Section 2 elements not found');
       return;
     }
-
-    console.log('Initializing Section 2 animation');
 
     // Set initial states
     gsap.set(animatedText, { 
@@ -263,8 +246,6 @@ $(document).ready(function () {
     const featherStartY = -250; // Starting position from top
     const featherEndY = sectionHeight + 300; // Go beyond section bottom for complete fall
     
-    console.log('Section 2 - Section height:', sectionHeight, 'Feather will fall to:', featherEndY);
-
     // Create timeline for section 2 with scrub
     const section2TL = gsap.timeline({
       scrollTrigger: {
@@ -306,7 +287,6 @@ $(document).ready(function () {
       repeat: 3
     }, "<");
 
-    console.log('Section 2 Timeline duration:', section2TL.duration());
   }
 
   // Refresh ScrollTrigger on resize
@@ -326,13 +306,11 @@ $(document).ready(function () {
   // Initialize animations when DOM is ready - use a single method
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
-      console.log('DOMContentLoaded - initializing animations');
       initAnimation();
       initSection2Animation();
     });
   } else {
     // DOM is already loaded
-    console.log('DOM already loaded - initializing animations');
     setTimeout(() => {
       initAnimation();
       initSection2Animation();

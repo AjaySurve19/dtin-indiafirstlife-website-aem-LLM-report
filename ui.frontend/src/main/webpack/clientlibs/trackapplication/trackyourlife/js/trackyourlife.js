@@ -230,7 +230,6 @@ document.addEventListener('DOMContentLoaded', function () {
         callTokenizationApplicationApi().then(function (access_token) {
 
             callGetApplicationApi(access_token).then(function (res) {
-                console.log(res);
 
                 if (res.hasOwnProperty('getPolicyDetailsResponse')) {
                     let applicationResData = res?.getPolicyDetailsResponse;
@@ -248,20 +247,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     document.querySelector(".tracktab-section .apierror").innerHTML = res.message;
                 }
-                // console.log(applicationResData);
             }).catch(function (error) {
                 console.error(error);
             })
 
         }).catch(function (error) {
-            console.log(error);
+            console.error(error);
         })
     } else if (emailId != "" && emailId != undefined && dob != "" && dob != undefined) {
         callTokenizationGetEmailMobileApi().then(function (access_token) {
-            console.log(access_token);
 
             callGetEmailMobileApi(access_token, 'email').then(function (res) {
-                console.log(res);
                 if (res.hasOwnProperty('getPolicySummaryResponse')) {
                     let applicationResData = res?.getPolicySummaryResponse;
                     //localStorage.ha
@@ -288,10 +284,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     } else if (mobileNumber != "" && mobileNumber != undefined && dob != "" && dob != undefined) {
         callTokenizationGetEmailMobileApi().then(function (access_token) {
-            console.log(access_token);
 
             callGetEmailMobileApi(access_token, 'mobile').then(function (res) {
-                console.log(res);
                 if (res.hasOwnProperty('getPolicySummaryResponse')) {
                     let applicationResData = res?.getPolicySummaryResponse;
 
@@ -314,8 +308,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }).catch(function (error) {
             console.error(error);
         })
-    } else {
-        console.log('no query param is there');
     }
 });
 
@@ -326,8 +318,6 @@ $(".log-in-btn").click(function (event) {
     var form = $(this).parent();
     var formvaldation = isFormValid(form);
     if (formvaldation) {
-        console.log("logged IN");
-        console.log(event);
         var applicationId = '';
         var mobileNo = '';
         var emailId = '';
@@ -348,7 +338,6 @@ $(".log-in-btn").click(function (event) {
             callTokenizationApplicationApi().then(function (access_token) {
 
                 callGetApplicationApi(access_token).then(function (res) {
-                    console.log(res);
                     /* call OTP */               
                     let mobileNumber = res?.clientDetailsResponse ? res.clientDetailsResponse[0].mobileNumber : null;
                     if(mobileNumber){
@@ -376,16 +365,14 @@ $(".log-in-btn").click(function (event) {
                 })
 
             }).catch(function (error) {
-                console.log(error);
+                console.error(error);
             })
 
         } else if ($('[data-tab="emailTab"]:visible').length > 0) {
 
             callTokenizationGetEmailMobileApi().then(function (access_token) {
-                console.log(access_token);
 
                 callGetEmailMobileApi(access_token, 'email').then(function (res) {
-                    console.log(res);
                     /* call OTP */ 
                     let mobileNumber = res?.clientDetailsResponse ? res.clientDetailsResponse[0].mobileNumber : null;
                     if(mobileNumber){
@@ -415,10 +402,8 @@ $(".log-in-btn").click(function (event) {
         } else if ($('[data-tab="mobileTab"]:visible').length > 0) {
 
             callTokenizationGetEmailMobileApi().then(function (access_token) {
-                console.log(access_token);
 
                 callGetEmailMobileApi(access_token, 'mobile').then(function (res) {
-                    console.log(res);
                     /* call OTP */   
                     let mobileNumber = res?.clientDetailsResponse ? res.clientDetailsResponse[0].mobileNumber : null;
                     if(mobileNumber){
@@ -577,7 +562,6 @@ export function resetTimer() {
 // Function to update the timer display
 function updateTimerDisplay(timerDisplay, timeLeft) {
     timerDisplay.textContent = timeLeft;
-    console.log(timerInterval);
 }
 
 // Function to show an element
@@ -647,7 +631,6 @@ function otpCursorShift() {
                     'download surrender form', '');
                 callTokenizationGetCustomerDetails()
                     .then(function (resp) {
-                        console.log('Tokenization and customer details retrieval successful');
                     })
                     .catch(function (error) {
                         console.error('Error:', error);

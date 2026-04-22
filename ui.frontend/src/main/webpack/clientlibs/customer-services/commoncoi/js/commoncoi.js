@@ -118,14 +118,11 @@ $(document).ready(function () {
             groupDetailsTokan().then(function (access_token) {
                 callGetFSurrenderForm(access_token).then(function (res) {
                     if (res.statusCode == 200 && res.success == "true") {
-                        console.log(res, 'response');
 
                         const requestBody = requestGenerate(res, $("#productName .active").data("value"))
 
                         getCoiWebDataToken().then(function (response) {
-                            console.log(response);
                             coiPdfGen(response, requestBody).then(function (res) {
-                                console.log(res); // remove this later
                                 $('.errorRemove').remove();
                                 if (res.status == 200 && res.message.includes("Successfully")) {
                                     downloadDocument("COI Form", "", "", window.location.href.split("/").pop().split(".")[0].split("#")[0], "");
@@ -142,7 +139,6 @@ $(document).ready(function () {
                                     $('.input_wrapper').find('input').val('');
                                     $('.input_wrapper').find('.right-icon-place').css('display', 'none')
                                 } else {
-                                    console.log('Error');
                                     if (document.querySelector('.iflloader-section') != "") {
                                         document.querySelector('.iflloader-section').style.display = "none";
 
@@ -156,7 +152,7 @@ $(document).ready(function () {
                                 }
                             })
                         }).catch(function (err) {
-                            console.log(err)
+                            console.error(err)
                         });
                     }
                 }).catch(function (error) {
@@ -978,7 +974,6 @@ function requestGenerate(data, identifer) {
             }
             break;
         default:
-            console.log("Identifier Not Found")
             break;
     }
 

@@ -93,14 +93,12 @@ function submitbtnfunctionality() {
             }
 
             $('.dropdown_container.campaign-dropdown:visible').each(function() {
-                console.log(this.classList.contains('error-active'))
                 if (this.classList.contains('error-active')) {
                     formValidation = false;
                 }
             });
 
             if (formValidation) {
-                console.log("form is valid");
                 if (formValidation) {
                     if (
                         document.querySelector(".iflloader-section") != "" &&
@@ -213,7 +211,7 @@ if (dropdownOptions.length > 0) {
           }
         }
       } catch (error) {
-        console.log(error);
+        // console.error(error);
       }
 
       if (event.target.tagName == "A") {

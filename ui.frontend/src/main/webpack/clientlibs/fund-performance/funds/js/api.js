@@ -63,7 +63,7 @@ export function fundsapiquery(event, dropitem) {
     }
     individualfundDetails(event, fundetails);
   }).catch(function (e) {
-    console.log(e)
+    console.error(e)
   })
 
 }
@@ -142,7 +142,7 @@ export function productsapi(fundname) {
     }
     productsDetailsApi(productstring);
   }).catch(function (e) {
-    console.log(e)
+    console.error(e)
   })
 
 }
@@ -196,7 +196,7 @@ export function productsDetailsApi(products) {
     }
 
   }).catch(function (e) {
-    console.log(e)
+    console.error(e)
   })
 }
 

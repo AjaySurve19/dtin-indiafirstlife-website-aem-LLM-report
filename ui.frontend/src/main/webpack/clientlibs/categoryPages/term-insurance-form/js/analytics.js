@@ -43,7 +43,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 //desc anchor tag
@@ -60,7 +60,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 try{
@@ -76,7 +76,7 @@ try{
         });
     }
 } catch(error){
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
 
 try {
@@ -94,5 +94,5 @@ try {
         });
     }
 } catch (error) {
-    console.log('Element not found', error);
+    console.error('Element not found', error);
 }
